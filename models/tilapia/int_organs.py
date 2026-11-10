@@ -26,9 +26,11 @@ def build_brain(mat):
 
 
 def build_spinal_cord(mat):
-    pts = [P(x, B.col_y(x) + S.cord_dy(x)) for x in [0.2205 + (0.816 - 0.2205) * k / 60 for k in range(61)]]
+    # from the medulla back to the last vertebra (0.840, reference I-4); the rounded tip ends at 0.8394
+    X0, X1 = 0.2205, 0.8385
+    pts = [P(x, B.col_y(x) + S.cord_dy(x)) for x in [X0 + (X1 - X0) * k / 60 for k in range(61)]]
     M = Mesh()
-    M.add(tube(pts, lambda f: S.cord_r(0.2205 + 0.5955 * f), nside=6, tips=True))
+    M.add(tube(pts, lambda f: S.cord_r(X0 + (X1 - X0) * f), nside=6, tips=True))
     return M.obj("spinal_cord", mat)
 
 
@@ -97,12 +99,17 @@ def build_kidney(mat):
     return M.obj("kidney", mat)
 
 
+LIVER_X1 = 0.400          # back tip of the left lobe (reference I-6: x 0.25-0.40)
+
+
 def build_liver(mat):
-    xs = [0.2525 + (0.3720 - 0.2525) * k / 19 for k in range(20)]
-    hi = lambda x: interp(x, [0.2525, 0.280, 0.300, 0.320, 0.345, 0.372],
-                          [-0.040, -0.042, -0.050, -0.0565, -0.080, -0.095])
-    yc = lambda x: interp(x, [0.2525, 0.300, 0.330, 0.372], [0.0, 0.003, 0.012, 0.022])
-    hwl = lambda x: interp(x, [0.2525, 0.300, 0.330, 0.372], [0.030, 0.038, 0.026, 0.010])
+    """Wedge behind the septum; behind x 0.34 only the left lobe continues, low on the left side
+    of the cavity, outside the hepatic loop and the first coil of the intestine, to x 0.40."""
+    xs = [0.2525 + (LIVER_X1 - 0.2525) * k / 23 for k in range(24)]
+    hi = lambda x: interp(x, [0.2525, 0.280, 0.300, 0.320, 0.345, 0.372, LIVER_X1],
+                          [-0.040, -0.042, -0.050, -0.0565, -0.080, -0.095, -0.104])
+    yc = lambda x: interp(x, [0.2525, 0.300, 0.330, 0.372, LIVER_X1], [0.0, 0.003, 0.012, 0.024, 0.032])
+    hwl = lambda x: interp(x, [0.2525, 0.300, 0.330, 0.372, LIVER_X1], [0.030, 0.038, 0.026, 0.009, 0.0065])
 
     def lo(x):                       # lowest z where the cavity is wide enough for the (offset) lobe
         z = B.floor_(x) + 0.002
@@ -111,7 +118,7 @@ def build_liver(mat):
         return z
 
     def w(x, z):
-        tp = min(1.0, (x - 0.2515) / 0.018) ** 0.5 * min(1.0, (0.3725 - x) / 0.025) ** 0.5
+        tp = min(1.0, (x - 0.2515) / 0.018) ** 0.5 * min(1.0, (LIVER_X1 + 0.0005 - x) / 0.025) ** 0.5
         return max(0.0, min(hwl(x), B.egg(x, z) - 0.003 - abs(yc(x)))) * round_w(z, lo(x), hi(x), 0.016) * tp
     M = Mesh()
     M.add(wloft(xs, lo, hi, w, yc=yc, nz=16))
@@ -196,7 +203,7 @@ def intestine_path():
     pts = (catmull(hepatic, 0.004)[:-1] + L + catmull(gastric, 0.004)[1:-1] + R + catmull(terminal, 0.004)[1:])
     # smooth the joins a little and resample evenly
     sm = [pts[0]] + [(pts[i - 1] + 2 * pts[i] + pts[i + 1]) / 4 for i in range(1, len(pts) - 1)] + [pts[-1]]
-    return resample(sm, 0.0055)
+    return resample(sm, 0.0065)
 
 
 def int_r(f, L):
@@ -208,7 +215,7 @@ def build_intestine(mat):
     path = intestine_path()
     L = sum((b - a).length for a, b in zip(path, path[1:]))
     M = Mesh()
-    M.add(tube(path, lambda f: int_r(f, L), nside=8, tips=True))
+    M.add(tube(path, lambda f: int_r(f, L), nside=7, tips=True))
     ob = M.obj("intestine", mat)
     ob["length_TL"] = L
     return ob

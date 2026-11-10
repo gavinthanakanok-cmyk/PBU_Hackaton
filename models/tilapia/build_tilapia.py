@@ -1,4 +1,4 @@
-"""Build the Nile tilapia (Oreochromis niloticus) external-features model from scratch.
+﻿"""Build the Nile tilapia (Oreochromis niloticus) external-features model from scratch.
 
 Run (from the project root):
   "C:/Program Files/Blender Foundation/Blender 5.2/blender.exe" --background --factory-startup \
@@ -7,7 +7,13 @@ Run (from the project root):
 Outputs
   models/tilapia/tilapia.blend          editable scene (textures packed)
   models/tilapia/textures/*.png|jpg     baked image textures (generated with numpy)
-  web/public/models/tilapia.glb         web export (+Y up, head +X, TL = 1, no Draco)
+  models/tilapia/tilapia.raw.glb        uncompressed export (float attributes, JPEG/PNG; git-ignored)
+  web/public/models/tilapia.glb         web file (+Y up, head +X, TL = 1): the raw export after
+                                        models/tools/compress_glb.mjs (KHR_mesh_quantization +
+                                        EXT_meshopt_compression + WebP textures; no Draco)
+
+The post-export step needs Node.js; its packages are installed from models/tools/package-lock.json
+(npm ci) on the first run.  Pass `-- --no-compress` to skip it (the web file is then not updated).
 
 All proportions come from specs/tilapia-anatomy-reference.md.
 Reference coordinates: x = distance from snout (0..1), y = height above the body axis,
@@ -21,6 +27,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 TEX_DIR = os.path.join(HERE, "textures")
 GLB_PATH = os.path.join(ROOT, "web", "public", "models", "tilapia.glb")
+RAW_GLB_PATH = os.path.join(HERE, "tilapia.raw.glb")
+TOOLS_DIR = os.path.join(ROOT, "models", "tools")
 BLEND_PATH = os.path.join(HERE, "tilapia.blend")
 FPS = 24
 os.makedirs(TEX_DIR, exist_ok=True)
@@ -1256,7 +1264,7 @@ def build_armature():
     for i, (n, x0, x1) in enumerate(CHAIN):
         bone(n, (X(x0), 0, SPINE_Z), (X(x1), 0, SPINE_Z), prev, connect=(i > 0))
         prev = n
-    bone("b_jaw", (X(0.055), 0, -0.020), (X(0.004), 0, -0.012), "b_head")
+    bone("b_jaw", (X(JAW_HINGE[0]), 0, JAW_HINGE[1]), (X(0.004), 0, -0.012), "b_head")
     for side, sfx in ((1, "_l"), (-1, "_r")):
         f0, f1 = OP_F.at(0.0), OP_F.at(1.0)
         bone("b_operc" + sfx, surf(f0.x, f0.y, side), surf(f1.x, f1.y, side), "b_head")
@@ -1299,6 +1307,8 @@ def rigid(bn):
 BREATHE_OPEN_TIME = 1.0      # seconds into `breathe` where the operculum is fully open (frame 24)
 OP_OPEN_DEG = 18.0           # peak abduction of the gill cover about its front (preopercle) hinge
 OP_SHORTEN = 0.14            # peak front-back shortening of the cover so the slit reads from the side
+JAW_OPEN_DEG = 18.0          # peak lower-jaw opening in `breathe` (about world Y through the b_jaw head)
+JAW_HINGE = (0.055, -0.020)  # reference (x, y) of the b_jaw head = the jaw joint
 
 
 def build_actions(arm, hinge_axes):
@@ -1341,7 +1351,7 @@ def build_actions(arm, hinge_axes):
 
     def pose_breathe(t):
         m = 0.5 + 0.5 * math.cos(math.pi * t)     # mouth: open at t=0 s, closed at t=1 s (period 2 s)
-        q = {"b_jaw": Q("b_jaw", (0, 1, 0), rad(18) * m)}
+        q = {"b_jaw": Q("b_jaw", (0, 1, 0), rad(JAW_OPEN_DEG) * m)}
         sc = {}
         for sfx in ("_l", "_r"):
             ax, sg = hinge_axes["op" + sfx]
@@ -1397,6 +1407,22 @@ def build_actions(arm, hinge_axes):
         pb.rotation_quaternion = Quaternion((1, 0, 0, 0))
         pb.scale = (1, 1, 1)
     return acts
+
+
+# ----------------------------------------------------------------------------
+# post-export compression (models/tools/compress_glb.mjs, gltf-transform + meshoptimizer)
+# ----------------------------------------------------------------------------
+def compress(src, dst):
+    import shutil, subprocess
+    node, npm = shutil.which("node"), shutil.which("npm")
+    if node is None or npm is None:
+        raise RuntimeError("Node.js (node, npm) is needed for the post-export compression step")
+    if not os.path.isdir(os.path.join(TOOLS_DIR, "node_modules", "@gltf-transform")):
+        subprocess.run([npm, "ci", "--no-audit", "--no-fund"], cwd=TOOLS_DIR, check=True)
+    r = subprocess.run([node, os.path.join(TOOLS_DIR, "compress_glb.mjs"), src, dst], cwd=TOOLS_DIR)
+    if r.returncode != 0:
+        raise RuntimeError("compress_glb.mjs failed (exit %d)" % r.returncode)
+    print("COMPRESSED", dst, os.path.getsize(dst), "bytes")
 
 
 # ----------------------------------------------------------------------------
@@ -1529,15 +1555,17 @@ def main():
             print("  %-16s %6d tris" % (ob.name, len(me.loop_triangles)))
     print("TOTAL TRIANGLES", tris)
 
-    # export glb (no Draco: the web app must not need an external decoder)
+    # export the raw glb (no Draco), then quantise + meshopt-compress it for the web
     bpy.ops.export_scene.gltf(
-        filepath=GLB_PATH, export_format="GLB", use_selection=False, export_yup=True, export_apply=False,
+        filepath=RAW_GLB_PATH, export_format="GLB", use_selection=False, export_yup=True, export_apply=False,
         export_texcoords=True, export_normals=True, export_materials="EXPORT", export_image_format="AUTO",
         export_animations=True, export_animation_mode="ACTIONS", export_force_sampling=True,
         export_optimize_animation_size=False, export_reset_pose_bones=True, export_skins=True,
         export_morph=False, export_def_bones=False, export_cameras=False, export_lights=False,
         export_draco_mesh_compression_enable=False)
-    print("EXPORTED", GLB_PATH, os.path.getsize(GLB_PATH), "bytes")
+    print("EXPORTED", RAW_GLB_PATH, os.path.getsize(RAW_GLB_PATH), "bytes")
+    if "--no-compress" not in sys.argv:
+        compress(RAW_GLB_PATH, GLB_PATH)
 
     for img in bpy.data.images:
         if img.source == "FILE" and not img.packed_file:

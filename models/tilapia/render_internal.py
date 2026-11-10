@@ -236,6 +236,19 @@ def v_swim_internal():
     cam.rotation_euler = (0, 0, 0)
 
 
+def v_jaw():
+    # lower jaw inside the skin (QA N-9): body and mouth see-through, seen from the left.
+    # Changes the skin materials, so these views run last (they are last in VIEWS).
+    show(["body", "mouth", "skull"])
+    for n in ("body", "mouth"):
+        m = bpy.data.objects[n].data.materials[0]
+        b = next(nd for nd in m.node_tree.nodes if nd.type == "BSDF_PRINCIPLED")
+        b.inputs["Alpha"].default_value = 0.35
+        m.surface_render_method = "BLENDED"
+        m.use_backface_culling = True
+    look((0.445, 3, -0.025), (0.445, 0, -0.025), ortho=0.16)
+
+
 VIEWS = {
     "skeleton": (v_skeleton, None, 0), "muscle": (v_muscle, None, 0), "muscle_3q": (v_muscle_3q, None, 0),
     "organs": (v_organs, None, 0), "organs_top": (v_organs_top, None, 0), "organs_top_gut": (v_organs_top_gut, None, 0),
@@ -244,6 +257,7 @@ VIEWS = {
     "sagittal": (v_sagittal, None, 0), "sagittal_head": (v_sagittal_head, None, 0),
     "head_internal": (v_head_internal, None, 0), "swim_internal_top": (v_swim_internal, "swim", 6),
     "breathe_internal": (v_head_internal, "breathe", 0),
+    "jaw_open": (v_jaw, "breathe", 0), "jaw_closed": (v_jaw, "breathe", 24),
 }
 arm = bpy.data.objects["rig"]
 

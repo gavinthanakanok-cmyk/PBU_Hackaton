@@ -330,7 +330,7 @@ def blade(p0, p1, w0, w1, thick, wdir=None, side=V((0, 1, 0))):
     if wdir is None:
         wdir = side.cross(t).normalized()
     rings = []
-    for f in (0.0, 0.5, 1.0):
+    for f in (0.0, 1.0):                  # linear taper: two rings are exact (N-5 triangle budget)
         p = p0.lerp(p1, f)
         h = max(w0 + (w1 - w0) * f, 0.0004) / 2
         rings.append([p + wdir * h + side * thick / 2, p - wdir * h + side * thick / 2,
@@ -456,6 +456,16 @@ def inside_parity(bvh, p, d=V((0.0, 1.0, 0.0))):
     return n % 2 == 1
 
 
+def depth_in(bvh, p):
+    """Signed distance of p inside the closed mesh (positive inside)."""
+    loc, nrm, idx, d = bvh.find_nearest(p)
+    if loc is None:
+        return -1.0
+    if (p - loc).dot(nrm) > 0 and not inside_parity(bvh, p):
+        return -d
+    return d
+
+
 def run_checks(allobjs):
     print("\n=== internal anatomy checks ===")
     body = allobjs["body"]
@@ -494,10 +504,20 @@ def run_checks(allobjs):
                 problems += 1
                 print("  [BAD] overlap %-18s x %-18s %d tri pairs" % (a, b, k))
     for a, b in (("red_muscle_l", "myomeres_l"), ("red_muscle_r", "myomeres_r"), ("myomeres_l", "myomeres_r")):
-        k = len(bv[a].overlap(bv[b]))
-        if k:
+        pairs = bv[a].overlap(bv[b])
+        if pairs:
             problems += 1
-            print("  [BAD] overlap %-18s x %-18s %d tri pairs" % (a, b, k))
+            me = allobjs[a].data
+            xs = [0.5 - me.vertices[me.polygons[i].vertices[0]].co.x for i, j in pairs]
+            zs = [me.vertices[me.polygons[i].vertices[0]].co.z for i, j in pairs]
+            print("  [BAD] overlap %-18s x %-18s %d tri pairs at x %.3f..%.3f, y %.3f..%.3f" % (
+                a, b, len(pairs), min(xs), max(xs), min(zs), max(zs)))
+            if os.environ.get("OVLDBG"):
+                mb = allobjs[b].data
+                for i, j in pairs[:8]:
+                    pa = [tuple(round(c, 4) for c in (0.5 - me.vertices[v].co.x, me.vertices[v].co.z, me.vertices[v].co.y)) for v in me.polygons[i].vertices]
+                    pb = [tuple(round(c, 4) for c in (0.5 - mb.vertices[v].co.x, mb.vertices[v].co.z, mb.vertices[v].co.y)) for v in mb.polygons[j].vertices]
+                    print("      ", pa, "|", pb)
     k = len(bv["brain"].overlap(bv["skull"]))
     print("  [%s] brain touches skull walls: %d tri pairs" % ("OK " if k == 0 else "BAD", k))
     problems += k > 0

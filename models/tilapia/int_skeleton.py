@@ -107,8 +107,11 @@ def build_ribs(side, mat):
         x0 = 0.5 * (B.V_EDGES[i] + B.V_EDGES[i + 1])
         r = B.cen_r(x0)
         z0 = B.col_y(x0) - 0.55 * r
-        L = interp(k, [0, 3, 7, 11], [0.055, 0.105, 0.105, 0.060])
-        a = math.radians(30)
+        # rib 1 0.055 -> ribs 4-8 longest -> last 0.06; 25 deg behind vertical; the longest end at
+        # y -0.061 .. -0.066, halfway down the cavity wall (reference I-2: -0.06 to -0.08).  Lengths are
+        # projected (x, z); the true 3D length is ~5 % more because the rib bows out around the cavity.
+        L = interp(k, [0, 3, 7, 11], [0.058, 0.118, 0.118, 0.066])
+        a = math.radians(25)
         pts = []
         n = 12
         for j in range(n):
@@ -160,7 +163,9 @@ def build_fin_supports(mat):
     xu = 0.823
     zu = B.col_y(xu)
     th = 0.0020
-    up = [V((X(xu), th / 2, zu + 0.002)), V((X(0.849), th / 2, zu + 0.003)), V((X(0.849), th / 2, 0.054)),
+    # upper plate: its lower edge runs just above the spinal cord, which ends at the last vertebra (0.840)
+    ctop = lambda x: B.col_y(x) + cord_dy(x) + cord_r(x) + 0.0012
+    up = [V((X(xu), th / 2, ctop(xu))), V((X(0.849), th / 2, ctop(0.840) - 0.0004)), V((X(0.849), th / 2, 0.054)),
           V((X(0.838), th / 2, 0.040))]
     lo = [V((X(xu), th / 2, zu - 0.002)), V((X(0.838), th / 2, -0.036)), V((X(0.849), th / 2, -0.052)),
           V((X(0.849), th / 2, zu - 0.003))]
@@ -192,7 +197,7 @@ def build_fin_rays(objs, mat):
             pts = pts[::2] if R % 2 == 0 else pts[::2] + [pts[-1]]
             spine = i < nsp
             r0 = 0.0015 if spine else 0.00075
-            M.add(tube(pts, lambda f, r0=r0: r0 * (1 - 0.7 * f), nside=4, tips=True), tag=tag)
+            M.add(tube(pts, lambda f, r0=r0: r0 * (1 - 0.7 * f), nside=3, tips=True), tag=tag)
     return M.obj("fin_rays", mat)
 
 
@@ -256,6 +261,63 @@ def build_pelvic_girdle(mat):
 
 
 # ----------------------------------------------------------------------------
+def jaw_open(p):
+    """Where a lower-jaw point is at full mouth opening in `breathe` (rigid on b_jaw).  The body skin
+    does not follow the jaw (only the `mouth` shell does), so the dentary must fit inside the body
+    both closed and open (QA N-9)."""
+    h = V((X(B.T.JAW_HINGE[0]), 0.0, B.T.JAW_HINGE[1]))
+    return h + Matrix.Rotation(math.radians(B.T.JAW_OPEN_DEG), 3, "Y") @ (p - h)
+
+
+def fit_jaw(path, rad, d_rest=0.0030, d_open=0.0015, gap_slit=0.0030):
+    """Lift each sample of the dentary path (never closer than gap_slit + radius to the mouth slit)
+    until the tube is d_rest inside the body closed and d_open inside it fully open.  Returns the
+    smoothed path, or None if some sample cannot be fitted."""
+    bvh = B.BODY_BVH
+    n = len(path)
+    lift = []
+    for i, p in enumerate(path):
+        r = rad(i / (n - 1))
+        zmax = B.T.slit_z(0.5 - p.x) - gap_slit - r
+        k = 0
+        while True:
+            q = V((p.x, p.y, p.z + 0.0004 * k))
+            if q.z > zmax:
+                return None
+            if B.depth_in(bvh, q) >= r + d_rest and B.depth_in(bvh, jaw_open(q)) >= r + d_open:
+                break
+            k += 1
+        lift.append(k)
+    sm = [max(lift[max(0, i - 2):i + 3]) for i in range(n)]
+    out = [V((p.x, p.y, p.z + 0.0004 * k)) for p, k in zip(path, sm)]
+    if any(q.z > B.T.slit_z(0.5 - q.x) - gap_slit - rad(i / (n - 1)) for i, q in enumerate(out)):
+        return None
+    return out
+
+
+def lower_jaw(rad):
+    """Dentaries meeting at the chin, hinge at the b_jaw head.  The chin is moved back from the lip
+    (x 0.0075) only as far as needed for the open jaw to stay inside the body (QA N-9)."""
+    T = B.T
+    xc = 0.0075
+    while xc < 0.035:
+        pts = []
+        for x, dz in ((0.053, -0.0125), (0.045, -0.0100), (0.034, -0.0085), (0.020, -0.0075), (0.011, -0.007)):
+            if x < xc + 0.0035:
+                continue
+            z = T.slit_z(min(x, 0.055)) + dz
+            pts.append(V((X(x), max(hw_in(x, z, 0.0060), 0.0015), z)))
+        zc = T.slit_z(xc) - 0.0075
+        pts = pts + [V((X(xc), 0.0, zc))] + [V((p.x, -p.y, p.z)) for p in reversed(pts)]
+        out = fit_jaw(catmull(pts, 0.004), rad)
+        if out is not None:
+            lift = max(q.z - p.z for p, q in zip(catmull(pts, 0.004), out))
+            print("  lower jaw: chin at x %.4f (lip 0.0075), max lift %.4f" % (xc, lift))
+            return out
+        xc += 0.001
+    raise RuntimeError("lower jaw cannot fit inside the body when open")
+
+
 def build_skull(mat):
     M = Mesh()
     T = B.T
@@ -294,15 +356,9 @@ def build_skull(mat):
     M.add(tube(catmull(pts, 0.004), 0.0017, nside=6, tips=True))
     M.add(tube([V((X(0.012), 0.0, 0.004)), V((X(0.022), 0.0, 0.014)), V((X(0.034), 0.0, 0.024))], 0.0016,
                nside=6, tips=True))
-    # lower jaw (dentaries meeting at the chin, hinge at (0.060, -0.035)) -> weighted to b_jaw
-    pts = []
-    for x, dz in ((0.053, -0.0125), (0.045, -0.0100), (0.034, -0.0085), (0.020, -0.0075), (0.011, -0.007)):
-        z = T.slit_z(min(x, 0.055)) + dz
-        pts.append(V((X(x), max(hw_in(x, z, 0.0060), 0.0015), z)))
-    zc = T.slit_z(0.0075) - 0.0075
-    pts = pts + [V((X(0.0075), 0.0, zc))] + [V((p.x, -p.y, p.z)) for p in reversed(pts)]
-    M.add(tube(catmull(pts, 0.004), lambda f: 0.0016 + 0.0006 * math.sin(math.pi * f), nside=6, tips=True),
-          tag="jaw")
+    # lower jaw (dentaries meeting at the chin) -> weighted to b_jaw
+    jr = lambda f: 0.0016 + 0.0006 * math.sin(math.pi * f)
+    M.add(tube(lower_jaw(jr), jr, nside=6, tips=True), tag="jaw")
     # suspensorium cheek plates and the preopercle bar
     for s in (1, -1):
         poly = []

@@ -13,12 +13,13 @@ import build_internal as B
 from build_internal import X, interp, Mesh, hw_in, pt_in, th_for_z, ss
 
 D_MYO = 0.0046          # myomere outer surface below the skin
-D_RED = 0.0040          # red muscle outer surface below the skin
+D_RED = 0.0036          # red muscle outer surface below the skin (gap 0.001 to the white muscle)
 MYO_X0, MYO_X1, HYP_X0 = 0.170, 0.845, 0.285
-N_ST = 84
-N_TH_E, N_TH_H = 18, 20          # outer samples by section angle (epaxial / hypaxial)
+N_ST = 62                        # stations along x (spacing 0.011; the myosepta are a texture)
+N_TH_E, N_TH_H = 18, 18          # outer samples by section angle (epaxial / hypaxial)
 N_HB = 4                         # extra outer samples across each half of the red-muscle band
-N_IN_E, N_IN_H = 12, 30          # inner samples
+N_IN_E, N_IN_H = 12, 24          # inner samples
+RED_X0 = 0.242                   # red muscle starts behind the skull (reference I-3: 0.240)
 MID = 0.0002                     # half gap between the left and right halves on the median plane
 SLOT = 0.0058                    # half width of the slot left for the neural canal / spinal cord
 CAV_GAP = 0.0025                 # muscle inner surface outside the nominal cavity outline
@@ -27,20 +28,46 @@ PERI_UV = ((0.158 - UVX0) / UVXS, 0.5 + 0.5 * ((-0.162 - UVZ0) / UVZS))
 
 
 def stations():
-    return [MYO_X0 + (MYO_X1 - MYO_X0) * k / (N_ST - 1) for k in range(N_ST)]
+    """Shared x stations of the epaxial, hypaxial and red muscle lofts (each loft interpolates
+    linearly between them, so they must all break at the same x)."""
+    xs = [MYO_X0 + (MYO_X1 - MYO_X0) * k / (N_ST - 1) for k in range(N_ST)]
+    for xe in (RED_X0, HYP_X0):
+        xs = [x for x in xs if abs(x - xe) > 0.003] + [xe]
+    return sorted(xs)
 
 
 def hyp_stations():
     return [HYP_X0] + [s for s in stations() if s > HYP_X0 + 0.003]
 
 
-def red_params(x):
-    if x < 0.29 or x > 0.84:
+def red_edges(x):
+    """Bottom and top of the red-muscle band.  In front of the hypaxial muscle (x < 0.285: gill
+    chamber, pectoral girdle) only the epaxial half exists; the lower half grows in from x ~0.29."""
+    if x < RED_X0 or x > 0.84:
         return None
     c = B.col_y(x)
-    h = interp(x, [0.29, 0.40, 0.70, 0.84], [0.022, 0.032, 0.032, 0.020])
-    t = interp(x, [0.29, 0.55, 0.80, 0.84], [0.0020, 0.0050, 0.0050, 0.0025])
-    return c, h, t
+    h = interp(x, [RED_X0, 0.29, 0.40, 0.70, 0.84], [0.020, 0.022, 0.032, 0.032, 0.020])
+    x0 = hyp_stations()[1]             # first full hypaxial station: both muscles share it, so the
+    f = ss(x0 - 1e-6, x0 + 0.022, x)  # band and the recess in the hypaxial interpolate identically
+    return c - max(0.5 * h * f, 0.0004), c + 0.5 * h
+
+
+def red_rows(x):
+    """Heights of the red-muscle rows, top -> bottom: N_HB steps from the top edge to the septum,
+    N_HB steps from the septum to the bottom edge.  outer_path() samples the epaxial and hypaxial
+    surfaces at the same heights, so the recess and the band stay parallel between stations."""
+    zl, zu = red_edges(x)
+    c = B.col_y(x)
+    return [zu - (zu - c) * k / N_HB for k in range(N_HB + 1)] + [c - (c - zl) * k / N_HB for k in range(1, N_HB + 1)]
+
+
+def red_params(x):
+    e = red_edges(x)
+    if e is None:
+        return None
+    # thin at the very front, so the first ring (between two myomere stations) stays clear of the epaxial
+    t = interp(x, [RED_X0, RED_X0 + 0.007, 0.29, 0.55, 0.80, 0.84], [0.0005, 0.0015, 0.0020, 0.0050, 0.0050, 0.0025])
+    return 0.5 * (e[0] + e[1]), e[1] - e[0], t
 
 
 def band_b(z, c, h):
@@ -79,8 +106,8 @@ def recess(x, z):
 def outer_path(x, upper):
     """Outer samples [(Y, z)]: epaxial top -> septum, hypaxial septum -> belly."""
     c = z_sep(x)
-    rp = red_params(x)
-    hh = rp[1] / 2 if rp is not None else 0.010
+    e = red_edges(x)
+    hh = 0.010 if e is None else ((e[1] - c) if upper else (c - e[0]))
     hh = min(hh, 0.45 * ((z_top(x) - c) if upper else (c - z_bot(x))))
     if upper:
         ths = [th_for_z(x, c, D_MYO) * k / (N_TH_E - 1) for k in range(N_TH_E)]
@@ -195,12 +222,12 @@ def build_myomeres(side, mat):
 
 def build_red_muscle(side, mat):
     rings = []
-    for x in stations():
+    for x in [RED_X0] + [s for s in stations() if s > RED_X0 + 0.003]:
         rp = red_params(x)
         if rp is None:
             continue
         c, h, t = rp
-        zs = [c + (h / 2) * k / N_HB for k in range(N_HB, -N_HB - 1, -1)]       # top -> bottom
+        zs = red_rows(x)                                                       # top -> bottom
         outer = [(y_out(x, z, D_RED), z) for z in zs]
         inner = [(y_out(x, z, D_RED) - t * band_b(z, c, h) + 0.0001, z) for z in zs][1:-1]
         ring = [V((X(x), side * y, z)) for y, z in outer] + [V((X(x), side * y, z)) for y, z in reversed(inner)]
