@@ -1,0 +1,211 @@
+{
+  "desktop": {
+    "list": [
+      {
+        "th": "ระบบผิวหนัง",
+        "sim": false,
+        "on": false,
+        "disabled": false
+      },
+      {
+        "th": "การเคลื่อนที่",
+        "sim": false,
+        "on": false,
+        "disabled": false
+      },
+      {
+        "th": "ระบบโครงกระดูก",
+        "sim": false,
+        "on": false,
+        "disabled": false
+      },
+      {
+        "th": "ระบบกล้ามเนื้อ",
+        "sim": false,
+        "on": false,
+        "disabled": false
+      },
+      {
+        "th": "ระบบประสาทและอวัยวะรับความรู้สึก",
+        "sim": false,
+        "on": false,
+        "disabled": false
+      },
+      {
+        "th": "ระบบหมุนเวียนเลือด",
+        "sim": true,
+        "on": false,
+        "disabled": false
+      },
+      {
+        "th": "ระบบหายใจ",
+        "sim": true,
+        "on": false,
+        "disabled": false
+      },
+      {
+        "th": "ระบบย่อยอาหาร",
+        "sim": false,
+        "on": false,
+        "disabled": false
+      },
+      {
+        "th": "ระบบขับถ่าย",
+        "sim": false,
+        "on": false,
+        "disabled": false
+      },
+      {
+        "th": "ระบบสืบพันธุ์",
+        "sim": false,
+        "on": false,
+        "disabled": false
+      },
+      {
+        "th": "การลอยตัว",
+        "sim": false,
+        "on": false,
+        "disabled": false
+      }
+    ],
+    "ui": {
+      "modeTabs": [
+        "สำรวจExplore",
+        "การทำงานIn action"
+      ],
+      "title": "ปลานิล ลักษณะภายนอก และโครงสร้างภายใน",
+      "sub": null,
+      "eyebrow": "Nile tilapia · Oreochromis niloticus",
+      "progress": null,
+      "picker": [],
+      "text": null,
+      "chips": [],
+      "flows": [],
+      "legend": false,
+      "inset": false,
+      "inst": [],
+      "layers": {
+        "skin": true,
+        "muscle": false,
+        "skeleton": false,
+        "organ": false
+      },
+      "skin": "1",
+      "cam": [
+        0.794,
+        0.546,
+        -2.482
+      ],
+      "clearBtn": false
+    },
+    "logs": [
+      {
+        "type": "warning",
+        "text": "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
+      }
+    ],
+    "html": "<div class=\"vp__head\"><h2 class=\"vp__heading\">ชั้นและมุมมอง <span class=\"vp__en\">Layers &amp; view</span></h2><button type=\"button\" class=\"icon-btn vp__close\" aria-label=\"ปิดแผงชั้นและมุมมอง\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M6 6l12 12M18 6L6 18\"></path></svg></button></div><div class=\"vp__body\"><section class=\"vp__section\" aria-labelledby=\"vp-layers\"><h3 class=\"vp__title\" id=\"vp-layers\">ชั้น <span class=\"vp__en\">Layers</span></h3><div c"
+  },
+  "m390": {
+    "list": [
+      {
+        "th": "ระบบผิวหนัง",
+        "sim": false,
+        "on": false,
+        "disabled": false
+      },
+      {
+        "th": "การเคลื่อนที่",
+        "sim": false,
+        "on": false,
+        "disabled": false
+      },
+      {
+        "th": "ระบบโครงกระดูก",
+        "sim": false,
+        "on": false,
+        "disabled": false
+      },
+      {
+        "th": "ระบบกล้ามเนื้อ",
+        "sim": false,
+        "on": false,
+        "disabled": false
+      },
+      {
+        "th": "ระบบประสาทและอวัยวะรับความรู้สึก",
+        "sim": false,
+        "on": false,
+        "disabled": false
+      },
+      {
+        "th": "ระบบหมุนเวียนเลือด",
+        "sim": true,
+        "on": false,
+        "disabled": false
+      },
+      {
+        "th": "ระบบหายใจ",
+        "sim": true,
+        "on": false,
+        "disabled": false
+      },
+      {
+        "th": "ระบบย่อยอาหาร",
+        "sim": false,
+        "on": false,
+        "disabled": false
+      },
+      {
+        "th": "ระบบขับถ่าย",
+        "sim": false,
+        "on": false,
+        "disabled": false
+      },
+      {
+        "th": "ระบบสืบพันธุ์",
+        "sim": false,
+        "on": false,
+        "disabled": false
+      },
+      {
+        "th": "การลอยตัว",
+        "sim": false,
+        "on": false,
+        "disabled": false
+      }
+    ],
+    "ui": {
+      "modeTabs": [
+        "สำรวจExplore",
+        "การทำงานIn action"
+      ],
+      "title": "ปลานิล ลักษณะภายนอก และโครงสร้างภายใน",
+      "sub": null,
+      "eyebrow": "Nile tilapia · Oreochromis niloticus",
+      "progress": null,
+      "picker": [],
+      "text": null,
+      "chips": [],
+      "flows": [],
+      "legend": false,
+      "inset": false,
+      "inst": [],
+      "layers": {},
+      "skin": null,
+      "cam": [
+        1.386,
+        0.953,
+        -4.332
+      ],
+      "clearBtn": false
+    },
+    "logs": [
+      {
+        "type": "warning",
+        "text": "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
+      }
+    ],
+    "html": "<div class=\"vp__head\"><div class=\"vp__tabs\" role=\"tablist\" aria-label=\"ชั้นและมุมมอง\"><button type=\"button\" role=\"tab\" aria-selected=\"false\" class=\"vp__tab\">ชั้น</button><button type=\"button\" role=\"tab\" aria-selected=\"true\" class=\"vp__tab is-on\">ระบบ</button><button type=\"button\" role=\"tab\" aria-selected=\"false\" class=\"vp__tab\">ผ่าซีก</button></div><button type=\"button\" class=\"icon-btn vp__close\" aria-label=\"ปิดแผงชั้นและมุมมอง\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" fo"
+  }
+}

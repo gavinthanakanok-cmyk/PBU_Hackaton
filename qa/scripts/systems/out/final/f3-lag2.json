@@ -1,0 +1,57 @@
+[
+  {
+    "n": 104,
+    "toCurrentPose": 0.0219,
+    "toPreviousPose": 0.0005
+  },
+  {
+    "n": 103,
+    "toCurrentPose": 0.0056,
+    "toPreviousPose": 0.0005
+  },
+  {
+    "n": 104,
+    "toCurrentPose": 0.0005,
+    "toPreviousPose": 0.0246
+  },
+  {
+    "n": 105,
+    "toCurrentPose": 0.05,
+    "toPreviousPose": 0.0005
+  },
+  {
+    "n": 104,
+    "toCurrentPose": 0.0031,
+    "toPreviousPose": 0.0005
+  },
+  {
+    "n": 104,
+    "toCurrentPose": 0.0061,
+    "toPreviousPose": 0.0005
+  },
+  {
+    "n": 103,
+    "toCurrentPose": 0.0005,
+    "toPreviousPose": 0.0514
+  },
+  {
+    "n": 104,
+    "toCurrentPose": 0.0248,
+    "toPreviousPose": 0.0005
+  },
+  {
+    "n": 103,
+    "toCurrentPose": 0.0034,
+    "toPreviousPose": 0.0005
+  },
+  {
+    "n": 104,
+    "toCurrentPose": 0.006,
+    "toPreviousPose": 0.0005
+  },
+  {
+    "n": 104,
+    "toCurrentPose": 0.0005,
+    "toPreviousPose": 0.0532
+  }
+]

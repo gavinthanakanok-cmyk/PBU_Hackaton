@@ -1,7 +1,7 @@
 // In-page geometry helpers (installed with installGeo): containment by ray parity against skinned meshes.
 export async function installGeo(page) {
   await page.evaluate(async () => {
-    const src = [...document.querySelectorAll('link[rel=modulepreload], script[type=module]')].map((e) => e.href || e.src).find((u) => /colors-/.test(u))
+    const src = [...document.querySelectorAll('link[rel=modulepreload], script[type=module]')].map((e) => e.href || e.src).find((u) => /colors-|three-vendor/.test(u))
     const mod = await import(src)
     let RC = null
     for (const v of Object.values(mod)) if (typeof v === 'function' && v.prototype && typeof v.prototype.intersectObject === 'function' && typeof v.prototype.setFromCamera === 'function') RC = v

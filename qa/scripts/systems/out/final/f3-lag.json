@@ -1,0 +1,17 @@
+{
+  "res": {
+    "empties": 75,
+    "frames": 25,
+    "medianFrameDt": 0.123,
+    "maxStepPerFrame": 0.0903,
+    "maxSpeedTLs": 0.436,
+    "lagAt60fps": 0.0073,
+    "lagAt30fps": 0.0145
+  },
+  "logs": [
+    {
+      "type": "warning",
+      "text": "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
+    }
+  ]
+}

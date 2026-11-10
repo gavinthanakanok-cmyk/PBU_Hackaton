@@ -1,0 +1,280 @@
+file: C:\Users\DrySkies\PBU_Hackaton\web\public\models\tilapia.glb
+size: 1107376 bytes (1.06 MB)
+extensionsUsed: ['EXT_meshopt_compression', 'EXT_texture_webp', 'KHR_mesh_quantization']
+extensionsRequired: ['EXT_meshopt_compression', 'EXT_texture_webp', 'KHR_mesh_quantization']
+
+mesh objects (node name -> mesh name, triangles, skinned):
+  afferent_branchial_l mesh=afferent_branchial_l tris=  2320  skin=True
+  afferent_branchial_r mesh=afferent_branchial_r tris=  2320  skin=True
+  atrium             mesh=atrium             tris=   224  skin=True
+  body               mesh=body               tris= 16896  skin=True
+  brain              mesh=brain              tris=  1536  skin=True
+  buccal_cavity      mesh=buccal_cavity      tris=  2816  skin=True
+  bulbus_arteriosus  mesh=bulbus_arteriosus  tris=   160  skin=True
+  cardinal_veins     mesh=cardinal_veins     tris=  3520  skin=True
+  dorsal_aorta       mesh=dorsal_aorta       tris=  3168  skin=True
+  efferent_branchial_l mesh=efferent_branchial_l tris=  2720  skin=True
+  efferent_branchial_r mesh=efferent_branchial_r tris=  2720  skin=True
+  esophagus          mesh=esophagus          tris=   312  skin=True
+  eye_l              mesh=eye_l              tris=   728  skin=True
+  eye_r              mesh=eye_r              tris=   728  skin=True
+  fin_anal           mesh=fin_anal           tris=   768  skin=True
+  fin_caudal         mesh=fin_caudal         tris=  1656  skin=True
+  fin_dorsal         mesh=fin_dorsal         tris=  2016  skin=True
+  fin_pectoral_l     mesh=fin_pectoral_l     tris=   840  skin=True
+  fin_pectoral_r     mesh=fin_pectoral_r     tris=   840  skin=True
+  fin_pelvic_l       mesh=fin_pelvic_l       tris=   360  skin=True
+  fin_pelvic_r       mesh=fin_pelvic_r       tris=   360  skin=True
+  fin_rays           mesh=fin_rays           tris=  3954  skin=True
+  fin_supports       mesh=fin_supports       tris=   744  skin=True
+  gallbladder        mesh=gallbladder        tris=   168  skin=True
+  gill_arches_l      mesh=gill_arches_l      tris=  2376  skin=True
+  gill_arches_r      mesh=gill_arches_r      tris=  2280  skin=True
+  gill_l             mesh=gill_l             tris=   824  skin=True
+  gill_r             mesh=gill_r             tris=   824  skin=True
+  gonad_l            mesh=gonad_l            tris=   620  skin=True
+  gonad_r            mesh=gonad_r            tris=   620  skin=True
+  hepatic_portal_vein mesh=hepatic_portal_vein tris=   496  skin=True
+  hepatic_vein       mesh=hepatic_vein       tris=   112  skin=True
+  intestine          mesh=intestine          tris=  4396  skin=True
+  kidney             mesh=kidney             tris=  2736  skin=True
+  lateral_line_l     mesh=lateral_line_l     tris=  1040  skin=True
+  lateral_line_r     mesh=lateral_line_r     tris=  1040  skin=True
+  liver              mesh=liver              tris=  1440  skin=True
+  mouth              mesh=mouth              tris=   704  skin=True
+  myomeres_l         mesh=myomeres_l         tris=  9128  skin=True
+  myomeres_r         mesh=myomeres_r         tris=  9128  skin=True
+  nostril_l          mesh=nostril_l          tris=   112  skin=True
+  nostril_r          mesh=nostril_r          tris=   112  skin=True
+  opercular_cavity_l mesh=opercular_cavity_l tris=  1196  skin=True
+  opercular_cavity_r mesh=opercular_cavity_r tris=  1196  skin=True
+  operculum_l        mesh=operculum_l        tris=  1788  skin=True
+  operculum_r        mesh=operculum_r        tris=  1788  skin=True
+  pectoral_girdle_l  mesh=pectoral_girdle_l  tris=   544  skin=True
+  pectoral_girdle_r  mesh=pectoral_girdle_r  tris=   544  skin=True
+  pelvic_girdle      mesh=pelvic_girdle      tris=    24  skin=True
+  red_muscle_l       mesh=red_muscle_l       tris=  1792  skin=True
+  red_muscle_r       mesh=red_muscle_r       tris=  1792  skin=True
+  ribs_l             mesh=ribs_l             tris=  2710  skin=True
+  ribs_r             mesh=ribs_r             tris=  2710  skin=True
+  sinus_venosus      mesh=sinus_venosus      tris=   224  skin=True
+  skull              mesh=skull              tris=  3172  skin=True
+  spinal_cord        mesh=spinal_cord        tris=   732  skin=True
+  spleen             mesh=spleen             tris=   168  skin=True
+  stomach            mesh=stomach            tris=  1296  skin=True
+  swim_bladder       mesh=swim_bladder       tris=  1664  skin=True
+  urinary_bladder    mesh=urinary_bladder    tris=   192  skin=True
+  vent               mesh=vent               tris=   140  skin=True
+  ventral_aorta      mesh=ventral_aorta      tris=   144  skin=True
+  ventricle          mesh=ventricle          tris=   288  skin=True
+  vertebral_column   mesh=vertebral_column   tris=  4528  skin=True
+total triangles: 118494
+
+skins: 64   bones (joints): b_heart_atrium, b_heart_bulbus, b_heart_sv, b_heart_ventricle, b_jaw, b_operc_half_l, b_operc_half_r, b_operc_l, b_operc_r, b_pect_l, b_pect_r, b_pelv_l, b_pelv_r, b_head, b_caudal, b_spine4, b_spine3, b_spine2, b_spine1, b_root
+
+materials:
+  mat_afferent_branchial_l alphaMode=OPAQUE doubleSided=False
+  mat_afferent_branchial_r alphaMode=OPAQUE doubleSided=False
+  mat_atrium               alphaMode=OPAQUE doubleSided=False
+  mat_body                 alphaMode=OPAQUE doubleSided=False
+  mat_brain                alphaMode=OPAQUE doubleSided=False
+  mat_buccal_cavity        alphaMode=BLEND  doubleSided=False
+  mat_bulbus_arteriosus    alphaMode=OPAQUE doubleSided=False
+  mat_cardinal_veins       alphaMode=OPAQUE doubleSided=False
+  mat_dorsal_aorta         alphaMode=OPAQUE doubleSided=False
+  mat_efferent_branchial_l alphaMode=OPAQUE doubleSided=False
+  mat_efferent_branchial_r alphaMode=OPAQUE doubleSided=False
+  mat_esophagus            alphaMode=OPAQUE doubleSided=False
+  mat_eye_l                alphaMode=OPAQUE doubleSided=False
+  mat_eye_r                alphaMode=OPAQUE doubleSided=False
+  mat_fin_anal             alphaMode=BLEND  doubleSided=True
+  mat_fin_caudal           alphaMode=BLEND  doubleSided=True
+  mat_fin_dorsal           alphaMode=BLEND  doubleSided=True
+  mat_fin_pectoral_l       alphaMode=BLEND  doubleSided=True
+  mat_fin_pectoral_r       alphaMode=BLEND  doubleSided=True
+  mat_fin_pelvic_l         alphaMode=BLEND  doubleSided=True
+  mat_fin_pelvic_r         alphaMode=BLEND  doubleSided=True
+  mat_fin_rays             alphaMode=OPAQUE doubleSided=False
+  mat_fin_supports         alphaMode=OPAQUE doubleSided=False
+  mat_gallbladder          alphaMode=OPAQUE doubleSided=False
+  mat_gill_arches_l        alphaMode=OPAQUE doubleSided=False
+  mat_gill_arches_r        alphaMode=OPAQUE doubleSided=False
+  mat_gill_l               alphaMode=OPAQUE doubleSided=True
+  mat_gill_r               alphaMode=OPAQUE doubleSided=True
+  mat_gonad_l              alphaMode=OPAQUE doubleSided=False
+  mat_gonad_r              alphaMode=OPAQUE doubleSided=False
+  mat_hepatic_portal_vein  alphaMode=OPAQUE doubleSided=False
+  mat_hepatic_vein         alphaMode=OPAQUE doubleSided=False
+  mat_intestine            alphaMode=OPAQUE doubleSided=False
+  mat_kidney               alphaMode=OPAQUE doubleSided=False
+  mat_lateral_line_l       alphaMode=OPAQUE doubleSided=False
+  mat_lateral_line_r       alphaMode=OPAQUE doubleSided=False
+  mat_liver                alphaMode=OPAQUE doubleSided=False
+  mat_mouth                alphaMode=OPAQUE doubleSided=False
+  mat_myomeres_l           alphaMode=OPAQUE doubleSided=False
+  mat_myomeres_r           alphaMode=OPAQUE doubleSided=False
+  mat_nostril_l            alphaMode=OPAQUE doubleSided=False
+  mat_nostril_r            alphaMode=OPAQUE doubleSided=False
+  mat_opercular_cavity_l   alphaMode=BLEND  doubleSided=False
+  mat_opercular_cavity_r   alphaMode=BLEND  doubleSided=False
+  mat_operculum_l          alphaMode=OPAQUE doubleSided=False
+  mat_operculum_r          alphaMode=OPAQUE doubleSided=False
+  mat_pectoral_girdle_l    alphaMode=OPAQUE doubleSided=False
+  mat_pectoral_girdle_r    alphaMode=OPAQUE doubleSided=False
+  mat_pelvic_girdle        alphaMode=OPAQUE doubleSided=False
+  mat_red_muscle_l         alphaMode=OPAQUE doubleSided=False
+  mat_red_muscle_r         alphaMode=OPAQUE doubleSided=False
+  mat_ribs_l               alphaMode=OPAQUE doubleSided=False
+  mat_ribs_r               alphaMode=OPAQUE doubleSided=False
+  mat_sinus_venosus        alphaMode=OPAQUE doubleSided=False
+  mat_skull                alphaMode=OPAQUE doubleSided=False
+  mat_spinal_cord          alphaMode=OPAQUE doubleSided=False
+  mat_spleen               alphaMode=OPAQUE doubleSided=False
+  mat_stomach              alphaMode=OPAQUE doubleSided=False
+  mat_swim_bladder         alphaMode=OPAQUE doubleSided=False
+  mat_urinary_bladder      alphaMode=BLEND  doubleSided=False
+  mat_vent                 alphaMode=OPAQUE doubleSided=False
+  mat_ventral_aorta        alphaMode=OPAQUE doubleSided=False
+  mat_ventricle            alphaMode=OPAQUE doubleSided=False
+  mat_vertebral_column     alphaMode=OPAQUE doubleSided=False
+images:
+  body_normal              image/webp   43274 bytes
+  body_color               image/webp   61640 bytes
+  eye                      image/webp    4614 bytes
+  fin_anal                 image/webp    5014 bytes
+  fin_caudal               image/webp   12324 bytes
+  fin_dorsal               image/webp    8750 bytes
+  fin_pectoral             image/webp    8120 bytes
+  fin_pelvic               image/webp    2724 bytes
+  gill                     image/webp     212 bytes
+  lateral_line             image/webp     186 bytes
+  myomeres                 image/webp  106122 bytes
+
+animations:
+  breathe  duration=2.000 s  keys=49  channels=20  paths=['rotation', 'scale']
+           bones: b_caudal, b_head, b_jaw, b_operc_half_l, b_operc_half_r, b_operc_l, b_operc_r, b_pect_l, b_pect_r, b_pelv_l, b_pelv_r, b_root, b_spine1, b_spine2, b_spine3, b_spine4
+  heartbeat duration=1.000 s  keys=25  channels=4  paths=['scale']
+           bones: b_heart_atrium, b_heart_bulbus, b_heart_sv, b_heart_ventricle
+  hover    duration=1.500 s  keys=37  channels=20  paths=['rotation', 'scale']
+           bones: b_caudal, b_head, b_jaw, b_operc_half_l, b_operc_half_r, b_operc_l, b_operc_r, b_pect_l, b_pect_r, b_pelv_l, b_pelv_r, b_root, b_spine1, b_spine2, b_spine3, b_spine4
+  swim     duration=1.000 s  keys=25  channels=20  paths=['rotation', 'scale']
+           bones: b_caudal, b_head, b_jaw, b_operc_half_l, b_operc_half_r, b_operc_l, b_operc_r, b_pect_l, b_pect_r, b_pelv_l, b_pelv_r, b_root, b_spine1, b_spine2, b_spine3, b_spine4
+
+checks (web file):
+  [OK]   contract lists: 20 external + 30 internal + 10 circ/resp groups (14 names)
+  [OK]   all 64 objects exist as mesh nodes 
+  [OK]   circ/resp group ventral_aorta        -> ventral_aorta 
+  [OK]   circ/resp group afferent_branchial   -> afferent_branchial_l, afferent_branchial_r 
+  [OK]   circ/resp group efferent_branchial   -> efferent_branchial_l, efferent_branchial_r 
+  [OK]   circ/resp group dorsal_aorta         -> dorsal_aorta 
+  [OK]   circ/resp group cardinal_veins       -> cardinal_veins 
+  [OK]   circ/resp group hepatic_portal_vein  -> hepatic_portal_vein 
+  [OK]   circ/resp group hepatic_vein         -> hepatic_vein 
+  [OK]   circ/resp group buccal_cavity        -> buccal_cavity 
+  [OK]   circ/resp group opercular_cavity     -> opercular_cavity_l, opercular_cavity_r 
+  [OK]   circ/resp group gill_arches          -> gill_arches_l, gill_arches_r 
+  [OK]   every object is skinned to the armature 
+  [OK]   every object is a single primitive (one clickable mesh) 
+  [OK]   every part has its own material
+  [OK]   material of part <id> is named mat_<id>
+  [OK]   internal objects have single-sided materials 
+  [OK]   node names are unique 
+  [OK]   animation 'swim' exists with duration 1.0 s (found 1)
+  [OK]   animation 'breathe' exists with duration 2.0 s (found 2)
+  [OK]   animation 'hover' exists with duration 1.5 s (found 1.5)
+  [OK]   animation 'heartbeat' exists with duration 1.0 s (found 1)
+  [OK]   4 heart bones in the skin ['b_heart_atrium', 'b_heart_bulbus', 'b_heart_sv', 'b_heart_ventricle']
+  [OK]   breathe keys no heart bone 
+  [OK]   heartbeat keys only the 4 heart bones (b_heart_atrium, b_heart_bulbus, b_heart_sv, b_heart_ventricle)
+  [OK]   hover keys no heart bone 
+  [OK]   swim keys no heart bone 
+  [OK]   heart part sinus_venosus is skinned
+  [OK]   heart part atrium is skinned
+  [OK]   heart part ventricle is skinned
+  [OK]   heart part bulbus_arteriosus is skinned
+  [OK]   all 10 spec paths present, 233 empties in 10 paths 
+  [OK]   path blood_from_gills_l  11 empties NN 00..10 contiguous=True bone-parented=True max gap 0.0172 TL  [b_head]
+  [OK]   path blood_from_gills_r  11 empties NN 00..10 contiguous=True bone-parented=True max gap 0.0175 TL  [b_head]
+  [OK]   path blood_gut           44 empties NN 00..43 contiguous=True bone-parented=True max gap 0.0192 TL  [b_head, b_heart_sv, b_spine1, b_spine2]
+  [OK]   path blood_head          20 empties NN 00..19 contiguous=True bone-parented=True max gap 0.0186 TL  [b_head, b_heart_sv]
+  [OK]   path blood_heart          8 empties NN 00..07 contiguous=True bone-parented=True max gap 0.0155 TL  [b_heart_atrium, b_heart_bulbus, b_heart_sv, b_heart_ventricle]
+  [OK]   path blood_to_gills_l     9 empties NN 00..08 contiguous=True bone-parented=True max gap 0.0173 TL  [b_head, b_heart_bulbus]
+  [OK]   path blood_to_gills_r     9 empties NN 00..08 contiguous=True bone-parented=True max gap 0.0173 TL  [b_head, b_heart_bulbus]
+  [OK]   path blood_trunk         75 empties NN 00..74 contiguous=True bone-parented=True max gap 0.0174 TL  [b_head, b_heart_sv, b_spine1, b_spine2, b_spine3, b_spine4]
+  [OK]   path water_l             23 empties NN 00..22 contiguous=True bone-parented=True max gap 0.0185 TL  [b_head, b_jaw, b_operc_half_l]
+  [OK]   path water_r             23 empties NN 00..22 contiguous=True bone-parented=True max gap 0.0185 TL  [b_head, b_jaw, b_operc_half_r]
+  [OK]   file size 1.06 MB <= 5 MB
+  [OK]   triangles 118494 <= 120000
+  [OK]   no Draco compression
+  [OK]   glTF 2.0
+  [OK]   only allowed extensions used (EXT_meshopt_compression, EXT_texture_webp, KHR_mesh_quantization) 
+  [OK]   required extensions are ones the web loader supports ['EXT_meshopt_compression', 'EXT_texture_webp', 'KHR_mesh_quantization']
+  [OK]   web file is quantised and meshopt-compressed (QA N-4)
+  [OK]   web file 1.06 MB <= 1.50 MB load-time budget (QA N-4)
+  [OK]   meshopt fallback buffer has no data (extension is required) [1]
+
+======================================================================
+raw file: C:\Users\DrySkies\PBU_Hackaton\models\tilapia\tilapia.raw.glb
+size: 4459860 bytes (4.25 MB), 118494 triangles, extensions []
+
+checks (raw file):
+  [OK]   contract lists: 20 external + 30 internal + 10 circ/resp groups (14 names)
+  [OK]   all 64 objects exist as mesh nodes 
+  [OK]   circ/resp group ventral_aorta        -> ventral_aorta 
+  [OK]   circ/resp group afferent_branchial   -> afferent_branchial_l, afferent_branchial_r 
+  [OK]   circ/resp group efferent_branchial   -> efferent_branchial_l, efferent_branchial_r 
+  [OK]   circ/resp group dorsal_aorta         -> dorsal_aorta 
+  [OK]   circ/resp group cardinal_veins       -> cardinal_veins 
+  [OK]   circ/resp group hepatic_portal_vein  -> hepatic_portal_vein 
+  [OK]   circ/resp group hepatic_vein         -> hepatic_vein 
+  [OK]   circ/resp group buccal_cavity        -> buccal_cavity 
+  [OK]   circ/resp group opercular_cavity     -> opercular_cavity_l, opercular_cavity_r 
+  [OK]   circ/resp group gill_arches          -> gill_arches_l, gill_arches_r 
+  [OK]   every object is skinned to the armature 
+  [OK]   every object is a single primitive (one clickable mesh) 
+  [OK]   every part has its own material
+  [OK]   material of part <id> is named mat_<id>
+  [OK]   internal objects have single-sided materials 
+  [OK]   node names are unique 
+  [OK]   animation 'swim' exists with duration 1.0 s (found 1)
+  [OK]   animation 'breathe' exists with duration 2.0 s (found 2)
+  [OK]   animation 'hover' exists with duration 1.5 s (found 1.5)
+  [OK]   animation 'heartbeat' exists with duration 1.0 s (found 1)
+  [OK]   4 heart bones in the skin ['b_heart_atrium', 'b_heart_bulbus', 'b_heart_sv', 'b_heart_ventricle']
+  [OK]   breathe keys no heart bone 
+  [OK]   heartbeat keys only the 4 heart bones (b_heart_atrium, b_heart_bulbus, b_heart_sv, b_heart_ventricle)
+  [OK]   hover keys no heart bone 
+  [OK]   swim keys no heart bone 
+  [OK]   heart part sinus_venosus is skinned
+  [OK]   heart part atrium is skinned
+  [OK]   heart part ventricle is skinned
+  [OK]   heart part bulbus_arteriosus is skinned
+  [OK]   all 10 spec paths present, 233 empties in 10 paths 
+  [OK]   path blood_from_gills_l  11 empties NN 00..10 contiguous=True bone-parented=True max gap 0.0172 TL  [b_head]
+  [OK]   path blood_from_gills_r  11 empties NN 00..10 contiguous=True bone-parented=True max gap 0.0175 TL  [b_head]
+  [OK]   path blood_gut           44 empties NN 00..43 contiguous=True bone-parented=True max gap 0.0192 TL  [b_head, b_heart_sv, b_spine1, b_spine2]
+  [OK]   path blood_head          20 empties NN 00..19 contiguous=True bone-parented=True max gap 0.0186 TL  [b_head, b_heart_sv]
+  [OK]   path blood_heart          8 empties NN 00..07 contiguous=True bone-parented=True max gap 0.0155 TL  [b_heart_atrium, b_heart_bulbus, b_heart_sv, b_heart_ventricle]
+  [OK]   path blood_to_gills_l     9 empties NN 00..08 contiguous=True bone-parented=True max gap 0.0173 TL  [b_head, b_heart_bulbus]
+  [OK]   path blood_to_gills_r     9 empties NN 00..08 contiguous=True bone-parented=True max gap 0.0173 TL  [b_head, b_heart_bulbus]
+  [OK]   path blood_trunk         75 empties NN 00..74 contiguous=True bone-parented=True max gap 0.0174 TL  [b_head, b_heart_sv, b_spine1, b_spine2, b_spine3, b_spine4]
+  [OK]   path water_l             23 empties NN 00..22 contiguous=True bone-parented=True max gap 0.0185 TL  [b_head, b_jaw, b_operc_half_l]
+  [OK]   path water_r             23 empties NN 00..22 contiguous=True bone-parented=True max gap 0.0185 TL  [b_head, b_jaw, b_operc_half_r]
+  [OK]   file size 4.25 MB <= 5 MB
+  [OK]   triangles 118494 <= 120000
+  [OK]   no Draco compression
+  [OK]   glTF 2.0
+  [OK]   animation 'breathe' loops seamlessly (first key == last key, max diff 0.0e+00)
+  [OK]   animation 'heartbeat' loops seamlessly (first key == last key, max diff 0.0e+00)
+  [OK]   animation 'hover' loops seamlessly (first key == last key, max diff 0.0e+00)
+  [OK]   animation 'swim' loops seamlessly (first key == last key, max diff 0.0e+00)
+
+checks (web file vs raw file):
+  [OK]   same node names
+  [OK]   same triangles per object
+  [OK]   same materials (64)
+  [OK]   same animations, durations and channel counts {'breathe': (2, 20), 'heartbeat': (1, 4), 'hover': (1.5, 20), 'swim': (1, 20)}
+  [OK]   path empties survive compression unchanged (max position change 3.2e-08 TL)
+  size: raw 4.25 MB -> web 1.06 MB (24.8 %)
+
+RESULT: PASS

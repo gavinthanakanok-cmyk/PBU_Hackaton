@@ -1,0 +1,52 @@
+{
+  "ok": true,
+  "loadMs": 5016,
+  "info": {
+    "meshes": 69,
+    "paths": {
+      "blood_heart": 8,
+      "blood_to_gills_l": 9,
+      "blood_to_gills_r": 9,
+      "blood_gut": 44,
+      "blood_head": 20,
+      "blood_trunk": 75,
+      "water_l": 23,
+      "water_r": 23,
+      "blood_from_gills_l": 11,
+      "blood_from_gills_r": 11
+    }
+  },
+  "circ": [
+    446,
+    0
+  ],
+  "resp": {
+    "inst": [
+      446,
+      99
+    ],
+    "inset": true,
+    "picker": 2
+  },
+  "external": [],
+  "failed": [],
+  "requests": [
+    "animal-body-sim.html",
+    "assets/index-DiCTrHPT.css",
+    "assets/index-CnGSSioz.js",
+    "assets/rolldown-runtime-XKyaHtl9.js",
+    "assets/three-vendor-Dhb60F0V.js",
+    "models/tilapia.gltf.json",
+    "assets/noto-sans-thai-thai-600-normal-Cs73sVjl.woff2",
+    "assets/noto-sans-thai-thai-700-normal-Cm52XUnT.woff2",
+    "assets/noto-sans-thai-thai-400-normal-BEOmKAI1.woff2",
+    "assets/noto-sans-thai-latin-400-normal-BaWBrqFP.woff2",
+    "assets/noto-sans-thai-latin-600-normal-CemcjnVR.woff2",
+    "assets/noto-sans-thai-latin-700-normal-_dn-40wb.woff2",
+    "assets/SystemSim-lN_t6_1T.js",
+    "assets/CountercurrentInset-8HaMCBTr.js"
+  ],
+  "logs": [
+    "warning: THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
+  ]
+}

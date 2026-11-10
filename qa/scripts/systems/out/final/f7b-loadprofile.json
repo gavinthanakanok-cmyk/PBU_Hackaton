@@ -1,0 +1,140 @@
+[
+  {
+    "cpu": 1,
+    "modelFrame": 1284,
+    "glbEnd": 38,
+    "long": [
+      [
+        420,
+        706
+      ]
+    ]
+  },
+  {
+    "cpu": 1,
+    "modelFrame": 800,
+    "glbEnd": 38,
+    "long": [
+      [
+        373,
+        287
+      ]
+    ]
+  },
+  {
+    "cpu": 4,
+    "modelFrame": 5257,
+    "glbEnd": 67,
+    "long": [
+      [
+        217,
+        762
+      ],
+      [
+        1018,
+        1663
+      ],
+      [
+        2783,
+        295
+      ],
+      [
+        3686,
+        1572
+      ],
+      [
+        5259,
+        2485
+      ],
+      [
+        7745,
+        511
+      ]
+    ]
+  },
+  {
+    "cpu": 4,
+    "modelFrame": 4887,
+    "glbEnd": 65,
+    "long": [
+      [
+        329,
+        1023
+      ],
+      [
+        1391,
+        281
+      ],
+      [
+        1847,
+        2070
+      ],
+      [
+        3917,
+        972
+      ]
+    ],
+    "topSelfMs": [
+      [
+        "n index-B1cFdWTX.js:118",
+        807
+      ],
+      [
+        "(program) :-1",
+        382
+      ],
+      [
+        "S three-vendor-Dhb60F0V.js:4166",
+        367
+      ],
+      [
+        "Ee three-vendor-Dhb60F0V.js:4200",
+        339
+      ],
+      [
+        "updateWorldMatrix three-vendor-Dhb60F0V.js:0",
+        296
+      ],
+      [
+        "multiplyMatrices three-vendor-Dhb60F0V.js:0",
+        293
+      ],
+      [
+        "applyMatrix4 three-vendor-Dhb60F0V.js:0",
+        133
+      ],
+      [
+        "applyBoneTransform three-vendor-Dhb60F0V.js:0",
+        110
+      ],
+      [
+        "getX three-vendor-Dhb60F0V.js:0",
+        106
+      ],
+      [
+        "(anon) index-B1cFdWTX.js:27",
+        80
+      ],
+      [
+        "getVertexPosition three-vendor-Dhb60F0V.js:0",
+        79
+      ],
+      [
+        "_denormalize three-vendor-Dhb60F0V.js:0",
+        78
+      ],
+      [
+        "compose three-vendor-Dhb60F0V.js:0",
+        67
+      ],
+      [
+        "(anon) index-B1cFdWTX.js:118",
+        65
+      ],
+      [
+        "Qo index-B1cFdWTX.js:116",
+        62
+      ]
+    ]
+  }
+]
