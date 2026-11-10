@@ -5,9 +5,14 @@
  */
 import type { Level, PartContent, Source } from './types'
 
-export type FlowKind = 'blood' | 'water'
+/** food and bile: specs/tilapia-systems-digestive.md section 4. */
+export type FlowKind = 'blood' | 'water' | 'food' | 'bile'
+export const FLOW_KINDS: readonly FlowKind[] = ['blood', 'water', 'food', 'bile']
 /** Camera presets a step can ask for (spec section 4). */
-export const CAMERA_PRESETS = ['side', 'ventral', 'head', 'gills', 'top'] as const
+export const CAMERA_PRESETS = ['side', 'ventral', 'head', 'gills', 'top', 'gut'] as const
+/** Close-ups a step can show beside the model. */
+export const INSETS = ['countercurrent', 'gut_length'] as const
+export type InsetId = (typeof INSETS)[number]
 export type CameraPresetId = (typeof CAMERA_PRESETS)[number]
 
 export interface FlowDef {
@@ -24,6 +29,11 @@ export interface FlowDef {
    * colour can change only at the capillaries (spec section 4, QA S-3).
    */
   o2_profile?: [number, number][]
+  /**
+   * Food flows: digestion stage along the path, [t, stage] (0 food, 0.5 digested
+   * chyme, 1 faeces), linear in between. Without it a food flow runs 0 -> 1.
+   */
+  stage_profile?: [number, number][]
   /** Relative speed, 1 = normal. */
   speed: number
   label_th: string
@@ -43,7 +53,9 @@ export interface StepDef {
   /** glTF action names played together, e.g. ["breathe", "heartbeat"]. */
   animations: string[]
   camera: CameraPresetId | null
-  inset: 'countercurrent' | null
+  inset: InsetId | null
+  /** Optional key numbers shown as chips, e.g. stomach pH. */
+  facts?: { label_th: string; value: string }[]
   /** Optional seconds for "play all" (not in the spec; derived from text length when missing). */
   duration?: number
 }
@@ -57,4 +69,14 @@ export interface SystemSimContent {
   steps: StepDef[]
   comparison: { upper: string } | null
   sources: Source[]
+  /** Data for the gut length inset (digestive system). */
+  gut_length_inset?: GutLengthInset | null
+}
+
+/** Gut length as a multiple of body length: tilapia (plant eater) against a carnivore. */
+export interface GutLengthInset {
+  tilapia_ratio: number
+  carnivore_example: { name_th: string; name_en: string; ratio: number } | null
+  note_th: string
+  note_en: string
 }

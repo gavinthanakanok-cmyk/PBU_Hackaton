@@ -7,6 +7,7 @@ import { LayeredPartList, SourceList } from './ExplorePanel'
 import StepPlayer from './StepPlayer'
 
 const CountercurrentInset = lazy(() => import('./CountercurrentInset'))
+const GutLengthInset = lazy(() => import('./GutLengthInset'))
 
 /** What the info panel needs to show the checked systems (spec section 5). */
 export interface SystemsArgs {
@@ -93,6 +94,19 @@ export function SystemStepBody(a: SystemsArgs) {
       <p className="intro step-text" lang="th">
         {step[level] || step.lower}
       </p>
+      {step.facts && step.facts.length > 0 && (
+        <>
+          <h3 className="section-title">{th.systems.facts}</h3>
+          <div className="chip-row fact-row">
+            {step.facts.map((f, i) => (
+              <span key={i} className="chip chip--fact">
+                {f.label_th}
+                <strong className="chip--fact__value">{f.value}</strong>
+              </span>
+            ))}
+          </div>
+        </>
+      )}
       {step.highlight.length > 0 && (
         <>
           <h3 className="section-title">{th.systems.highlighted}</h3>
@@ -132,6 +146,11 @@ export function SystemStepBody(a: SystemsArgs) {
       {a.mobile && step.inset === 'countercurrent' && (
         <Suspense fallback={null}>
           <CountercurrentInset allowCompare={level === 'upper'} className="cc-inset--sheet" />
+        </Suspense>
+      )}
+      {a.mobile && step.inset === 'gut_length' && (
+        <Suspense fallback={null}>
+          <GutLengthInset data={read.gut_length_inset} animal={a.content.animal} className="cc-inset--sheet" />
         </Suspense>
       )}
     </>

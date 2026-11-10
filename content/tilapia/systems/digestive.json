@@ -1,0 +1,208 @@
+{
+  "system": { "id": "digestive", "name_th": "ระบบย่อยอาหาร", "name_en": "Digestive system" },
+  "overview": {
+    "lower": "ปลานิลกินพืช สาหร่าย และสัตว์เล็ก ๆ ในน้ำเป็นอาหาร อาหารเข้าทางปาก ผ่านซี่กรองเหงือกที่ช่วยกันไม่ให้อาหารหลุดออกทางเหงือก แล้วถูกบดด้วยฟันในคอหอย จากนั้นผ่านหลอดอาหารไปยังกระเพาะอาหาร ซึ่งหลั่งกรดออกมาย่อยอาหาร ต่อไปอาหารเข้าสู่ลำไส้ที่ยาวหลายเท่าของความยาวลำตัว ลำไส้ย่อยอาหารต่อด้วยน้ำดีจากตับและน้ำย่อยจากตับอ่อน แล้วดูดซึมสารอาหารเข้าสู่เลือด กากอาหารที่เหลือออกทางทวารหนัก ทางเดินอาหารของปลาจึงคล้ายกับของคน คือ ปาก → หลอดอาหาร → กระเพาะอาหาร → ลำไส้ → ทวารหนัก",
+    "upper": "ทางเดินอาหารของปลานิลเป็นแบบสมบูรณ์ (complete digestive tract) มีช่องเปิด 2 ทาง คือปากและทวารหนัก การย่อยมีทั้งการย่อยเชิงกล (mechanical digestion) ด้วยฟันในคอหอย (pharyngeal jaws) และการย่อยเชิงเคมี (chemical digestion) ด้วยกรดไฮโดรคลอริกและเพปซินในกระเพาะอาหาร ซึ่งหลังกินอาหารมี pH ต่ำกว่า 2 และด้วยน้ำย่อยจากตับอ่อนและผนังลำไส้ เช่น อะไมเลส ทริปซิน และไลเพส ในลำไส้ที่มีสภาพใกล้เป็นกลาง ตับอ่อนของปลานิลไม่เป็นก้อนแยก แต่กระจายอยู่ในตับรอบหลอดเลือดดำพอร์ทัล จึงเรียกว่าตับและตับอ่อนรวมกัน (hepatopancreas) ปลานิลไม่มีไส้ติ่งไพลอริก (pyloric caeca) ซึ่งพบในปลากระดูกแข็งหลายชนิด แต่มีลำไส้ยาวมากและขดซับซ้อน เพื่อให้มีเวลาและพื้นที่ย่อยพืชที่ย่อยยาก สารอาหารที่ดูดซึมแล้วไหลไปตามหลอดเลือดดำพอร์ทัลตับเข้าสู่ตับก่อน แล้วจึงไปเลี้ยงร่างกาย"
+  },
+  "parts": [
+    {
+      "id": "pharyngeal_jaws",
+      "name_th": "ฟันในคอหอย (ขากรรไกรคอหอย)",
+      "name_en": "Pharyngeal jaws",
+      "paired": false,
+      "layer": "skeleton",
+      "systems": ["digestive", "skeletal"],
+      "lower": {
+        "summary": "ฟันในคอหอยเป็นแผ่นกระดูกที่มีฟันเล็ก ๆ อยู่ในลำคอของปลานิล หลังเหงือก มีแผ่นล่าง 1 แผ่นรูปสามเหลี่ยม และแผ่นบน 1 คู่",
+        "function": "ฟันในคอหอยบดและฉีกอาหาร เช่น สาหร่ายและพืชน้ำ ให้เป็นชิ้นเล็กก่อนกลืนลงหลอดอาหาร ทำหน้าที่คล้ายฟันกรามของคน แต่อยู่ในคอแทนที่จะอยู่ในปาก"
+      },
+      "upper": {
+        "summary": "ขากรรไกรคอหอย (pharyngeal jaws) เกิดจากกระดูกโค้งเหงือกส่วนท้ายที่ดัดแปลงไป แผ่นล่างเกิดจากกระดูกโค้งเหงือกคู่ที่ 5 ซ้ายขวาเชื่อมกันเป็นแผ่นเดียว (lower pharyngeal jaw) ส่วนแผ่นบนเป็นแผ่นฟันคอหอยด้านบนคู่หนึ่ง (upper pharyngeal plates) ใต้กะโหลก",
+        "function": "แผ่นบนและแผ่นล่างขยับบดเข้าหากันด้วยกล้ามเนื้อของตัวเอง แยกจากขากรรไกรในปาก ปากจึงใช้จับและดูดอาหาร ส่วนคอหอยใช้บด ลักษณะที่แผ่นล่างเชื่อมเป็นชิ้นเดียวและแผ่นบนมีข้อต่อกับฐานกะโหลกพบในปลาวงศ์ปลาหมอสี (Cichlidae)",
+        "detail": "นักวิทยาศาสตร์มองว่าขากรรไกรชุดที่สองนี้เป็นนวัตกรรมสำคัญที่ทำให้ปลาวงศ์ปลาหมอสีวิวัฒนาการไปกินอาหารได้หลากหลายมาก ตั้งแต่สาหร่าย หอย จนถึงเกล็ดปลา เพราะขากรรไกรในปากกับขากรรไกรคอหอยปรับตัวแยกกันได้ ปลาไหลมอเรย์ก็มีขากรรไกรคอหอยที่ยื่นออกได้ แต่ใช้ดึงเหยื่อลงคอ ไม่ได้ใช้บด"
+      },
+      "animation": "feed",
+      "fun_fact": "ปลานิลมีขากรรไกร 2 ชุด ชุดหนึ่งอยู่ในปาก อีกชุดอยู่ในคอ",
+      "sources": [
+        { "title": "Liem K.F. (1973) Evolutionary strategies and morphological innovations: cichlid pharyngeal jaws. Systematic Zoology 22(4): 425–441", "url": "https://doi.org/10.2307/2412950" },
+        { "title": "Helfman G.S. et al. (2009) The Diversity of Fishes, 2nd ed. Wiley-Blackwell (feeding and Cichlidae chapters)", "url": "https://www.wiley.com/en-us/The+Diversity+of+Fishes%3A+Biology%2C+Evolution%2C+and+Ecology%2C+2nd+Edition-p-9781405124942" },
+        { "title": "Mehta R.S., Wainwright P.C. (2007) Raptorial jaws in the throat help moray eels swallow large prey. Nature 449: 79–82", "url": "https://doi.org/10.1038/nature06062" }
+      ]
+    },
+    {
+      "id": "gill_rakers",
+      "name_th": "ซี่กรองเหงือก",
+      "name_en": "Gill rakers",
+      "paired": true,
+      "layer": "skeleton",
+      "systems": ["digestive", "respiratory"],
+      "lower": {
+        "summary": "ซี่กรองเหงือกเป็นปุ่มสั้น ๆ สีขาวที่เรียงอยู่ด้านในของกระดูกโค้งเหงือก หันเข้าหาช่องปาก ไม่ใช่ซี่เหงือกสีแดงที่ใช้หายใจ",
+        "function": "ซี่กรองเหงือกทำหน้าที่เหมือนตะแกรง ให้น้ำไหลผ่านออกไปทางเหงือกได้ แต่กันเศษอาหารไว้ในช่องปาก ไม่ให้หลุดออกไปพร้อมน้ำ และช่วยกันไม่ให้สิ่งแปลกปลอมขูดซี่เหงือกที่บอบบาง"
+      },
+      "upper": {
+        "summary": "ซี่กรองเหงือก (gill rakers) เป็นแท่งกระดูกสั้นบนขอบด้านในของกระดูกโค้งเหงือก ปลานิลมีซี่กรองเหงือกบนกระดูกโค้งเหงือกอันแรกประมาณ 27 ถึง 33 ซี่",
+        "function": "ปลานิลกินแพลงก์ตอนพืชและสาหร่ายขนาดเล็กได้ ซี่กรองเหงือกร่วมกับเมือกในช่องปากและคอหอยช่วยจับอนุภาคอาหาร แล้วรวมเป็นก้อนส่งไปยังฟันในคอหอย งานทดลองในปลานิลสกุลใกล้กันพบว่าการจับอนุภาคเล็กมากอาศัยเมือกเป็นหลัก ไม่ได้อาศัยการกรองของซี่กรองเหงือกเพียงอย่างเดียว",
+        "detail": "จำนวนและความถี่ของซี่กรองเหงือกสัมพันธ์กับอาหาร ปลาที่กรองแพลงก์ตอน เช่น ปลาเฮอร์ริง มีซี่กรองเหงือกยาวและถี่มาก ส่วนปลากินเนื้อ เช่น ปลาช่อน มีซี่กรองเหงือกสั้นและห่าง ในโมเดลทำซี่กรองเหงือกแบบย่อ ไม่ครบทุกซี่"
+      },
+      "animation": null,
+      "fun_fact": null,
+      "sources": [
+        { "title": "FAO Cultured Aquatic Species Information Programme: Oreochromis niloticus (gill rakers 27–33 on first arch)", "url": "https://www.fao.org/fishery/en/culturedspecies/oreochromis_niloticus/en" },
+        { "title": "Drenner R.W., Vinyard G.L., Hambright K.D., Gophen M. (1987) Particle ingestion by Tilapia galilaea is not affected by removal of gill rakers and microbranchiospines. Transactions of the American Fisheries Society 116(2): 272–276", "url": "https://doi.org/10.1577/1548-8659(1987)116%3C272:PIBTGI%3E2.0.CO;2" },
+        { "title": "Helfman G.S. et al. (2009) The Diversity of Fishes, 2nd ed. Wiley-Blackwell (feeding chapter)", "url": "https://www.wiley.com/en-us/The+Diversity+of+Fishes%3A+Biology%2C+Evolution%2C+and+Ecology%2C+2nd+Edition-p-9781405124942" }
+      ]
+    },
+    {
+      "id": "bile_duct",
+      "name_th": "ท่อน้ำดี",
+      "name_en": "Bile duct",
+      "paired": false,
+      "layer": "organ",
+      "systems": ["digestive"],
+      "lower": {
+        "summary": "ท่อน้ำดีเป็นท่อเล็ก ๆ ที่ต่อจากถุงน้ำดีไปยังต้นลำไส้ ใกล้กับทางออกของกระเพาะอาหาร",
+        "function": "ท่อน้ำดีนำน้ำดีจากถุงน้ำดีไปผสมกับอาหารในลำไส้ น้ำดีช่วยให้ไขมันแตกตัวเป็นหยดเล็ก ๆ ทำให้น้ำย่อยย่อยไขมันได้ง่ายขึ้น เหมือนในร่างกายของคน"
+      },
+      "upper": {
+        "summary": "ท่อน้ำดี (bile duct) รับน้ำดีที่ตับสร้างและถุงน้ำดีเก็บสะสมไว้ แล้วเปิดเข้าสู่ลำไส้ส่วนต้นถัดจากไพลอรัส (pylorus)",
+        "function": "เมื่ออาหารจากกระเพาะเข้าสู่ลำไส้ ถุงน้ำดีบีบตัวส่งน้ำดีออกมา เกลือน้ำดี (bile salts) ทำให้ไขมันแตกเป็นหยดเล็ก (emulsification) เพิ่มพื้นที่ผิวให้ไลเพสทำงาน น้ำดีไม่มีเอนไซม์ จึงเป็นการช่วยย่อยเชิงกายภาพ ในปลานิล น้ำย่อยจากเนื้อเยื่อตับอ่อนที่กระจายในตับก็ถูกส่งมาที่ลำไส้ส่วนต้นบริเวณเดียวกัน",
+        "detail": "สีเขียวของน้ำดีมาจากบิลิเวอร์ดิน (biliverdin) ซึ่งเป็นสารที่ได้จากการสลายฮีโมโกลบินของเซลล์เม็ดเลือดแดงเก่า น้ำดีจึงเป็นทั้งตัวช่วยย่อยและทางขับของเสียออกจากร่างกาย"
+      },
+      "animation": null,
+      "fun_fact": null,
+      "sources": [
+        { "title": "OpenStax Biology 2e, 34.1 Digestive Systems (bile, liver and pancreas)", "url": "https://openstax.org/books/biology-2e/pages/34-1-digestive-systems" },
+        { "title": "A gross, histological and cytological study of the liver of Talapia nilotica (1973, University of Houston)", "url": "https://uh-ir.tdl.org/items/fff435fa-eee4-4150-adbc-37dec8fd16ef" },
+        { "title": "Helfman G.S. et al. (2009) The Diversity of Fishes, 2nd ed. Wiley-Blackwell (digestion chapter)", "url": "https://www.wiley.com/en-us/The+Diversity+of+Fishes%3A+Biology%2C+Evolution%2C+and+Ecology%2C+2nd+Edition-p-9781405124942" }
+      ]
+    }
+  ],
+  "flows": [
+    { "id": "food_through_gut", "kind": "food", "paths": ["food_main"], "stage_profile": [[0, 0], [0.045, 0.05], [0.06, 0.1], [0.10, 0.3], [0.15, 0.5], [0.55, 0.7], [0.86, 0.9], [1, 1]], "speed": 0.6, "label_th": "อาหารเคลื่อนจากปาก ผ่านกระเพาะและลำไส้ ไปยังทวารหนัก", "label_en": "Food moving from the mouth through the stomach and intestine to the vent" },
+    { "id": "bile", "kind": "bile", "paths": ["bile"], "speed": 0.5, "label_th": "น้ำดีจากถุงน้ำดีไหลไปต้นลำไส้", "label_en": "Bile from the gallbladder to the start of the intestine" },
+    { "id": "nutrients_to_liver", "kind": "blood", "paths": ["blood_gut"], "o2_start": 0.95, "o2_end": 0.35, "o2_profile": [[0, 0.95], [0.48, 0.95], [0.58, 0.6], [0.84, 0.6], [0.94, 0.35], [1, 0.35]], "speed": 0.7, "label_th": "เลือดรับสารอาหารที่ลำไส้ แล้วนำไปตับทางหลอดเลือดดำพอร์ทัลตับ", "label_en": "Blood picks up nutrients at the gut and carries them to the liver in the hepatic portal vein" }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title_th": "กินและกรองอาหาร",
+      "title_en": "Taking in and sieving food",
+      "lower": "ปลานิลอ้าปากและยื่นปากออกไปดูดอาหาร เช่น สาหร่าย พืชน้ำ และสัตว์เล็ก ๆ เข้าสู่ช่องปาก น้ำไหลออกทางเหงือก แต่ซี่กรองเหงือกที่อยู่ด้านในกระดูกโค้งเหงือกช่วยกันเศษอาหารไว้ไม่ให้หลุดออกไปพร้อมน้ำ ปากของปลานิลมีเพียงฟันเล็ก ๆ ไม่มีฟันสำหรับเคี้ยว",
+      "upper": "ขากรรไกรบนของปลานิลยื่นออกได้ (protrusible jaw) ทำให้เกิดแรงดูดน้ำพร้อมอาหารเข้าปาก ปลานิลกินแพลงก์ตอนพืชได้ อนุภาคเล็กมากติดกับเมือกในช่องปากและคอหอย และซี่กรองเหงือกช่วยกั้นอนุภาคที่ใหญ่กว่า ก้อนอาหารที่รวมกับเมือกถูกส่งต่อไปยังคอหอย ปากใช้จับอาหาร ส่วนการบดเกิดในคอหอย",
+      "highlight": ["mouth", "buccal_cavity", "gill_arches", "gill_rakers"],
+      "flows": ["food_through_gut"],
+      "animations": ["feed"],
+      "camera": "head",
+      "inset": null,
+      "facts": [
+        { "label_th": "ซี่กรองเหงือกบนกระดูกโค้งเหงือกอันแรก", "value": "27–33 ซี่" }
+      ]
+    },
+    {
+      "id": "s2",
+      "title_th": "บดด้วยฟันในคอหอย",
+      "title_en": "Grinding with the pharyngeal jaws",
+      "lower": "หลังเหงือกมีฟันในคอหอย 2 ชุด ชุดล่างเป็นแผ่นรูปสามเหลี่ยม ชุดบนเป็นแผ่นคู่ ฟันทั้งสองชุดขยับบดอาหารให้เป็นชิ้นเล็ก ทำหน้าที่คล้ายฟันกรามของคน เป็นการย่อยเชิงกล ทำให้อาหารมีพื้นที่ผิวมากขึ้น น้ำย่อยจึงย่อยได้เร็วขึ้น",
+      "upper": "ขากรรไกรคอหอย (pharyngeal jaws) เกิดจากกระดูกโค้งเหงือกคู่ที่ 5 ที่ไม่มีซี่เหงือก ในปลาวงศ์ปลาหมอสี แผ่นล่างซ้ายขวาเชื่อมเป็นชิ้นเดียว และแผ่นบนมีข้อต่อกับฐานกะโหลก จึงบดได้แรงด้วยกล้ามเนื้อของตัวเอง แยกจากขากรรไกรในปาก การบดช่วยทำให้ผนังเซลล์พืชแตก ซึ่งสำคัญเพราะปลาไม่มีเอนไซม์ย่อยเซลลูโลสของตัวเอง",
+      "highlight": ["pharyngeal_jaws", "gill_rakers", "gill_arches"],
+      "flows": ["food_through_gut"],
+      "animations": ["feed"],
+      "camera": "gills",
+      "inset": null
+    },
+    {
+      "id": "s3",
+      "title_th": "หลอดอาหารและกระเพาะที่เป็นกรด",
+      "title_en": "Oesophagus and the acid stomach",
+      "lower": "อาหารที่บดแล้วผ่านหลอดอาหารที่สั้นและยืดขยายได้ ลงไปยังกระเพาะอาหารรูปตัว U กระเพาะหลั่งกรดออกมาช่วยย่อยอาหาร เหมือนกระเพาะของคน หลังปลากินอาหาร กระเพาะเป็นกรดมาก",
+      "upper": "ต่อมในผนังกระเพาะ (gastric glands) หลั่งกรดไฮโดรคลอริกและเพปซิโนเจน กรดเปลี่ยนเพปซิโนเจนเป็นเพปซิน (pepsin) ซึ่งย่อยโปรตีนได้ดีในสภาวะกรด ในลูกปลานิล pH ในกระเพาะประมาณ 4 ที่ 3 ชั่วโมงหลังกินอาหาร และต่ำกว่า 2 ตั้งแต่ 6 ชั่วโมงขึ้นไป กรดแรงนี้ช่วยทำลายผนังเซลล์ของสาหร่ายและแบคทีเรีย ปลานิลจึงย่อยไซยาโนแบคทีเรีย (สาหร่ายสีเขียวแกมน้ำเงิน) ได้ ที่ปลายกระเพาะมีกล้ามเนื้อหูรูดไพลอรัส (pyloric sphincter) ควบคุมการปล่อยอาหารเข้าลำไส้",
+      "highlight": ["esophagus", "stomach"],
+      "flows": ["food_through_gut"],
+      "animations": [],
+      "camera": "gut",
+      "inset": null,
+      "facts": [
+        { "label_th": "pH ในกระเพาะ 3 ชั่วโมงหลังกินอาหาร", "value": "ประมาณ 4" },
+        { "label_th": "pH ในกระเพาะ 6 ชั่วโมงขึ้นไป", "value": "ต่ำกว่า 2" }
+      ]
+    },
+    {
+      "id": "s4",
+      "title_th": "ตับ ถุงน้ำดี และตับอ่อนที่แทรกอยู่ในตับ",
+      "title_en": "Liver, gallbladder and the pancreas inside the liver",
+      "lower": "ตับเป็นอวัยวะใหญ่สีน้ำตาลแดงในช่องท้อง ตับสร้างน้ำดี และเก็บไว้ในถุงน้ำดีสีเขียว เมื่ออาหารเข้าสู่ลำไส้ น้ำดีไหลไปตามท่อน้ำดีเข้าต้นลำไส้ ช่วยให้ไขมันแตกเป็นหยดเล็ก ๆ ตับอ่อนของปลานิลไม่ได้เป็นก้อนแยกเหมือนของคน แต่กระจายแทรกอยู่ในตับ",
+      "upper": "เนื้อเยื่อตับอ่อนส่วนที่สร้างน้ำย่อย (exocrine pancreas) ของปลานิลกระจายอยู่ในตับรอบแขนงของหลอดเลือดดำพอร์ทัล จึงเรียกรวมว่าตับและตับอ่อน (hepatopancreas) ตับอ่อนส่งน้ำย่อย เช่น ทริปซิน (trypsin) ย่อยโปรตีน อะไมเลส (amylase) ย่อยแป้ง และไลเพส (lipase) ย่อยไขมัน เข้าลำไส้ส่วนต้น พร้อมไบคาร์บอเนตที่ช่วยลดความเป็นกรดของอาหารจากกระเพาะ เกลือน้ำดีช่วยให้ไขมันแตกตัว (emulsification) แต่ไม่ใช่เอนไซม์",
+      "highlight": ["liver", "gallbladder", "bile_duct", "stomach", "intestine"],
+      "flows": ["bile", "food_through_gut"],
+      "animations": [],
+      "camera": "gut",
+      "inset": null
+    },
+    {
+      "id": "s5",
+      "title_th": "ลำไส้ยาว ย่อยและดูดซึม",
+      "title_en": "The long intestine digests and absorbs",
+      "lower": "ลำไส้ของปลานิลยาวหลายเท่าของความยาวลำตัว และขดไปมาหลายรอบในช่องท้อง อาหารพืชย่อยยากกว่าเนื้อสัตว์ ลำไส้ที่ยาวทำให้อาหารอยู่ในลำไส้นาน จึงย่อยและดูดซึมได้มากขึ้น ปลากินเนื้อ เช่น ปลาช่อน มีลำไส้สั้นกว่าความยาวลำตัว ดูภาพเปรียบเทียบที่มุมจอ",
+      "upper": "ลำไส้ของปลานิลยาวประมาณ 3 ถึง 8 เท่าของความยาวลำตัว ขึ้นกับประชากร อาหาร และอายุ และขดเป็น 5 ช่วง คือ ห่วงตับ ขดหลักชุดแรก ห่วงกระเพาะ ขดหลักชุดที่สอง และช่วงท้าย โดยขดหลักซ้อนกันเป็นกองรูปกรวย ปลานิลไม่มีไส้ติ่งไพลอริก (pyloric caeca) ซึ่งปลาหลายชนิดใช้เพิ่มพื้นที่ดูดซึม แต่เพิ่มพื้นที่ด้วยความยาวลำไส้แทน เอนไซม์จากตับอ่อนและผนังลำไส้ย่อยอาหารจนเป็นโมเลกุลเล็ก เช่น กลูโคสและกรดอะมิโน แล้วเซลล์ผนังลำไส้ดูดซึมเข้าสู่หลอดเลือดฝอย ลำไส้ยาวขึ้นมากระหว่างที่ลูกปลาเปลี่ยนจากกินสัตว์เล็กมากินพืช",
+      "highlight": ["intestine"],
+      "flows": ["food_through_gut"],
+      "animations": [],
+      "camera": "side",
+      "inset": "gut_length",
+      "facts": [
+        { "label_th": "ความยาวลำไส้ปลานิล (เท่าของความยาวลำตัว)", "value": "ประมาณ 3–8 เท่า" },
+        { "label_th": "ความยาวลำไส้ปลาช่อน (เท่าของความยาวลำตัว)", "value": "ประมาณ 0.7 เท่า" }
+      ]
+    },
+    {
+      "id": "s6",
+      "title_th": "สารอาหารเข้าเลือดไปที่ตับ",
+      "title_en": "Nutrients enter the blood and go to the liver",
+      "lower": "สารอาหารที่ลำไส้ดูดซึมแล้วเข้าสู่เลือดในผนังลำไส้ เลือดนี้ไหลไปตามหลอดเลือดดำพอร์ทัลตับเข้าสู่ตับก่อน ตับเก็บสะสมสารอาหารและกำจัดสารพิษบางชนิด แล้วเลือดจึงไหลออกทางหลอดเลือดดำตับกลับไปที่หัวใจ เหมือนในร่างกายของคน",
+      "upper": "หลอดเลือดดำพอร์ทัลตับ (hepatic portal vein) ทอดระหว่างหลอดเลือดฝอยในผนังลำไส้กับช่องเลือด (sinusoid) ในตับ ตับนำกลูโคสไปสะสมเป็นไกลโคเจน ใช้กรดอะมิโนสร้างโปรตีนในเลือด และเปลี่ยนสารพิษบางชนิดก่อนส่งเลือดต่อไปทั่วร่างกาย ระบบย่อยอาหารจึงทำงานร่วมกับระบบหมุนเวียนเลือด ดูรายละเอียดของเส้นทางเลือดในระบบหมุนเวียนเลือด",
+      "highlight": ["intestine", "hepatic_portal_vein", "liver", "hepatic_vein"],
+      "flows": ["nutrients_to_liver"],
+      "animations": ["heartbeat"],
+      "camera": "side",
+      "inset": null
+    },
+    {
+      "id": "s7",
+      "title_th": "ขับกากอาหารที่ทวารหนัก",
+      "title_en": "Getting rid of waste at the vent",
+      "lower": "ส่วนที่ย่อยไม่ได้ เช่น เส้นใยพืช เหลือเป็นกากอาหารสีน้ำตาลเข้ม ลำไส้ส่วนท้ายดูดน้ำและเกลือแร่บางส่วนกลับ แล้วกากอาหารออกทางทวารหนัก ซึ่งอยู่ด้านท้องหน้าครีบก้น และอยู่หน้าช่องเปิดของระบบสืบพันธุ์และระบบขับถ่ายปัสสาวะ",
+      "upper": "ลำไส้ช่วงท้าย (terminal segment หรือ rectum) เป็นท่อตรงที่มีลิ้นกั้นระหว่างลำไส้กับไส้ตรง (ileo-rectal valve) กากอาหารผ่านออกทางทวารหนัก (anus) การที่ทางเดินอาหารมีช่องเปิด 2 ทางทำให้อาหารเคลื่อนไปทางเดียว แต่ละช่วงจึงทำหน้าที่เฉพาะได้ต่อเนื่องกัน ต่างจากไฮดราและพลานาเรียที่มีช่องเปิดทางเดียว ปลานิลขับของเสียไนโตรเจนส่วนใหญ่เป็นแอมโมเนียทางเหงือก ไม่ใช่ทางทวารหนัก",
+      "highlight": ["intestine", "vent"],
+      "flows": ["food_through_gut"],
+      "animations": [],
+      "camera": "ventral",
+      "inset": null
+    }
+  ],
+  "gut_length_inset": {
+    "tilapia_ratio": 4.2,
+    "carnivore_example": { "name_th": "ปลาช่อน", "name_en": "Striped snakehead (Channa striata)", "ratio": 0.66 },
+    "note_th": "ความยาวลำไส้เทียบกับความยาวลำตัว ปลานิลกินพืชและสาหร่ายจึงมีลำไส้ยาวประมาณ 3–8 เท่าของลำตัว (ภาพใช้ค่าในโมเดลประมาณ 4 เท่า) ส่วนปลาช่อนกินเนื้อมีลำไส้สั้นกว่าลำตัว เพราะเนื้อสัตว์ย่อยง่ายกว่าพืช",
+    "note_en": "Gut length compared with body length. The plant- and algae-eating tilapia has a gut about 3–8 times its body length (the picture uses the model's value, about 4×), while the meat-eating snakehead's gut is shorter than its body, because meat is easier to digest than plants."
+  },
+  "comparison": {
+    "upper": "สัตว์มีกระดูกสันหลังทุกกลุ่มมีทางเดินอาหารแบบสมบูรณ์ที่มีปาก หลอดอาหาร กระเพาะอาหาร ลำไส้ ตับ และตับอ่อน แต่รายละเอียดปรับตามอาหาร ปลานิลไม่มีฟันบดในปาก แต่ใช้ฟันในคอหอยบด และมีตับอ่อนกระจายอยู่ในตับ สัตว์สะเทินน้ำสะเทินบก เช่น กบ ตัวเต็มวัยกินแมลง ใช้ลิ้นเหนียวที่ตวัดออกได้จับเหยื่อ มีฟันเล็ก ๆ ที่ขากรรไกรบนไว้กันเหยื่อหลุดแต่ไม่เคี้ยว และกลืนเหยื่อทั้งตัว ลำไส้ของกบตัวเต็มวัยค่อนข้างสั้น ขณะที่ลูกอ๊อดซึ่งกินพืชมีลำไส้ยาวและขดคล้ายปลานิล แล้วหดสั้นลงระหว่างเมทามอร์โฟซิส ทางเดินอาหาร ทางขับถ่าย และทางสืบพันธุ์ของกบไปเปิดร่วมกันที่ช่องเปิดร่วม (cloaca) สัตว์เลื้อยคลานส่วนใหญ่กลืนเหยื่อทั้งตัว งูมีขากรรไกรที่อ้าได้กว้างมาก และจระเข้มีกระเพาะส่วนที่มีผนังกล้ามเนื้อหนาและมีหินช่วยบด นกไม่มีฟัน แต่มีกระพุ้งพักอาหาร (crop) กระเพาะ 2 ตอน คือกระเพาะส่วนหน้า (proventriculus) ที่หลั่งกรดและเพปซิน และกึ๋น (gizzard) ที่มีผนังกล้ามเนื้อหนาและกรวดช่วยบด ซึ่งทำหน้าที่คล้ายฟันในคอหอยของปลานิล สัตว์เลี้ยงลูกด้วยนมเคี้ยวอาหารในปากด้วยฟันหลายแบบ สัตว์เคี้ยวเอื้อง เช่น วัว มีกระเพาะ 4 ห้อง คือ รูเมน เรติคิวลัม โอมาซัม และแอโบมาซัม ซึ่งเป็นกระเพาะแท้ที่หลั่งกรด จุลินทรีย์ในรูเมนย่อยเซลลูโลสให้ วัวมีลำไส้ยาวกว่าลำตัวหลายสิบเท่า ส่วนแมวซึ่งกินเนื้อมีลำไส้สั้นกว่ามากเมื่อเทียบกับขนาดตัว หลักเดียวกันพบในปลา คือสัตว์กินพืชมีลำไส้ยาวเมื่อเทียบกับขนาดตัวมากกว่าสัตว์กินเนื้อ ปลานิลไม่มีกระเพาะหลายห้องหรือรูเมน แต่ใช้กรดแรงในกระเพาะทำลายผนังเซลล์สาหร่ายแทน"
+  },
+  "sources": [
+    { "title": "Smith B.J., Smith S.A., Tengjaroenkul B., Lawrence T.A. (2000) Gross morphology and topography of the adult intestinal tract of the tilapian fish, Oreochromis niloticus L. Cells Tissues Organs 166(3): 294–303 (five intestinal regions; no pyloric caeca)", "url": "https://doi.org/10.1159/000016743" },
+    { "title": "Palladino A. et al. (2023) A morphological and ultrastructural study of the anterior digestive tract of adult Nile tilapia Oreochromis niloticus. Animals 13(3): 420 (short dilatable oesophagus; U-shaped stomach; HCl-secreting gastric glands)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9913172/" },
+    { "title": "Moffatt K., Rossi M., Park E., Svendsen J.C., Wilson J.M. (2022) Inhibition of gastric acid secretion with omeprazole affects fish specific dynamic action and growth rate. Frontiers in Physiology 13: 966447 (stomach pH about 4 at 3 h, below 2 from 6 h, juvenile Nile tilapia)", "url": "https://www.frontiersin.org/articles/10.3389/fphys.2022.966447/full" },
+    { "title": "Moriarty D.J.W. (1973) The physiology of digestion of blue-green algae in the cichlid fish, Tilapia nilotica. Journal of Zoology 171(1): 25–39", "url": "https://doi.org/10.1111/j.1469-7998.1973.tb07514.x" },
+    { "title": "Tengjaroenkul B. (1999) Ontogenic morphology and enzyme activities of the intestinal tract of the Nile tilapia, Oreochromis niloticus. PhD dissertation, Virginia Tech", "url": "https://vtechworks.lib.vt.edu/items/fee953ad-94fe-4a06-b81f-a839de493b6f/full" },
+    { "title": "A gross, histological and cytological study of the liver of Talapia nilotica (1973, University of Houston) (hepatopancreas)", "url": "https://uh-ir.tdl.org/items/fff435fa-eee4-4150-adbc-37dec8fd16ef" },
+    { "title": "Liem K.F. (1973) Evolutionary strategies and morphological innovations: cichlid pharyngeal jaws. Systematic Zoology 22(4): 425–441", "url": "https://doi.org/10.2307/2412950" },
+    { "title": "FAO Cultured Aquatic Species Information Programme: Oreochromis niloticus", "url": "https://www.fao.org/fishery/en/culturedspecies/oreochromis_niloticus/en" },
+    { "title": "Abdel-Tawwab M., El-Marakby H.I. Length-weight relationship, natural food and feeding selectivity of Nile tilapia in fertilized earthen ponds. ISTA 6 (gut length 2.9–3.4 × total length)", "url": "https://web.archive.org/web/20240612224652/https://ag.arizona.edu/azaqua/ista/ista6/ista6web/pdf/500.pdf" },
+    { "title": "Onimisi M.M. (2025) Food and feeding habit of Oreochromis niloticus from River Okura, Nigeria. FUDMA Journal of Sciences 9(7): 283–287 (gut about 8.2 × standard length)", "url": "https://doi.org/10.33003/fjs-2025-0907-3800" },
+    { "title": "Goodrich H.R. et al. (2020) Understanding the gastrointestinal physiology and responses to feeding in air-breathing Anabantiform fishes. Journal of Fish Biology (snakehead gut index 0.66 = pylorus-to-anus length / fork length)", "url": "https://doi.org/10.1111/jfb.14288" },
+    { "title": "Karachle P.K., Stergiou K.I. (2010) Intestine morphometrics of fishes: a compilation and analysis of bibliographic data. Acta Ichthyologica et Piscatoria 40(1): 45–54", "url": "https://agris.fao.org/search/en/records/64725362e17b74d2224fd621" },
+    { "title": "OpenStax Biology 2e, 34.1 Digestive Systems (crop, gizzard, ruminant stomach, bile)", "url": "https://openstax.org/books/biology-2e/pages/34-1-digestive-systems" },
+    { "title": "Helfman G.S. et al. (2009) The Diversity of Fishes, 2nd ed. Wiley-Blackwell", "url": "https://www.wiley.com/en-us/The+Diversity+of+Fishes%3A+Biology%2C+Evolution%2C+and+Ecology%2C+2nd+Edition-p-9781405124942" }
+  ]
+}

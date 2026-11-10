@@ -1010,3 +1010,162 @@ C13. Popma T., Masser M. (1999) *Tilapia: Life History and Biology.* SRAC Public
 C14. Urry L.A. et al. *Campbell Biology*, 12th ed. (2020), ch. 42, Gas exchange (countercurrent exchange removes > 80 % of the O2 in water passing the gills; O2 in water vs air). Pearson.
 C15. Sadava D. et al. *Life: The Science of Biology*, 11th ed., §48.2, Fish gills use countercurrent flow to maximize gas exchange.
 C16. Helfman G.S. et al. (2009) *The Diversity of Fishes*, 2nd ed., chapters on circulation and respiration (ventral aorta, afferent and efferent branchial arteries, dorsal aorta, cardinal and hepatic portal veins, ducts of Cuvier).
+
+---
+---
+
+# Organ shape detail (for specs/tilapia-internal-detail.md)
+
+Author: biology-content. Status: v1 (2026-11-11). This section covers **shape, surface and material only**. Positions, sizes, bounds and neighbour rules in sections I-1 to I-13 and C-1 to C-7 stay authoritative. If anything here seems to conflict with them, the earlier number wins and the shape is squeezed to fit. No new part ids. Coordinates follow section I-0 (x from the snout, y up from the axis, Y lateral, left = +Y). Unless a source is cited, shapes come from general teleost anatomy and tilapia dissection photographs and are **(est.)**.
+
+**Material shorthand:** R = roughness, M = metallic, SSS = subsurface scattering (if the web shader has none, use a slightly lighter, warmer sheen), α = opacity. Every wet internal organ gets R ≤ 0.4 or a thin clear-coat unless noted. Normal-map strength: low / medium / high ≈ 0.3 / 0.6 / 1.0.
+
+## D-1. Heart (priority 1)
+
+| Part | Cross-section and change along length | Surface (normal / texture) | Colour, material | Notes |
+|---|---|---|---|---|
+| `sinus_venosus` | A **flat transverse sac**, much wider (Y) than long (x): lens-shaped from above, a thin crescent from the side, hugging the septum. Its left and right ends draw out into two short **horns** that become the ducts of Cuvier. A smaller opening on the rear face takes the hepatic veins. A narrow sinoatrial slit near the midline opens forward into the atrium | Thin wall with loose fine wrinkles (low). Faint darker vein streaks run into the horns | `#5A2A3C`, R 0.35, α 0.9, SSS on | The least muscular chamber. It should read as a "collecting bag", not a pump |
+| `atrium` | **Irregular, floppy pouch**: roughly a rounded cube with soft dents, draped over the top-left of the ventricle, widest at the top. A short narrow neck (atrioventricular canal, ø ≈ 0.006) joins the ventricle at its upper-left corner | The thin wall shows a **net of fine muscle bands** (pectinate trabeculae) through it: a loose web of raised ridges 0.001 wide (medium). Blotchy darker patches where the blood shows through | `#7A2236`, blotches `#5E1A2B`; R 0.3, α 0.8, strong SSS | Larger in volume than the ventricle but clearly thinner-walled. Should look dark and slightly see-through |
+| `ventricle` | **Rounded pyramid or sac**, **base up and forward** (toward the atrium and bulbus), **blunt apex down and back**. Cross-section is a rounded triangle near the base and becomes round toward the apex. The bulbus leaves from the upper front face, slightly right of the AV canal | **Smooth and firm**, dense matte-satin. **No surface coronary vessels:** the tilapia ventricle is entirely spongy myocardium with no compact layer (Pieperhoff et al. 2009), so leave the vessel network out (est.). Very faint mottling only | `#8E2430`, R 0.45, opaque, light SSS | The most solid-looking chamber, with the thickest wall |
+| `bulbus_arteriosus` | **Pear-shaped**: widest at the ventricle end (ø ≈ 0.016) and **tapering smoothly forward** into the ventral aorta (ø 0.0045). Round cross-section throughout. Long axis tilted 20–30° forward and up | **Smooth and glossy**, with faint **lengthwise striations** from the elastic fibre bundles (low). A slight constriction ring where it meets the ventricle, at the level of the valve | **Pale pinkish white `#E6C5C0`**, highlight `#F2DCD8`; R 0.25, light SSS, opaque | It is elastic tissue, not muscle, so it is pale. The colour contrast is a teaching point |
+
+## D-2. Gills (`gill_l`, `gill_r`; priority 1)
+
+- **Arch (bone, `gill_arches`):** cross-section is a **rounded triangle** with the flat face outward (toward the operculum) and a **shallow groove** in that face for the branchial vessels. The arch is thickest at the mid-arch angle and thins toward both ends (diameters in C-2.1). Colour `#E6CFC4`, R 0.5.
+- **Each arch is one holobranch made of two hemibranchs.** A hemibranch is one row of filaments. The two rows leave the arch in a **V**, about 40–60° apart in cross-section, and point back toward the opercular opening. Their tips touch the tips of the next arch's rows, so water has to pass between them. Model each arch as **two curved strips** (front and rear hemibranch) meeting at the arch, not as one flat comb.
+- **Filaments (primary lamellae):** long, slightly flattened, **lance-shaped** blades, broadest about a third of the way out from the arch and tapering to a pointed tip. Visible length is 0.02–0.03 in the middle of arches 1–3 and shortens to about 0.008 at the top and bottom of each arch. Arch 4 is a little shorter overall because it must clear the cleithrum (I-2). A 25 cm tilapia has roughly 150–250 filaments per hemibranch (est.). For the model, **≈ 60–80 alpha or normal stripes per hemibranch** read correctly at web scale.
+- **Secondary lamellae (texture only):** thin plates standing up on both flat faces of every filament, at right angles to it, like the teeth of a very fine comb. Teleosts have roughly 15–40 lamellae per mm of filament, with more in active species (Hughes 1972). In the texture, draw them as **very fine stripes across each filament** (high-frequency normal map, medium–high), denser and slightly darker near the filament base. Do not build them as geometry.
+- **Gill rakers:** short pale knobs on the inner (pharyngeal) edge of each arch. Optional, as a tiny row of bumps on the arch's inner face. They can't be seen from outside.
+- **Colour and material:** filaments `#C0323C`, gaps and lamella shading `#7E1C26` (AO), tips slightly lighter `#D24B52`. Wet look: R 0.25 with clear-coat. The filaments themselves are opaque (alpha-clipped edges are fine).
+
+## D-3. Digestive tract (priority 1)
+
+### `esophagus`
+- **Outside:** a short, **thick-walled straight tube**, round or slightly flattened top to bottom (width : height ≈ 1.15). The diameter stays the same along its length (Palladino et al. 2023), with a slight flare at the stomach end.
+- **Inside (only if the lumen shows in a cut-away):** the lining forms **deep lengthwise folds**, so the lumen is **star-shaped** with about 6–10 folds (Palladino et al. 2023 describe high mucosal folds; the count is est.).
+- **Surface texture:** faint **lengthwise stripes** where the folds show through the muscular wall (low). Colour `#D6A9A0`, R 0.4, light SSS.
+
+### `stomach`
+- **Three regions along the U:**
+  1. **Cardiac (descending) limb:** leads from the oesophagus. Wide, round cross-section, ø 0.020–0.022, with a slightly thicker wall.
+  2. **Fundus (blind sac):** the **largest and roundest part**, a bulging dome at the rear bottom of the U (ø ≈ 0.030), slightly egg-shaped with the broad end at the back. Food collects here.
+  3. **Pyloric (ascending) limb:** **narrower** (ø 0.014–0.016) and tapering forward. It ends in a **muscular pyloric ring** (a raised band 0.002 high) just before the intestine.
+- **Inside surface:** **lengthwise rugae** (gastric folds), 8–12 around the lumen, which flatten when the stomach is full (est.).
+- **Outside surface (normal map):** smooth outer coat with a fine **branching vessel tree** fanning out from the inner curve of the U over both limbs (low–medium). The rugae show through as soft lengthwise ridges on the fundus.
+- Colour `#D8B6A6`, vessels `#B56A6A` at 50 %; R 0.35, light SSS. Optional small white fat strips along the inner curve `#F1E7D2`.
+
+### `intestine`
+- **No pyloric caeca.** Tilapia, like other cichlids, have **no pyloric caeca** where the stomach meets the intestine. Don't add finger-like pouches there.
+- **Diameter along the gut (within the I-6 values):** the hepatic loop is **0.009–0.010**, the widest part of the small intestine. It narrows to 0.009 in the proximal coil and **0.008** (narrowest) in the gastric loop and distal coil. The **terminal segment widens to 0.011** over its last 0.04, with a small **constriction ring** (anal sphincter) 0.003 before the anus. Change the diameter smoothly, with no steps.
+- **Cross-section:** round. Flatten slightly (to about 0.9) where loops press against each other.
+- **Surface:** thin, slightly translucent wall. Normal map: very faint **rings** about every 0.004 (low; peristalsis), and **mesenteric vessels** crossing the loops at right angles every 0.01–0.015 (low). Optional white **mesenteric fat** strands between the coils `#F1E7D2`; farmed fish often have plenty.
+- Colour `#D9C2A8`, with gut contents `#9C9468` showing through (α 0.9 or SSS); R 0.35.
+
+### `liver`
+- **Lobes (est.):** a **large left lobe** and a **smaller right lobe**, joined in front by a **short median bridge** under the oesophagus–stomach junction. The cichlid liver is usually described as two-lobed; the gross study of the *Tilapia nilotica* liver calls it a hepatopancreas. The left lobe is a long, flattened tongue running back along the lower left of the cavity. The right lobe is shorter and thicker, with a **cup-shaped hollow in its upper surface** that holds the gallbladder.
+- **Cross-section:** a thick wedge at the front, convex below and concave above where it cradles the stomach. Each lobe thins backward to a **sharp, slightly scalloped free edge** about 0.004 thick.
+- **Front face:** concave, moulded against the transverse septum.
+- **Surface:** a very **smooth, glossy capsule**. Texture: faint **fine mottling or lobule pattern** (polygons about 0.002 across, low), plus a few darker portal-vein branches showing through near the hilum (low). The edges are slightly lighter.
+- Colour `#8A4B3A`, mottling `#7A3E30`, edge highlight `#A0614D`; **R 0.2 (glossy) with clear-coat**, light SSS. Alternative well-fed farmed look: `#B4825A`.
+
+### `gallbladder`
+- **Pear-shaped sac:** a round body (ø 0.014–0.018) with a narrow neck pointing forward and toward the midline into a thin **cystic duct** (ø 0.0015, optional). Round cross-section; smooth and taut when full.
+- Surface: smooth, with 2–3 fine vessels over it (low).
+- Colour: wall `#3E7A3A`, darker bile inside `#2A5A2A`; **α 0.6–0.7**, R 0.15, strong gloss (clear-coat). It should look like a small glassy green bead set into the liver.
+
+## D-4. Brain (priority 2)
+
+**Relative sizes (share of brain volume, est.).** Gonzalez-Voyer et al. (2009) compared the olfactory bulbs, telencephalon, optic tectum, hypothalamus, cerebellum and dorsal medulla across many cichlids. For a generalist river cichlid like tilapia the approximate shares are:
+
+| Region | Share | Shape | Surface |
+|---|---|---|---|
+| Olfactory bulbs | ≈ 3 % | Two small **round knobs** pressed onto the front of the telencephalon (sessile, no long stalks) | Smooth |
+| Telencephalon | ≈ 15–20 % | Two **egg-shaped ovals**, broad end at the back, with a midline groove between them | Smooth, with a few faint shallow dimples. No folds: fish have no folded cortex |
+| **Optic tectum** | **≈ 25–35 % (largest)** | Two **smooth domes** side by side, like two half-eggs, with a clear **midline groove**. Their outer sides bulge out over the hypothalamus | Smooth and glossy, a few fine surface vessels (low) |
+| Cerebellum (corpus) | ≈ 10–12 % | One median **tongue-shaped knob** rising behind the tectum and tipping slightly forward over it, rounded on top | Very faint grooves running side to side (low) |
+| Hypothalamus (inferior lobes) | ≈ 10–15 % | Two **rounded lobes under the tectum**. The small teardrop **pituitary** hangs below their midline | Smooth |
+| Medulla oblongata | ≈ 15–20 % (with the brainstem) | A **tapering rod**, round or slightly flattened. Slightly wider at the front, where small vagal swellings sit on its upper sides; narrows back into the spinal cord | Smooth, with a shallow groove on top behind the cerebellum (roof of the fourth ventricle) |
+
+Material: `#E9D2C4`, tectum `#DCC6BA`, R 0.35, SSS (brain tissue is soft and pale). Optional faint pink surface-vessel texture `#C99A92` at 30 %. Optic nerves (optional): round cords ø 0.002, off-white `#EFE3D6`.
+
+## D-5. Kidney (priority 2)
+
+- **Head kidney (two lobes):** soft, **rounded, slightly flattened ovoids**. Each has a smooth convex outer face and a flat inner face toward the dorsal aorta (C-7). The surface is faintly **granular** (low, grain ≈ 0.001). The colour is a little darker and more purple than the trunk kidney, `#5E2028` (blood-forming tissue).
+- **Trunk kidney:** a **flat ribbon** moulded into the space between the vertebral column and the swim bladder. **Cross-section is a flattened crescent**: concave on top, where it cradles the centra and the dorsal aorta (carve the aortic groove as in C-7), and convex below, where it presses on the swim bladder. The side edges are thin and **dip in slightly once per vertebra**, where each rib base crosses (est.).
+- **Along the length:** narrowest just behind the head kidney (the stem of the Y), widest and thickest at about x 0.30–0.38, then tapering slowly to the rear tip at x 0.555 (within the I-9 dimensions).
+- **Surface:** finely **granular or spongy** (medium; nephron tissue). The posterior cardinal veins show as darker streaks along each edge.
+- Colour `#6B2424`, streaks `#4E1A28`; R 0.5 (less glossy than the liver), opaque.
+
+## D-6. Swim bladder (priority 2)
+
+- **Type:** **physoclistous** (closed, with no duct to the gut in adults) and **single-chambered** (I-8). The **gas gland** adds gas and the **oval** removes it.
+- **Shape along the length:** a **blunt, rounded front** just behind the head kidney, **widest and deepest at x ≈ 0.36–0.40**, then a long smooth **taper to a rounded point** at the back. An optional very slight waist at x ≈ 0.40 (I-8).
+- **Cross-section:** a **flattened oval**, wider than tall (width : height ≈ 1.4 : 1). The **top surface is slightly concave** where the kidney and vertebrae press down on it; the lower surface is evenly convex.
+- **Gas gland region:** on the **lower front wall**, x ≈ 0.29–0.33, a **bright red, slightly raised spongy patch** about 0.025 × 0.015 (est.). The **rete mirabile** that feeds it shows as a dense knot of fine parallel vessels (texture: tightly packed red hairlines, medium). Colour `#B8323E` over `#E4E7E6`. This is the best teaching detail on the organ.
+- **Oval region (optional):** on the **upper rear wall**, x ≈ 0.48–0.52, a small **oval patch of fine vessels** about 0.015 × 0.010 with a slightly darker rim `#9A6A70`.
+- **Surface elsewhere:** taut and very smooth, with a sparse net of thin vessels (low) and a subtle **silvery sheen** from guanine crystals in the wall.
+- Material: `#E4E7E6`, **M 0.4, R 0.2**, optional faint blue-gold thin-film iridescence. Wall α 0.95: keep it nearly opaque, because it is a reflective membrane, not clear glass.
+
+## D-7. Spleen, gonads, urinary bladder (priority 2)
+
+| Part | Shape | Surface | Colour, material |
+|---|---|---|---|
+| `spleen` | An **elongated, slightly flattened bean or spindle**. One face is convex; the face against the stomach is slightly concave. Both ends taper and are rounded; the edges are fairly sharp | **Smooth glossy capsule** with a very faint speckle (low). Fish spleens contain melano-macrophage centres that show as tiny dark dots (Agius and Roberts 2003) | `#4E1525`, speckle `#2E0C16`; R 0.25, opaque |
+| `gonad` (ovary, default) | A **tapered tube or spindle**, round or slightly flattened in cross-section, pointed at the front and narrowing behind into the common oviduct. The left and right ovaries may be **slightly unequal** in size (est.) | **Bumpy egg texture**: packed spheres ø ≈ 0.008 at the widest part, smaller toward the ends (medium–high normal map). A thin translucent ovary wall with **red vessels** running lengthwise over it | `#E3A23A`, eggs `#F0BE5C`, vessels `#B5473A`; R 0.35, SSS |
+| `gonad` (testis, alternative) | A **thin ribbon** with a **flattened triangular** cross-section (thin edge down) and a smooth outline | Smooth, with a very fine **lobular** texture (low) | `#EFE8DA`; R 0.4, light SSS |
+| `urinary_bladder` | **Teardrop**: a rounded upper body tapering below into the short urinary duct; round cross-section | Thin wall with a few fine vessels (low) | `#EADFB8`, **α 0.6**, R 0.2, clear-coat |
+
+## D-8. Skeleton detail (priority 3)
+
+### `skull`
+- **Neurocranium:** a long, **wedge-shaped braincase**, narrow and pointed at the front (ethmoid) and rising and widening behind the orbits. On top, smooth **frontal plates** with a faint midline ridge run back into the tall, **thin, knife-like supraoccipital crest** (triangular in side view, peak at (0.235, +0.140) per I-2). On the sides, the orbits are deep **round cups**, and behind them the ear capsules bulge slightly. Underneath, the thin **parasphenoid bar** runs below the brain.
+- **Upper jaw (protrusible, as in all cichlids):** the **premaxilla** is L-shaped: a curved toothed bar along the lip plus a long **ascending process** that slides up a groove on the snout. That sliding is what lets the jaw shoot forward. The **maxilla** is a flat, toothless strip behind it.
+- **Lower jaw:** the **dentary** is a deep bone, V-shaped from above and thickest at the chin. It joins the articular behind, with a **raised coronoid process** just in front of the hinge.
+- **Oral teeth (optional texture or tiny geometry):** *O. niloticus* has several rows of small teeth: **two-pointed (bicuspid) teeth in the outer row** and **three-pointed (tricuspid) teeth in the inner rows**, the standard *Oreochromis* description (Trewavas 1983). Model them as a fine row of pale nubs along the jaw edges, `#F3ECDD`.
+- **Lower pharyngeal jaw (recommended):** a **triangular to heart-shaped plate** pointing forward, with a short **keel** underneath and a **backward horn** on each side. Its upper face carries a dense **pad of fine teeth** (normal map of tiny cones, medium) inside a smooth, toothless rim. The upper pharyngeal plates are two oval toothed pads. This is the key cichlid feature, so give it the clearest tooth texture.
+- **Surface:** matte bone (R 0.6), ivory `#EDE3CC`. Sutures between the main blocks are thin darker lines `#C9BB98` (low), with light pitting on the cheek plates (low).
+
+### `vertebral_column`
+- **Centrum:** the amphicoelous **hourglass** from I-2, with a slightly **waisted middle** and **2–4 shallow lengthwise ridges or pits** on each side (normal map, low–medium). Both cup rims are slightly darker.
+- **Arches and spines:** the neural arch is two thin plates meeting above the spinal cord, continuing as a **flattened, blade-like spine** that slopes back. **Precaudal vertebrae** carry **parapophyses** (sideways stubs) for the ribs. **Caudal vertebrae** have a closed **haemal arch** and spine that mirror the neural spine below. All spines are thin and taper to a point; the first few neural spines are short and broad (I-2).
+- **Change along the column:** the centra are longest and stoutest in the middle of the trunk. Toward the tail they get shorter and narrower, and the neural and haemal spines lean back more steeply, to about 45° near x 0.80 (est.).
+
+### `ribs`
+- Thin **curved rods**, slightly **flattened front to back** near the head (oval cross-section) and round toward the tip. Each tapers to a **fine point** and curves with the cavity wall, convex outward. Ivory, R 0.55. There is no breastbone.
+
+## D-9. Muscle: `myomeres` (priority 3)
+
+- **W pattern (side view, see I-3):** each myoseptum is a **W lying on its side, opening toward the tail**. The **main forward cone is at the horizontal septum**, and the two **backward cones** sit halfway up and halfway down. Toward the tail the cones get **sharper and longer** (amplitude 0.030 → 0.040).
+- **3-D shape:** each myomere is a stack of **nested cones**: the main cone points forward and the upper and lower cones point backward. A **transverse cut** (in the cut-away view) therefore shows **concentric rings or nested arcs** in four quadrants, two above and two below the horizontal septum, centred on the epaxial and hypaxial cone tips. Draw them as white `#F6EFE7` lines on the cut face.
+- **Normal map on the outer surface:** the 31 W-septa as **thin white grooves** (0.002 wide, medium depth), the horizontal septum as a faint straight groove, and **fine muscle-fibre striations running roughly lengthwise** between the septa (very low).
+- **Red muscle strip:** the dark red wedge at the horizontal septum (I-3) shares the W lines. Make it slightly glossier (R 0.35) than the white muscle (R 0.45).
+- Colour: white muscle `#EAC9BE`, cut faces `#F0D6CC`, septa `#F6EFE7`, red muscle `#8B1E2B`. Light SSS on both.
+
+## D-10. Texture budget hints (for spec section 4)
+
+- Use one **1024 px atlas** each for: heart + gills; digestive tract + liver + gallbladder; the other organs (brain, kidney, swim bladder, spleen, gonad, bladder); skeleton; muscle. Fine repeating detail (secondary lamellae, egg bumps, muscle fibres, liver lobules) works better as **tiling normal maps** than as unique painting.
+- What matters most at web scale, in order: gill lamella stripes → stomach rugae and vessels → liver gloss and lobes → gas gland patch → W-shaped myosepta → egg bumps → everything else.
+
+## D-11. Uncertainties
+
+1. **Brain region shares** are approximate values for generalist cichlids. Gonzalez-Voyer et al. (2009) compare relative sizes across many species, not *O. niloticus* specifically. The ranking (tectum largest) is the safe point.
+2. **Estimates from general teleost anatomy and photographs (est.):** the liver lobe pattern (two lobes plus a bridge), the gas-gland and oval positions, filament counts, and the counts of rugae and oesophageal folds.
+3. **No visible coronary vessels on the ventricle** is inferred from its spongy-only myocardium (Pieperhoff et al. 2009). No source reports it directly as a gross observation.
+4. **Tooth form** (bicuspid outer row, tricuspid inner rows) is the standard *Oreochromis* description. Counts vary with size and are not modelled.
+
+## Organ shape detail sources
+
+D1. Pieperhoff S., Bennett W., Farrell A.P. (2009) *J. Anat.* 215: 536–547 (tilapia ventricle is spongy myocardium only). https://pmc.ncbi.nlm.nih.gov/articles/PMC2780571/
+D2. Palladino A. et al. (2023) Anterior digestive tract of adult Nile tilapia. *Animals* 13(3): 420 (oesophageal folds, U-shaped stomach). https://pmc.ncbi.nlm.nih.gov/articles/PMC9913172/
+D3. Smith B.J. et al. (2000) Gross morphology and topography of the adult intestinal tract of *O. niloticus*. *Cells Tissues Organs* 166: 294–303. https://doi.org/10.1159/000016743
+D4. A gross, histological and cytological study of the liver of *Tilapia nilotica* (1973; hepatopancreas). https://uh-ir.tdl.org/items/fff435fa-eee4-4150-adbc-37dec8fd16ef
+D5. Gonzalez-Voyer A., Winberg S., Kolm N. (2009) Brain structure evolution in a basal vertebrate clade: evidence from phylogenetic comparative analysis of cichlid fishes. *BMC Evol. Biol.* 9: 238. https://doi.org/10.1186/1471-2148-9-238
+D6. Hughes G.M. (1972) Morphometrics of fish gills. *Respiration Physiology* 14: 1–25 (lamellar frequency). https://doi.org/10.1016/0034-5687(72)90014-X
+D7. Evans D.H., Piermarini P.M., Choe K.P. (2005) The multifunctional fish gill. *Physiol. Rev.* 85: 97–177 (holobranch, filaments, lamellae). https://doi.org/10.1152/physrev.00050.2003
+D8. Butler J.M. et al. (2017) Swim bladder morphology in the cichlid *Astatotilapia burtoni*. *J. Exp. Biol.* 220: 4463–4475. https://doi.org/10.1242/jeb.163832
+D9. Agius C., Roberts R.J. (2003) Melano-macrophage centres and their role in fish pathology. *J. Fish Dis.* 26: 499–509. https://doi.org/10.1046/j.1365-2761.2003.00485.x
+D10. FAO Nile tilapia fact sheet (biological features, gill rakers). https://www.fao.org/fishery/docs/CDrom/aquaculture/I1129m/file/en/en_niletilapia.htm
+D11. Myomere and myoseptum structure. https://pmc.ncbi.nlm.nih.gov/articles/PMC9119618/ and https://en.wikipedia.org/wiki/Myomere
+D12. Swim bladder (physoclist, gas gland, rete mirabile, oval). https://en.wikipedia.org/wiki/Swim_bladder
+D13. Trewavas E. (1983) *Tilapiine Fishes of the Genera Sarotherodon, Oreochromis and Danakilia*. British Museum (Natural History), London (jaw dentition of *Oreochromis*; not reread for this pass).
+D14. Helfman G.S. et al. (2009) *The Diversity of Fishes*, 2nd ed., Wiley-Blackwell (general teleost organ morphology).

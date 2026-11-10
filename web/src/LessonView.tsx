@@ -11,6 +11,7 @@ import type { CutMode, ViewParams } from './three/layers'
 import Stage, { type CameraRequest, type ModelInfo, type SceneContext } from './three/Stage'
 import type { HighlightKind } from './three/types'
 import { animatePanel } from './ui/AnimatePanel'
+import FoodLegend from './ui/FoodLegend'
 import O2Legend from './ui/O2Legend'
 import { SystemOverview, systemsPanel, SystemStepBody, SystemStepHeader, type SystemsArgs } from './ui/SystemsPanel'
 import { explorePanel } from './ui/ExplorePanel'
@@ -24,6 +25,7 @@ type Mode = 'explore' | 'animate'
 // Simulation 3D code and the inset load on demand (QA N-17: smaller first bundle).
 const SystemSim = lazy(() => import('./systems/SystemSim'))
 const CountercurrentInset = lazy(() => import('./ui/CountercurrentInset'))
+const GutLengthInset = lazy(() => import('./ui/GutLengthInset'))
 
 /** Skin opacity once the first system is checked (spec section 5: about 25 %). */
 const SIM_SKIN_OPACITY = 0.25
@@ -340,6 +342,10 @@ export default function LessonView({ lesson, loaded, level }: { lesson: LessonDe
   const overlay = sim?.overlayAnimations ?? NO_IDS
   const flows = useMemo(() => (simOn ? combineFlows(checkedSims, readSim, step) : []), [simOn, checkedSims, readSim, step])
   const hasWater = flows.some((f) => f.flow.kind === 'water')
+  const hasBlood = flows.some((f) => f.flow.kind === 'blood')
+  const hasFood = flows.some((f) => f.flow.kind === 'food')
+  const hasBile = flows.some((f) => f.flow.kind === 'bile')
+  const gutOn = simOn && !!sim?.gut && checkedSet.has(sim.gut.system)
   const simActions = useMemo(() => (simOn ? combineActions(sim, checkedSims, step) : []), [simOn, sim, checkedSims, step])
   const simExtras = useMemo(() => simActions.filter((a) => overlay.includes(a)), [simActions, overlay])
   const heartOn = !!sim?.heart && simExtras.includes(sim.heart.action)
@@ -353,8 +359,11 @@ export default function LessonView({ lesson, loaded, level }: { lesson: LessonDe
   const breatheDef = sim?.breathe
   const breathingWanted = simOn && !!breatheDef && (hasWater || simActions.includes(breatheDef.action))
   const layered = useMemo(
-    () => (breatheDef?.layerBones?.length ? { action: breatheDef.action, bones: breatheDef.layerBones } : null),
-    [breatheDef],
+    () =>
+      breatheDef?.layerBones?.length
+        ? { action: breatheDef.action, bones: breatheDef.layerBones, yieldTo: sim?.feed ? [sim.feed.action] : undefined }
+        : null,
+    [breatheDef, sim],
   )
 
   useEffect(() => {
@@ -383,6 +392,7 @@ export default function LessonView({ lesson, loaded, level }: { lesson: LessonDe
             pathIds={pathIds}
             flows={flows}
             heartOn={heartOn}
+            gutOn={gutOn}
             modelAnimations={ctx.animationNames}
             clock={ctx.clock}
             speed={speed}
@@ -390,7 +400,7 @@ export default function LessonView({ lesson, loaded, level }: { lesson: LessonDe
           />
         </Suspense>
       ) : null,
-    [simOn, sim, pathIds, flows, heartOn, speed, motionPaused],
+    [simOn, sim, pathIds, flows, heartOn, gutOn, speed, motionPaused],
   )
 
   // A selected part that is normally covered (e.g. gill) is shown by freezing an action at a set frame (not while the fish moves).
@@ -536,10 +546,20 @@ export default function LessonView({ lesson, loaded, level }: { lesson: LessonDe
           onViewOpen={setViewOpen}
           viewSummary={`${layerCount}/${LAYER_IDS.length}`}
         />
-        {simOn && flows.length > 0 && <O2Legend water={hasWater} />}
+        {simOn && (hasBlood || hasWater || hasFood || hasBile) && (
+          <div className="sim-legends">
+            {(hasBlood || hasWater) && <O2Legend water={hasWater} />}
+            {(hasFood || hasBile) && <FoodLegend bile={hasBile} />}
+          </div>
+        )}
         {simOn && !mobile && step?.inset === 'countercurrent' && (
           <Suspense fallback={null}>
             <CountercurrentInset allowCompare={level === 'upper'} className="cc-inset--stage" />
+          </Suspense>
+        )}
+        {simOn && !mobile && step?.inset === 'gut_length' && (
+          <Suspense fallback={null}>
+            <GutLengthInset data={readSim?.gut_length_inset} animal={content.animal} className="cc-inset--stage" />
           </Suspense>
         )}
         {viewOpen && (

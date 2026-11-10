@@ -383,10 +383,22 @@ def build_skull(mat):
             q = T.OP_F.at(k / 8)
             bar.append(T.surf(q.x, q.y, s) - T.surf_normal(q.x, q.y, s) * 0.0044)
         M.add(tube(catmull(bar, 0.005), 0.0013, nside=6, tips=True))
-    # pharyngeal jaws: fused triangular lower plate behind the gills, paired upper plates above
+    # (the pharyngeal jaws are their own part since the digestive spec: build_pharyngeal_jaws)
+    return M.obj("skull", mat)
+
+
+def build_pharyngeal_jaws(mat):
+    """Cichlid pharyngeal jaws (anatomy reference I-2 item 5): fused triangular lower plate on the throat
+    floor behind the gills (apex forward) with a few blunt teeth on top, and the paired upper plates under
+    the braincase.  Same plates as were in `skull` before; tagged to b_pharyn_lower / b_pharyn_upper."""
+    M = Mesh()
     lpj = [V((X(0.181), 0.0, -0.0345)), V((X(0.214), 0.0115, -0.0375)), V((X(0.214), -0.0115, -0.0375))]
-    M.add(prism(lpj, 0.0045, normal=V((0, 0, 1))))
+    M.add(prism(lpj, 0.0045, normal=V((0, 0, 1))), tag="phx_lo")
+    for x, Y in ((0.192, 0.0), (0.200, 0.004), (0.200, -0.004), (0.208, 0.0075), (0.208, 0.0), (0.208, -0.0075)):
+        z0 = -0.0345 + (-0.0375 + 0.0345) * (x - 0.181) / 0.033
+        M.add(tube([V((X(x), Y, z0 - 0.0006)), V((X(x), Y, z0 + 0.0018))], lambda f: 0.0011 * (1 - 0.6 * f),
+                   nside=5, tips=True), tag="phx_lo")
     for s in (1, -1):
         M.add(blade(V((X(0.186), s * 0.0075, -0.0035)), V((X(0.204), s * 0.0075, -0.0035)), 0.007, 0.005, 0.003,
-                    wdir=V((0, 1, 0)), side=V((0, 0, 1))))
-    return M.obj("skull", mat)
+                    wdir=V((0, 1, 0)), side=V((0, 0, 1))), tag="phx_up")
+    return M.obj("pharyngeal_jaws", mat)

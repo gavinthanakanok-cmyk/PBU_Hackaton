@@ -36,3 +36,20 @@ export function waterColor(o2: number, target: Color): Color {
 export function o2Css(o2: number): string {
   return `#${o2Color(o2, new Color()).getHexString()}`
 }
+
+/** Food along the gut (digestive spec section 4): algae green, light brown chyme, dark brown faeces. */
+export const FOOD_FRESH = '#4caf3a'
+export const FOOD_CHYME = '#c9a36b'
+export const FOOD_WASTE = '#5a3a1e'
+/** Bile: yellowish green, set apart from the leaf green of fresh food. */
+export const BILE = '#b8c41c'
+
+const foodFresh = new Color(FOOD_FRESH)
+const foodChyme = new Color(FOOD_CHYME)
+const foodWaste = new Color(FOOD_WASTE)
+
+/** Food colour for a digestion stage 0..1 (0 food, 0.5 chyme, 1 faeces), written into `target` (no allocation). */
+export function foodColor(stage: number, target: Color): Color {
+  const s = Math.min(1, Math.max(0, stage))
+  return s < 0.5 ? target.lerpColors(foodFresh, foodChyme, s * 2) : target.lerpColors(foodChyme, foodWaste, (s - 0.5) * 2)
+}

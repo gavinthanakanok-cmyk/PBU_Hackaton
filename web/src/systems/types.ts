@@ -76,6 +76,17 @@ export interface SimulationDef {
    * cavity only while the operculum is open.
    */
   waterZones?: { gills: number; cavity: number }
+  /**
+   * Digestive system: while `system` is checked, these gut parts show peristalsis
+   * (a wave along the model's `_GUT_T` vertex attribute, else a gentle swell).
+   */
+  gut?: { system: string; parts: readonly string[] }
+  /**
+   * Feeding: while this action is the base and the breathing is layered on top,
+   * the action keeps the bones it keys (mouth, jaws) and the breathing keeps only
+   * the rest (opercula).
+   */
+  feed?: { action: string }
   /** Meshes (by object name) and bones never used to carry stand-in waypoints (e.g. fins that flap). */
   anchorExclude?: { meshes?: RegExp; bones?: readonly string[] }
   /**

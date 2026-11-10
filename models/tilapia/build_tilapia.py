@@ -1269,6 +1269,9 @@ def build_armature():
     # heart bones (anatomy reference C-4): keyed only by `heartbeat`; children of the head bone
     for n, (h, t) in HEART_BONES.items():
         bone(n, (X(h[0]), h[2], h[1]), (X(t[0]), t[2], t[1]), "b_head")
+    # pharyngeal-jaw bones (specs/tilapia-systems-digestive.md): keyed only by `feed`
+    for n, (h, t) in PHARYNX_BONES.items():
+        bone(n, (X(h[0]), h[2], h[1]), (X(t[0]), t[2], t[1]), "b_head")
     bpy.ops.object.mode_set(mode="OBJECT")
     for pb in arm.pose.bones:
         pb.rotation_mode = "QUATERNION"
@@ -1319,6 +1322,26 @@ HEART_BONES = {
     "b_heart_bulbus": ((0.2010, -0.0930, 0.0), (0.1785, -0.0860, 0.0)),
 }
 HEART_PREFIX = "b_heart"
+# pharyngeal jaws (anatomy reference I-2 item 5): lower plate x 0.181-0.214, upper plates x 0.186-0.204
+PHARYNX_BONES = {
+    "b_pharyn_lower": ((0.214, -0.0360, 0.0), (0.181, -0.0360, 0.0)),
+    "b_pharyn_upper": ((0.204, -0.0035, 0.0), (0.186, -0.0035, 0.0)),
+}
+PHARYNX_PREFIX = "b_pharyn"
+# `feed` (1.5 s, specs/tilapia-systems-digestive.md section 3): keys only b_jaw and the pharyngeal bones
+FEED_T = 1.5
+FEED_JAW_DEG = 26.0          # peak lower-jaw opening
+FEED_PROTRUDE = 0.004        # forward slide of the jaw/mouth at peak opening (TL)
+FEED_GRIND = 0.0022          # fore-aft travel of each pharyngeal plate (TL)
+
+
+def feed_keys(t):
+    """(mouth opening 0..1, lower-plate shift, upper-plate shift) at time t of the 1.5 s feed loop.
+    Mouth opens 0-0.30 s, holds, closes by 0.75 s; the plates grind in opposite phase after the bite."""
+    e = smoothstep
+    m = e(0.0, 0.30, t) * (1 - e(0.45, 0.75, t))
+    g = math.sin(2 * math.pi * 2.0 * t / FEED_T)            # two grinding strokes per loop
+    return m, FEED_GRIND * g, -FEED_GRIND * g
 
 
 def heart_keys(t):
@@ -1436,7 +1459,7 @@ def build_actions(arm, hinge_axes):
             if isinstance(poses, tuple):
                 poses, scales = poses
             for pb in pbs:
-                if pb.name.startswith(HEART_PREFIX):
+                if pb.name.startswith(HEART_PREFIX) or pb.name.startswith(PHARYNX_PREFIX):
                     continue
                 q = poses.get(pb.name, Quaternion((1, 0, 0, 0)))
                 if pb.name in prev and prev[pb.name].dot(q) < 0:
@@ -1451,6 +1474,38 @@ def build_actions(arm, hinge_axes):
             pb.rotation_quaternion = Quaternion((1, 0, 0, 0))
             pb.scale = (1, 1, 1)
         acts.append(act)
+    # feed: keys only the jaw and the pharyngeal-jaw bones (rotation + location), so the web app can
+    # play it with swim / heartbeat; it replaces breathe on b_jaw when both are on
+    act = bpy.data.actions.new("feed")
+    act.use_fake_user = True
+    adata.action = act
+    nf = int(round(FEED_T * FPS))
+    fwd = Vector((1.0, 0.0, 0.0))                           # world +X = towards the snout
+
+    def loc_local(bn, v):
+        return pbs[bn].bone.matrix_local.to_3x3().inverted() @ v
+    prevq = None
+    for f in range(nf + 1):
+        t = (f % nf) / FPS
+        m, lo, up = feed_keys(t)
+        q = Q("b_jaw", (0, 1, 0), rad(FEED_JAW_DEG) * m)
+        if prevq is not None and prevq.dot(q) < 0:
+            q = -q
+        prevq = q
+        pbs["b_jaw"].rotation_quaternion = q
+        pbs["b_jaw"].location = loc_local("b_jaw", fwd * (FEED_PROTRUDE * m))
+        pbs["b_jaw"].keyframe_insert("rotation_quaternion", frame=f, group="b_jaw")
+        pbs["b_jaw"].keyframe_insert("location", frame=f, group="b_jaw")
+        for bn, d, tilt in (("b_pharyn_lower", lo, 1.0), ("b_pharyn_upper", up, -1.0)):
+            pbs[bn].location = loc_local(bn, fwd * d)
+            pbs[bn].rotation_quaternion = Q(bn, (0, 1, 0), tilt * rad(4.0) * d / FEED_GRIND)
+            pbs[bn].keyframe_insert("location", frame=f, group=bn)
+            pbs[bn].keyframe_insert("rotation_quaternion", frame=f, group=bn)
+    for pb in pbs:
+        pb.rotation_quaternion = Quaternion((1, 0, 0, 0))
+        pb.scale = (1, 1, 1)
+        pb.location = (0, 0, 0)
+    acts.append(act)
     adata.action = None
     for act in acts:
         tr = adata.nla_tracks.new()
@@ -1601,6 +1656,9 @@ def main():
     # flow-path empties (specs/tilapia-systems-circ-resp.md section 2), parented to bones
     import int_circ
     int_circ.build_paths(arm)
+    # digestive paths (specs/tilapia-systems-digestive.md section 2)
+    import int_digest
+    int_digest.build_paths(arm)
 
     # stats
     tris = 0
@@ -1615,7 +1673,7 @@ def main():
     # export the raw glb (no Draco), then quantise + meshopt-compress it for the web
     bpy.ops.export_scene.gltf(
         filepath=RAW_GLB_PATH, export_format="GLB", use_selection=False, export_yup=True, export_apply=False,
-        export_texcoords=True, export_normals=True, export_materials="EXPORT", export_image_format="AUTO",
+        export_texcoords=True, export_normals=True, export_attributes=True, export_materials="EXPORT", export_image_format="AUTO",
         export_animations=True, export_animation_mode="ACTIONS", export_force_sampling=True,
         export_optimize_animation_size=False, export_optimize_animation_keep_anim_armature=False,
         export_reset_pose_bones=True, export_skins=True,

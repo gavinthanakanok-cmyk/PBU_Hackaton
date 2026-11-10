@@ -1741,11 +1741,17 @@ a {
   font-size: 0.78rem;
 }
 
-.o2-legend {
+.sim-legends {
   position: absolute;
   left: 12px;
   bottom: 12px;
   z-index: 9;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  pointer-events: none;
+}
+.o2-legend {
   display: grid;
   gap: 2px;
   width: 172px;
@@ -1937,10 +1943,15 @@ a {
     right: 2px;
   }
   /* Compact, and on the right: the fish faces left, so the open sheet's edge meets the tail, not the head (QA S-12). */
-  .o2-legend {
+  .sim-legends {
     left: auto;
     right: 8px;
     bottom: 8px;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+  }
+  .o2-legend {
     width: 150px;
     padding: 4px 8px;
     gap: 1px;
@@ -2161,4 +2172,41 @@ a {
 /* The play icon must not shrink when the label is long (desktop step player). */
 .sp-btn svg {
   flex: none;
+}
+
+/* ---------- digestive system ---------- */
+.food-legend__ends span:nth-child(2) {
+  text-align: center;
+}
+.flow-item--food::before {
+  background: #c9a36b;
+  border: 1px solid #5a3a1e;
+}
+.flow-item--bile::before {
+  background: #b8c41c;
+  border: 1px solid #7a8410;
+}
+.chip--fact {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  cursor: default;
+  background: var(--surface-2, #f4f6f8);
+}
+.chip--fact__value {
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+.gut-inset .gut-txt--small {
+  font-size: 13px;
+  fill: var(--ink-2, #445);
+}
+.gut-inset .gut-txt--name {
+  font-weight: 700;
+}
+.gut-inset .gut-txt--en {
+  font-weight: 400;
+  font-size: 12px;
+  fill: var(--ink-3, #667);
 }

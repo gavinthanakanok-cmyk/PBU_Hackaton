@@ -9,6 +9,10 @@ const NONE: readonly string[] = []
 /** Suffixes of the clips built at load for a layered action (see ModelComponentProps.layered). */
 const ONLY = '~only'
 const WITHOUT = '~without'
+/** `<layered>~only@<base>`: the layer without the bones that `base` keys (LayeredAction.yieldTo). */
+const YIELD = '@'
+/** The clip an action was built from (`breathe~only@feed` -> `breathe`). */
+const clipOf = (actionName: string) => actionName.split('~')[0]
 
 const boneOf = (trackName: string) => trackName.slice(0, trackName.lastIndexOf('.'))
 
@@ -27,6 +31,14 @@ function buildLayers(clips: readonly AnimationClip[], layered: LayeredAction, mi
     return out
   }
   out.set(layered.action + ONLY, mixer.clipAction(new AnimationClip(layered.action + ONLY, src.duration, only), root))
+  for (const y of layered.yieldTo ?? []) {
+    const yc = clips.find((c) => c.name === y)
+    if (!yc) continue
+    const keyed = new Set(yc.tracks.map((t) => boneOf(t.name)))
+    const rest = only.filter((t) => !keyed.has(boneOf(t.name)))
+    const name = layered.action + ONLY + YIELD + y
+    if (rest.length) out.set(name, mixer.clipAction(new AnimationClip(name, src.duration, rest), root))
+  }
   for (const c of clips) {
     if (c === src || !c.tracks.some((t) => bones.has(boneOf(t.name)))) continue
     const rest = c.tracks.filter((t) => !bones.has(boneOf(t.name)))
@@ -41,10 +53,11 @@ export default function GltfModel({ url, activeAnimation, extraAnimations = NONE
   const { actions: clipActions, mixer } = useAnimations(animations, scene)
 
   // Built the first time a layer is asked for, then kept (switching it off must not drop running actions).
-  const layerKey = layered ? `${layered.action}:${layered.bones.join(',')}` : ''
+  const keyOf = (l: LayeredAction) => `${l.action}:${l.bones.join(',')}:${(l.yieldTo ?? []).join(',')}`
+  const layerKey = layered ? keyOf(layered) : ''
   const [layerSpec, setLayerSpec] = useState<LayeredAction | null>(null)
   useEffect(() => {
-    if (layered && layerKey !== (layerSpec ? `${layerSpec.action}:${layerSpec.bones.join(',')}` : '')) setLayerSpec(layered)
+    if (layered && layerKey !== (layerSpec ? keyOf(layerSpec) : '')) setLayerSpec(layered)
   }, [layerKey]) // eslint-disable-line react-hooks/exhaustive-deps
   const layerActions = useMemo(
     () => (layerSpec ? buildLayers(animations, layerSpec, mixer, scene) : new Map<string, AnimationAction>()),
@@ -79,8 +92,8 @@ export default function GltfModel({ url, activeAnimation, extraAnimations = NONE
   const clock: AnimationClock = useMemo(
     () => ({
       time: (name) => {
-        // The layered copy (e.g. breathe on the jaw only) counts as the action itself.
-        for (const a of [actions[name], actions[name + ONLY]]) if (a && a.isScheduled() && a.getEffectiveWeight() > 0) return a.time
+        // The layered copies (e.g. breathe on the jaw only) count as the action itself.
+        for (const [n, a] of Object.entries(actions)) if (a && clipOf(n) === name && a.isScheduled() && a.getEffectiveWeight() > 0) return a.time
         return null
       },
       clip: (name) => animations.find((c) => c.name === name) ?? null,
@@ -101,9 +114,11 @@ export default function GltfModel({ url, activeAnimation, extraAnimations = NONE
     const extras = new Set(extrasKey ? extrasKey.split('|') : [])
     // Layer: the base without the layer's bones, plus the layer action on those bones only.
     if (activeLayer && activeAnimation && activeAnimation !== activeLayer && actions[activeLayer + ONLY]) {
-      if (actions[activeAnimation + WITHOUT]) name = activeAnimation + WITHOUT
+      const yielded = actions[activeLayer + ONLY + YIELD + activeAnimation] ? activeLayer + ONLY + YIELD + activeAnimation : null
+      // A base the layer yields to keeps all its own tracks.
+      if (!yielded && actions[activeAnimation + WITHOUT]) name = activeAnimation + WITHOUT
       extras.delete(activeLayer)
-      extras.add(activeLayer + ONLY)
+      extras.add(yielded ?? activeLayer + ONLY)
     }
     if (name) extras.delete(name)
     const next = name ? actions[name] : null
@@ -122,9 +137,10 @@ export default function GltfModel({ url, activeAnimation, extraAnimations = NONE
       const a = actions[n]
       if (!a) continue
       if (a.isScheduled() && a.getEffectiveWeight() > 0 && a.timeScale !== 0) continue
-      const full = n.endsWith(ONLY) ? actions[n.slice(0, -ONLY.length)] : actions[n + ONLY]
+      // Keep the phase of a running copy of the same clip (e.g. breathe -> breathe~only).
+      const twinOf = Object.entries(actions).find(([k, x]) => k !== n && x && clipOf(k) === clipOf(n) && x.isScheduled() && x.getEffectiveWeight() > 0)?.[1]
       a.reset().setEffectiveTimeScale(1).setLoop(LoopRepeat, Infinity).fadeIn(FADE).play()
-      if (full && full.isScheduled() && full.getEffectiveWeight() > 0) a.time = full.time
+      if (twinOf) a.time = twinOf.time
     }
     // Fading every action to weight 0 lets the mixer blend back to the rest pose.
     if (!next) return

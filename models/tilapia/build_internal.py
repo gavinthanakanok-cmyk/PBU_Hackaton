@@ -417,12 +417,12 @@ COLORS = {
     "ventricle": "#8E2430", "bulbus_arteriosus": "#E6C5C0", "esophagus": "#D6A9A0", "stomach": "#D8B6A6",
     "intestine": "#D9C2A8", "liver": "#8A4B3A", "gallbladder": "#3E7A3A", "spleen": "#4E1525",
     "swim_bladder": "#E4E7E6", "kidney": "#6B2424", "urinary_bladder": "#EADFB8", "gonad_l": "#E3A23A",
-    "gonad_r": "#E3A23A",
+    "gonad_r": "#E3A23A", "pharyngeal_jaws": "#E8DDC2",
 }
 HEART_RIG = {"sinus_venosus": "b_heart_sv", "atrium": "b_heart_atrium", "ventricle": "b_heart_ventricle",
              "bulbus_arteriosus": "b_heart_bulbus"}
 SKELETON = ["skull", "vertebral_column", "ribs_l", "ribs_r", "fin_rays", "fin_supports", "pectoral_girdle_l",
-            "pectoral_girdle_r", "pelvic_girdle"]
+            "pectoral_girdle_r", "pelvic_girdle", "pharyngeal_jaws"]
 MUSCLE = ["myomeres_l", "myomeres_r", "red_muscle_l", "red_muscle_r"]
 ORGANS = ["brain", "spinal_cord", "sinus_venosus", "atrium", "ventricle", "bulbus_arteriosus", "esophagus",
           "stomach", "intestine", "liver", "gallbladder", "spleen", "swim_bladder", "kidney", "urinary_bladder",
@@ -614,7 +614,7 @@ def weight_fn(name):
     if name in HEART_RIG:
         return heart_weight_fn(name)
     tags = ob_tags[name]
-    rigid = {"jaw": "b_jaw", "pect_l": "b_pect_l", "pect_r": "b_pect_r", "pelv_l": "b_pelv_l", "pelv_r": "b_pelv_r"}
+    rigid = {"jaw": "b_jaw", "phx_lo": "b_pharyn_lower", "phx_up": "b_pharyn_upper", "pect_l": "b_pect_l", "pect_r": "b_pect_r", "pelv_l": "b_pelv_l", "pelv_r": "b_pelv_r"}
 
     def f(co, i):
         t = tags[i] if i < len(tags) else None
@@ -643,6 +643,7 @@ def build(mod, objs, arm):
     new["pectoral_girdle_l"] = S.build_pectoral_girdle(1, m("pectoral_girdle_l"))
     new["pectoral_girdle_r"] = S.build_pectoral_girdle(-1, m("pectoral_girdle_r"))
     new["pelvic_girdle"] = S.build_pelvic_girdle(m("pelvic_girdle"))
+    new["pharyngeal_jaws"] = S.build_pharyngeal_jaws(m("pharyngeal_jaws"))
 
     img = T.save_image("tex_myomeres", Mu.make_myo_texture(), "myomeres.jpg", "JPEG", quality=88)
     for side, sfx in ((1, "_l"), (-1, "_r")):
@@ -682,12 +683,17 @@ def build(mod, objs, arm):
     import int_circ
     circ = int_circ.build(T, allobjs, arm)
     allobjs.update(circ)
+    import int_digest
+    dig = int_digest.build(T, allobjs, arm)
+    allobjs.update(dig)
     run_checks(allobjs)
     int_circ.run_checks(allobjs)
+    int_digest.run_checks(allobjs)
     tri = {"skeleton": 0, "muscle": 0, "organ": 0}
     for n, ob in new.items():
         ob.data.calc_loop_triangles()
         tri[LAYER[n]] += len(ob.data.loop_triangles)
     print("INTERNAL TRIANGLES BY LAYER", tri)
     new.update(circ)
+    new.update(dig)
     return new

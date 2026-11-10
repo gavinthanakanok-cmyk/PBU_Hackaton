@@ -148,6 +148,22 @@ export const th = {
       water: 'น้ำ',
       waterUsed: 'น้ำที่ผ่านเหงือกแล้ว',
     },
+    foodLegend: {
+      title: 'สีของอาหาร',
+      food: 'อาหาร',
+      chyme: 'ย่อยแล้ว',
+      waste: 'กากอาหาร',
+      bile: 'น้ำดี',
+    },
+    /** Key numbers of a step (e.g. stomach pH). */
+    facts: 'ตัวเลขน่ารู้',
+    gutInset: {
+      title: 'ความยาวลำไส้เทียบกับลำตัว',
+      titleEn: 'Gut length vs body length',
+      body: 'ความยาวลำตัว',
+      gut: 'ความยาวลำไส้',
+      times: (n: string) => `ลำไส้ยาว ${n} เท่าของลำตัว`,
+    },
     inset: {
       title: 'ภาพขยายแผ่นเหงือก',
       titleEn: 'Gill lamella close-up',

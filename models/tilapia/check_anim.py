@@ -43,10 +43,11 @@ sys.path.insert(0, HERE)
 import build_internal as B   # noqa: E402  (lists only; build() is not called)
 import build_tilapia as T    # noqa: E402  (analytic skin; main() is not called)
 import int_circ as C         # noqa: E402
+import int_digest as D       # noqa: E402
 
 sc = bpy.context.scene
 arm = bpy.data.objects["rig"]
-PARTS = [n for n in B.INTERNAL if n != "fin_rays"] + C.NEW
+PARTS = [n for n in B.INTERNAL if n != "fin_rays"] + C.NEW + D.NEW
 DIRS = (Vector((0.0, 1.0, 0.0)), Vector((0.0, 0.0, 1.0)), Vector((0.0, 0.0, -1.0)))
 HEART = ["sinus_venosus", "atrium", "ventricle", "bulbus_arteriosus"]
 
@@ -127,13 +128,14 @@ NEIGH = [o.name for o in bpy.data.objects if o.type == "MESH" and o.name not in 
 PATH_TOL = 0.0010                     # TL; vessel radii are 0.0006 .. 0.0023
 TRANSIT_TOL = 0.0060                  # "-" connector points: within this of their own part or a neighbour's
 PART_TOL = {"gill_arches": 0.0060,    # water crosses the gill slit *between* the arch bars (half the gap)
-            "mouth": 0.0030}          # water passes between the lips, in the mouth opening
+            "mouth": 0.0030,          # water passes between the lips, in the mouth opening
+            "pharyngeal_jaws": 0.0150}  # food passes *between* the lower and upper plates (gap 0.027)
 VESSEL_PARTS = {"ventral_aorta", "afferent_branchial", "efferent_branchial", "dorsal_aorta", "cardinal_veins",
                 "hepatic_portal_vein", "hepatic_vein", "intestine"}
 EXCL_DEPTH = 0.0003                   # inside another vessel of the path by more than this = wrong vessel
 SIDED_PARTS = {"afferent_branchial", "efferent_branchial", "gill", "gill_arches", "opercular_cavity"}
 PATH_RUNS = [("rest", None, [0]), ("swim", "swim", list(range(0, 24, 3))), ("breathe", "breathe", list(range(0, 48, 4)))]
-PATH_RX = re.compile(r"^path_(.+)_(\d\d)$")
+PATH_RX = re.compile(r"^path_(.+)_(\d\d+)$")
 
 
 def path_target(e):
@@ -232,7 +234,8 @@ def path_check():
         base = pid[:-2] if pid[-2:] in ("_l", "_r") else pid
         sfx = pid[-2:] if pid[-2:] in ("_l", "_r") else "_l"
         ref = []
-        for *_, part in C.PATHS[base]:
+        ref_parts = [r[-1] for r in C.PATHS[base]] if base in C.PATHS else D.PATH_PARTS[base]
+        for part in ref_parts:
             part = part.lstrip("-")
             part = part if part.startswith("outside") else (part + sfx if part in SIDED_PARTS else part)
             if not ref or ref[-1] != part:
@@ -268,13 +271,14 @@ bad_total = path_check()
 if "--paths-only" in argv:
     sys.exit(0 if bad_total == 0 else 1)
 RUNS = [("swim", 24, False), ("breathe", 48, False), ("hover", 36, False), ("heartbeat", 24, False),
-        ("swim", 24, True), ("breathe", 48, True), ("hover", 36, True)]
+        ("swim", 24, True), ("breathe", 48, True), ("hover", 36, True), ("feed", 36, False)]
 for act, nf, with_heart in RUNS:
     set_action(act, with_heart, nf)
     label = act + (" + heartbeat" if with_heart else "")
     stats = {n: [0, 1.0, None] for n in PARTS}           # outside count, min depth, worst frame/pos
     opcross = {n: 0 for n in OPW}
     heartcut = {}
+    jaw_in_mouth = 0
     frames = list(range(0, nf, STEP))
     for f in frames:
         sc.frame_set(f)
@@ -283,10 +287,13 @@ for act, nf, with_heart in RUNS:
         bvh = BVHTree.FromPolygons(bv, bp)
         ev_, ep = world_mesh(env, dg)
         ebvh = BVHTree.FromPolygons(ev_, ep)
+        if act == "feed":
+            mv, mp = world_mesh(bpy.data.objects["mouth"], dg)
+            mbvh = BVHTree.FromPolygons(mv, mp)
         for n in PARTS:
             vs, ps = world_mesh(bpy.data.objects[n], dg)
             st = stats[n]
-            tb = ebvh if n in C.GILL_REGION else bvh
+            tb = ebvh if n in C.GILL_REGION or n in D.GILL_REGION else bvh
             skip = OPW.get(n, set())
             for i, p in enumerate(vs):
                 if i in skip:
@@ -295,6 +302,9 @@ for act, nf, with_heart in RUNS:
                 if loc is None:
                     continue
                 if (p - loc).dot(nrm) > 0 and not parity_inside(tb, p):
+                    if act == "feed" and n == "skull" and parity_inside(mbvh, p):
+                        jaw_in_mouth += 1        # feed opens wider than breathe: the dentary may leave the
+                        continue                 # (static) chin skin but must stay inside the lip shell
                     st[0] += 1
                     d = -d
                 if d < st[1]:
@@ -330,6 +340,8 @@ for act, nf, with_heart in RUNS:
             if opcross[n]:
                 flag = "BAD"
         print("  [%s] %-22s outside=%5d  min_depth=%+.4f  at frame/x/y/lat=%s%s" % (flag, n, o, d, w, extra))
+    if act == "feed":
+        print("  [info] feed: %d dentary vertex-frames outside the chin skin but inside the mouth (lip) shell" % jaw_in_mouth)
     for (n, m), k in sorted(heartcut.items()):
         print("  [BAD] heartbeat: %s cuts %s (%d tri pairs at worst frame)" % (n, m, k))
     if act == "heartbeat" or with_heart:

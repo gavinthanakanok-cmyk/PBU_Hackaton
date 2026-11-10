@@ -35,6 +35,12 @@ export interface ModelComponentProps {
 export interface LayeredAction {
   action: string
   bones: readonly string[]
+  /**
+   * Base actions that win on the bones they key themselves: while one of them is
+   * activeAnimation it plays whole, and the layer keeps only its other bones
+   * (e.g. feed keeps the jaw, breathe keeps the opercula).
+   */
+  yieldTo?: readonly string[]
 }
 
 /** An action frozen at one moment, in seconds from the start of the clip. */

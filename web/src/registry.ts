@@ -139,6 +139,8 @@ export const LESSONS: LessonDef[] = [
         // Spec section 5: blood particles and the heartbeat / water particles and breathing.
         { id: 'circulatory', contentPath: 'tilapia/systems/circulatory', actions: ['heartbeat'] },
         { id: 'respiratory', contentPath: 'tilapia/systems/respiratory', actions: ['breathe'] },
+        // specs/tilapia-systems-digestive.md: food particles and peristalsis; feed plays when a step asks for it.
+        { id: 'digestive', contentPath: 'tilapia/systems/digestive' },
       ],
       devFixtures: import.meta.env.DEV
         ? { 'tilapia/systems/circulatory': tilapiaCirculatoryFixture, 'tilapia/systems/respiratory': tilapiaRespiratoryFixture }
@@ -155,6 +157,10 @@ export const LESSONS: LessonDef[] = [
         'buccal_cavity',
         'opercular_cavity',
         'gill_arches',
+        // specs/tilapia-systems-digestive.md section 1
+        'pharyngeal_jaws',
+        'gill_rakers',
+        'bile_duct',
       ],
       // World space of tilapia.glb: head +X (snout at 0.5), up +Y, left side -Z. Heart near (0.28, -0.09, 0), gills near (0.27, 0, +-0.045).
       cameraPresets: {
@@ -163,6 +169,8 @@ export const LESSONS: LessonDef[] = [
         head: { from: [0.55, 0.18, -1], target: [0.3, -0.01, 0], zoom: 0.55 },
         gills: { from: [0.15, 0.08, -1], target: [0.27, -0.02, -0.02], zoom: 0.42 },
         top: { from: [0.06, 1, -0.22], target: [0.02, 0, 0], zoom: 0.95 },
+        // Body cavity from the left, closer in: oesophagus to vent (gut about x 0 .. 0.26, y -0.12 .. 0.04).
+        gut: { from: [0.1, 0.12, -1], target: [0.11, -0.05, 0], zoom: 0.55 },
       },
       overlayAnimations: ['heartbeat'],
       // Order from specs/tilapia-anatomy-reference.md I-5 and C-4: 1.0 s loop (60 beats per minute).
@@ -186,6 +194,8 @@ export const LESSONS: LessonDef[] = [
       },
       // water_l in reference C-3: the gill slit (NN 12) is at 0.69 of the length, the opercular cavity (NN 14) at 0.77.
       waterZones: { gills: 0.69, cavity: 0.77 },
+      gut: { system: 'digestive', parts: ['esophagus', 'stomach', 'intestine'] },
+      feed: { action: 'feed' },
       anchorExclude: { meshes: /^fin_/, bones: ['b_pect_l', 'b_pect_r', 'b_pelv_l', 'b_pelv_r'] },
       // tilapia.glb has every path_<id>_<NN>; the stand-ins are a dev-only fallback (dropped from production builds).
       fallbackPaths: import.meta.env.DEV ? TILAPIA_FALLBACK_PATHS : undefined,

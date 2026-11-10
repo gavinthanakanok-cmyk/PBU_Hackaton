@@ -49,17 +49,22 @@ CIRC_GROUPS = {
     "gill_arches": ["gill_arches_l", "gill_arches_r"],
 }
 CIRC_OBJECTS = [n for g in CIRC_GROUPS.values() for n in g]
-ALL_OBJECTS = REQUIRED_OBJECTS + INTERNAL_OBJECTS + CIRC_OBJECTS
-REQUIRED_ANIMS = {"swim": 1.0, "breathe": 2.0, "hover": 1.5, "heartbeat": 1.0}
+# specs/tilapia-systems-digestive.md section 1: 3 groups -> 4 objects
+DIGEST_OBJECTS = ["pharyngeal_jaws", "gill_rakers_l", "gill_rakers_r", "bile_duct"]
+ALL_OBJECTS = REQUIRED_OBJECTS + INTERNAL_OBJECTS + CIRC_OBJECTS + DIGEST_OBJECTS
+REQUIRED_ANIMS = {"swim": 1.0, "breathe": 2.0, "hover": 1.5, "heartbeat": 1.0, "feed": 1.5}
+PHARYNX_BONE_PREFIX = "b_pharyn"
+FEED_BONES = {"b_jaw", "b_pharyn_lower", "b_pharyn_upper"}
+GUT_T_PARTS = ["esophagus", "stomach", "intestine"]
 HEART_BONE_PREFIX = "b_heart"
 HEART_PARTS = ["sinus_venosus", "atrium", "ventricle", "bulbus_arteriosus"]
 # specs/tilapia-systems-circ-resp.md section 2 (minimum list)
 PATH_IDS = ["blood_heart", "blood_to_gills_l", "blood_to_gills_r", "blood_from_gills_l", "blood_from_gills_r",
-            "blood_head", "blood_trunk", "blood_gut", "water_l", "water_r"]
+            "blood_head", "blood_trunk", "blood_gut", "water_l", "water_r", "food_main", "bile"]
 PATH_MAX_GAP = 0.02
 MAX_BYTES = 5 * 1024 * 1024          # spec limit
-WEB_TARGET_BYTES = int(1.5 * 1024 * 1024)   # QA N-4: page load < 5 s on Fast 4G without host gzip
-MAX_TRIS = 120000
+WEB_TARGET_BYTES = int(2.0 * 1024 * 1024)   # specs/tilapia-systems-digestive.md section 6
+MAX_TRIS = 150000
 WEB_EXTENSIONS = {"KHR_mesh_quantization", "EXT_meshopt_compression", "EXT_texture_webp"}
 NCOMP = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4}
 
@@ -157,9 +162,10 @@ def contract_checks(S, label):
     g = S["g"]
     print("\nchecks (%s):" % label)
     check(len(REQUIRED_OBJECTS) == 20 and len(INTERNAL_OBJECTS) == 30 and len(CIRC_GROUPS) == 10
-          and len(set(ALL_OBJECTS)) == 64, "contract lists: 20 external + 30 internal + 10 circ/resp groups (14 names)")
+          and len(set(ALL_OBJECTS)) == 68,
+          "contract lists: 20 external + 30 internal + 10 circ/resp groups (14 names) + 4 digestive")
     missing = [n for n in ALL_OBJECTS if n not in S["tris"]]
-    check(not missing, "all 64 objects exist as mesh nodes %s" % (missing or ""))
+    check(not missing, "all 68 objects exist as mesh nodes %s" % (missing or ""))
     for grp, names in CIRC_GROUPS.items():
         miss = [n for n in names if n not in S["tris"]]
         check(not miss, "circ/resp group %-20s -> %s %s" % (grp, ", ".join(names), ("MISSING %s" % miss) if miss else ""))
@@ -172,7 +178,7 @@ def contract_checks(S, label):
     gm = g.get("materials", [])
     names_ok = all(gm[S["mat"][n][0]].get("name") == "mat_" + n for n in ALL_OBJECTS if n in S["mat"])
     check(names_ok, "material of part <id> is named mat_<id>")
-    ds = [n for n in INTERNAL_OBJECTS + CIRC_OBJECTS if n in S["mat"] and gm[S["mat"][n][0]].get("doubleSided", False)]
+    ds = [n for n in INTERNAL_OBJECTS + CIRC_OBJECTS + DIGEST_OBJECTS if n in S["mat"] and gm[S["mat"][n][0]].get("doubleSided", False)]
     check(not ds, "internal objects have single-sided materials %s" % (ds or ""))
     names = [n.get("name") for n in g.get("nodes", [])]
     dup = sorted({n for n in names if names.count(n) > 1})
@@ -184,7 +190,15 @@ def contract_checks(S, label):
     anim_checks(S)
     path_checks(S)
     check(S["size"] <= MAX_BYTES, "file size %.2f MB <= 5 MB" % (S["size"] / 1048576))
-    check(S["total"] <= MAX_TRIS, "triangles %d <= 120000" % S["total"])
+    check(S["total"] <= MAX_TRIS, "triangles %d <= %d" % (S["total"], MAX_TRIS))
+    gm_ = g.get("meshes", [])
+    for n in GUT_T_PARTS:
+        node = next((x for x in g.get("nodes", []) if x.get("name") == n and "mesh" in x), None)
+        attrs = gm_[node["mesh"]]["primitives"][0]["attributes"] if node else {}
+        check("_GUT_T" in attrs, "%s has vertex attribute _GUT_T (peristalsis, three.js: _gut_t) %s" % (
+            n, ("accessor componentType %s normalized=%s" % (g["accessors"][attrs["_GUT_T"]].get("componentType"),
+                                                            g["accessors"][attrs["_GUT_T"]].get("normalized", False)))
+            if "_GUT_T" in attrs else ""))
     check("KHR_draco_mesh_compression" not in S["ext_used"], "no Draco compression")
     check(g.get("asset", {}).get("version") == "2.0", "glTF 2.0")
 
@@ -207,6 +221,13 @@ def anim_checks(S):
                 ", ".join(hb), (" ALSO %s" % other) if other else ""))
         elif a["name"] in ("swim", "breathe", "hover"):
             check(not hb, "%s keys no heart bone %s" % (a["name"], hb or ""))
+        if a["name"] == "feed":
+            other = sorted(targets - FEED_BONES)
+            check(not other and targets == FEED_BONES, "feed keys only %s%s" % (
+                ", ".join(sorted(targets)), (" ALSO %s" % other) if other else ""))
+        else:
+            pb = sorted(t for t in targets if t.startswith(PHARYNX_BONE_PREFIX))
+            check(not pb, "%s keys no pharyngeal-jaw bone %s" % (a["name"], pb or ""))
     # the heart chambers must be weighted to the heart bones, or heartbeat would move nothing
     for n in HEART_PARTS:
         node = next((x for x in nodes if x.get("name") == n and "skin" in x), None)
@@ -257,7 +278,7 @@ def path_checks(S):
     for sk in g.get("skins", []):
         joints.update(sk["joints"])
     parent, W = world_matrices(g)
-    rx = re.compile(r"^path_(.+)_(\d\d)$")
+    rx = re.compile(r"^path_(.+)_(\d\d+)$")
     paths = {}
     for i, n in enumerate(nodes):
         m = rx.match(n.get("name", ""))
@@ -320,7 +341,7 @@ def main():
     check(set(W["ext_req"]) <= WEB_EXTENSIONS, "required extensions are ones the web loader supports %s" % W["ext_req"])
     check(compressed and "KHR_mesh_quantization" in W["ext_used"],
           "web file is quantised and meshopt-compressed (QA N-4)")
-    check(W["size"] <= WEB_TARGET_BYTES, "web file %.2f MB <= 1.50 MB load-time budget (QA N-4)" % (W["size"] / 1048576))
+    check(W["size"] <= WEB_TARGET_BYTES, "web file %.2f MB <= 2.00 MB budget (digestive spec section 6)" % (W["size"] / 1048576))
     if compressed:
         fb = [b for b in W["g"].get("buffers", []) if b.get("extensions", {}).get("EXT_meshopt_compression", {}).get("fallback")]
         check(all("uri" not in b for b in fb), "meshopt fallback buffer has no data (extension is required) [%d]" % len(fb))
