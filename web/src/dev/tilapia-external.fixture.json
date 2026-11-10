@@ -1,0 +1,605 @@
+{
+  "_comment": "DEV FIXTURE ONLY. Placeholder text, not reviewed biology content. The real file is content/tilapia/external.json (owned by biology-content).",
+  "animal": {
+    "id": "tilapia",
+    "group_id": "fish",
+    "group_th": "ปลา",
+    "group_en": "Fish",
+    "name_th": "ปลานิล",
+    "name_en": "Nile tilapia",
+    "scientific": "Oreochromis niloticus"
+  },
+  "system": {
+    "id": "external",
+    "name_th": "ลักษณะภายนอก",
+    "name_en": "External features"
+  },
+  "intro": {
+    "lower": "[ตัวอย่าง] ข้อความแนะนำระดับ ม.ต้น จะมาจากไฟล์เนื้อหาจริง ลองแตะชิ้นส่วนบนตัวปลาเพื่อดูข้อมูล",
+    "upper": "[ตัวอย่าง] ข้อความแนะนำระดับ ม.ปลาย จะมาจากไฟล์เนื้อหาจริง มีรายละเอียดกลไกและการปรับตัวเพิ่มเติม"
+  },
+  "parts": [
+    {
+      "id": "body",
+      "name_th": "ลำตัวและเกล็ด",
+      "name_en": "Body and scales",
+      "paired": false,
+      "lower": {
+        "summary": "[ตัวอย่าง] สรุปสั้นของลำตัวและเกล็ด (ม.ต้น)",
+        "function": "[ตัวอย่าง] หน้าที่ของลำตัวและเกล็ด 2-3 ประโยค สำหรับนักเรียน ม.ต้น ข้อความนี้เป็นตัวยึดตำแหน่ง"
+      },
+      "upper": {
+        "summary": "[ตัวอย่าง] สรุปสั้นของลำตัวและเกล็ด (ม.ปลาย)",
+        "function": "[ตัวอย่าง] หน้าที่ของลำตัวและเกล็ด 2-4 ประโยค สำหรับนักเรียน ม.ปลาย",
+        "detail": "[ตัวอย่าง] กลไกหรือการปรับตัวของลำตัวและเกล็ด 2-4 ประโยค"
+      },
+      "animation": "swim",
+      "fun_fact": null,
+      "sources": [
+        {
+          "title": "Placeholder source",
+          "url": "https://example.org/"
+        }
+      ]
+    },
+    {
+      "id": "mouth",
+      "name_th": "ปาก",
+      "name_en": "Mouth",
+      "paired": false,
+      "lower": {
+        "summary": "[ตัวอย่าง] สรุปสั้นของปาก (ม.ต้น)",
+        "function": "[ตัวอย่าง] หน้าที่ของปาก 2-3 ประโยค สำหรับนักเรียน ม.ต้น ข้อความนี้เป็นตัวยึดตำแหน่ง"
+      },
+      "upper": {
+        "summary": "[ตัวอย่าง] สรุปสั้นของปาก (ม.ปลาย)",
+        "function": "[ตัวอย่าง] หน้าที่ของปาก 2-4 ประโยค สำหรับนักเรียน ม.ปลาย",
+        "detail": "[ตัวอย่าง] กลไกหรือการปรับตัวของปาก 2-4 ประโยค"
+      },
+      "animation": "breathe",
+      "fun_fact": null,
+      "sources": [
+        {
+          "title": "Placeholder source",
+          "url": "https://example.org/"
+        }
+      ]
+    },
+    {
+      "id": "eye",
+      "name_th": "ตา",
+      "name_en": "Eye",
+      "paired": true,
+      "lower": {
+        "summary": "[ตัวอย่าง] สรุปสั้นของตา (ม.ต้น)",
+        "function": "[ตัวอย่าง] หน้าที่ของตา 2-3 ประโยค สำหรับนักเรียน ม.ต้น ข้อความนี้เป็นตัวยึดตำแหน่ง"
+      },
+      "upper": {
+        "summary": "[ตัวอย่าง] สรุปสั้นของตา (ม.ปลาย)",
+        "function": "[ตัวอย่าง] หน้าที่ของตา 2-4 ประโยค สำหรับนักเรียน ม.ปลาย",
+        "detail": "[ตัวอย่าง] กลไกหรือการปรับตัวของตา 2-4 ประโยค"
+      },
+      "animation": null,
+      "fun_fact": null,
+      "sources": [
+        {
+          "title": "Placeholder source",
+          "url": "https://example.org/"
+        }
+      ]
+    },
+    {
+      "id": "nostril",
+      "name_th": "รูจมูก",
+      "name_en": "Nostril",
+      "paired": true,
+      "lower": {
+        "summary": "[ตัวอย่าง] สรุปสั้นของรูจมูก (ม.ต้น)",
+        "function": "[ตัวอย่าง] หน้าที่ของรูจมูก 2-3 ประโยค สำหรับนักเรียน ม.ต้น ข้อความนี้เป็นตัวยึดตำแหน่ง"
+      },
+      "upper": {
+        "summary": "[ตัวอย่าง] สรุปสั้นของรูจมูก (ม.ปลาย)",
+        "function": "[ตัวอย่าง] หน้าที่ของรูจมูก 2-4 ประโยค สำหรับนักเรียน ม.ปลาย",
+        "detail": "[ตัวอย่าง] กลไกหรือการปรับตัวของรูจมูก 2-4 ประโยค"
+      },
+      "animation": null,
+      "fun_fact": null,
+      "sources": [
+        {
+          "title": "Placeholder source",
+          "url": "https://example.org/"
+        }
+      ]
+    },
+    {
+      "id": "operculum",
+      "name_th": "แผ่นปิดเหงือก",
+      "name_en": "Operculum",
+      "paired": true,
+      "lower": {
+        "summary": "[ตัวอย่าง] สรุปสั้นของแผ่นปิดเหงือก (ม.ต้น)",
+        "function": "[ตัวอย่าง] หน้าที่ของแผ่นปิดเหงือก 2-3 ประโยค สำหรับนักเรียน ม.ต้น ข้อความนี้เป็นตัวยึดตำแหน่ง"
+      },
+      "upper": {
+        "summary": "[ตัวอย่าง] สรุปสั้นของแผ่นปิดเหงือก (ม.ปลาย)",
+        "function": "[ตัวอย่าง] หน้าที่ของแผ่นปิดเหงือก 2-4 ประโยค สำหรับนักเรียน ม.ปลาย",
+        "detail": "[ตัวอย่าง] กลไกหรือการปรับตัวของแผ่นปิดเหงือก 2-4 ประโยค"
+      },
+      "animation": "breathe",
+      "fun_fact": null,
+      "sources": [
+        {
+          "title": "Placeholder source",
+          "url": "https://example.org/"
+        }
+      ]
+    },
+    {
+      "id": "lateral_line",
+      "name_th": "เส้นข้างลำตัว",
+      "name_en": "Lateral line",
+      "paired": true,
+      "lower": {
+        "summary": "[ตัวอย่าง] สรุปสั้นของเส้นข้างลำตัว (ม.ต้น)",
+        "function": "[ตัวอย่าง] หน้าที่ของเส้นข้างลำตัว 2-3 ประโยค สำหรับนักเรียน ม.ต้น ข้อความนี้เป็นตัวยึดตำแหน่ง"
+      },
+      "upper": {
+        "summary": "[ตัวอย่าง] สรุปสั้นของเส้นข้างลำตัว (ม.ปลาย)",
+        "function": "[ตัวอย่าง] หน้าที่ของเส้นข้างลำตัว 2-4 ประโยค สำหรับนักเรียน ม.ปลาย",
+        "detail": "[ตัวอย่าง] กลไกหรือการปรับตัวของเส้นข้างลำตัว 2-4 ประโยค"
+      },
+      "animation": null,
+      "fun_fact": "[ตัวอย่าง] เกร็ดความรู้ตัวอย่าง",
+      "sources": [
+        {
+          "title": "Placeholder source",
+          "url": "https://example.org/"
+        }
+      ]
+    },
+    {
+      "id": "fin_dorsal",
+      "name_th": "ครีบหลัง",
+      "name_en": "Dorsal fin",
+      "paired": false,
+      "lower": {
+        "summary": "[ตัวอย่าง] สรุปสั้นของครีบหลัง (ม.ต้น)",
+        "function": "[ตัวอย่าง] หน้าที่ของครีบหลัง 2-3 ประโยค สำหรับนักเรียน ม.ต้น ข้อความนี้เป็นตัวยึดตำแหน่ง"
+      },
+      "upper": {
+        "summary": "[ตัวอย่าง] สรุปสั้นของครีบหลัง (ม.ปลาย)",
+        "function": "[ตัวอย่าง] หน้าที่ของครีบหลัง 2-4 ประโยค สำหรับนักเรียน ม.ปลาย",
+        "detail": "[ตัวอย่าง] กลไกหรือการปรับตัวของครีบหลัง 2-4 ประโยค"
+      },
+      "animation": "swim",
+      "fun_fact": null,
+      "sources": [
+        {
+          "title": "Placeholder source",
+          "url": "https://example.org/"
+        }
+      ]
+    },
+    {
+      "id": "fin_pectoral",
+      "name_th": "ครีบอก",
+      "name_en": "Pectoral fin",
+      "paired": true,
+      "lower": {
+        "summary": "[ตัวอย่าง] สรุปสั้นของครีบอก (ม.ต้น)",
+        "function": "[ตัวอย่าง] หน้าที่ของครีบอก 2-3 ประโยค สำหรับนักเรียน ม.ต้น ข้อความนี้เป็นตัวยึดตำแหน่ง"
+      },
+      "upper": {
+        "summary": "[ตัวอย่าง] สรุปสั้นของครีบอก (ม.ปลาย)",
+        "function": "[ตัวอย่าง] หน้าที่ของครีบอก 2-4 ประโยค สำหรับนักเรียน ม.ปลาย",
+        "detail": "[ตัวอย่าง] กลไกหรือการปรับตัวของครีบอก 2-4 ประโยค"
+      },
+      "animation": "hover",
+      "fun_fact": null,
+      "sources": [
+        {
+          "title": "Placeholder source",
+          "url": "https://example.org/"
+        }
+      ]
+    },
+    {
+      "id": "fin_pelvic",
+      "name_th": "ครีบท้อง",
+      "name_en": "Pelvic fin",
+      "paired": true,
+      "lower": {
+        "summary": "[ตัวอย่าง] สรุปสั้นของครีบท้อง (ม.ต้น)",
+        "function": "[ตัวอย่าง] หน้าที่ของครีบท้อง 2-3 ประโยค สำหรับนักเรียน ม.ต้น ข้อความนี้เป็นตัวยึดตำแหน่ง"
+      },
+      "upper": {
+        "summary": "[ตัวอย่าง] สรุปสั้นของครีบท้อง (ม.ปลาย)",
+        "function": "[ตัวอย่าง] หน้าที่ของครีบท้อง 2-4 ประโยค สำหรับนักเรียน ม.ปลาย",
+        "detail": "[ตัวอย่าง] กลไกหรือการปรับตัวของครีบท้อง 2-4 ประโยค"
+      },
+      "animation": "hover",
+      "fun_fact": null,
+      "sources": [
+        {
+          "title": "Placeholder source",
+          "url": "https://example.org/"
+        }
+      ]
+    },
+    {
+      "id": "fin_anal",
+      "name_th": "ครีบก้น",
+      "name_en": "Anal fin",
+      "paired": false,
+      "lower": {
+        "summary": "[ตัวอย่าง] สรุปสั้นของครีบก้น (ม.ต้น)",
+        "function": "[ตัวอย่าง] หน้าที่ของครีบก้น 2-3 ประโยค สำหรับนักเรียน ม.ต้น ข้อความนี้เป็นตัวยึดตำแหน่ง"
+      },
+      "upper": {
+        "summary": "[ตัวอย่าง] สรุปสั้นของครีบก้น (ม.ปลาย)",
+        "function": "[ตัวอย่าง] หน้าที่ของครีบก้น 2-4 ประโยค สำหรับนักเรียน ม.ปลาย",
+        "detail": "[ตัวอย่าง] กลไกหรือการปรับตัวของครีบก้น 2-4 ประโยค"
+      },
+      "animation": "swim",
+      "fun_fact": null,
+      "sources": [
+        {
+          "title": "Placeholder source",
+          "url": "https://example.org/"
+        }
+      ]
+    },
+    {
+      "id": "fin_caudal",
+      "name_th": "ครีบหาง",
+      "name_en": "Caudal fin",
+      "paired": false,
+      "lower": {
+        "summary": "[ตัวอย่าง] สรุปสั้นของครีบหาง (ม.ต้น)",
+        "function": "[ตัวอย่าง] หน้าที่ของครีบหาง 2-3 ประโยค สำหรับนักเรียน ม.ต้น ข้อความนี้เป็นตัวยึดตำแหน่ง"
+      },
+      "upper": {
+        "summary": "[ตัวอย่าง] สรุปสั้นของครีบหาง (ม.ปลาย)",
+        "function": "[ตัวอย่าง] หน้าที่ของครีบหาง 2-4 ประโยค สำหรับนักเรียน ม.ปลาย",
+        "detail": "[ตัวอย่าง] กลไกหรือการปรับตัวของครีบหาง 2-4 ประโยค"
+      },
+      "animation": "swim",
+      "fun_fact": null,
+      "sources": [
+        {
+          "title": "Placeholder source",
+          "url": "https://example.org/"
+        }
+      ]
+    },
+    {
+      "id": "vent",
+      "name_th": "ช่องเปิดทวารและช่องเปิดอวัยวะสืบพันธุ์",
+      "name_en": "Vent",
+      "paired": false,
+      "lower": {
+        "summary": "[ตัวอย่าง] สรุปสั้นของช่องเปิดทวารและช่องเปิดอวัยวะสืบพันธุ์ (ม.ต้น)",
+        "function": "[ตัวอย่าง] หน้าที่ของช่องเปิดทวารและช่องเปิดอวัยวะสืบพันธุ์ 2-3 ประโยค สำหรับนักเรียน ม.ต้น ข้อความนี้เป็นตัวยึดตำแหน่ง"
+      },
+      "upper": {
+        "summary": "[ตัวอย่าง] สรุปสั้นของช่องเปิดทวารและช่องเปิดอวัยวะสืบพันธุ์ (ม.ปลาย)",
+        "function": "[ตัวอย่าง] หน้าที่ของช่องเปิดทวารและช่องเปิดอวัยวะสืบพันธุ์ 2-4 ประโยค สำหรับนักเรียน ม.ปลาย",
+        "detail": "[ตัวอย่าง] กลไกหรือการปรับตัวของช่องเปิดทวารและช่องเปิดอวัยวะสืบพันธุ์ 2-4 ประโยค"
+      },
+      "animation": null,
+      "fun_fact": null,
+      "sources": [
+        {
+          "title": "Placeholder source",
+          "url": "https://example.org/"
+        }
+      ]
+    },
+    {
+      "id": "gill",
+      "name_th": "เหงือก",
+      "name_en": "Gill",
+      "paired": true,
+      "lower": {
+        "summary": "[ตัวอย่าง] สรุปสั้นของเหงือก (ม.ต้น)",
+        "function": "[ตัวอย่าง] หน้าที่ของเหงือก"
+      },
+      "upper": {
+        "summary": "[ตัวอย่าง] สรุปสั้นของเหงือก (ม.ปลาย)",
+        "function": "[ตัวอย่าง] หน้าที่ของเหงือก",
+        "detail": "[ตัวอย่าง] กลไกของเหงือก"
+      },
+      "animation": "breathe",
+      "fun_fact": null,
+      "sources": []
+    }
+  ],
+  "animations": [
+    {
+      "id": "swim",
+      "name_th": "ว่ายน้ำ",
+      "name_en": "Swimming",
+      "lower": "[ตัวอย่าง] คำอธิบายการว่ายน้ำ ระดับ ม.ต้น",
+      "upper": "[ตัวอย่าง] คำอธิบายการว่ายน้ำ ระดับ ม.ปลาย",
+      "parts": [
+        "body",
+        "fin_caudal",
+        "fin_dorsal",
+        "fin_anal"
+      ]
+    },
+    {
+      "id": "breathe",
+      "name_th": "การหายใจ",
+      "name_en": "Breathing",
+      "lower": "[ตัวอย่าง] คำอธิบายการหายใจ ระดับ ม.ต้น",
+      "upper": "[ตัวอย่าง] คำอธิบายการหายใจ ระดับ ม.ปลาย",
+      "parts": [
+        "mouth",
+        "operculum",
+        "gill"
+      ]
+    },
+    {
+      "id": "hover",
+      "name_th": "การทรงตัว",
+      "name_en": "Hovering",
+      "lower": "[ตัวอย่าง] คำอธิบายการทรงตัว ระดับ ม.ต้น",
+      "upper": "[ตัวอย่าง] คำอธิบายการทรงตัว ระดับ ม.ปลาย",
+      "parts": [
+        "fin_pectoral",
+        "fin_pelvic"
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "level": "lower",
+      "type": "identify",
+      "prompt_th": "[ตัวอย่าง] แตะที่ครีบหาง",
+      "prompt_en": "Tap the caudal fin",
+      "answer_part": "fin_caudal",
+      "explanation_th": "[ตัวอย่าง] คำอธิบายเฉลยเกี่ยวกับครีบหาง",
+      "explanation_en": "Placeholder explanation about the caudal fin."
+    },
+    {
+      "id": "q2",
+      "level": "lower",
+      "type": "identify",
+      "prompt_th": "[ตัวอย่าง] แตะที่แผ่นปิดเหงือก",
+      "prompt_en": "Tap the operculum",
+      "answer_part": "operculum",
+      "explanation_th": "[ตัวอย่าง] คำอธิบายเฉลยเกี่ยวกับแผ่นปิดเหงือก",
+      "explanation_en": "Placeholder explanation about the operculum."
+    },
+    {
+      "id": "q3",
+      "level": "lower",
+      "type": "identify",
+      "prompt_th": "[ตัวอย่าง] แตะที่ตา",
+      "prompt_en": "Tap the eye",
+      "answer_part": "eye",
+      "explanation_th": "[ตัวอย่าง] คำอธิบายเฉลยเกี่ยวกับตา",
+      "explanation_en": "Placeholder explanation about the eye."
+    },
+    {
+      "id": "q4",
+      "level": "lower",
+      "type": "identify",
+      "prompt_th": "[ตัวอย่าง] แตะที่ครีบหลัง",
+      "prompt_en": "Tap the dorsal fin",
+      "answer_part": "fin_dorsal",
+      "explanation_th": "[ตัวอย่าง] คำอธิบายเฉลยเกี่ยวกับครีบหลัง",
+      "explanation_en": "Placeholder explanation about the dorsal fin."
+    },
+    {
+      "id": "q5",
+      "level": "lower",
+      "type": "identify",
+      "prompt_th": "[ตัวอย่าง] แตะที่เส้นข้างลำตัว",
+      "prompt_en": "Tap the lateral line",
+      "answer_part": "lateral_line",
+      "explanation_th": "[ตัวอย่าง] คำอธิบายเฉลยเกี่ยวกับเส้นข้างลำตัว",
+      "explanation_en": "Placeholder explanation about the lateral line."
+    },
+    {
+      "id": "q6",
+      "level": "lower",
+      "type": "mcq",
+      "prompt_th": "[ตัวอย่าง] คำถามปรนัยข้อที่ 1 (ม.ต้น)",
+      "prompt_en": "Placeholder multiple-choice question 1",
+      "choices_th": [
+        "ตัวเลือก ก",
+        "ตัวเลือก ข",
+        "ตัวเลือก ค",
+        "ตัวเลือก ง"
+      ],
+      "choices_en": [
+        "Choice A",
+        "Choice B",
+        "Choice C",
+        "Choice D"
+      ],
+      "answer_index": 0,
+      "explanation_th": "[ตัวอย่าง] คำอธิบายเฉลย",
+      "explanation_en": "Placeholder explanation."
+    },
+    {
+      "id": "q7",
+      "level": "lower",
+      "type": "mcq",
+      "prompt_th": "[ตัวอย่าง] คำถามปรนัยข้อที่ 2 (ม.ต้น)",
+      "prompt_en": "Placeholder multiple-choice question 2",
+      "choices_th": [
+        "ตัวเลือก ก",
+        "ตัวเลือก ข",
+        "ตัวเลือก ค",
+        "ตัวเลือก ง"
+      ],
+      "choices_en": [
+        "Choice A",
+        "Choice B",
+        "Choice C",
+        "Choice D"
+      ],
+      "answer_index": 1,
+      "explanation_th": "[ตัวอย่าง] คำอธิบายเฉลย",
+      "explanation_en": "Placeholder explanation."
+    },
+    {
+      "id": "q8",
+      "level": "lower",
+      "type": "mcq",
+      "prompt_th": "[ตัวอย่าง] คำถามปรนัยข้อที่ 3 (ม.ต้น)",
+      "prompt_en": "Placeholder multiple-choice question 3",
+      "choices_th": [
+        "ตัวเลือก ก",
+        "ตัวเลือก ข",
+        "ตัวเลือก ค",
+        "ตัวเลือก ง"
+      ],
+      "choices_en": [
+        "Choice A",
+        "Choice B",
+        "Choice C",
+        "Choice D"
+      ],
+      "answer_index": 2,
+      "explanation_th": "[ตัวอย่าง] คำอธิบายเฉลย",
+      "explanation_en": "Placeholder explanation."
+    },
+    {
+      "id": "q9",
+      "level": "upper",
+      "type": "identify",
+      "prompt_th": "[ตัวอย่าง] แตะที่ครีบหลัง",
+      "prompt_en": "Tap the dorsal fin",
+      "answer_part": "fin_dorsal",
+      "explanation_th": "[ตัวอย่าง] คำอธิบายเฉลยเกี่ยวกับครีบหลัง",
+      "explanation_en": "Placeholder explanation about the dorsal fin."
+    },
+    {
+      "id": "q10",
+      "level": "upper",
+      "type": "identify",
+      "prompt_th": "[ตัวอย่าง] แตะที่เส้นข้างลำตัว",
+      "prompt_en": "Tap the lateral line",
+      "answer_part": "lateral_line",
+      "explanation_th": "[ตัวอย่าง] คำอธิบายเฉลยเกี่ยวกับเส้นข้างลำตัว",
+      "explanation_en": "Placeholder explanation about the lateral line."
+    },
+    {
+      "id": "q11",
+      "level": "upper",
+      "type": "identify",
+      "prompt_th": "[ตัวอย่าง] แตะที่ครีบอก",
+      "prompt_en": "Tap the pectoral fin",
+      "answer_part": "fin_pectoral",
+      "explanation_th": "[ตัวอย่าง] คำอธิบายเฉลยเกี่ยวกับครีบอก",
+      "explanation_en": "Placeholder explanation about the pectoral fin."
+    },
+    {
+      "id": "q12",
+      "level": "upper",
+      "type": "identify",
+      "prompt_th": "[ตัวอย่าง] แตะที่ช่องเปิดทวารและช่องเปิดอวัยวะสืบพันธุ์",
+      "prompt_en": "Tap the vent",
+      "answer_part": "vent",
+      "explanation_th": "[ตัวอย่าง] คำอธิบายเฉลยเกี่ยวกับช่องเปิดทวารและช่องเปิดอวัยวะสืบพันธุ์",
+      "explanation_en": "Placeholder explanation about the vent."
+    },
+    {
+      "id": "q13",
+      "level": "upper",
+      "type": "identify",
+      "prompt_th": "[ตัวอย่าง] แตะที่ครีบท้อง",
+      "prompt_en": "Tap the pelvic fin",
+      "answer_part": "fin_pelvic",
+      "explanation_th": "[ตัวอย่าง] คำอธิบายเฉลยเกี่ยวกับครีบท้อง",
+      "explanation_en": "Placeholder explanation about the pelvic fin."
+    },
+    {
+      "id": "q14",
+      "level": "upper",
+      "type": "mcq",
+      "prompt_th": "[ตัวอย่าง] คำถามปรนัยข้อที่ 1 (ม.ปลาย)",
+      "prompt_en": "Placeholder multiple-choice question 1",
+      "choices_th": [
+        "ตัวเลือก ก",
+        "ตัวเลือก ข",
+        "ตัวเลือก ค",
+        "ตัวเลือก ง"
+      ],
+      "choices_en": [
+        "Choice A",
+        "Choice B",
+        "Choice C",
+        "Choice D"
+      ],
+      "answer_index": 0,
+      "explanation_th": "[ตัวอย่าง] คำอธิบายเฉลย",
+      "explanation_en": "Placeholder explanation."
+    },
+    {
+      "id": "q15",
+      "level": "upper",
+      "type": "mcq",
+      "prompt_th": "[ตัวอย่าง] คำถามปรนัยข้อที่ 2 (ม.ปลาย)",
+      "prompt_en": "Placeholder multiple-choice question 2",
+      "choices_th": [
+        "ตัวเลือก ก",
+        "ตัวเลือก ข",
+        "ตัวเลือก ค",
+        "ตัวเลือก ง"
+      ],
+      "choices_en": [
+        "Choice A",
+        "Choice B",
+        "Choice C",
+        "Choice D"
+      ],
+      "answer_index": 1,
+      "explanation_th": "[ตัวอย่าง] คำอธิบายเฉลย",
+      "explanation_en": "Placeholder explanation."
+    },
+    {
+      "id": "q16",
+      "level": "upper",
+      "type": "mcq",
+      "prompt_th": "[ตัวอย่าง] คำถามปรนัยข้อที่ 3 (ม.ปลาย)",
+      "prompt_en": "Placeholder multiple-choice question 3",
+      "choices_th": [
+        "ตัวเลือก ก",
+        "ตัวเลือก ข",
+        "ตัวเลือก ค",
+        "ตัวเลือก ง"
+      ],
+      "choices_en": [
+        "Choice A",
+        "Choice B",
+        "Choice C",
+        "Choice D"
+      ],
+      "answer_index": 2,
+      "explanation_th": "[ตัวอย่าง] คำอธิบายเฉลย",
+      "explanation_en": "Placeholder explanation."
+    },
+    {
+      "id": "q17",
+      "level": "both",
+      "type": "identify",
+      "prompt_th": "[ตัวอย่าง] แตะที่ปาก",
+      "prompt_en": "Tap the mouth",
+      "answer_part": "mouth",
+      "explanation_th": "[ตัวอย่าง] คำอธิบายเฉลยเกี่ยวกับปาก",
+      "explanation_en": "Placeholder explanation about the mouth."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Placeholder source",
+      "url": "https://example.org/"
+    }
+  ]
+}
