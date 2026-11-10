@@ -1,0 +1,197 @@
+{
+  "defaultAnim": "ว่ายน้ำ\nSwimming",
+  "swim": {
+    "fps": 33.5,
+    "ranges": {
+      "b_caudal": "0.24..17.91",
+      "b_spine3": "0.14..6.97",
+      "b_operc_l": "0..0",
+      "b_jaw": "0..0",
+      "b_pect_l": "0.04..5.98",
+      "b_pelv_l": "0..0",
+      "b_head": "0.1..2.49"
+    },
+    "caudalCycles": {
+      "crossings": 4,
+      "range": 0.311
+    },
+    "pectCycles": {
+      "crossings": 5,
+      "range": 0.0339
+    },
+    "opercCycles": {
+      "crossings": 0,
+      "range": 0
+    },
+    "related": [
+      "ลำตัวและเกล็ด\nBody and scales",
+      "ครีบหาง\nCaudal fin",
+      "ครีบหลัง\nDorsal fin",
+      "ครีบก้น\nAnal fin"
+    ],
+    "highlighted": [
+      "body",
+      "fin_anal",
+      "fin_caudal",
+      "fin_dorsal"
+    ]
+  },
+  "breathe": {
+    "fps": 33,
+    "ranges": {
+      "b_caudal": "0..0",
+      "b_spine3": "0..0",
+      "b_operc_l": "0.01..18",
+      "b_jaw": "0..17.98",
+      "b_pect_l": "0.04..0.04",
+      "b_pelv_l": "0..0",
+      "b_head": "0..0"
+    },
+    "caudalCycles": {
+      "crossings": 0,
+      "range": 0
+    },
+    "pectCycles": {
+      "crossings": 0,
+      "range": 0
+    },
+    "opercCycles": {
+      "crossings": 2,
+      "range": 0.0883
+    },
+    "related": [
+      "ปาก\nMouth",
+      "แผ่นปิดเหงือก\nOperculum (gill cover)",
+      "เหงือก\nGills"
+    ],
+    "highlighted": [
+      "gill_l",
+      "gill_r",
+      "mouth",
+      "operculum_l",
+      "operculum_r"
+    ]
+  },
+  "hover": {
+    "fps": 33.5,
+    "ranges": {
+      "b_caudal": "0.04..2",
+      "b_spine3": "0..0",
+      "b_operc_l": "0..0",
+      "b_jaw": "0..0",
+      "b_pect_l": "6.2..48.56",
+      "b_pelv_l": "0..7.99",
+      "b_head": "0..0"
+    },
+    "caudalCycles": {
+      "crossings": 2,
+      "range": 0.0348
+    },
+    "pectCycles": {
+      "crossings": 3,
+      "range": 0.2091
+    },
+    "opercCycles": {
+      "crossings": 0,
+      "range": 0
+    },
+    "related": [
+      "ครีบอก\nPectoral fin",
+      "ครีบสะโพก\nPelvic fin"
+    ],
+    "highlighted": [
+      "fin_pectoral_l",
+      "fin_pectoral_r",
+      "fin_pelvic_l",
+      "fin_pelvic_r"
+    ]
+  },
+  "paused": {
+    "ranges": {
+      "b_caudal": "1.22..1.22",
+      "b_spine3": "0..0",
+      "b_operc_l": "0..0",
+      "b_jaw": "0..0",
+      "b_pect_l": "32.56..32.56",
+      "b_pelv_l": "2.65..2.65",
+      "b_head": "0..0"
+    },
+    "label": "เล่น"
+  },
+  "speed_0.25×": {
+    "crossings": 2,
+    "range": 0.3123
+  },
+  "speed_1×": {
+    "crossings": 6,
+    "range": 0.3122
+  },
+  "speed_1.5×": {
+    "crossings": 9,
+    "range": 0.311
+  },
+  "miniCard": "ชิ้นส่วนที่เลือก\n\nลำตัวและเกล็ด Body and scales\n\nลำตัวของปลานิลแบนข้าง เพรียวลม และปกคลุมด้วยเกล็ดที่ซ้อนเหลื่อมกันเหมือนกระเบื้องมุงหลังคา\n\nอ่านข้อมูลเต็ม",
+  "backToExplore": {
+    "b_caudal": "0..0",
+    "b_spine3": "0..0",
+    "b_operc_l": "0..0",
+    "b_jaw": "0..0",
+    "b_pect_l": "0.03..0.03",
+    "b_pelv_l": "0..0",
+    "b_head": "0..0"
+  },
+  "logsA": [
+    {
+      "type": "warning",
+      "text": "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
+    },
+    {
+      "type": "requestfailed",
+      "text": "http://127.0.0.1:4190/models/tilapia.glb net::ERR_ABORTED"
+    }
+  ],
+  "B_gillSelected": {
+    "b_caudal": "0..0",
+    "b_spine3": "0..0",
+    "b_operc_l": "18..18",
+    "b_jaw": "0..0",
+    "b_pect_l": "0.04..0.04",
+    "b_pelv_l": "0..0",
+    "b_head": "0..0"
+  },
+  "B_nextPartTitle": "เส้นข้างลำตัว",
+  "B_afterNext": {
+    "b_caudal": "0..0",
+    "b_spine3": "0..0",
+    "b_operc_l": "18..18",
+    "b_jaw": "0..0",
+    "b_pect_l": "0.04..0.04",
+    "b_pelv_l": "0..0",
+    "b_head": "0..0"
+  },
+  "B_swim": {
+    "ranges": {
+      "b_caudal": "0.29..8.98",
+      "b_spine3": "0.09..3.49",
+      "b_operc_l": "9..9",
+      "b_jaw": "0..0",
+      "b_pect_l": "0.04..3",
+      "b_pelv_l": "0..0",
+      "b_head": "0.02..1.25"
+    },
+    "caudalCycles": {
+      "crossings": 4,
+      "range": 0.1563
+    }
+  },
+  "logsB": [
+    {
+      "type": "warning",
+      "text": "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
+    },
+    {
+      "type": "requestfailed",
+      "text": "http://127.0.0.1:4190/models/tilapia.glb net::ERR_ABORTED"
+    }
+  ]
+}

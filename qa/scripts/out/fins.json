@@ -1,0 +1,54 @@
+{
+  "order": [
+    [
+      "fin_anal",
+      42,
+      49
+    ],
+    [
+      "fin_caudal",
+      43,
+      50
+    ],
+    [
+      "fin_dorsal",
+      46,
+      51
+    ],
+    [
+      "fin_pectoral_l",
+      44,
+      52
+    ],
+    [
+      "fin_pectoral_r",
+      45,
+      53
+    ],
+    [
+      "fin_pelvic_l",
+      40,
+      54
+    ],
+    [
+      "fin_pelvic_r",
+      41,
+      55
+    ],
+    [
+      "",
+      56,
+      71
+    ]
+  ],
+  "logs": [
+    {
+      "type": "warning",
+      "text": "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
+    },
+    {
+      "type": "requestfailed",
+      "text": "http://127.0.0.1:4190/models/tilapia.glb net::ERR_ABORTED"
+    }
+  ]
+}

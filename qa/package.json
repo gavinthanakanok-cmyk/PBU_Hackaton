@@ -1,0 +1,9 @@
+{
+  "name": "qa",
+  "private": true,
+  "type": "module",
+  "version": "0.0.0",
+  "devDependencies": {
+    "playwright-core": "^1.65.0"
+  }
+}

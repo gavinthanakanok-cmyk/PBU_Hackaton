@@ -8,3 +8,4 @@ qa/tmp/
 web/test-results/
 web/playwright-report/
 models/*/previews/
+qa/node_modules/

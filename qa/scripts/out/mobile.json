@@ -1,0 +1,454 @@
+{
+  "m390": {
+    "initial": {
+      "vw": 390,
+      "vh": 844,
+      "scrollW": 390,
+      "bodyScrollW": 390,
+      "overflowX": false,
+      "offscreen": [],
+      "clipped": [],
+      "small": [
+        [
+          "sheet__handle",
+          "ขยายแผงข้อมูล",
+          388,
+          26
+        ]
+      ],
+      "sheet": {
+        "top": 733,
+        "height": 490
+      },
+      "stage": {
+        "top": 137,
+        "height": 596,
+        "width": 390
+      },
+      "peek": "111px",
+      "sheetH": "min(58dvh, 560px)",
+      "title": 194.59375
+    },
+    "tapEye": {
+      "title": "ตา",
+      "sheetOpen": 1
+    },
+    "afterTap": {
+      "vw": 390,
+      "vh": 844,
+      "scrollW": 390,
+      "bodyScrollW": 390,
+      "overflowX": false,
+      "offscreen": [],
+      "clipped": [],
+      "small": [
+        [
+          "sheet__handle",
+          "ย่อแผงข้อมูล",
+          388,
+          26
+        ],
+        [
+          "SUMMARY",
+          "แหล่งอ้างอิง",
+          356,
+          34
+        ]
+      ],
+      "sheet": {
+        "top": 354,
+        "height": 490
+      },
+      "stage": {
+        "top": 137,
+        "height": 217,
+        "width": 390
+      },
+      "peek": "86px",
+      "sheetH": "min(58dvh, 560px)",
+      "title": 194.59375
+    },
+    "sheetScroll": {
+      "sh": 517,
+      "ch": 403,
+      "top": 114
+    },
+    "collapsed": {
+      "vw": 390,
+      "vh": 844,
+      "scrollW": 390,
+      "bodyScrollW": 390,
+      "overflowX": false,
+      "offscreen": [],
+      "clipped": [],
+      "small": [
+        [
+          "sheet__handle",
+          "ขยายแผงข้อมูล",
+          388,
+          26
+        ]
+      ],
+      "sheet": {
+        "top": 758,
+        "height": 490
+      },
+      "stage": {
+        "top": 137,
+        "height": 621,
+        "width": 390
+      },
+      "peek": "86px",
+      "sheetH": "min(58dvh, 560px)",
+      "title": 194.59375
+    },
+    "tapNostril": "ลำตัวและเกล็ด",
+    "labelsOverlap": {
+      "count": 13,
+      "overlaps": [
+        [
+          "แผ่นปิดเหงือก",
+          "ทวารหนักและช่องเปิดเพศ",
+          20,
+          22
+        ],
+        [
+          "ครีบหลัง",
+          "ครีบอก",
+          24,
+          9
+        ],
+        [
+          "ครีบหลัง",
+          "ทวารหนักและช่องเปิดเพศ",
+          63,
+          9
+        ]
+      ],
+      "offscreen": []
+    },
+    "animate": {
+      "vw": 390,
+      "vh": 844,
+      "scrollW": 390,
+      "bodyScrollW": 390,
+      "overflowX": false,
+      "offscreen": [],
+      "clipped": [],
+      "small": [
+        [
+          "sheet__handle",
+          "ขยายแผงข้อมูล",
+          388,
+          26
+        ]
+      ],
+      "sheet": {
+        "top": 760,
+        "height": 490
+      },
+      "stage": {
+        "top": 137,
+        "height": 623,
+        "width": 390
+      },
+      "peek": "84px",
+      "sheetH": "min(58dvh, 560px)",
+      "title": 194.59375
+    },
+    "animateOpen": {
+      "vw": 390,
+      "vh": 844,
+      "scrollW": 390,
+      "bodyScrollW": 390,
+      "overflowX": false,
+      "offscreen": [],
+      "clipped": [],
+      "small": [
+        [
+          "sheet__handle",
+          "ย่อแผงข้อมูล",
+          388,
+          26
+        ]
+      ],
+      "sheet": {
+        "top": 354,
+        "height": 490
+      },
+      "stage": {
+        "top": 137,
+        "height": 217,
+        "width": 390
+      },
+      "peek": "84px",
+      "sheetH": "min(58dvh, 560px)",
+      "title": 194.59375
+    },
+    "menu": {
+      "vw": 390,
+      "vh": 844,
+      "scrollW": 390,
+      "bodyScrollW": 390,
+      "overflowX": false,
+      "offscreen": [],
+      "clipped": [],
+      "small": [
+        [
+          "sheet__handle",
+          "ขยายแผงข้อมูล",
+          388,
+          26
+        ]
+      ],
+      "sheet": {
+        "top": 760,
+        "height": 490
+      },
+      "stage": {
+        "top": 137,
+        "height": 623,
+        "width": 390
+      },
+      "peek": "84px",
+      "sheetH": "min(58dvh, 560px)",
+      "title": 194.59375
+    },
+    "logs": [
+      {
+        "type": "warning",
+        "text": "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
+      },
+      {
+        "type": "requestfailed",
+        "text": "http://127.0.0.1:4190/models/tilapia.glb net::ERR_ABORTED"
+      }
+    ]
+  },
+  "m360": {
+    "initial": {
+      "vw": 360,
+      "vh": 740,
+      "scrollW": 360,
+      "bodyScrollW": 360,
+      "overflowX": false,
+      "offscreen": [],
+      "clipped": [],
+      "small": [
+        [
+          "sheet__handle",
+          "ขยายแผงข้อมูล",
+          358,
+          26
+        ]
+      ],
+      "sheet": {
+        "top": 629,
+        "height": 429
+      },
+      "stage": {
+        "top": 137,
+        "height": 492,
+        "width": 360
+      },
+      "peek": "111px",
+      "sheetH": "min(58dvh, 560px)",
+      "title": 164.59375
+    },
+    "tapEye": {
+      "title": "ตา",
+      "sheetOpen": 1
+    },
+    "afterTap": {
+      "vw": 360,
+      "vh": 740,
+      "scrollW": 360,
+      "bodyScrollW": 360,
+      "overflowX": false,
+      "offscreen": [],
+      "clipped": [],
+      "small": [
+        [
+          "sheet__handle",
+          "ย่อแผงข้อมูล",
+          358,
+          26
+        ]
+      ],
+      "sheet": {
+        "top": 311,
+        "height": 429
+      },
+      "stage": {
+        "top": 137,
+        "height": 174,
+        "width": 360
+      },
+      "peek": "86px",
+      "sheetH": "min(58dvh, 560px)",
+      "title": 164.59375
+    },
+    "sheetScroll": {
+      "sh": 573,
+      "ch": 343,
+      "top": 230
+    },
+    "collapsed": {
+      "vw": 360,
+      "vh": 740,
+      "scrollW": 360,
+      "bodyScrollW": 360,
+      "overflowX": false,
+      "offscreen": [],
+      "clipped": [],
+      "small": [
+        [
+          "sheet__handle",
+          "ขยายแผงข้อมูล",
+          358,
+          26
+        ]
+      ],
+      "sheet": {
+        "top": 654,
+        "height": 429
+      },
+      "stage": {
+        "top": 137,
+        "height": 517,
+        "width": 360
+      },
+      "peek": "86px",
+      "sheetH": "min(58dvh, 560px)",
+      "title": 164.59375
+    },
+    "tapNostril": "ลำตัวและเกล็ด",
+    "labelsOverlap": {
+      "count": 13,
+      "overlaps": [
+        [
+          "แผ่นปิดเหงือก",
+          "ครีบอก",
+          22,
+          21
+        ],
+        [
+          "เหงือก",
+          "ทวารหนักและช่องเปิดเพศ",
+          13,
+          18
+        ],
+        [
+          "ครีบหลัง",
+          "ครีบอก",
+          27,
+          4
+        ],
+        [
+          "ครีบหลัง",
+          "ทวารหนักและช่องเปิดเพศ",
+          63,
+          17
+        ]
+      ],
+      "offscreen": []
+    },
+    "animate": {
+      "vw": 360,
+      "vh": 740,
+      "scrollW": 360,
+      "bodyScrollW": 360,
+      "overflowX": false,
+      "offscreen": [],
+      "clipped": [],
+      "small": [
+        [
+          "sheet__handle",
+          "ขยายแผงข้อมูล",
+          358,
+          26
+        ]
+      ],
+      "sheet": {
+        "top": 656,
+        "height": 429
+      },
+      "stage": {
+        "top": 137,
+        "height": 519,
+        "width": 360
+      },
+      "peek": "84px",
+      "sheetH": "min(58dvh, 560px)",
+      "title": 164.59375
+    },
+    "animateOpen": {
+      "vw": 360,
+      "vh": 740,
+      "scrollW": 360,
+      "bodyScrollW": 360,
+      "overflowX": false,
+      "offscreen": [],
+      "clipped": [],
+      "small": [
+        [
+          "sheet__handle",
+          "ย่อแผงข้อมูล",
+          358,
+          26
+        ]
+      ],
+      "sheet": {
+        "top": 311,
+        "height": 429
+      },
+      "stage": {
+        "top": 137,
+        "height": 174,
+        "width": 360
+      },
+      "peek": "84px",
+      "sheetH": "min(58dvh, 560px)",
+      "title": 164.59375
+    },
+    "menu": {
+      "vw": 360,
+      "vh": 740,
+      "scrollW": 360,
+      "bodyScrollW": 360,
+      "overflowX": false,
+      "offscreen": [],
+      "clipped": [],
+      "small": [
+        [
+          "sheet__handle",
+          "ขยายแผงข้อมูล",
+          358,
+          26
+        ]
+      ],
+      "sheet": {
+        "top": 656,
+        "height": 429
+      },
+      "stage": {
+        "top": 137,
+        "height": 519,
+        "width": 360
+      },
+      "peek": "84px",
+      "sheetH": "min(58dvh, 560px)",
+      "title": 164.59375
+    },
+    "logs": [
+      {
+        "type": "warning",
+        "text": "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
+      },
+      {
+        "type": "requestfailed",
+        "text": "http://127.0.0.1:4190/models/tilapia.glb net::ERR_ABORTED"
+      }
+    ]
+  }
+}

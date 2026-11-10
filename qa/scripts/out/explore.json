@@ -1,0 +1,712 @@
+{
+  "clicks": [
+    {
+      "objName": "eye_l",
+      "label": "ตา",
+      "mode": "center",
+      "x": 208,
+      "y": 478,
+      "title": "ตา",
+      "emissive": {
+        "hex": "ff9a1f",
+        "i": 0.75
+      },
+      "ok": true
+    },
+    {
+      "objName": "nostril_l",
+      "label": "รูจมูก",
+      "mode": "center",
+      "x": 169,
+      "y": 477,
+      "title": "ลำตัวและเกล็ด",
+      "emissive": {
+        "hex": "000000",
+        "i": 1
+      },
+      "ok": false
+    },
+    {
+      "objName": "nostril_l",
+      "label": "รูจมูก",
+      "mode": "center",
+      "x": 172,
+      "y": 477,
+      "title": "ลำตัวและเกล็ด",
+      "emissive": {
+        "hex": "000000",
+        "i": 1
+      },
+      "ok": false
+    },
+    {
+      "objName": "nostril_l",
+      "label": "รูจมูก",
+      "mode": "center",
+      "x": 166,
+      "y": 477,
+      "title": "ลำตัวและเกล็ด",
+      "emissive": {
+        "hex": "000000",
+        "i": 1
+      },
+      "ok": false
+    },
+    {
+      "objName": "nostril_l",
+      "label": "รูจมูก",
+      "mode": "center",
+      "x": 169,
+      "y": 480,
+      "title": "รูจมูก",
+      "emissive": {
+        "hex": "ff9a1f",
+        "i": 0.75
+      },
+      "ok": true
+    },
+    {
+      "objName": "operculum_l",
+      "label": "แผ่นปิดเหงือก",
+      "mode": "center",
+      "x": 299,
+      "y": 527,
+      "title": "แผ่นปิดเหงือก",
+      "emissive": {
+        "hex": "ff9a1f",
+        "i": 0.75
+      },
+      "ok": true
+    },
+    {
+      "objName": "fin_dorsal",
+      "label": "ครีบหลัง",
+      "mode": "center",
+      "x": 539,
+      "y": 358,
+      "title": "ครีบหลัง",
+      "emissive": {
+        "hex": "ff9a1f",
+        "i": 0.75
+      },
+      "ok": true
+    },
+    {
+      "objName": "lateral_line_l",
+      "label": "เส้นข้างลำตัว",
+      "mode": "center",
+      "x": 566,
+      "y": 448,
+      "title": "ลำตัวและเกล็ด",
+      "emissive": {
+        "hex": "000000",
+        "i": 1
+      },
+      "ok": false
+    },
+    {
+      "objName": "lateral_line_l",
+      "label": "เส้นข้างลำตัว",
+      "mode": "center",
+      "x": 569,
+      "y": 448,
+      "title": "ลำตัวและเกล็ด",
+      "emissive": {
+        "hex": "000000",
+        "i": 1
+      },
+      "ok": false
+    },
+    {
+      "objName": "lateral_line_l",
+      "label": "เส้นข้างลำตัว",
+      "mode": "center",
+      "x": 563,
+      "y": 448,
+      "title": "ลำตัวและเกล็ด",
+      "emissive": {
+        "hex": "000000",
+        "i": 1
+      },
+      "ok": false
+    },
+    {
+      "objName": "lateral_line_l",
+      "label": "เส้นข้างลำตัว",
+      "mode": "center",
+      "x": 566,
+      "y": 451,
+      "title": "ลำตัวและเกล็ด",
+      "emissive": {
+        "hex": "000000",
+        "i": 1
+      },
+      "ok": false
+    },
+    {
+      "objName": "lateral_line_l",
+      "label": "เส้นข้างลำตัว",
+      "mode": "center",
+      "x": 566,
+      "y": 445,
+      "title": "ลำตัวและเกล็ด",
+      "emissive": {
+        "hex": "000000",
+        "i": 1
+      },
+      "ok": false
+    },
+    {
+      "objName": "lateral_line_l",
+      "label": "เส้นข้างลำตัว",
+      "mode": "center",
+      "x": 572,
+      "y": 448,
+      "title": "ลำตัวและเกล็ด",
+      "emissive": {
+        "hex": "000000",
+        "i": 1
+      },
+      "ok": false
+    },
+    {
+      "objName": "lateral_line_l",
+      "label": "เส้นข้างลำตัว",
+      "mode": "center",
+      "x": 560,
+      "y": 448,
+      "title": "ลำตัวและเกล็ด",
+      "emissive": {
+        "hex": "000000",
+        "i": 1
+      },
+      "ok": false
+    },
+    {
+      "objName": "lateral_line_l",
+      "label": "เส้นข้างลำตัว",
+      "mode": "center",
+      "x": 566,
+      "y": 454,
+      "title": "ลำตัวและเกล็ด",
+      "emissive": {
+        "hex": "000000",
+        "i": 1
+      },
+      "ok": false
+    },
+    {
+      "objName": "lateral_line_l",
+      "label": "เส้นข้างลำตัว",
+      "mode": "center",
+      "x": 566,
+      "y": 442,
+      "title": "ลำตัวและเกล็ด",
+      "emissive": {
+        "hex": "000000",
+        "i": 1
+      },
+      "ok": false
+    },
+    {
+      "objName": "lateral_line_l",
+      "label": "เส้นข้างลำตัว",
+      "mode": "nearest",
+      "x": 360,
+      "y": 424,
+      "title": "เส้นข้างลำตัว",
+      "emissive": {
+        "hex": "ff9a1f",
+        "i": 0.75
+      },
+      "ok": true
+    },
+    {
+      "objName": "fin_caudal",
+      "label": "ครีบหาง",
+      "mode": "center",
+      "x": 758,
+      "y": 470,
+      "title": "ครีบหาง",
+      "emissive": {
+        "hex": "ff9a1f",
+        "i": 0.75
+      },
+      "ok": true
+    },
+    {
+      "objName": "mouth",
+      "label": "ปาก",
+      "mode": "center",
+      "x": 162,
+      "y": 535,
+      "title": "ปาก",
+      "emissive": {
+        "hex": "ff9a1f",
+        "i": 0.75
+      },
+      "ok": true
+    },
+    {
+      "objName": "eye_l",
+      "label": "ตา",
+      "mode": "center",
+      "x": 208,
+      "y": 478,
+      "title": "ตา",
+      "emissive": {
+        "hex": "ff9a1f",
+        "i": 0.75
+      },
+      "ok": true
+    },
+    {
+      "objName": "gill_l",
+      "label": "เหงือก",
+      "mode": "center",
+      "x": 313,
+      "y": 518,
+      "title": "แผ่นปิดเหงือก",
+      "emissive": {
+        "hex": "000000",
+        "i": 1
+      },
+      "ok": false
+    },
+    {
+      "objName": "gill_l",
+      "label": "เหงือก",
+      "mode": "center",
+      "x": 316,
+      "y": 518,
+      "title": "แผ่นปิดเหงือก",
+      "emissive": {
+        "hex": "000000",
+        "i": 1
+      },
+      "ok": false
+    },
+    {
+      "objName": "gill_l",
+      "label": "เหงือก",
+      "mode": "center",
+      "x": 310,
+      "y": 518,
+      "title": "แผ่นปิดเหงือก",
+      "emissive": {
+        "hex": "000000",
+        "i": 1
+      },
+      "ok": false
+    },
+    {
+      "objName": "gill_l",
+      "label": "เหงือก",
+      "mode": "center",
+      "x": 313,
+      "y": 521,
+      "title": "แผ่นปิดเหงือก",
+      "emissive": {
+        "hex": "000000",
+        "i": 1
+      },
+      "ok": false
+    },
+    {
+      "objName": "gill_l",
+      "label": "เหงือก",
+      "mode": "center",
+      "x": 313,
+      "y": 515,
+      "title": "แผ่นปิดเหงือก",
+      "emissive": {
+        "hex": "000000",
+        "i": 1
+      },
+      "ok": false
+    },
+    {
+      "objName": "gill_l",
+      "label": "เหงือก",
+      "mode": "center",
+      "x": 319,
+      "y": 518,
+      "title": "แผ่นปิดเหงือก",
+      "emissive": {
+        "hex": "000000",
+        "i": 1
+      },
+      "ok": false
+    },
+    {
+      "objName": "gill_l",
+      "label": "เหงือก",
+      "mode": "center",
+      "x": 307,
+      "y": 518,
+      "title": "แผ่นปิดเหงือก",
+      "emissive": {
+        "hex": "000000",
+        "i": 1
+      },
+      "ok": false
+    },
+    {
+      "objName": "gill_l",
+      "label": "เหงือก",
+      "mode": "center",
+      "x": 313,
+      "y": 524,
+      "title": "แผ่นปิดเหงือก",
+      "emissive": {
+        "hex": "000000",
+        "i": 1
+      },
+      "ok": false
+    },
+    {
+      "objName": "gill_l",
+      "label": "เหงือก",
+      "mode": "center",
+      "x": 313,
+      "y": 512,
+      "title": "แผ่นปิดเหงือก",
+      "emissive": {
+        "hex": "000000",
+        "i": 1
+      },
+      "ok": false
+    },
+    {
+      "objName": "gill_l",
+      "label": "เหงือก",
+      "mode": "nearest",
+      "x": 336,
+      "y": 463,
+      "title": "แผ่นปิดเหงือก",
+      "emissive": {
+        "hex": "000000",
+        "i": 1
+      },
+      "ok": false
+    },
+    {
+      "objName": "gill_l",
+      "label": "เหงือก",
+      "mode": "nearest",
+      "x": 339,
+      "y": 463,
+      "title": "แผ่นปิดเหงือก",
+      "emissive": {
+        "hex": "000000",
+        "i": 1
+      },
+      "ok": false
+    },
+    {
+      "objName": "gill_l",
+      "label": "เหงือก",
+      "mode": "nearest",
+      "x": 333,
+      "y": 463,
+      "title": "แผ่นปิดเหงือก",
+      "emissive": {
+        "hex": "000000",
+        "i": 1
+      },
+      "ok": false
+    },
+    {
+      "objName": "gill_l",
+      "label": "เหงือก",
+      "mode": "nearest",
+      "x": 336,
+      "y": 466,
+      "title": "แผ่นปิดเหงือก",
+      "emissive": {
+        "hex": "000000",
+        "i": 1
+      },
+      "ok": false
+    },
+    {
+      "objName": "gill_l",
+      "label": "เหงือก",
+      "mode": "nearest",
+      "x": 336,
+      "y": 460,
+      "title": "แผ่นปิดเหงือก",
+      "emissive": {
+        "hex": "000000",
+        "i": 1
+      },
+      "ok": false
+    },
+    {
+      "objName": "gill_l",
+      "label": "เหงือก",
+      "mode": "nearest",
+      "x": 342,
+      "y": 463,
+      "title": "แผ่นปิดเหงือก",
+      "emissive": {
+        "hex": "000000",
+        "i": 1
+      },
+      "ok": false
+    },
+    {
+      "objName": "gill_l",
+      "label": "เหงือก",
+      "mode": "nearest",
+      "x": 330,
+      "y": 463,
+      "title": "แผ่นปิดเหงือก",
+      "emissive": {
+        "hex": "000000",
+        "i": 1
+      },
+      "ok": false
+    },
+    {
+      "objName": "gill_l",
+      "label": "เหงือก",
+      "mode": "nearest",
+      "x": 336,
+      "y": 469,
+      "title": "แผ่นปิดเหงือก",
+      "emissive": {
+        "hex": "000000",
+        "i": 1
+      },
+      "ok": false
+    },
+    {
+      "objName": "gill_l",
+      "label": "เหงือก",
+      "mode": "nearest",
+      "x": 336,
+      "y": 457,
+      "title": "แผ่นปิดเหงือก",
+      "emissive": {
+        "hex": "000000",
+        "i": 1
+      },
+      "ok": false
+    },
+    {
+      "objName": "vent",
+      "label": "ทวารหนักและช่องเปิดเพศ",
+      "mode": "center",
+      "x": 566,
+      "y": 559,
+      "title": "ลำตัวและเกล็ด",
+      "emissive": {
+        "hex": "000000",
+        "i": 1
+      },
+      "ok": false
+    },
+    {
+      "objName": "vent",
+      "label": "ทวารหนักและช่องเปิดเพศ",
+      "mode": "center",
+      "x": 569,
+      "y": 559,
+      "title": "ลำตัวและเกล็ด",
+      "emissive": {
+        "hex": "000000",
+        "i": 1
+      },
+      "ok": false
+    },
+    {
+      "objName": "vent",
+      "label": "ทวารหนักและช่องเปิดเพศ",
+      "mode": "center",
+      "x": 563,
+      "y": 559,
+      "title": "ทวารหนักและช่องเปิดเพศ",
+      "emissive": {
+        "hex": "ff9a1f",
+        "i": 0.75
+      },
+      "ok": true
+    },
+    {
+      "objName": "fin_pelvic_l",
+      "label": "ครีบสะโพก",
+      "mode": "center",
+      "x": 397,
+      "y": 540,
+      "title": "ครีบสะโพก",
+      "emissive": {
+        "hex": "ff9a1f",
+        "i": 0.75
+      },
+      "ok": true
+    },
+    {
+      "objName": "fin_anal",
+      "label": "ครีบก้น",
+      "mode": "center",
+      "x": 661,
+      "y": 569,
+      "title": "ครีบก้น",
+      "emissive": {
+        "hex": "ff9a1f",
+        "i": 0.75
+      },
+      "ok": true
+    },
+    {
+      "objName": "fin_pectoral_l",
+      "label": "ครีบอก",
+      "mode": "center",
+      "x": 420,
+      "y": 434,
+      "title": "ครีบอก",
+      "emissive": {
+        "hex": "ff9a1f",
+        "i": 0.75
+      },
+      "ok": true
+    }
+  ],
+  "eyePair": {
+    "eye_l": {
+      "hex": "ff9a1f",
+      "i": 0.75
+    },
+    "eye_r": {
+      "hex": "ff9a1f",
+      "i": 0.75
+    }
+  },
+  "levelDiff": {
+    "lowerLen": 416,
+    "upperLen": 829,
+    "same": false,
+    "lower": "ปลานิลมีตา 1 คู่อยู่ด้านข้างของหัว ค่อนไปทางด้านบน\n\nหน้าที่\n\nตาใช้มองหาอาหาร ระวังศัตรู และกะทิศทางขณะว่ายน้ำ เพราะตาอยู่ด้านข้าง ปลาจึงมองเห็นได้กว้างทั้งซ้ายและขวา ปลาไม่มีหนังตา จึงกะพริบตาหรือหลับตาไม่ได้ ต่างจากตาของเราที่มีหนังตาคอยปิดและน้ำตาช่วยให้ตาชุ่มชื้น ส่วนตาปลาอยู่ในน้ำตลอดเวลาจึงไม่แ",
+    "upper": "ตาของปลากระดูกแข็งมีเลนส์ทรงกลม (spherical lens) และไม่มีหนังตาที่แท้จริง\n\nหน้าที่\n\nกระจกตา (cornea) แทบไม่หักเหแสงเมื่ออยู่ในน้ำ เพราะน้ำกับกระจกตามีดัชนีหักเหใกล้เคียงกัน เลนส์ทรงกลมซึ่งหักเหแสงได้มากจึงทำหน้าที่โฟกัสเกือบทั้งหมด การปรับโฟกัสทำโดยกล้ามเนื้อรีแทรกเตอร์เลนทิส (retractor lentis muscl"
+  },
+  "gillClickClosed": {
+    "title": "แผ่นปิดเหงือก"
+  },
+  "gillSelected": {
+    "title": "เหงือก",
+    "emissive": {
+      "hex": "ff9a1f",
+      "i": 0.75
+    },
+    "emissiveR": {
+      "hex": "ff9a1f",
+      "i": 0.75
+    },
+    "operculumOpenDeg": 17.99998158189982
+  },
+  "afterBackToList": {
+    "angle": 17.99998158189982
+  },
+  "gillPickableWhenOpen": false,
+  "pelvicPair": {
+    "l": {
+      "hex": "000000",
+      "i": 1
+    },
+    "r": {
+      "hex": "000000",
+      "i": 1
+    }
+  },
+  "allParts": [
+    {
+      "title": "ลำตัวและเกล็ด",
+      "differs": true,
+      "lowerLen": 566,
+      "upperLen": 1034
+    },
+    {
+      "title": "ปาก",
+      "differs": true,
+      "lowerLen": 433,
+      "upperLen": 941
+    },
+    {
+      "title": "ตา",
+      "differs": true,
+      "lowerLen": 416,
+      "upperLen": 829
+    },
+    {
+      "title": "รูจมูก",
+      "differs": true,
+      "lowerLen": 419,
+      "upperLen": 900
+    },
+    {
+      "title": "แผ่นปิดเหงือก",
+      "differs": true,
+      "lowerLen": 475,
+      "upperLen": 938
+    },
+    {
+      "title": "เหงือก",
+      "differs": true,
+      "lowerLen": 582,
+      "upperLen": 1310
+    },
+    {
+      "title": "เส้นข้างลำตัว",
+      "differs": true,
+      "lowerLen": 506,
+      "upperLen": 919
+    },
+    {
+      "title": "ครีบหลัง",
+      "differs": true,
+      "lowerLen": 418,
+      "upperLen": 897
+    },
+    {
+      "title": "ครีบอก",
+      "differs": true,
+      "lowerLen": 350,
+      "upperLen": 839
+    },
+    {
+      "title": "ครีบสะโพก",
+      "differs": true,
+      "lowerLen": 391,
+      "upperLen": 799
+    },
+    {
+      "title": "ครีบก้น",
+      "differs": true,
+      "lowerLen": 229,
+      "upperLen": 563
+    },
+    {
+      "title": "ครีบหาง",
+      "differs": true,
+      "lowerLen": 455,
+      "upperLen": 836
+    },
+    {
+      "title": "ทวารหนักและช่องเปิดเพศ",
+      "differs": true,
+      "lowerLen": 404,
+      "upperLen": 855
+    }
+  ],
+  "logs": [
+    {
+      "type": "warning",
+      "text": "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
+    },
+    {
+      "type": "requestfailed",
+      "text": "http://127.0.0.1:4190/models/tilapia.glb net::ERR_ABORTED"
+    }
+  ]
+}

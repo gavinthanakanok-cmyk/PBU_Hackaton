@@ -1,0 +1,322 @@
+[
+  {
+    "label": "vite-preview (no gzip)",
+    "net": "fast4g",
+    "run": 0,
+    "modelFrame": 4027,
+    "fcp": 1476,
+    "domContentLoaded": 915,
+    "res": [
+      {
+        "n": "index-Bq_NsAkd.js",
+        "start": 205,
+        "end": 763,
+        "method": "script"
+      },
+      {
+        "n": "tilapia.glb",
+        "start": 1656,
+        "end": 1847,
+        "method": "fetch"
+      },
+      {
+        "n": "tilapia.glb",
+        "start": 1865,
+        "end": 3742,
+        "method": "fetch"
+      }
+    ],
+    "totalKB": 2095,
+    "transferred": [
+      "/assets/index-CvZaa-ld.css gzip 4KB",
+      "/assets/index-Bq_NsAkd.js gzip 354KB",
+      "/assets/noto-sans-thai-thai-700-normal-Cm52XUnT.woff2  9KB",
+      "/assets/noto-sans-thai-thai-400-normal-BEOmKAI1.woff2  9KB",
+      "/assets/noto-sans-thai-thai-600-normal-Cs73sVjl.woff2  9KB",
+      "/assets/noto-sans-thai-latin-400-normal-BaWBrqFP.woff2  10KB",
+      "/assets/noto-sans-thai-latin-600-normal-CemcjnVR.woff2  10KB",
+      "/assets/noto-sans-thai-latin-700-normal-_dn-40wb.woff2  10KB",
+      "/models/tilapia.glb  1676KB"
+    ]
+  },
+  {
+    "label": "vite-preview (no gzip)",
+    "net": "fast4g",
+    "run": 1,
+    "modelFrame": 3802,
+    "fcp": 1240,
+    "domContentLoaded": 902,
+    "res": [
+      {
+        "n": "index-Bq_NsAkd.js",
+        "start": 204,
+        "end": 754,
+        "method": "script"
+      },
+      {
+        "n": "tilapia.glb",
+        "start": 1406,
+        "end": 1588,
+        "method": "fetch"
+      },
+      {
+        "n": "tilapia.glb",
+        "start": 1606,
+        "end": 3502,
+        "method": "fetch"
+      }
+    ],
+    "totalKB": 2095,
+    "transferred": [
+      "/assets/index-CvZaa-ld.css gzip 4KB",
+      "/assets/index-Bq_NsAkd.js gzip 354KB",
+      "/assets/noto-sans-thai-thai-700-normal-Cm52XUnT.woff2  9KB",
+      "/assets/noto-sans-thai-thai-400-normal-BEOmKAI1.woff2  9KB",
+      "/assets/noto-sans-thai-thai-600-normal-Cs73sVjl.woff2  9KB",
+      "/assets/noto-sans-thai-latin-400-normal-BaWBrqFP.woff2  10KB",
+      "/assets/noto-sans-thai-latin-600-normal-CemcjnVR.woff2  10KB",
+      "/assets/noto-sans-thai-latin-700-normal-_dn-40wb.woff2  10KB",
+      "/models/tilapia.glb  1676KB"
+    ]
+  },
+  {
+    "label": "vite-preview (no gzip)",
+    "net": "fast4g",
+    "run": 2,
+    "modelFrame": 3845,
+    "fcp": 1288,
+    "domContentLoaded": 920,
+    "res": [
+      {
+        "n": "index-Bq_NsAkd.js",
+        "start": 213,
+        "end": 775,
+        "method": "script"
+      },
+      {
+        "n": "tilapia.glb",
+        "start": 1466,
+        "end": 1660,
+        "method": "fetch"
+      },
+      {
+        "n": "tilapia.glb",
+        "start": 1682,
+        "end": 3569,
+        "method": "fetch"
+      }
+    ],
+    "totalKB": 2095,
+    "transferred": [
+      "/assets/index-CvZaa-ld.css gzip 4KB",
+      "/assets/index-Bq_NsAkd.js gzip 354KB",
+      "/assets/noto-sans-thai-thai-400-normal-BEOmKAI1.woff2  9KB",
+      "/assets/noto-sans-thai-thai-600-normal-Cs73sVjl.woff2  9KB",
+      "/assets/noto-sans-thai-thai-700-normal-Cm52XUnT.woff2  9KB",
+      "/assets/noto-sans-thai-latin-400-normal-BaWBrqFP.woff2  10KB",
+      "/assets/noto-sans-thai-latin-600-normal-CemcjnVR.woff2  10KB",
+      "/assets/noto-sans-thai-latin-700-normal-_dn-40wb.woff2  10KB",
+      "/models/tilapia.glb  1676KB"
+    ]
+  },
+  {
+    "label": "vite-preview (no gzip)",
+    "net": "slow4g",
+    "run": 0,
+    "modelFrame": 15351,
+    "fcp": 3744,
+    "domContentLoaded": 3368,
+    "res": [
+      {
+        "n": "index-Bq_NsAkd.js",
+        "start": 614,
+        "end": 3215,
+        "method": "script"
+      },
+      {
+        "n": "tilapia.glb",
+        "start": 3905,
+        "end": 4864,
+        "method": "fetch"
+      },
+      {
+        "n": "tilapia.glb",
+        "start": 4892,
+        "end": 15063,
+        "method": "fetch"
+      }
+    ],
+    "totalKB": 2095,
+    "transferred": [
+      "/assets/index-CvZaa-ld.css gzip 4KB",
+      "/assets/index-Bq_NsAkd.js gzip 354KB",
+      "/assets/noto-sans-thai-thai-700-normal-Cm52XUnT.woff2  9KB",
+      "/assets/noto-sans-thai-thai-400-normal-BEOmKAI1.woff2  9KB",
+      "/assets/noto-sans-thai-thai-600-normal-Cs73sVjl.woff2  9KB",
+      "/assets/noto-sans-thai-latin-400-normal-BaWBrqFP.woff2  10KB",
+      "/assets/noto-sans-thai-latin-600-normal-CemcjnVR.woff2  10KB",
+      "/assets/noto-sans-thai-latin-700-normal-_dn-40wb.woff2  10KB",
+      "/models/tilapia.glb  1676KB"
+    ]
+  },
+  {
+    "label": "static+gzip",
+    "net": "fast4g",
+    "run": 0,
+    "modelFrame": 3170,
+    "fcp": 1348,
+    "domContentLoaded": 917,
+    "res": [
+      {
+        "n": "index-Bq_NsAkd.js",
+        "start": 212,
+        "end": 764,
+        "method": "script"
+      },
+      {
+        "n": "tilapia.glb",
+        "start": 1526,
+        "end": 1723,
+        "method": "fetch"
+      },
+      {
+        "n": "tilapia.glb",
+        "start": 1747,
+        "end": 2866,
+        "method": "fetch"
+      }
+    ],
+    "totalKB": 1339,
+    "transferred": [
+      "/assets/index-CvZaa-ld.css gzip 4KB",
+      "/assets/index-Bq_NsAkd.js gzip 354KB",
+      "/assets/noto-sans-thai-thai-700-normal-Cm52XUnT.woff2  9KB",
+      "/assets/noto-sans-thai-thai-400-normal-BEOmKAI1.woff2  9KB",
+      "/assets/noto-sans-thai-latin-400-normal-BaWBrqFP.woff2  10KB",
+      "/assets/noto-sans-thai-thai-600-normal-Cs73sVjl.woff2  9KB",
+      "/assets/noto-sans-thai-latin-600-normal-CemcjnVR.woff2  10KB",
+      "/assets/noto-sans-thai-latin-700-normal-_dn-40wb.woff2  10KB",
+      "/models/tilapia.glb gzip 922KB"
+    ]
+  },
+  {
+    "label": "static+gzip",
+    "net": "fast4g",
+    "run": 1,
+    "modelFrame": 3028,
+    "fcp": 1232,
+    "domContentLoaded": 901,
+    "res": [
+      {
+        "n": "index-Bq_NsAkd.js",
+        "start": 210,
+        "end": 753,
+        "method": "script"
+      },
+      {
+        "n": "tilapia.glb",
+        "start": 1408,
+        "end": 1592,
+        "method": "fetch"
+      },
+      {
+        "n": "tilapia.glb",
+        "start": 1613,
+        "end": 2728,
+        "method": "fetch"
+      }
+    ],
+    "totalKB": 1339,
+    "transferred": [
+      "/assets/index-CvZaa-ld.css gzip 4KB",
+      "/assets/index-Bq_NsAkd.js gzip 354KB",
+      "/assets/noto-sans-thai-thai-700-normal-Cm52XUnT.woff2  9KB",
+      "/assets/noto-sans-thai-thai-400-normal-BEOmKAI1.woff2  9KB",
+      "/assets/noto-sans-thai-latin-400-normal-BaWBrqFP.woff2  10KB",
+      "/assets/noto-sans-thai-thai-600-normal-Cs73sVjl.woff2  9KB",
+      "/assets/noto-sans-thai-latin-600-normal-CemcjnVR.woff2  10KB",
+      "/assets/noto-sans-thai-latin-700-normal-_dn-40wb.woff2  10KB",
+      "/models/tilapia.glb gzip 922KB"
+    ]
+  },
+  {
+    "label": "static+gzip",
+    "net": "fast4g",
+    "run": 2,
+    "modelFrame": 3627,
+    "fcp": 1808,
+    "domContentLoaded": 1428,
+    "res": [
+      {
+        "n": "index-Bq_NsAkd.js",
+        "start": 734,
+        "end": 1283,
+        "method": "script"
+      },
+      {
+        "n": "tilapia.glb",
+        "start": 1998,
+        "end": 2183,
+        "method": "fetch"
+      },
+      {
+        "n": "tilapia.glb",
+        "start": 2205,
+        "end": 3330,
+        "method": "fetch"
+      }
+    ],
+    "totalKB": 1339,
+    "transferred": [
+      "/assets/index-CvZaa-ld.css gzip 4KB",
+      "/assets/index-Bq_NsAkd.js gzip 354KB",
+      "/assets/noto-sans-thai-thai-400-normal-BEOmKAI1.woff2  9KB",
+      "/assets/noto-sans-thai-thai-700-normal-Cm52XUnT.woff2  9KB",
+      "/assets/noto-sans-thai-latin-400-normal-BaWBrqFP.woff2  10KB",
+      "/assets/noto-sans-thai-thai-600-normal-Cs73sVjl.woff2  9KB",
+      "/assets/noto-sans-thai-latin-600-normal-CemcjnVR.woff2  10KB",
+      "/assets/noto-sans-thai-latin-700-normal-_dn-40wb.woff2  10KB",
+      "/models/tilapia.glb gzip 922KB"
+    ]
+  },
+  {
+    "label": "static+gzip",
+    "net": "slow4g",
+    "run": 0,
+    "modelFrame": 11061,
+    "fcp": 3768,
+    "domContentLoaded": 3390,
+    "res": [
+      {
+        "n": "index-Bq_NsAkd.js",
+        "start": 605,
+        "end": 3224,
+        "method": "script"
+      },
+      {
+        "n": "tilapia.glb",
+        "start": 3922,
+        "end": 4908,
+        "method": "fetch"
+      },
+      {
+        "n": "tilapia.glb",
+        "start": 4933,
+        "end": 10782,
+        "method": "fetch"
+      }
+    ],
+    "totalKB": 1339,
+    "transferred": [
+      "/assets/index-CvZaa-ld.css gzip 4KB",
+      "/assets/index-Bq_NsAkd.js gzip 354KB",
+      "/assets/noto-sans-thai-thai-700-normal-Cm52XUnT.woff2  9KB",
+      "/assets/noto-sans-thai-thai-400-normal-BEOmKAI1.woff2  9KB",
+      "/assets/noto-sans-thai-latin-400-normal-BaWBrqFP.woff2  10KB",
+      "/assets/noto-sans-thai-thai-600-normal-Cs73sVjl.woff2  9KB",
+      "/assets/noto-sans-thai-latin-600-normal-CemcjnVR.woff2  10KB",
+      "/assets/noto-sans-thai-latin-700-normal-_dn-40wb.woff2  10KB",
+      "/models/tilapia.glb gzip 922KB"
+    ]
+  }
+]

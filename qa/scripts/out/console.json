@@ -1,0 +1,9 @@
+{
+  "prod": {
+    "logs": [
+      "warning: THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.",
+      "requestfailed: HEAD http://127.0.0.1:4190/models/tilapia.glb net::ERR_ABORTED"
+    ],
+    "badges": 0
+  }
+}
