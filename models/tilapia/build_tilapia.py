@@ -1511,6 +1511,12 @@ def main():
             return {bn: w, "b_head": 1 - w}
         skin(objs["operculum" + sfx], arm, wop)
 
+    # internal anatomy (specs/tilapia-internal.md): skeleton, muscle and organ layers
+    if HERE not in sys.path:
+        sys.path.insert(0, HERE)
+    import build_internal
+    objs.update(build_internal.build(sys.modules[__name__], objs, arm))
+
     build_actions(arm, hinge)
 
     # stats
