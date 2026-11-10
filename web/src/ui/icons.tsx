@@ -46,16 +46,6 @@ export const IconReset = () => (
     <path d="M4 4v4h4" />
   </svg>
 )
-export const IconCheck = () => (
-  <svg {...base}>
-    <path d="M5 12.5l4.5 4.5L19 7.5" />
-  </svg>
-)
-export const IconX = () => (
-  <svg {...base}>
-    <path d="M7 7l10 10M17 7L7 17" />
-  </svg>
-)
 export const IconChevronLeft = () => (
   <svg {...base}>
     <path d="M15 5l-7 7 7 7" />
@@ -64,10 +54,5 @@ export const IconChevronLeft = () => (
 export const IconChevronRight = () => (
   <svg {...base}>
     <path d="M9 5l7 7-7 7" />
-  </svg>
-)
-export const IconHand = () => (
-  <svg {...base}>
-    <path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4.5a6.5 6.5 0 0 1-6.5 6.5h-.6a6 6 0 0 1-4.6-2.2L4.2 15a1.6 1.6 0 0 1 2.4-2.1L9 15" />
   </svg>
 )

@@ -4,7 +4,6 @@ import { IconPause, IconPlay, IconReset, IconTag } from './icons'
 const SPEEDS = [0.25, 0.5, 1, 1.5]
 
 export default function StageOverlay({
-  showLabelsToggle,
   labelsOn,
   onLabels,
   onReset,
@@ -12,7 +11,6 @@ export default function StageOverlay({
   devModel,
   devContent,
 }: {
-  showLabelsToggle: boolean
   labelsOn: boolean
   onLabels: (on: boolean) => void
   onReset: () => void
@@ -29,12 +27,10 @@ export default function StageOverlay({
         </div>
       )}
       <div className="stage-tools">
-        {showLabelsToggle && (
-          <button type="button" className={labelsOn ? 'tool-btn is-on' : 'tool-btn'} aria-pressed={labelsOn} onClick={() => onLabels(!labelsOn)}>
-            <IconTag />
-            <span className="tool-btn__text">{labelsOn ? th.stage.labelsOn : th.stage.labelsOff}</span>
-          </button>
-        )}
+        <button type="button" className={labelsOn ? 'tool-btn is-on' : 'tool-btn'} aria-pressed={labelsOn} onClick={() => onLabels(!labelsOn)}>
+          <IconTag />
+          <span className="tool-btn__text">{labelsOn ? th.stage.labelsOn : th.stage.labelsOff}</span>
+        </button>
         <button type="button" className="tool-btn" onClick={onReset} aria-label={th.stage.resetView} title={th.stage.resetView}>
           <IconReset />
         </button>

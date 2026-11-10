@@ -9,7 +9,7 @@ import type { LessonDef } from '../registry'
 import GltfModel from './GltfModel'
 import { applyHighlights, buildPartIndex, reportMismatches, resolvePart, type PartIndex } from './partIndex'
 import { LabelLayer, LabelProjector, type LabelItem } from './PartLabels'
-import type { HighlightKind, ModelComponentProps, ModelKind } from './types'
+import type { HighlightKind, ModelComponentProps, ModelKind, ModelPose } from './types'
 
 export interface ModelInfo {
   kind: ModelKind
@@ -24,14 +24,11 @@ export interface StageProps {
   activeAnimation: string | null
   speed: number
   paused: boolean
-  focusPart: string | null
-  showHiddenParts: boolean
+  pose: ModelPose | null
   highlights: Map<string, HighlightKind>
   /** Part ids that get a floating name label. */
   labelIds: ReadonlySet<string>
   emphasisId: string | null
-  /** Show part names on hover / keyboard focus (off during the quiz). */
-  revealNames: boolean
   hoverEnabled: boolean
   onHoverPart: (id: string | null) => void
   onPartTap: (id: string) => void
@@ -108,7 +105,7 @@ function LessonModel({ lesson, onReady, ...rest }: Omit<ModelComponentProps, 'on
 }
 
 export default function Stage(props: StageProps) {
-  const { lesson, content, highlights, labelIds, emphasisId, revealNames, hoverEnabled, onHoverPart, onPartTap, onModelInfo } = props
+  const { lesson, content, highlights, labelIds, emphasisId, hoverEnabled, onHoverPart, onPartTap, onModelInfo } = props
   const [index, setIndex] = useState<PartIndex | null>(null)
   const [modelKey, setModelKey] = useState(0)
   const [focusIdx, setFocusIdx] = useState<number | null>(null)
@@ -170,7 +167,7 @@ export default function Stage(props: StageProps) {
     setHover(id)
     const rect = wrapRef.current?.getBoundingClientRect()
     const p = id ? partName(id) : null
-    if (p && rect && revealNames) showTooltip(`${p.name_th} · ${p.name_en}`, e.nativeEvent.clientX - rect.left, e.nativeEvent.clientY - rect.top)
+    if (p && rect) showTooltip(`${p.name_th} · ${p.name_en}`, e.nativeEvent.clientX - rect.left, e.nativeEvent.clientY - rect.top)
     else showTooltip(null)
     document.body.style.cursor = id ? 'pointer' : ''
   }
@@ -200,7 +197,7 @@ export default function Stage(props: StageProps) {
       const id = orderedIds[next]
       setHover(id)
       const p = partName(id)
-      setAnnounce(revealNames && p ? `${p.name_th} (${p.name_en})` : th.stage.partOf(next + 1, orderedIds.length))
+      setAnnounce(p ? `${p.name_th} (${p.name_en})` : '')
     } else if ((e.key === 'Enter' || e.key === ' ') && focusIdx !== null) {
       e.preventDefault()
       onPartTap(orderedIds[focusIdx])
@@ -248,8 +245,7 @@ export default function Stage(props: StageProps) {
             activeAnimation={props.activeAnimation}
             speed={props.speed}
             paused={props.paused}
-            focusPart={props.focusPart}
-            showHiddenParts={props.showHiddenParts}
+            pose={props.pose}
             onReady={handleReady}
           />
         </group>

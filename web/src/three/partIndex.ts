@@ -121,8 +121,6 @@ const HIGHLIGHT: Record<HighlightKind, { color: Color; intensity: number }> = {
   selected: { color: new Color('#ff9a1f'), intensity: 0.75 },
   hover: { color: new Color('#3cc6f0'), intensity: 0.45 },
   related: { color: new Color('#ffd23f'), intensity: 0.55 },
-  correct: { color: new Color('#22c55e'), intensity: 0.8 },
-  wrong: { color: new Color('#ef4444'), intensity: 0.8 },
 }
 
 type Emissive = Material & { emissive?: Color; emissiveIntensity?: number; color?: Color }

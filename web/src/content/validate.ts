@@ -1,4 +1,4 @@
-import type { LessonContent, PartContent, QuizQuestion } from './types'
+import type { LessonContent, PartContent } from './types'
 
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v)
 const isStr = (v: unknown): v is string => typeof v === 'string'
@@ -14,7 +14,8 @@ export interface ValidationResult {
 /**
  * Light runtime check of a content JSON file against the schema in
  * specs/tilapia-external.md section 4. JSON imports are untyped, so this is
- * the only place that guards against schema drift.
+ * the only place that guards against schema drift. Keys not in the schema
+ * (e.g. a leftover "quiz" array) are ignored.
  */
 export function validateContent(raw: unknown, expectedPartIds: readonly string[] = []): ValidationResult {
   const errors: string[] = []
@@ -64,47 +65,12 @@ export function validateContent(raw: unknown, expectedPartIds: readonly string[]
       warnings.push(`part "${String(p.id)}" refers to unknown animation "${String(p.animation)}"`)
   }
 
-  const quiz = Array.isArray(raw.quiz) ? (raw.quiz as unknown[]) : []
-  if (!Array.isArray(raw.quiz)) warnings.push('"quiz" is missing; using []')
-  const validQuiz = quiz.filter((q, i): q is QuizQuestion => {
-    if (!isObj(q) || !isStr(q.id)) {
-      warnings.push(`quiz[${i}] has no id; skipped`)
-      return false
-    }
-    if (q.level !== 'lower' && q.level !== 'upper' && q.level !== 'both') {
-      warnings.push(`quiz "${q.id}" has invalid level "${String(q.level)}"; skipped`)
-      return false
-    }
-    if (q.type === 'identify') {
-      if (!isStr(q.answer_part) || !partIds.has(q.answer_part)) {
-        warnings.push(`quiz "${q.id}" answer_part "${String(q.answer_part)}" is not a part id; skipped`)
-        return false
-      }
-      return true
-    }
-    if (q.type === 'mcq') {
-      const n = Array.isArray(q.choices_th) ? q.choices_th.length : 0
-      if (n < 2 || typeof q.answer_index !== 'number' || q.answer_index < 0 || q.answer_index >= n) {
-        warnings.push(`quiz "${q.id}" has bad choices_th / answer_index; skipped`)
-        return false
-      }
-      return true
-    }
-    warnings.push(`quiz "${q.id}" has unknown type "${String(q.type)}"; skipped`)
-    return false
-  })
-  for (const level of ['lower', 'upper'] as const) {
-    const n = validQuiz.filter((q) => q.level === level || q.level === 'both').length
-    if (n < 8) warnings.push(`only ${n} quiz questions for level "${level}" (spec asks for at least 8)`)
-  }
-
   const content: LessonContent = {
     animal: raw.animal as unknown as LessonContent['animal'],
     system: raw.system as unknown as LessonContent['system'],
     intro: raw.intro as unknown as LessonContent['intro'],
     parts: (parts as unknown as PartContent[]).filter((p) => isObj(p) && isStr(p.id)),
     animations: animations.filter((a) => isObj(a) && isStr(a.id)) as unknown as LessonContent['animations'],
-    quiz: validQuiz,
     sources: Array.isArray(raw.sources) ? (raw.sources as LessonContent['sources']) : [],
   }
   return { content, errors, warnings }

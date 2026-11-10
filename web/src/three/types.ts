@@ -6,14 +6,18 @@ export interface ModelComponentProps {
   activeAnimation: string | null
   speed: number
   paused: boolean
-  /** Part the learner has selected (a model may reveal it, e.g. open the operculum for gill). */
-  focusPart: string | null
-  /** Expose parts that are normally covered (quiz: so every part can be tapped). */
-  showHiddenParts: boolean
+  /** When no animation is playing: hold this action frozen at this time (e.g. opercula open to show the gills). */
+  pose: ModelPose | null
   /** Called once the scene graph exists, with the names of playable actions. */
   onReady: (root: Object3D, animationNames: string[]) => void
 }
 
+/** An action frozen at one moment, in seconds from the start of the clip. */
+export interface ModelPose {
+  action: string
+  time: number
+}
+
 export type ModelKind = 'glb' | 'placeholder'
 
-export type HighlightKind = 'selected' | 'hover' | 'related' | 'correct' | 'wrong'
+export type HighlightKind = 'selected' | 'hover' | 'related'

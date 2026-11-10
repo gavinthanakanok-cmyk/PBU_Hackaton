@@ -1,6 +1,6 @@
 /**
  * All UI strings (buttons, menus, hints). Academic text (part names,
- * descriptions, quiz) must come from content/*.json, never from here.
+ * descriptions) must come from content/*.json, never from here.
  * Thai first; `en` is the small English companion label.
  */
 export const th = {
@@ -12,7 +12,6 @@ export const th = {
     close: 'ปิดเมนู',
     groups: 'กลุ่มสัตว์',
     systems: 'ระบบ',
-    animals: 'สัตว์',
     soon: 'เร็ว ๆ นี้',
   },
 
@@ -34,7 +33,6 @@ export const th = {
     label: 'โหมด',
     explore: { th: 'สำรวจ', en: 'Explore' },
     animate: { th: 'การทำงาน', en: 'In action' },
-    quiz: { th: 'แบบทดสอบ', en: 'Quiz' },
   },
 
   stage: {
@@ -46,7 +44,6 @@ export const th = {
     placeholderModel: 'โมเดลตัวอย่าง (placeholder)',
     placeholderContent: 'เนื้อหาตัวอย่าง (dev fixture)',
     gestureHint: 'ลากเพื่อหมุน · บีบหรือเลื่อนล้อเพื่อซูม',
-    partOf: (i: number, n: number) => `ชิ้นส่วนที่ ${i} จาก ${n}`,
   },
 
   sheet: {
@@ -55,12 +52,10 @@ export const th = {
   },
 
   explore: {
-    hint: 'แตะชิ้นส่วนบนตัวสัตว์ หรือเลือกจากรายชื่อด้านล่าง',
     hintShort: 'แตะชิ้นส่วนเพื่อดูข้อมูล',
     partList: 'รายชื่อชิ้นส่วน',
     backToList: 'กลับไปที่รายชื่อชิ้นส่วน',
     paired: 'มีทั้งซ้ายและขวา',
-    summary: 'สรุป',
     function: 'หน้าที่',
     detail: 'กลไกและการปรับตัว',
     funFact: 'รู้หรือไม่',
@@ -81,30 +76,5 @@ export const th = {
     speed: 'ความเร็ว',
     none: 'ยังไม่มี animation ในบทเรียนนี้',
     placeholderMotion: 'การเคลื่อนไหวจำลองชั่วคราว รอโมเดลจริง',
-  },
-
-  quiz: {
-    question: (i: number, n: number) => `ข้อ ${i} / ${n}`,
-    tapModel: 'แตะบนโมเดล',
-    chooseAnswer: 'เลือกคำตอบ',
-    tapHint: 'แตะชิ้นส่วนบนตัวสัตว์ หมุนดูอีกด้านได้',
-    correct: 'ถูกต้อง',
-    incorrect: 'ยังไม่ถูก',
-    youTapped: 'คุณแตะ',
-    answerIs: 'คำตอบคือ',
-    next: 'ข้อถัดไป',
-    finish: 'ดูคะแนน',
-    restart: 'ทำแบบทดสอบอีกครั้ง',
-    scoreTitle: 'สรุปคะแนน',
-    score: (s: number, n: number) => `${s} / ${n} คะแนน`,
-    great: 'ยอดเยี่ยม เข้าใจชิ้นส่วนภายนอกได้ดีมาก',
-    good: 'ทำได้ดี ลองทบทวนข้อที่ยังไม่ถูกอีกครั้ง',
-    tryAgain: 'ลองกลับไปสำรวจในโหมดสำรวจ แล้วทำใหม่อีกครั้ง',
-    empty: 'ยังไม่มีแบบทดสอบสำหรับระดับนี้',
-    choiceKeys: ['ก', 'ข', 'ค', 'ง', 'จ', 'ฉ'],
-  },
-
-  common: {
-    close: 'ปิด',
   },
 }

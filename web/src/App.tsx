@@ -2,7 +2,6 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { loadLessonContent, type LoadedContent } from './content/load'
 import type { Level } from './content/types'
 import { MOBILE_QUERY, HOVER_QUERY, useMediaQuery } from './hooks/useMediaQuery'
-import { useQuiz } from './hooks/useQuiz'
 import { th } from './i18n/th'
 import { findLesson, type LessonDef } from './registry'
 import Stage, { type ModelInfo } from './three/Stage'
@@ -10,12 +9,11 @@ import type { HighlightKind } from './three/types'
 import { animatePanel } from './ui/AnimatePanel'
 import { explorePanel } from './ui/ExplorePanel'
 import Header from './ui/Header'
-import { quizPanel } from './ui/QuizPanel'
 import Segmented from './ui/Segmented'
 import Sheet from './ui/Sheet'
 import StageOverlay from './ui/StageOverlay'
 
-type Mode = 'explore' | 'animate' | 'quiz'
+type Mode = 'explore' | 'animate'
 
 const LEVEL_KEY = 'abs.level'
 function readLevel(): Level {
@@ -90,9 +88,6 @@ function LessonView({ lesson, loaded, level }: { lesson: LessonDef; loaded: Load
   const [resetSignal, setResetSignal] = useState(0)
   const [sheetOpen, setSheetOpen] = useState(false)
 
-  const questions = useMemo(() => content.quiz.filter((q) => q.level === level || q.level === 'both'), [content, level])
-  const quiz = useQuiz(questions)
-
   const availableAnimations = useMemo(
     () => new Set(content.animations.map((a) => a.id).filter((id) => modelInfo?.animationNames.includes(id))),
     [content, modelInfo],
@@ -108,28 +103,15 @@ function LessonView({ lesson, loaded, level }: { lesson: LessonDef; loaded: Load
       setPaused(false)
       setSheetOpen(false)
     }
-    if (m === 'quiz') setSheetOpen(quiz.current?.type === 'mcq' || quiz.done)
     if (m === 'explore') setSheetOpen(selected !== null)
   }
 
-  // Mobile sheet: keep the model visible while the learner needs to tap it.
-  const quizPhase = mode === 'quiz' ? `${quiz.index}:${quiz.current?.type}:${!!quiz.answer}:${quiz.done}` : ''
-  useEffect(() => {
-    if (mode !== 'quiz') return
-    setSheetOpen(quiz.done || !!quiz.answer || quiz.current?.type === 'mcq')
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [quizPhase])
-
   const onPartTap = useCallback(
     (id: string) => {
-      if (mode === 'quiz') {
-        if (quiz.current?.type === 'identify' && !quiz.answer) quiz.answerIdentify(id)
-        return
-      }
       setSelected(id)
       if (mode === 'explore') setSheetOpen(true)
     },
-    [mode, quiz],
+    [mode],
   )
 
   const selectFromList = (id: string | null) => {
@@ -158,54 +140,42 @@ function LessonView({ lesson, loaded, level }: { lesson: LessonDef; loaded: Load
     if (mode === 'animate' && activeAnim) {
       for (const id of content.animations.find((a) => a.id === activeAnim)?.parts ?? []) m.set(id, 'related')
     }
-    if (mode === 'quiz') {
-      const q = quiz.current
-      if (q?.type === 'identify' && quiz.answer) {
-        if (!quiz.answer.correct && quiz.answer.tappedPart) m.set(quiz.answer.tappedPart, 'wrong')
-        m.set(q.answer_part, 'correct')
-      } else if (q?.type === 'identify' && hover) m.set(hover, 'hover')
-      return m
-    }
     if (hover && hover !== selected) m.set(hover, 'hover')
     if (selected) m.set(selected, 'selected')
     return m
-  }, [mode, activeAnim, content, quiz, hover, selected])
+  }, [mode, activeAnim, content, hover, selected])
 
   const labelIds = useMemo(() => {
-    if (mode === 'quiz') {
-      // After answering an identify question, name the correct part.
-      const q = quiz.current
-      return new Set<string>(q?.type === 'identify' && quiz.answer ? [q.answer_part] : [])
-    }
     if (labelsOn) return new Set(content.parts.map((p) => p.id))
     const s = new Set<string>()
     if (selected) s.add(selected)
     if (mode === 'animate' && activeAnim) for (const id of content.animations.find((a) => a.id === activeAnim)?.parts ?? []) s.add(id)
     return s
-  }, [mode, quiz, labelsOn, content, selected, activeAnim])
+  }, [mode, labelsOn, content, selected, activeAnim])
+
+  // A selected part that is normally covered (e.g. gill) is shown by freezing an action at a set frame.
+  const pose = mode === 'explore' && selected ? (lesson.revealPoses?.[selected] ?? null) : null
 
   // ----- panel content per mode -----
   const panel =
     mode === 'explore'
       ? explorePanel({ content, level, selected, onSelect: selectFromList, onShowAnimation: showAnimation, availableAnimations, modelPartIds })
-      : mode === 'animate'
-        ? animatePanel({
-            content,
-            level,
-            active: activeAnim,
-            onChoose: (id) => {
-              setActiveAnim(id)
-              setPaused(false)
-            },
-            availableAnimations,
-            selected,
-            onSelectPart: setSelected,
-            onOpenPart: openPart,
-            modelKind: modelInfo?.kind ?? null,
-          })
-        : quizPanel({ content, quiz })
+      : animatePanel({
+          content,
+          level,
+          active: activeAnim,
+          onChoose: (id) => {
+            setActiveAnim(id)
+            setPaused(false)
+          },
+          availableAnimations,
+          selected,
+          onSelectPart: setSelected,
+          onOpenPart: openPart,
+          modelKind: modelInfo?.kind ?? null,
+        })
 
-  const bodyKey = `${mode}:${mode === 'explore' ? selected : mode === 'quiz' ? quiz.index : activeAnim}`
+  const bodyKey = `${mode}:${mode === 'explore' ? selected : activeAnim}`
 
   return (
     <main className={mobile && sheetOpen ? 'layout sheet-open' : 'layout'}>
@@ -217,7 +187,6 @@ function LessonView({ lesson, loaded, level }: { lesson: LessonDef; loaded: Load
         options={[
           { value: 'explore', label: th.modes.explore.th, sub: th.modes.explore.en },
           { value: 'animate', label: th.modes.animate.th, sub: th.modes.animate.en },
-          { value: 'quiz', label: th.modes.quiz.th, sub: th.modes.quiz.en },
         ]}
       />
       <Stage
@@ -226,20 +195,17 @@ function LessonView({ lesson, loaded, level }: { lesson: LessonDef; loaded: Load
         activeAnimation={mode === 'animate' ? activeAnim : null}
         speed={speed}
         paused={mode === 'animate' && paused}
-        focusPart={mode === 'quiz' ? null : selected}
-        showHiddenParts={mode === 'quiz'}
+        pose={pose}
         highlights={highlights}
         labelIds={labelIds}
-        emphasisId={mode === 'quiz' ? null : selected}
-        revealNames={mode !== 'quiz'}
-        hoverEnabled={canHover && (mode !== 'quiz' || quiz.current?.type === 'identify')}
+        emphasisId={selected}
+        hoverEnabled={canHover}
         onHoverPart={setHover}
         onPartTap={onPartTap}
         onModelInfo={onModelInfo}
         resetSignal={resetSignal}
       >
         <StageOverlay
-          showLabelsToggle={mode !== 'quiz'}
           labelsOn={labelsOn}
           onLabels={setLabelsOn}
           onReset={() => setResetSignal((n) => n + 1)}

@@ -2,7 +2,7 @@
  * DEV PLACEHOLDER. Stand-in for web/public/models/tilapia.glb until the
  * model-3d agent delivers it. Built from simple primitives whose object names
  * match every model object name in specs/tilapia-external.md section 1, so
- * picking, highlighting, labels, quiz and animation UI can all be tested.
+ * picking, highlighting, labels and animation UI can all be tested.
  *
  * Orientation follows the glTF export of the spec (Blender head +X, up +Z):
  * in three.js the head points +X, up is +Y, the fish's right side is +Z.
@@ -11,7 +11,7 @@
  * Motion is procedural (useFrame), approximating the glTF actions
  * swim / breathe / hover. The real model plays its own actions instead.
  * gill_l / gill_r sit under the opercula: visible while breathe opens them,
- * or when the gill is selected (focusPart) or the quiz needs it tappable.
+ * or when a frozen pose (e.g. breathe at its most-open time) is requested.
  */
 import { useFrame } from '@react-three/fiber'
 import { useEffect, useMemo, useRef } from 'react'
@@ -191,7 +191,7 @@ function Side({ side, refs, geo }: { side: 1 | -1; refs: SideRefs; geo: FinGeome
   )
 }
 
-export default function PlaceholderFish({ activeAnimation, speed, paused, focusPart, showHiddenParts, onReady }: ModelComponentProps) {
+export default function PlaceholderFish({ activeAnimation, speed, paused, pose, onReady }: ModelComponentProps) {
   const root = useRef<Group>(null)
   const jaw = useRef<Group>(null)
   const caudal = useRef<Group>(null)
@@ -208,12 +208,14 @@ export default function PlaceholderFish({ activeAnimation, speed, paused, focusP
   useFrame((_, delta) => {
     const dt = Math.min(delta, 0.1)
     if (paused) return
-    t.current += dt * Math.max(speed, 0.0001)
-    const time = t.current
+    t.current += dt * speed
+    // A frozen pose evaluates the same procedural motion at a fixed time.
+    const frozen = !activeAnimation && pose ? pose : null
+    const time = frozen ? frozen.time : t.current
     const k = 1 - Math.exp(-18 * dt * Math.max(speed, 0.5))
     const damp = (cur: number, target: number) => MathUtils.lerp(cur, target, k)
     const sr = sides.current
-    const a = activeAnimation
+    const a = activeAnimation ?? frozen?.action ?? null
 
     // swim: 1 s loop. Whole-body sway with the tail beating hardest.
     const w = Math.PI * 2 * time
@@ -224,12 +226,12 @@ export default function PlaceholderFish({ activeAnimation, speed, paused, focusP
     }
     if (caudal.current) caudal.current.rotation.y = damp(caudal.current.rotation.y, swim ? 0.55 * Math.sin(w - 1.4) : 0)
 
-    // breathe: 2 s loop. Mouth opens while opercula close, then the reverse.
-    const b = a === 'breathe' ? Math.sin(Math.PI * time) : 0
-    if (jaw.current) jaw.current.rotation.z = damp(jaw.current.rotation.z, -0.4 * Math.max(0, b))
-    // Opercula also stay ajar when the gill is selected, or in the quiz so the gill can be tapped.
-    const ajar = a === 'breathe' ? 0 : focusPart === 'gill' ? 1.3 : showHiddenParts ? 0.8 : 0
-    const gill = Math.max(ajar, 0.85 * Math.max(0, -b))
+    // breathe: 2 s loop, phased like tilapia.glb: mouth open / opercula shut at 0 s,
+    // mouth shut / opercula widest at 1 s. Opening is exaggerated so the gills show.
+    const breathe = a === 'breathe'
+    const open = breathe ? (1 - Math.cos(Math.PI * time)) / 2 : 0
+    if (jaw.current) jaw.current.rotation.z = damp(jaw.current.rotation.z, breathe ? -0.4 * (1 - open) : 0)
+    const gill = 1.2 * open
     if (sr.operculum.r) sr.operculum.r.rotation.y = damp(sr.operculum.r.rotation.y, gill)
     if (sr.operculum.l) sr.operculum.l.rotation.y = damp(sr.operculum.l.rotation.y, -gill)
 

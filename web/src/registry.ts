@@ -8,7 +8,7 @@
 import type { ComponentType } from 'react'
 import PlaceholderFish from './dev/PlaceholderFish'
 import tilapiaExternalFixture from './dev/tilapia-external.fixture.json'
-import type { ModelComponentProps } from './three/types'
+import type { ModelComponentProps, ModelPose } from './three/types'
 
 /** The five animal groups shown in the menu, in display order. */
 export const GROUP_IDS = ['fish', 'amphibian', 'reptile', 'bird', 'mammal'] as const
@@ -29,6 +29,11 @@ export interface LessonDef {
   /** Camera: direction to look from, and half-size of the box to keep in view. */
   view: { from: [number, number, number]; halfWidth: number; halfHeight: number }
   /**
+   * Parts that are normally covered: when one is selected in explore mode the
+   * model holds this action frozen at this time so the part can be seen.
+   */
+  revealPoses?: Record<string, ModelPose>
+  /**
    * DEV ONLY. Used when content/<contentPath>.json does not exist or is
    * invalid. Dev server only (dropped from production builds).
    */
@@ -38,6 +43,14 @@ export interface LessonDef {
 }
 
 const base = import.meta.env.BASE_URL
+
+/**
+ * Seconds into the tilapia 'breathe' action (2 s loop) where the opercula are
+ * open widest, exposing the gills. 1.0 s is read from the current
+ * tilapia.glb keyframes (b_operc_l/r peak ~14 deg from rest); replace with the
+ * frame model-3d reports (time = frame / fps, e.g. frame 24 at 24 fps = 1.0).
+ */
+const TILAPIA_BREATHE_OPERCULUM_OPEN_TIME = 1.0
 
 export const LESSONS: LessonDef[] = [
   {
@@ -64,6 +77,7 @@ export const LESSONS: LessonDef[] = [
     ],
     // Head points +X; look at the fish's left side (-Z) so the head is on screen left.
     view: { from: [0.32, 0.22, -1], halfWidth: 0.64, halfHeight: 0.38 },
+    revealPoses: { gill: { action: 'breathe', time: TILAPIA_BREATHE_OPERCULUM_OPEN_TIME } },
     devFixture: import.meta.env.DEV ? tilapiaExternalFixture : undefined,
     DevPlaceholder: PlaceholderFish,
   },

@@ -6,7 +6,7 @@ import type { ModelComponentProps } from './types'
 const FADE = 0.3
 
 /** Loads a .glb and plays its glTF actions by name (spec section 2). */
-export default function GltfModel({ url, activeAnimation, speed, paused, onReady }: ModelComponentProps & { url: string }) {
+export default function GltfModel({ url, activeAnimation, speed, paused, pose, onReady }: ModelComponentProps & { url: string }) {
   const { scene, animations } = useGLTF(url)
   const { actions, mixer } = useAnimations(animations, scene)
   const onReadyRef = useRef(onReady)
@@ -19,14 +19,24 @@ export default function GltfModel({ url, activeAnimation, speed, paused, onReady
     )
   }, [scene, animations])
 
+  const poseAction = activeAnimation ? null : (pose?.action ?? null)
+  const poseTime = pose?.time ?? 0
   useEffect(() => {
-    const next = activeAnimation ? actions[activeAnimation] : null
-    for (const [name, action] of Object.entries(actions)) {
-      if (action && name !== activeAnimation && action.isRunning()) action.fadeOut(FADE)
+    const name = activeAnimation ?? poseAction
+    const next = name ? actions[name] : null
+    if (poseAction && !next) console.warn(`[model] pose action "${poseAction}" is not in the model`)
+    for (const [n, action] of Object.entries(actions)) {
+      if (action && n !== name && action.isRunning()) action.fadeOut(FADE)
     }
     // Fading every action to weight 0 lets the mixer blend back to the rest pose.
-    if (next) next.reset().setLoop(LoopRepeat, Infinity).fadeIn(FADE).play()
-  }, [activeAnimation, actions])
+    if (!next) return
+    next.reset().setLoop(LoopRepeat, Infinity).fadeIn(FADE).play()
+    if (poseAction) {
+      // Hold one frame (e.g. breathe with the opercula widest) while the weight still fades in.
+      next.time = Math.min(poseTime, next.getClip().duration)
+      next.paused = true
+    }
+  }, [activeAnimation, poseAction, poseTime, actions])
 
   useEffect(() => {
     mixer.timeScale = paused ? 0 : speed

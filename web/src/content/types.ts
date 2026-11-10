@@ -63,43 +63,11 @@ export interface AnimationContent {
   parts: string[]
 }
 
-export type QuizLevel = Level | 'both'
-
-interface QuizBase {
-  id: string
-  level: QuizLevel
-  prompt_th: string
-  prompt_en: string
-  explanation_th: string
-  explanation_en: string
-}
-
-export interface IdentifyQuestion extends QuizBase {
-  type: 'identify'
-  answer_part: string
-  /** Real content uses [] / null here for identify questions. */
-  choices_th?: string[]
-  choices_en?: string[]
-  answer_index?: number | null
-}
-
-export interface McqQuestion extends QuizBase {
-  type: 'mcq'
-  /** Real content uses null here for mcq questions. */
-  answer_part?: string | null
-  choices_th: string[]
-  choices_en?: string[]
-  answer_index: number
-}
-
-export type QuizQuestion = IdentifyQuestion | McqQuestion
-
 export interface LessonContent {
   animal: AnimalInfo
   system: SystemInfo
   intro: Record<Level, string>
   parts: PartContent[]
   animations: AnimationContent[]
-  quiz: QuizQuestion[]
   sources: Source[]
 }
