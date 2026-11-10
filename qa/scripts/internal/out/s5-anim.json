@@ -1,0 +1,420 @@
+{
+  "summary": {
+    "swim": {
+      "fin_rays": {
+        "rest": 2344,
+        "worst": 2343,
+        "verts": 2852,
+        "ex": [
+          [
+            0.223,
+            0.171,
+            -0.001
+          ],
+          [
+            0.222,
+            0.17,
+            -0.003
+          ],
+          [
+            0.22,
+            0.17,
+            -0.001
+          ]
+        ]
+      }
+    },
+    "breathe": {
+      "skull": {
+        "rest": 0,
+        "worst": 34,
+        "verts": 1650,
+        "ex": [
+          [
+            0.479,
+            -0.028,
+            -0.009
+          ],
+          [
+            0.482,
+            -0.029,
+            -0.006
+          ],
+          [
+            0.483,
+            -0.028,
+            -0.008
+          ]
+        ]
+      },
+      "fin_rays": {
+        "rest": 2344,
+        "worst": 2344,
+        "verts": 2852,
+        "ex": [
+          [
+            0.223,
+            0.171,
+            0
+          ],
+          [
+            0.222,
+            0.17,
+            -0.002
+          ],
+          [
+            0.22,
+            0.17,
+            -0.001
+          ]
+        ]
+      }
+    },
+    "hover": {
+      "fin_rays": {
+        "rest": 2344,
+        "worst": 2324,
+        "verts": 2852,
+        "ex": [
+          [
+            0.223,
+            0.171,
+            0
+          ],
+          [
+            0.222,
+            0.17,
+            -0.002
+          ],
+          [
+            0.22,
+            0.17,
+            -0.001
+          ]
+        ]
+      }
+    }
+  },
+  "bendSample": [
+    {
+      "-0.4": {
+        "body": 0.0654
+      },
+      "-0.3": {
+        "body": 0.0419,
+        "spine": 0.0396,
+        "myoL": 0.0341
+      },
+      "-0.2": {
+        "body": 0.0145,
+        "spine": 0.0148,
+        "myoL": 0.0033
+      }
+    },
+    {
+      "-0.4": {
+        "body": -0.0039,
+        "spine": 0.0027
+      },
+      "-0.3": {
+        "body": 0.0115,
+        "spine": 0.0125,
+        "myoL": 0.0046
+      },
+      "-0.2": {
+        "body": 0.0204,
+        "spine": 0.0211,
+        "myoL": 0.0093
+      }
+    },
+    {
+      "-0.4": {
+        "body": -0.0369,
+        "spine": -0.0424
+      },
+      "-0.3": {
+        "body": -0.042,
+        "spine": -0.0422,
+        "myoL": -0.0493
+      },
+      "-0.2": {
+        "body": -0.0351,
+        "spine": -0.0363,
+        "myoL": -0.0477
+      }
+    },
+    {
+      "-0.4": {
+        "body": 0.0726
+      },
+      "-0.3": {
+        "body": 0.0616,
+        "spine": 0.0602,
+        "myoL": 0.0545
+      },
+      "-0.2": {
+        "body": 0.0379,
+        "spine": 0.039,
+        "myoL": 0.0271
+      }
+    },
+    {
+      "-0.4": {
+        "body": 0.0192,
+        "spine": 0.025
+      },
+      "-0.3": {
+        "body": 0.0297,
+        "spine": 0.0298,
+        "myoL": 0.0224
+      },
+      "-0.2": {
+        "body": 0.0292,
+        "spine": 0.0306,
+        "myoL": 0.0188
+      }
+    },
+    {
+      "-0.4": {
+        "body": -0.0749
+      },
+      "-0.3": {
+        "body": -0.0534,
+        "spine": -0.0513,
+        "myoL": -0.0598
+      },
+      "-0.2": {
+        "body": -0.0247,
+        "spine": -0.0254,
+        "myoL": -0.037
+      }
+    }
+  ],
+  "rest": {
+    "res": {
+      "skull": {
+        "verts": 1650,
+        "outside": 0,
+        "ex": []
+      },
+      "vertebral_column": {
+        "verts": 2794,
+        "outside": 0,
+        "ex": []
+      },
+      "ribs_l": {
+        "verts": 1298,
+        "outside": 0,
+        "ex": []
+      },
+      "ribs_r": {
+        "verts": 1298,
+        "outside": 0,
+        "ex": []
+      },
+      "fin_supports": {
+        "verts": 646,
+        "outside": 0,
+        "ex": []
+      },
+      "pectoral_girdle_l": {
+        "verts": 288,
+        "outside": 0,
+        "ex": []
+      },
+      "pectoral_girdle_r": {
+        "verts": 288,
+        "outside": 0,
+        "ex": []
+      },
+      "pelvic_girdle": {
+        "verts": 16,
+        "outside": 0,
+        "ex": []
+      },
+      "myomeres_l": {
+        "verts": 7146,
+        "outside": 0,
+        "ex": []
+      },
+      "myomeres_r": {
+        "verts": 7146,
+        "outside": 0,
+        "ex": []
+      },
+      "red_muscle_l": {
+        "verts": 1090,
+        "outside": 0,
+        "ex": []
+      },
+      "red_muscle_r": {
+        "verts": 1090,
+        "outside": 0,
+        "ex": []
+      },
+      "brain": {
+        "verts": 786,
+        "outside": 0,
+        "ex": []
+      },
+      "spinal_cord": {
+        "verts": 368,
+        "outside": 0,
+        "ex": []
+      },
+      "sinus_venosus": {
+        "verts": 114,
+        "outside": 0,
+        "ex": []
+      },
+      "atrium": {
+        "verts": 114,
+        "outside": 0,
+        "ex": []
+      },
+      "ventricle": {
+        "verts": 146,
+        "outside": 0,
+        "ex": []
+      },
+      "bulbus_arteriosus": {
+        "verts": 82,
+        "outside": 0,
+        "ex": []
+      },
+      "esophagus": {
+        "verts": 158,
+        "outside": 0,
+        "ex": []
+      },
+      "stomach": {
+        "verts": 650,
+        "outside": 0,
+        "ex": []
+      },
+      "intestine": {
+        "verts": 2970,
+        "outside": 0,
+        "ex": []
+      },
+      "liver": {
+        "verts": 602,
+        "outside": 0,
+        "ex": []
+      },
+      "gallbladder": {
+        "verts": 86,
+        "outside": 0,
+        "ex": []
+      },
+      "spleen": {
+        "verts": 86,
+        "outside": 0,
+        "ex": []
+      },
+      "swim_bladder": {
+        "verts": 834,
+        "outside": 0,
+        "ex": []
+      },
+      "kidney": {
+        "verts": 538,
+        "outside": 0,
+        "ex": []
+      },
+      "urinary_bladder": {
+        "verts": 98,
+        "outside": 0,
+        "ex": []
+      },
+      "gonad_l": {
+        "verts": 312,
+        "outside": 0,
+        "ex": []
+      },
+      "gonad_r": {
+        "verts": 312,
+        "outside": 0,
+        "ex": []
+      },
+      "fin_rays": {
+        "verts": 2852,
+        "outside": 2344,
+        "ex": [
+          [
+            0.223,
+            0.171,
+            0
+          ],
+          [
+            0.222,
+            0.17,
+            -0.002
+          ],
+          [
+            0.22,
+            0.17,
+            -0.001
+          ]
+        ]
+      }
+    },
+    "bend": {
+      "0": {
+        "body": 0,
+        "spine": 0,
+        "gut": 0.0004,
+        "myoL": -0.0293
+      },
+      "-0.4": {
+        "body": 0,
+        "spine": 0
+      },
+      "-0.3": {
+        "body": 0,
+        "spine": 0,
+        "myoL": -0.007
+      },
+      "-0.2": {
+        "body": 0,
+        "spine": 0,
+        "myoL": -0.0112
+      },
+      "-0.1": {
+        "body": 0,
+        "spine": 0,
+        "gut": 0.0001,
+        "myoL": -0.0178
+      },
+      "0.1": {
+        "body": 0,
+        "spine": 0,
+        "gut": 0.0008,
+        "myoL": -0.0323
+      },
+      "0.2": {
+        "body": 0,
+        "spine": 0,
+        "gut": 0.022,
+        "myoL": -0.0301
+      },
+      "0.3": {
+        "body": 0,
+        "spine": 0,
+        "myoL": -0.015
+      },
+      "0.4": {
+        "body": 0
+      },
+      "0.5": {
+        "body": 0
+      }
+    }
+  },
+  "logs": [
+    {
+      "type": "warning",
+      "text": "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
+    }
+  ]
+}

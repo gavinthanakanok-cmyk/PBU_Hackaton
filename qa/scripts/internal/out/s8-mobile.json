@@ -1,0 +1,220 @@
+{
+  "m360": {
+    "viewPanelOpen": 0,
+    "toolBtn": {
+      "x": 75.859375,
+      "y": 147,
+      "width": 170.140625,
+      "height": 44
+    },
+    "tabs": [
+      "ชั้น",
+      "ผ่าซีก",
+      "ระบบ"
+    ],
+    "panelBox": {
+      "x": 8,
+      "y": 359.484375,
+      "width": 344,
+      "height": 257.515625
+    },
+    "canvasBox": {
+      "x": 0,
+      "y": 137,
+      "width": 360,
+      "height": 488
+    },
+    "overflowLayers": {
+      "sw": 360,
+      "iw": 360,
+      "sh": 740,
+      "ih": 740,
+      "wide": []
+    },
+    "layersPressed": 4,
+    "small": [
+      {
+        "el": "INPUT ",
+        "w": 322,
+        "h": 32,
+        "inView": true
+      },
+      {
+        "el": "INPUT ",
+        "w": 44,
+        "h": 26,
+        "inView": true
+      }
+    ],
+    "overflowCut": {
+      "sw": 360,
+      "iw": 360,
+      "sh": 740,
+      "ih": 740,
+      "wide": []
+    },
+    "smallCut": [],
+    "smallSys": [],
+    "labels": [
+      "หลอดอาหาร",
+      "กระเพาะอาหาร",
+      "ปาก",
+      "ทวารหนักและช่องเปิดเพศ"
+    ],
+    "labelOverlaps": [],
+    "labelsAllLayersNoCut": [
+      "เวนทริเคิล",
+      "บัลบัสอาร์เทอริโอซัส",
+      "ลำไส้",
+      "กระดูกสันหลัง",
+      "ก้านครีบ",
+      "ปาก",
+      "ตา"
+    ],
+    "labelOverlapsAll": [],
+    "tapNostril": "รูจมูก",
+    "handle": {
+      "x": 1,
+      "y": 311.8125,
+      "width": 358,
+      "height": 44
+    },
+    "sourcesSummary": {
+      "x": 17,
+      "y": 837.34375,
+      "width": 326,
+      "height": 44
+    },
+    "animSheet": {
+      "canvas": {
+        "x": 0,
+        "y": 137,
+        "width": 360,
+        "height": 292.203125
+      },
+      "sheet": {
+        "x": 0,
+        "y": 429.203125,
+        "width": 360,
+        "height": 310.796875
+      },
+      "playbackInline": 1,
+      "playbackFloating": 0
+    },
+    "logs": [
+      {
+        "type": "warning",
+        "text": "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
+      }
+    ]
+  },
+  "m390": {
+    "viewPanelOpen": 0,
+    "toolBtn": {
+      "x": 105.859375,
+      "y": 147,
+      "width": 170.140625,
+      "height": 44
+    },
+    "tabs": [
+      "ชั้น",
+      "ผ่าซีก",
+      "ระบบ"
+    ],
+    "panelBox": {
+      "x": 8,
+      "y": 474.25,
+      "width": 374,
+      "height": 246.75
+    },
+    "canvasBox": {
+      "x": 0,
+      "y": 137,
+      "width": 390,
+      "height": 592
+    },
+    "overflowLayers": {
+      "sw": 390,
+      "iw": 390,
+      "sh": 844,
+      "ih": 844,
+      "wide": []
+    },
+    "layersPressed": 4,
+    "small": [
+      {
+        "el": "INPUT ",
+        "w": 352,
+        "h": 32,
+        "inView": true
+      },
+      {
+        "el": "INPUT ",
+        "w": 44,
+        "h": 26,
+        "inView": true
+      }
+    ],
+    "overflowCut": {
+      "sw": 390,
+      "iw": 390,
+      "sh": 844,
+      "ih": 844,
+      "wide": []
+    },
+    "smallCut": [],
+    "smallSys": [],
+    "labels": [
+      "หลอดอาหาร",
+      "กระเพาะอาหาร",
+      "ปาก",
+      "ทวารหนักและช่องเปิดเพศ"
+    ],
+    "labelOverlaps": [],
+    "labelsAllLayersNoCut": [
+      "เวนทริเคิล",
+      "บัลบัสอาร์เทอริโอซัส",
+      "ลำไส้",
+      "กะโหลกศีรษะและขากรรไกร",
+      "ก้านครีบ",
+      "กระดูกค้ำครีบ",
+      "ปาก"
+    ],
+    "labelOverlapsAll": [],
+    "tapNostril": "รูจมูก",
+    "handle": {
+      "x": 1,
+      "y": 355.484375,
+      "width": 388,
+      "height": 44
+    },
+    "sourcesSummary": {
+      "x": 17,
+      "y": 881.015625,
+      "width": 356,
+      "height": 44
+    },
+    "animSheet": {
+      "canvas": {
+        "x": 0,
+        "y": 137,
+        "width": 390,
+        "height": 352.53125
+      },
+      "sheet": {
+        "x": 0,
+        "y": 489.53125,
+        "width": 390,
+        "height": 354.46875
+      },
+      "playbackInline": 1,
+      "playbackFloating": 0
+    },
+    "logs": [
+      {
+        "type": "warning",
+        "text": "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
+      }
+    ]
+  }
+}

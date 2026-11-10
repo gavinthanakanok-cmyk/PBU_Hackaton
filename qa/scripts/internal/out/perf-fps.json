@@ -1,0 +1,30 @@
+{
+  "desktop": {
+    "skinOnly_swim": 32.6,
+    "allLayers_skin35_swim": 16.4,
+    "allLayers_window_swim": 11.8,
+    "renderInfo": {
+      "calls": 71,
+      "triangles": 135854,
+      "programs": 21,
+      "geometries": 52,
+      "textures": 15,
+      "dpr": 1,
+      "pr": 1
+    }
+  },
+  "m390": {
+    "skinOnly_swim": 34.6,
+    "allLayers_skin35_swim": 19.1,
+    "allLayers_window_swim": 13.4,
+    "renderInfo": {
+      "calls": 71,
+      "triangles": 135854,
+      "programs": 21,
+      "geometries": 52,
+      "textures": 15,
+      "dpr": 3,
+      "pr": 1.75
+    }
+  }
+}

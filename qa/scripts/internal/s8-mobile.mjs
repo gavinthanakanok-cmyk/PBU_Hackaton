@@ -1,0 +1,66 @@
+// Mobile 360 / 390: view panel tabs, controls reachable, overflow, tap targets, labels, plus regressions I-4, I-5, I-8, I-9.
+import { launch, openPage, shot, save, visibleLabels, overlaps, partScreenPos, title } from './lib.mjs'
+const b = await launch()
+const out = {}
+const tapTargets = (page) => page.evaluate(() => [...document.querySelectorAll('button, select, input, summary, [role=tab], [role=radio], .vp__switch')].filter((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== 'hidden' }).map((e) => { const r = e.getBoundingClientRect(); return { el: (e.className || e.tagName).toString().slice(0, 40) + ' ' + (e.innerText || e.getAttribute('aria-label') || '').slice(0, 20).replace(/\n/g, ' '), w: Math.round(r.width), h: Math.round(r.height), inView: r.bottom <= innerHeight + 1 && r.right <= innerWidth + 1 && r.left >= -1 } }).filter((t) => (t.w < 44 || t.h < 44) && !/range|checkbox/.test(t.el)))
+const overflow = (page) => page.evaluate(() => ({ sw: document.documentElement.scrollWidth, iw: innerWidth, sh: document.documentElement.scrollHeight, ih: innerHeight, wide: [...document.querySelectorAll('body *')].filter((e) => { const r = e.getBoundingClientRect(); return r.right > innerWidth + 1 && getComputedStyle(e).position !== 'fixed' && r.width > 0 }).slice(0, 5).map((e) => e.className.toString().slice(0, 40)) }))
+for (const dev of ['m360', 'm390']) {
+  const { page, logs } = await openPage(b, dev)
+  const o = (out[dev] = {})
+  o.viewPanelOpen = await page.locator('.view-panel').count()
+  o.toolBtn = await page.locator('.tool-btn--view').boundingBox()
+  await shot(page, `50-${dev}-default`)
+  await page.locator('.tool-btn--view').tap(); await page.waitForTimeout(500)
+  o.tabs = await page.locator('.vp__tab').allInnerTexts()
+  o.panelBox = await page.locator('.view-panel').boundingBox()
+  o.canvasBox = await page.locator('canvas').first().boundingBox()
+  o.overflowLayers = await overflow(page)
+  await shot(page, `51-${dev}-panel-layers`)
+  for (const id of ['muscle', 'skeleton', 'organ']) { await page.locator(`.layer-btn--${id}`).tap(); await page.waitForTimeout(200) }
+  await page.waitForTimeout(500)
+  o.layersPressed = await page.locator('.layer-btn[aria-pressed=true]').count()
+  await shot(page, `52-${dev}-all-layers`)
+  o.small = await tapTargets(page)
+  await page.locator('.vp__tab', { hasText: 'ผ่าซีก' }).tap(); await page.waitForTimeout(300)
+  await page.locator('.cut-btn', { hasText: 'เปิดผนังลำตัว' }).tap(); await page.waitForTimeout(500)
+  o.overflowCut = await overflow(page)
+  o.smallCut = await tapTargets(page)
+  await shot(page, `53-${dev}-panel-cut-window`)
+  await page.locator('.vp__tab', { hasText: 'ระบบ' }).tap(); await page.waitForTimeout(300)
+  await page.locator('.vp__select select').selectOption('digestive'); await page.waitForTimeout(600)
+  o.smallSys = await tapTargets(page)
+  await shot(page, `54-${dev}-panel-system`)
+  // labels on, close panel
+  await page.locator('.vp__close').tap(); await page.waitForTimeout(500)
+  const lb = page.locator('.tool-btn[aria-pressed]'); if ((await lb.getAttribute('aria-pressed')) !== 'true') await lb.tap()
+  await page.waitForTimeout(700)
+  const L = await visibleLabels(page); o.labels = L.map((l) => l.t); o.labelOverlaps = overlaps(L)
+  await shot(page, `55-${dev}-labels-system-cut`)
+  await page.locator('.tool-btn--view').tap(); await page.waitForTimeout(300)
+  await page.locator('.vp__tab', { hasText: 'ระบบ' }).tap(); await page.locator('.vp__select select').selectOption(''); await page.waitForTimeout(300)
+  await page.locator('.vp__tab', { hasText: 'ผ่าซีก' }).tap(); await page.locator('.cut-btn', { hasText: 'ไม่ผ่า' }).tap(); await page.waitForTimeout(300)
+  await page.locator('.vp__close').tap(); await page.waitForTimeout(600)
+  const L2 = await visibleLabels(page); o.labelsAllLayersNoCut = L2.map((l) => l.t); o.labelOverlapsAll = overlaps(L2)
+  await shot(page, `56-${dev}-labels-all-layers-skin100`)
+  // I-8: tap nostril
+  await page.locator('.tool-btn--view').tap(); await page.waitForTimeout(300); await page.locator('.vp__tab', { hasText: 'ชั้น' }).tap()
+  for (const id of ['muscle', 'skeleton', 'organ']) { await page.locator(`.layer-btn--${id}`).tap(); await page.waitForTimeout(150) }
+  await page.locator('.vp__close').tap(); await page.waitForTimeout(600)
+  const n = await partScreenPos(page, 'nostril_l', 'nearest')
+  await page.touchscreen.tap(n.x, n.y); await page.waitForTimeout(700)
+  o.tapNostril = await title(page)
+  await shot(page, `57-${dev}-tap-nostril`)
+  // I-9: sheet handle + sources summary sizes
+  o.handle = await page.locator('.sheet__handle').boundingBox()
+  o.sourcesSummary = await page.locator('.sources summary').first().boundingBox().catch(() => null)
+  // I-4: animate mode with sheet open
+  await page.locator('.mode-tabs [role=radio]', { hasText: 'การทำงาน' }).tap(); await page.waitForTimeout(800)
+  await page.locator('.sheet__handle').tap(); await page.waitForTimeout(800)
+  o.animSheet = { canvas: await page.locator('canvas').first().boundingBox(), sheet: await page.locator('.sheet').boundingBox(), playbackInline: await page.locator('.playback--inline').count(), playbackFloating: await page.locator('.playback:not(.playback--inline)').count() }
+  await shot(page, `58-${dev}-animate-sheet-open`)
+  o.logs = logs.filter((l) => l.type !== 'debug')
+  await page.context().close()
+}
+save('s8-mobile.json', out)
+console.log(JSON.stringify(out, null, 1))
+await b.close()

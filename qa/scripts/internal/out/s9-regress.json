@@ -1,0 +1,70 @@
+{
+  "gillOpen": 17.99998158189982,
+  "gillMat": {
+    "color": "ffffff",
+    "emissive": "ffb02e",
+    "ei": 0.41250000000000003,
+    "map": true
+  },
+  "afterNext": {
+    "title": "เส้นข้างลำตัว",
+    "operc": 0
+  },
+  "swimAfterGill": {
+    "caudalMaxDeg": 17.9,
+    "opercMaxDeg": 0
+  },
+  "labelFollow": [
+    {
+      "labelX": 552.8,
+      "labelY": 392.1,
+      "vis": "visible",
+      "finX": 552,
+      "finY": 409
+    },
+    {
+      "labelX": 571.2,
+      "labelY": 435.3,
+      "vis": "visible",
+      "finX": 565,
+      "finY": 444
+    },
+    {
+      "labelX": 568.3,
+      "labelY": 438,
+      "vis": "visible",
+      "finX": 557,
+      "finY": 430
+    },
+    {
+      "labelX": 554.8,
+      "labelY": 395.1,
+      "vis": "visible",
+      "finX": 542,
+      "finY": 384
+    },
+    {
+      "labelX": 535,
+      "labelY": 352.3,
+      "vis": "visible",
+      "finX": 527,
+      "finY": 357
+    }
+  ],
+  "logs": [
+    {
+      "type": "warning",
+      "text": "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
+    }
+  ],
+  "devServer": {
+    "rootChildren": 1,
+    "loading": 0,
+    "canvas": 1,
+    "badges": [],
+    "logs": [
+      "info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+      "warning: THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
+    ]
+  }
+}

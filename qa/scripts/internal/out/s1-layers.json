@@ -1,0 +1,1151 @@
+{
+  "defaultLayers": {
+    "skin": true,
+    "muscle": false,
+    "skeleton": false,
+    "organ": false
+  },
+  "viewPanelOpenByDefault": 1,
+  "meshCount": [
+    "atrium",
+    "body",
+    "brain",
+    "bulbus_arteriosus",
+    "esophagus",
+    "eye_l",
+    "eye_r",
+    "fin_anal",
+    "fin_caudal",
+    "fin_dorsal",
+    "fin_pectoral_l",
+    "fin_pectoral_r",
+    "fin_pelvic_l",
+    "fin_pelvic_r",
+    "fin_rays",
+    "fin_supports",
+    "gallbladder",
+    "gill_l",
+    "gill_r",
+    "gonad_l",
+    "gonad_r",
+    "intestine",
+    "kidney",
+    "lateral_line_l",
+    "lateral_line_r",
+    "liver",
+    "mouth",
+    "myomeres_l",
+    "myomeres_r",
+    "nostril_l",
+    "nostril_r",
+    "operculum_l",
+    "operculum_r",
+    "pectoral_girdle_l",
+    "pectoral_girdle_r",
+    "pelvic_girdle",
+    "red_muscle_l",
+    "red_muscle_r",
+    "ribs_l",
+    "ribs_r",
+    "sinus_venosus",
+    "skull",
+    "spinal_cord",
+    "spleen",
+    "stomach",
+    "swim_bladder",
+    "urinary_bladder",
+    "vent",
+    "ventricle",
+    "vertebral_column",
+    ""
+  ],
+  "defaultMats": {
+    "body": {
+      "visible": true,
+      "opacity": 1,
+      "transparent": false,
+      "depthWrite": true,
+      "clip": false,
+      "side": 0,
+      "renderOrder": 3,
+      "emissive": "000000",
+      "ei": 1
+    },
+    "eye_l": {
+      "visible": true,
+      "opacity": 1,
+      "transparent": false,
+      "depthWrite": true,
+      "clip": false,
+      "side": 0,
+      "renderOrder": 3,
+      "emissive": "000000",
+      "ei": 1
+    },
+    "fin_dorsal": {
+      "visible": true,
+      "opacity": 1,
+      "transparent": true,
+      "depthWrite": false,
+      "clip": false,
+      "side": 2,
+      "renderOrder": 3,
+      "emissive": "000000",
+      "ei": 1
+    },
+    "gill_l": {
+      "visible": true,
+      "opacity": 1,
+      "transparent": false,
+      "depthWrite": true,
+      "clip": false,
+      "side": 2,
+      "renderOrder": 3,
+      "emissive": "000000",
+      "ei": 1
+    },
+    "liver": {
+      "visible": false,
+      "opacity": 1,
+      "transparent": false,
+      "depthWrite": true,
+      "clip": false,
+      "side": 0,
+      "renderOrder": 0,
+      "emissive": "000000",
+      "ei": 1
+    },
+    "myomeres_l": {
+      "visible": false,
+      "opacity": 1,
+      "transparent": false,
+      "depthWrite": true,
+      "clip": false,
+      "side": 0,
+      "renderOrder": 2,
+      "emissive": "000000",
+      "ei": 1
+    },
+    "vertebral_column": {
+      "visible": false,
+      "opacity": 1,
+      "transparent": false,
+      "depthWrite": true,
+      "clip": false,
+      "side": 0,
+      "renderOrder": 1,
+      "emissive": "000000",
+      "ei": 1
+    }
+  },
+  "combos": {
+    "02-layer-muscle-only": {
+      "state": {
+        "skin": false,
+        "muscle": true,
+        "skeleton": false,
+        "organ": false
+      },
+      "mats": {
+        "body": {
+          "visible": false,
+          "opacity": 1,
+          "transparent": false,
+          "depthWrite": true,
+          "clip": false,
+          "side": 0,
+          "renderOrder": 3,
+          "emissive": "000000",
+          "ei": 1
+        },
+        "eye_l": {
+          "visible": false,
+          "opacity": 1,
+          "transparent": false,
+          "depthWrite": true,
+          "clip": false,
+          "side": 0,
+          "renderOrder": 3,
+          "emissive": "000000",
+          "ei": 1
+        },
+        "fin_dorsal": {
+          "visible": false,
+          "opacity": 1,
+          "transparent": true,
+          "depthWrite": false,
+          "clip": false,
+          "side": 2,
+          "renderOrder": 3,
+          "emissive": "000000",
+          "ei": 1
+        },
+        "gill_l": {
+          "visible": false,
+          "opacity": 1,
+          "transparent": false,
+          "depthWrite": true,
+          "clip": false,
+          "side": 2,
+          "renderOrder": 3,
+          "emissive": "000000",
+          "ei": 1
+        },
+        "liver": {
+          "visible": false,
+          "opacity": 1,
+          "transparent": false,
+          "depthWrite": true,
+          "clip": false,
+          "side": 0,
+          "renderOrder": 0,
+          "emissive": "000000",
+          "ei": 1
+        },
+        "myomeres_l": {
+          "visible": true,
+          "opacity": 1,
+          "transparent": false,
+          "depthWrite": true,
+          "clip": false,
+          "side": 0,
+          "renderOrder": 2,
+          "emissive": "000000",
+          "ei": 1
+        },
+        "vertebral_column": {
+          "visible": false,
+          "opacity": 1,
+          "transparent": false,
+          "depthWrite": true,
+          "clip": false,
+          "side": 0,
+          "renderOrder": 1,
+          "emissive": "000000",
+          "ei": 1
+        }
+      },
+      "partListGroups": [
+        "กล้ามเนื้อ\nMuscle"
+      ],
+      "note": [
+        "ชั้นที่ปิดอยู่ไม่แสดงในรายชื่อ เปิดได้ที่ปุ่ม “ชั้นและมุมมอง”"
+      ]
+    },
+    "03-layer-skeleton-only": {
+      "state": {
+        "skin": false,
+        "muscle": false,
+        "skeleton": true,
+        "organ": false
+      },
+      "mats": {
+        "body": {
+          "visible": false,
+          "opacity": 1,
+          "transparent": false,
+          "depthWrite": true,
+          "clip": false,
+          "side": 0,
+          "renderOrder": 3,
+          "emissive": "000000",
+          "ei": 1
+        },
+        "eye_l": {
+          "visible": false,
+          "opacity": 1,
+          "transparent": false,
+          "depthWrite": true,
+          "clip": false,
+          "side": 0,
+          "renderOrder": 3,
+          "emissive": "000000",
+          "ei": 1
+        },
+        "fin_dorsal": {
+          "visible": false,
+          "opacity": 1,
+          "transparent": true,
+          "depthWrite": false,
+          "clip": false,
+          "side": 2,
+          "renderOrder": 3,
+          "emissive": "000000",
+          "ei": 1
+        },
+        "gill_l": {
+          "visible": false,
+          "opacity": 1,
+          "transparent": false,
+          "depthWrite": true,
+          "clip": false,
+          "side": 2,
+          "renderOrder": 3,
+          "emissive": "000000",
+          "ei": 1
+        },
+        "liver": {
+          "visible": false,
+          "opacity": 1,
+          "transparent": false,
+          "depthWrite": true,
+          "clip": false,
+          "side": 0,
+          "renderOrder": 0,
+          "emissive": "000000",
+          "ei": 1
+        },
+        "myomeres_l": {
+          "visible": false,
+          "opacity": 1,
+          "transparent": false,
+          "depthWrite": true,
+          "clip": false,
+          "side": 0,
+          "renderOrder": 2,
+          "emissive": "000000",
+          "ei": 1
+        },
+        "vertebral_column": {
+          "visible": true,
+          "opacity": 1,
+          "transparent": false,
+          "depthWrite": true,
+          "clip": false,
+          "side": 0,
+          "renderOrder": 1,
+          "emissive": "000000",
+          "ei": 1
+        }
+      },
+      "partListGroups": [
+        "กระดูก\nSkeleton"
+      ],
+      "note": [
+        "ชั้นที่ปิดอยู่ไม่แสดงในรายชื่อ เปิดได้ที่ปุ่ม “ชั้นและมุมมอง”"
+      ]
+    },
+    "04-layer-organ-only": {
+      "state": {
+        "skin": false,
+        "muscle": false,
+        "skeleton": false,
+        "organ": true
+      },
+      "mats": {
+        "body": {
+          "visible": false,
+          "opacity": 1,
+          "transparent": false,
+          "depthWrite": true,
+          "clip": false,
+          "side": 0,
+          "renderOrder": 3,
+          "emissive": "000000",
+          "ei": 1
+        },
+        "eye_l": {
+          "visible": false,
+          "opacity": 1,
+          "transparent": false,
+          "depthWrite": true,
+          "clip": false,
+          "side": 0,
+          "renderOrder": 3,
+          "emissive": "000000",
+          "ei": 1
+        },
+        "fin_dorsal": {
+          "visible": false,
+          "opacity": 1,
+          "transparent": true,
+          "depthWrite": false,
+          "clip": false,
+          "side": 2,
+          "renderOrder": 3,
+          "emissive": "000000",
+          "ei": 1
+        },
+        "gill_l": {
+          "visible": false,
+          "opacity": 1,
+          "transparent": false,
+          "depthWrite": true,
+          "clip": false,
+          "side": 2,
+          "renderOrder": 3,
+          "emissive": "000000",
+          "ei": 1
+        },
+        "liver": {
+          "visible": true,
+          "opacity": 1,
+          "transparent": false,
+          "depthWrite": true,
+          "clip": false,
+          "side": 0,
+          "renderOrder": 0,
+          "emissive": "000000",
+          "ei": 1
+        },
+        "myomeres_l": {
+          "visible": false,
+          "opacity": 1,
+          "transparent": false,
+          "depthWrite": true,
+          "clip": false,
+          "side": 0,
+          "renderOrder": 2,
+          "emissive": "000000",
+          "ei": 1
+        },
+        "vertebral_column": {
+          "visible": false,
+          "opacity": 1,
+          "transparent": false,
+          "depthWrite": true,
+          "clip": false,
+          "side": 0,
+          "renderOrder": 1,
+          "emissive": "000000",
+          "ei": 1
+        }
+      },
+      "partListGroups": [
+        "อวัยวะภายใน\nOrgans"
+      ],
+      "note": [
+        "ชั้นที่ปิดอยู่ไม่แสดงในรายชื่อ เปิดได้ที่ปุ่ม “ชั้นและมุมมอง”"
+      ]
+    },
+    "05-layer-skeleton-organ": {
+      "state": {
+        "skin": false,
+        "muscle": false,
+        "skeleton": true,
+        "organ": true
+      },
+      "mats": {
+        "body": {
+          "visible": false,
+          "opacity": 1,
+          "transparent": false,
+          "depthWrite": true,
+          "clip": false,
+          "side": 0,
+          "renderOrder": 3,
+          "emissive": "000000",
+          "ei": 1
+        },
+        "eye_l": {
+          "visible": false,
+          "opacity": 1,
+          "transparent": false,
+          "depthWrite": true,
+          "clip": false,
+          "side": 0,
+          "renderOrder": 3,
+          "emissive": "000000",
+          "ei": 1
+        },
+        "fin_dorsal": {
+          "visible": false,
+          "opacity": 1,
+          "transparent": true,
+          "depthWrite": false,
+          "clip": false,
+          "side": 2,
+          "renderOrder": 3,
+          "emissive": "000000",
+          "ei": 1
+        },
+        "gill_l": {
+          "visible": false,
+          "opacity": 1,
+          "transparent": false,
+          "depthWrite": true,
+          "clip": false,
+          "side": 2,
+          "renderOrder": 3,
+          "emissive": "000000",
+          "ei": 1
+        },
+        "liver": {
+          "visible": true,
+          "opacity": 1,
+          "transparent": false,
+          "depthWrite": true,
+          "clip": false,
+          "side": 0,
+          "renderOrder": 0,
+          "emissive": "000000",
+          "ei": 1
+        },
+        "myomeres_l": {
+          "visible": false,
+          "opacity": 1,
+          "transparent": false,
+          "depthWrite": true,
+          "clip": false,
+          "side": 0,
+          "renderOrder": 2,
+          "emissive": "000000",
+          "ei": 1
+        },
+        "vertebral_column": {
+          "visible": true,
+          "opacity": 1,
+          "transparent": false,
+          "depthWrite": true,
+          "clip": false,
+          "side": 0,
+          "renderOrder": 1,
+          "emissive": "000000",
+          "ei": 1
+        }
+      },
+      "partListGroups": [
+        "กระดูก\nSkeleton",
+        "อวัยวะภายใน\nOrgans"
+      ],
+      "note": [
+        "ชั้นที่ปิดอยู่ไม่แสดงในรายชื่อ เปิดได้ที่ปุ่ม “ชั้นและมุมมอง”"
+      ]
+    },
+    "06-layer-skin-organ": {
+      "state": {
+        "skin": true,
+        "muscle": false,
+        "skeleton": false,
+        "organ": true
+      },
+      "mats": {
+        "body": {
+          "visible": true,
+          "opacity": 1,
+          "transparent": false,
+          "depthWrite": true,
+          "clip": false,
+          "side": 0,
+          "renderOrder": 3,
+          "emissive": "000000",
+          "ei": 1
+        },
+        "eye_l": {
+          "visible": true,
+          "opacity": 1,
+          "transparent": false,
+          "depthWrite": true,
+          "clip": false,
+          "side": 0,
+          "renderOrder": 3,
+          "emissive": "000000",
+          "ei": 1
+        },
+        "fin_dorsal": {
+          "visible": true,
+          "opacity": 1,
+          "transparent": true,
+          "depthWrite": false,
+          "clip": false,
+          "side": 2,
+          "renderOrder": 3,
+          "emissive": "000000",
+          "ei": 1
+        },
+        "gill_l": {
+          "visible": true,
+          "opacity": 1,
+          "transparent": false,
+          "depthWrite": true,
+          "clip": false,
+          "side": 2,
+          "renderOrder": 3,
+          "emissive": "000000",
+          "ei": 1
+        },
+        "liver": {
+          "visible": true,
+          "opacity": 1,
+          "transparent": false,
+          "depthWrite": true,
+          "clip": false,
+          "side": 0,
+          "renderOrder": 0,
+          "emissive": "000000",
+          "ei": 1
+        },
+        "myomeres_l": {
+          "visible": false,
+          "opacity": 1,
+          "transparent": false,
+          "depthWrite": true,
+          "clip": false,
+          "side": 0,
+          "renderOrder": 2,
+          "emissive": "000000",
+          "ei": 1
+        },
+        "vertebral_column": {
+          "visible": false,
+          "opacity": 1,
+          "transparent": false,
+          "depthWrite": true,
+          "clip": false,
+          "side": 0,
+          "renderOrder": 1,
+          "emissive": "000000",
+          "ei": 1
+        }
+      },
+      "partListGroups": [
+        "ผิวหนังและครีบ\nSkin and fins",
+        "อวัยวะภายใน\nOrgans"
+      ],
+      "note": [
+        "ชั้นที่ปิดอยู่ไม่แสดงในรายชื่อ เปิดได้ที่ปุ่ม “ชั้นและมุมมอง”"
+      ]
+    },
+    "07-layer-all": {
+      "state": {
+        "skin": true,
+        "muscle": true,
+        "skeleton": true,
+        "organ": true
+      },
+      "mats": {
+        "body": {
+          "visible": true,
+          "opacity": 1,
+          "transparent": false,
+          "depthWrite": true,
+          "clip": false,
+          "side": 0,
+          "renderOrder": 3,
+          "emissive": "000000",
+          "ei": 1
+        },
+        "eye_l": {
+          "visible": true,
+          "opacity": 1,
+          "transparent": false,
+          "depthWrite": true,
+          "clip": false,
+          "side": 0,
+          "renderOrder": 3,
+          "emissive": "000000",
+          "ei": 1
+        },
+        "fin_dorsal": {
+          "visible": true,
+          "opacity": 1,
+          "transparent": true,
+          "depthWrite": false,
+          "clip": false,
+          "side": 2,
+          "renderOrder": 3,
+          "emissive": "000000",
+          "ei": 1
+        },
+        "gill_l": {
+          "visible": true,
+          "opacity": 1,
+          "transparent": false,
+          "depthWrite": true,
+          "clip": false,
+          "side": 2,
+          "renderOrder": 3,
+          "emissive": "000000",
+          "ei": 1
+        },
+        "liver": {
+          "visible": true,
+          "opacity": 1,
+          "transparent": false,
+          "depthWrite": true,
+          "clip": false,
+          "side": 0,
+          "renderOrder": 0,
+          "emissive": "000000",
+          "ei": 1
+        },
+        "myomeres_l": {
+          "visible": true,
+          "opacity": 1,
+          "transparent": false,
+          "depthWrite": true,
+          "clip": false,
+          "side": 0,
+          "renderOrder": 2,
+          "emissive": "000000",
+          "ei": 1
+        },
+        "vertebral_column": {
+          "visible": true,
+          "opacity": 1,
+          "transparent": false,
+          "depthWrite": true,
+          "clip": false,
+          "side": 0,
+          "renderOrder": 1,
+          "emissive": "000000",
+          "ei": 1
+        }
+      },
+      "partListGroups": [
+        "ผิวหนังและครีบ\nSkin and fins",
+        "กล้ามเนื้อ\nMuscle",
+        "กระดูก\nSkeleton",
+        "อวัยวะภายใน\nOrgans"
+      ],
+      "note": []
+    },
+    "08-layer-none": {
+      "state": {
+        "skin": false,
+        "muscle": false,
+        "skeleton": false,
+        "organ": false
+      },
+      "mats": {
+        "body": {
+          "visible": false,
+          "opacity": 1,
+          "transparent": false,
+          "depthWrite": true,
+          "clip": false,
+          "side": 0,
+          "renderOrder": 3,
+          "emissive": "000000",
+          "ei": 1
+        },
+        "eye_l": {
+          "visible": false,
+          "opacity": 1,
+          "transparent": false,
+          "depthWrite": true,
+          "clip": false,
+          "side": 0,
+          "renderOrder": 3,
+          "emissive": "000000",
+          "ei": 1
+        },
+        "fin_dorsal": {
+          "visible": false,
+          "opacity": 1,
+          "transparent": true,
+          "depthWrite": false,
+          "clip": false,
+          "side": 2,
+          "renderOrder": 3,
+          "emissive": "000000",
+          "ei": 1
+        },
+        "gill_l": {
+          "visible": false,
+          "opacity": 1,
+          "transparent": false,
+          "depthWrite": true,
+          "clip": false,
+          "side": 2,
+          "renderOrder": 3,
+          "emissive": "000000",
+          "ei": 1
+        },
+        "liver": {
+          "visible": false,
+          "opacity": 1,
+          "transparent": false,
+          "depthWrite": true,
+          "clip": false,
+          "side": 0,
+          "renderOrder": 0,
+          "emissive": "000000",
+          "ei": 1
+        },
+        "myomeres_l": {
+          "visible": false,
+          "opacity": 1,
+          "transparent": false,
+          "depthWrite": true,
+          "clip": false,
+          "side": 0,
+          "renderOrder": 2,
+          "emissive": "000000",
+          "ei": 1
+        },
+        "vertebral_column": {
+          "visible": false,
+          "opacity": 1,
+          "transparent": false,
+          "depthWrite": true,
+          "clip": false,
+          "side": 0,
+          "renderOrder": 1,
+          "emissive": "000000",
+          "ei": 1
+        }
+      },
+      "partListGroups": [],
+      "note": [
+        "ไม่มีชิ้นส่วนในชั้นที่เปิดอยู่",
+        "ชั้นที่ปิดอยู่ไม่แสดงในรายชื่อ เปิดได้ที่ปุ่ม “ชั้นและมุมมอง”"
+      ]
+    }
+  },
+  "slider": {
+    "1": {
+      "label": "100%",
+      "mats": {
+        "body": {
+          "visible": true,
+          "opacity": 1,
+          "transparent": false,
+          "depthWrite": true,
+          "clip": false,
+          "side": 0,
+          "renderOrder": 3,
+          "emissive": "000000",
+          "ei": 1
+        },
+        "eye_l": {
+          "visible": true,
+          "opacity": 1,
+          "transparent": false,
+          "depthWrite": true,
+          "clip": false,
+          "side": 0,
+          "renderOrder": 3,
+          "emissive": "000000",
+          "ei": 1
+        },
+        "fin_dorsal": {
+          "visible": true,
+          "opacity": 1,
+          "transparent": true,
+          "depthWrite": false,
+          "clip": false,
+          "side": 2,
+          "renderOrder": 3,
+          "emissive": "000000",
+          "ei": 1
+        },
+        "operculum_l": {
+          "visible": true,
+          "opacity": 1,
+          "transparent": false,
+          "depthWrite": true,
+          "clip": false,
+          "side": 0,
+          "renderOrder": 3,
+          "emissive": "000000",
+          "ei": 1
+        }
+      }
+    },
+    "0.5": {
+      "label": "50%",
+      "mats": {
+        "body": {
+          "visible": true,
+          "opacity": 0.5,
+          "transparent": true,
+          "depthWrite": false,
+          "clip": false,
+          "side": 0,
+          "renderOrder": 3,
+          "emissive": "000000",
+          "ei": 1
+        },
+        "eye_l": {
+          "visible": true,
+          "opacity": 0.5,
+          "transparent": true,
+          "depthWrite": false,
+          "clip": false,
+          "side": 0,
+          "renderOrder": 3,
+          "emissive": "000000",
+          "ei": 1
+        },
+        "fin_dorsal": {
+          "visible": true,
+          "opacity": 0.5,
+          "transparent": true,
+          "depthWrite": false,
+          "clip": false,
+          "side": 2,
+          "renderOrder": 3,
+          "emissive": "000000",
+          "ei": 1
+        },
+        "operculum_l": {
+          "visible": true,
+          "opacity": 0.5,
+          "transparent": true,
+          "depthWrite": false,
+          "clip": false,
+          "side": 0,
+          "renderOrder": 3,
+          "emissive": "000000",
+          "ei": 1
+        }
+      }
+    },
+    "0.2": {
+      "label": "20%",
+      "mats": {
+        "body": {
+          "visible": true,
+          "opacity": 0.2,
+          "transparent": true,
+          "depthWrite": false,
+          "clip": false,
+          "side": 0,
+          "renderOrder": 3,
+          "emissive": "000000",
+          "ei": 1
+        },
+        "eye_l": {
+          "visible": true,
+          "opacity": 0.2,
+          "transparent": true,
+          "depthWrite": false,
+          "clip": false,
+          "side": 0,
+          "renderOrder": 3,
+          "emissive": "000000",
+          "ei": 1
+        },
+        "fin_dorsal": {
+          "visible": true,
+          "opacity": 0.2,
+          "transparent": true,
+          "depthWrite": false,
+          "clip": false,
+          "side": 2,
+          "renderOrder": 3,
+          "emissive": "000000",
+          "ei": 1
+        },
+        "operculum_l": {
+          "visible": true,
+          "opacity": 0.2,
+          "transparent": true,
+          "depthWrite": false,
+          "clip": false,
+          "side": 0,
+          "renderOrder": 3,
+          "emissive": "000000",
+          "ei": 1
+        }
+      }
+    },
+    "0.06": {
+      "label": "6%",
+      "mats": {
+        "body": {
+          "visible": true,
+          "opacity": 0.06,
+          "transparent": true,
+          "depthWrite": false,
+          "clip": false,
+          "side": 0,
+          "renderOrder": 3,
+          "emissive": "000000",
+          "ei": 1
+        },
+        "eye_l": {
+          "visible": true,
+          "opacity": 0.06,
+          "transparent": true,
+          "depthWrite": false,
+          "clip": false,
+          "side": 0,
+          "renderOrder": 3,
+          "emissive": "000000",
+          "ei": 1
+        },
+        "fin_dorsal": {
+          "visible": true,
+          "opacity": 0.06,
+          "transparent": true,
+          "depthWrite": false,
+          "clip": false,
+          "side": 2,
+          "renderOrder": 3,
+          "emissive": "000000",
+          "ei": 1
+        },
+        "operculum_l": {
+          "visible": true,
+          "opacity": 0.06,
+          "transparent": true,
+          "depthWrite": false,
+          "clip": false,
+          "side": 0,
+          "renderOrder": 3,
+          "emissive": "000000",
+          "ei": 1
+        }
+      }
+    }
+  },
+  "sliderMin": "0.06",
+  "zoomSkinOnly": [
+    {
+      "d": 2.663,
+      "body": 1
+    },
+    {
+      "d": 2.53,
+      "body": 1,
+      "fin": 1
+    },
+    {
+      "d": 2.403,
+      "body": 1,
+      "fin": 1
+    },
+    {
+      "d": 2.283,
+      "body": 1,
+      "fin": 1
+    },
+    {
+      "d": 2.169,
+      "body": 1,
+      "fin": 1
+    },
+    {
+      "d": 2.061,
+      "body": 1,
+      "fin": 1
+    },
+    {
+      "d": 1.958,
+      "body": 1,
+      "fin": 1
+    },
+    {
+      "d": 1.86,
+      "body": 1,
+      "fin": 1
+    },
+    {
+      "d": 1.767,
+      "body": 1,
+      "fin": 1
+    }
+  ],
+  "zoomSwitchDisabledSkinOnly": "vp__switch is-disabled",
+  "zoomWithOrgan": [
+    {
+      "d": 2.663,
+      "body": 1
+    },
+    {
+      "d": 2.53,
+      "body": 1,
+      "fin": 1
+    },
+    {
+      "d": 2.403,
+      "body": 1,
+      "fin": 1
+    },
+    {
+      "d": 2.283,
+      "body": 0.962,
+      "fin": 0.962
+    },
+    {
+      "d": 2.169,
+      "body": 0.899,
+      "fin": 0.899
+    },
+    {
+      "d": 2.061,
+      "body": 0.818,
+      "fin": 0.818
+    },
+    {
+      "d": 1.958,
+      "body": 0.728,
+      "fin": 0.728
+    },
+    {
+      "d": 1.86,
+      "body": 0.634,
+      "fin": 0.634
+    },
+    {
+      "d": 1.767,
+      "body": 0.543,
+      "fin": 0.543
+    }
+  ],
+  "zoomWithOrganSwitchOff": [
+    {
+      "d": 2.663,
+      "body": 1
+    },
+    {
+      "d": 2.53,
+      "body": 1,
+      "fin": 1
+    },
+    {
+      "d": 2.403,
+      "body": 1,
+      "fin": 1
+    },
+    {
+      "d": 2.283,
+      "body": 1,
+      "fin": 1
+    },
+    {
+      "d": 2.169,
+      "body": 1,
+      "fin": 1
+    },
+    {
+      "d": 2.061,
+      "body": 1,
+      "fin": 1
+    },
+    {
+      "d": 1.958,
+      "body": 1,
+      "fin": 1
+    },
+    {
+      "d": 1.86,
+      "body": 1,
+      "fin": 1
+    },
+    {
+      "d": 1.767,
+      "body": 1,
+      "fin": 1
+    }
+  ],
+  "afterReset": {
+    "visible": true,
+    "opacity": 1,
+    "transparent": false,
+    "depthWrite": true,
+    "clip": false,
+    "side": 0,
+    "renderOrder": 3,
+    "emissive": "000000",
+    "ei": 1
+  },
+  "logs": [
+    {
+      "type": "warning",
+      "text": "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
+    }
+  ]
+}

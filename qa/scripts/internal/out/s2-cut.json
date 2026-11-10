@@ -1,0 +1,310 @@
+{
+  "window": {
+    "mats": {
+      "body": {
+        "visible": true,
+        "opacity": 1,
+        "transparent": false,
+        "depthWrite": true,
+        "clip": true,
+        "side": 2,
+        "renderOrder": 3,
+        "emissive": "000000",
+        "ei": 1
+      },
+      "eye_l": {
+        "visible": true,
+        "opacity": 1,
+        "transparent": false,
+        "depthWrite": true,
+        "clip": true,
+        "side": 2,
+        "renderOrder": 3,
+        "emissive": "000000",
+        "ei": 1
+      },
+      "eye_r": {
+        "visible": true,
+        "opacity": 1,
+        "transparent": false,
+        "depthWrite": true,
+        "clip": true,
+        "side": 2,
+        "renderOrder": 3,
+        "emissive": "000000",
+        "ei": 1
+      },
+      "fin_dorsal": {
+        "visible": true,
+        "opacity": 1,
+        "transparent": true,
+        "depthWrite": false,
+        "clip": true,
+        "side": 2,
+        "renderOrder": 3,
+        "emissive": "000000",
+        "ei": 1
+      },
+      "liver": {
+        "visible": true,
+        "opacity": 1,
+        "transparent": false,
+        "depthWrite": true,
+        "clip": false,
+        "side": 0,
+        "renderOrder": 0,
+        "emissive": "000000",
+        "ei": 1
+      },
+      "myomeres_l": {
+        "visible": true,
+        "opacity": 1,
+        "transparent": false,
+        "depthWrite": true,
+        "clip": true,
+        "side": 2,
+        "renderOrder": 2,
+        "emissive": "000000",
+        "ei": 1
+      },
+      "myomeres_r": {
+        "visible": true,
+        "opacity": 1,
+        "transparent": false,
+        "depthWrite": true,
+        "clip": true,
+        "side": 2,
+        "renderOrder": 2,
+        "emissive": "000000",
+        "ei": 1
+      },
+      "skull": {
+        "visible": true,
+        "opacity": 1,
+        "transparent": false,
+        "depthWrite": true,
+        "clip": false,
+        "side": 0,
+        "renderOrder": 1,
+        "emissive": "000000",
+        "ei": 1
+      },
+      "vertebral_column": {
+        "visible": true,
+        "opacity": 1,
+        "transparent": false,
+        "depthWrite": true,
+        "clip": false,
+        "side": 0,
+        "renderOrder": 1,
+        "emissive": "000000",
+        "ei": 1
+      }
+    },
+    "left": {
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "c": 0.002
+    },
+    "right": {
+      "n": [
+        0,
+        0,
+        -1
+      ],
+      "c": 0.002
+    },
+    "top": {
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "c": 0.002
+    },
+    "belly": {
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "c": 0.002
+    },
+    "front34": {
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "c": 0.002
+    },
+    "rear34": {
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "c": 0.002
+    }
+  },
+  "half": {
+    "mats": {
+      "body": {
+        "visible": true,
+        "opacity": 1,
+        "transparent": false,
+        "depthWrite": true,
+        "clip": true,
+        "side": 2,
+        "renderOrder": 3,
+        "emissive": "000000",
+        "ei": 1
+      },
+      "eye_l": {
+        "visible": true,
+        "opacity": 1,
+        "transparent": false,
+        "depthWrite": true,
+        "clip": true,
+        "side": 2,
+        "renderOrder": 3,
+        "emissive": "000000",
+        "ei": 1
+      },
+      "eye_r": {
+        "visible": true,
+        "opacity": 1,
+        "transparent": false,
+        "depthWrite": true,
+        "clip": true,
+        "side": 2,
+        "renderOrder": 3,
+        "emissive": "000000",
+        "ei": 1
+      },
+      "fin_dorsal": {
+        "visible": true,
+        "opacity": 1,
+        "transparent": true,
+        "depthWrite": false,
+        "clip": true,
+        "side": 2,
+        "renderOrder": 3,
+        "emissive": "000000",
+        "ei": 1
+      },
+      "liver": {
+        "visible": true,
+        "opacity": 1,
+        "transparent": false,
+        "depthWrite": true,
+        "clip": true,
+        "side": 2,
+        "renderOrder": 0,
+        "emissive": "000000",
+        "ei": 1
+      },
+      "myomeres_l": {
+        "visible": true,
+        "opacity": 1,
+        "transparent": false,
+        "depthWrite": true,
+        "clip": true,
+        "side": 2,
+        "renderOrder": 2,
+        "emissive": "000000",
+        "ei": 1
+      },
+      "myomeres_r": {
+        "visible": true,
+        "opacity": 1,
+        "transparent": false,
+        "depthWrite": true,
+        "clip": true,
+        "side": 2,
+        "renderOrder": 2,
+        "emissive": "000000",
+        "ei": 1
+      },
+      "skull": {
+        "visible": true,
+        "opacity": 1,
+        "transparent": false,
+        "depthWrite": true,
+        "clip": true,
+        "side": 2,
+        "renderOrder": 1,
+        "emissive": "000000",
+        "ei": 1
+      },
+      "vertebral_column": {
+        "visible": true,
+        "opacity": 1,
+        "transparent": false,
+        "depthWrite": true,
+        "clip": true,
+        "side": 2,
+        "renderOrder": 1,
+        "emissive": "000000",
+        "ei": 1
+      }
+    },
+    "left": {
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "c": 0.002
+    },
+    "right": {
+      "n": [
+        0,
+        0,
+        -1
+      ],
+      "c": 0.002
+    },
+    "top": {
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "c": 0.002
+    },
+    "belly": {
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "c": 0.002
+    },
+    "front34": {
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "c": 0.002
+    },
+    "rear34": {
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "c": 0.002
+    }
+  },
+  "logs": [
+    {
+      "type": "warning",
+      "text": "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
+    }
+  ]
+}

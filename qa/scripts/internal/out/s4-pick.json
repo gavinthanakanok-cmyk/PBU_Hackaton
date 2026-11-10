@@ -1,0 +1,1587 @@
+{
+  "clickThrough": {
+    "skin100_organ": "ลำตัวและเกล็ด",
+    "skin60_organ": "ลำตัวและเกล็ด",
+    "skin40_organ": "ตับ",
+    "skin40_muscle100_organ": "กล้ามเนื้อลำตัว (ไมโอเมียร์)",
+    "window_skin40_muscle_organ": "ตับ",
+    "window_skin100_muscle_organ": "ตับ",
+    "skinOff_skeleton_organ": "ตับ",
+    "systemDigestive_skin100": "ตับ"
+  },
+  "list": {
+    "body": {
+      "ok": true,
+      "title": "ลำตัวและเกล็ด",
+      "lowerLen": 577,
+      "upperLen": 1045,
+      "differ": true,
+      "highlighted": [
+        [
+          "body",
+          "ffb02e",
+          0.41
+        ]
+      ]
+    },
+    "mouth": {
+      "ok": true,
+      "title": "ปาก",
+      "lowerLen": 442,
+      "upperLen": 950,
+      "differ": true,
+      "highlighted": [
+        [
+          "mouth",
+          "ffb02e",
+          0.41
+        ]
+      ]
+    },
+    "eye": {
+      "ok": true,
+      "title": "ตา",
+      "lowerLen": 459,
+      "upperLen": 872,
+      "differ": true,
+      "highlighted": [
+        [
+          "eye_l",
+          "ffb02e",
+          0.41
+        ],
+        [
+          "eye_r",
+          "ffb02e",
+          0.41
+        ]
+      ]
+    },
+    "nostril": {
+      "ok": true,
+      "title": "รูจมูก",
+      "lowerLen": 462,
+      "upperLen": 943,
+      "differ": true,
+      "highlighted": [
+        [
+          "nostril_l",
+          "ffb02e",
+          0.41
+        ],
+        [
+          "nostril_r",
+          "ffb02e",
+          0.41
+        ]
+      ]
+    },
+    "operculum": {
+      "ok": true,
+      "title": "แผ่นปิดเหงือก",
+      "lowerLen": 482,
+      "upperLen": 945,
+      "differ": true,
+      "highlighted": [
+        [
+          "operculum_l",
+          "ffb02e",
+          0.41
+        ],
+        [
+          "operculum_r",
+          "ffb02e",
+          0.41
+        ]
+      ]
+    },
+    "gill": {
+      "ok": true,
+      "title": "เหงือก",
+      "lowerLen": 589,
+      "upperLen": 1317,
+      "differ": true,
+      "highlighted": [
+        [
+          "gill_l",
+          "ffb02e",
+          0.41
+        ],
+        [
+          "gill_r",
+          "ffb02e",
+          0.41
+        ]
+      ]
+    },
+    "lateral_line": {
+      "ok": true,
+      "title": "เส้นข้างลำตัว",
+      "lowerLen": 549,
+      "upperLen": 962,
+      "differ": true,
+      "highlighted": [
+        [
+          "lateral_line_l",
+          "ffb02e",
+          0.41
+        ],
+        [
+          "lateral_line_r",
+          "ffb02e",
+          0.41
+        ]
+      ]
+    },
+    "fin_dorsal": {
+      "ok": true,
+      "title": "ครีบหลัง",
+      "lowerLen": 419,
+      "upperLen": 898,
+      "differ": true,
+      "highlighted": [
+        [
+          "fin_dorsal",
+          "ffb02e",
+          0.41
+        ]
+      ]
+    },
+    "fin_pectoral": {
+      "ok": true,
+      "title": "ครีบอก",
+      "lowerLen": 351,
+      "upperLen": 840,
+      "differ": true,
+      "highlighted": [
+        [
+          "fin_pectoral_l",
+          "ffb02e",
+          0.41
+        ],
+        [
+          "fin_pectoral_r",
+          "ffb02e",
+          0.41
+        ]
+      ]
+    },
+    "fin_pelvic": {
+      "ok": true,
+      "title": "ครีบสะโพก",
+      "lowerLen": 392,
+      "upperLen": 800,
+      "differ": true,
+      "highlighted": [
+        [
+          "fin_pelvic_l",
+          "ffb02e",
+          0.41
+        ],
+        [
+          "fin_pelvic_r",
+          "ffb02e",
+          0.41
+        ]
+      ]
+    },
+    "fin_anal": {
+      "ok": true,
+      "title": "ครีบก้น",
+      "lowerLen": 230,
+      "upperLen": 564,
+      "differ": true,
+      "highlighted": [
+        [
+          "fin_anal",
+          "ffb02e",
+          0.41
+        ]
+      ]
+    },
+    "fin_caudal": {
+      "ok": true,
+      "title": "ครีบหาง",
+      "lowerLen": 456,
+      "upperLen": 837,
+      "differ": true,
+      "highlighted": [
+        [
+          "fin_caudal",
+          "ffb02e",
+          0.41
+        ]
+      ]
+    },
+    "vent": {
+      "ok": true,
+      "title": "ทวารหนักและช่องเปิดเพศ",
+      "lowerLen": 476,
+      "upperLen": 927,
+      "differ": true,
+      "highlighted": [
+        [
+          "vent",
+          "ffb02e",
+          0.41
+        ]
+      ]
+    },
+    "skull": {
+      "ok": true,
+      "title": "กะโหลกศีรษะและขากรรไกร",
+      "lowerLen": 428,
+      "upperLen": 913,
+      "differ": true,
+      "highlighted": [
+        [
+          "skull",
+          "f4d1a4",
+          0.55
+        ]
+      ]
+    },
+    "vertebral_column": {
+      "ok": true,
+      "title": "กระดูกสันหลัง",
+      "lowerLen": 553,
+      "upperLen": 973,
+      "differ": true,
+      "highlighted": [
+        [
+          "vertebral_column",
+          "f4d1a4",
+          0.55
+        ]
+      ]
+    },
+    "ribs": {
+      "ok": true,
+      "title": "กระดูกซี่โครง",
+      "lowerLen": 329,
+      "upperLen": 684,
+      "differ": true,
+      "highlighted": [
+        [
+          "ribs_l",
+          "f4d1a4",
+          0.55
+        ],
+        [
+          "ribs_r",
+          "f4d1a4",
+          0.55
+        ]
+      ]
+    },
+    "fin_rays": {
+      "ok": true,
+      "title": "ก้านครีบ",
+      "lowerLen": 479,
+      "upperLen": 787,
+      "differ": true,
+      "highlighted": [
+        [
+          "fin_rays",
+          "efc998",
+          0.55
+        ]
+      ]
+    },
+    "fin_supports": {
+      "ok": true,
+      "title": "กระดูกค้ำครีบ",
+      "lowerLen": 359,
+      "upperLen": 746,
+      "differ": true,
+      "highlighted": [
+        [
+          "fin_supports",
+          "f0cb9c",
+          0.55
+        ]
+      ]
+    },
+    "pectoral_girdle": {
+      "ok": true,
+      "title": "กระดูกฐานครีบอก",
+      "lowerLen": 392,
+      "upperLen": 879,
+      "differ": true,
+      "highlighted": [
+        [
+          "pectoral_girdle_l",
+          "f4d1a4",
+          0.55
+        ],
+        [
+          "pectoral_girdle_r",
+          "f4d1a4",
+          0.55
+        ]
+      ]
+    },
+    "pelvic_girdle": {
+      "ok": true,
+      "title": "กระดูกเชิงกราน",
+      "lowerLen": 365,
+      "upperLen": 782,
+      "differ": true,
+      "highlighted": [
+        [
+          "pelvic_girdle",
+          "f4d1a4",
+          0.55
+        ]
+      ]
+    },
+    "myomeres": {
+      "ok": true,
+      "title": "กล้ามเนื้อลำตัว (ไมโอเมียร์)",
+      "lowerLen": 568,
+      "upperLen": 1007,
+      "differ": true,
+      "highlighted": [
+        [
+          "myomeres_l",
+          "ffb02e",
+          0.41
+        ],
+        [
+          "myomeres_r",
+          "ffb02e",
+          0.41
+        ]
+      ]
+    },
+    "red_muscle": {
+      "ok": true,
+      "title": "กล้ามเนื้อสีแดง",
+      "lowerLen": 513,
+      "upperLen": 990,
+      "differ": true,
+      "highlighted": [
+        [
+          "red_muscle_l",
+          "c4762c",
+          0.55
+        ],
+        [
+          "red_muscle_r",
+          "c4762c",
+          0.55
+        ]
+      ]
+    },
+    "brain": {
+      "ok": true,
+      "title": "สมอง",
+      "lowerLen": 489,
+      "upperLen": 1049,
+      "differ": true,
+      "highlighted": [
+        [
+          "brain",
+          "f2c59e",
+          0.55
+        ]
+      ]
+    },
+    "spinal_cord": {
+      "ok": true,
+      "title": "ไขสันหลัง",
+      "lowerLen": 424,
+      "upperLen": 863,
+      "differ": true,
+      "highlighted": [
+        [
+          "spinal_cord",
+          "f7d3b0",
+          0.55
+        ]
+      ]
+    },
+    "sinus_venosus": {
+      "ok": true,
+      "title": "ไซนัสวีโนซัส",
+      "lowerLen": 308,
+      "upperLen": 796,
+      "differ": true,
+      "highlighted": [
+        [
+          "sinus_venosus",
+          "b57837",
+          0.55
+        ]
+      ]
+    },
+    "atrium": {
+      "ok": true,
+      "title": "เอเทรียม",
+      "lowerLen": 286,
+      "upperLen": 669,
+      "differ": true,
+      "highlighted": [
+        [
+          "atrium",
+          "be7733",
+          0.55
+        ]
+      ]
+    },
+    "ventricle": {
+      "ok": true,
+      "title": "เวนทริเคิล",
+      "lowerLen": 454,
+      "upperLen": 1059,
+      "differ": true,
+      "highlighted": [
+        [
+          "ventricle",
+          "c6772f",
+          0.55
+        ]
+      ]
+    },
+    "bulbus_arteriosus": {
+      "ok": true,
+      "title": "บัลบัสอาร์เทอริโอซัส",
+      "lowerLen": 347,
+      "upperLen": 864,
+      "differ": true,
+      "highlighted": [
+        [
+          "bulbus_arteriosus",
+          "f0bd9b",
+          0.55
+        ]
+      ]
+    },
+    "esophagus": {
+      "ok": true,
+      "title": "หลอดอาหาร",
+      "lowerLen": 273,
+      "upperLen": 640,
+      "differ": true,
+      "highlighted": [
+        [
+          "esophagus",
+          "e8ac82",
+          0.55
+        ]
+      ]
+    },
+    "stomach": {
+      "ok": true,
+      "title": "กระเพาะอาหาร",
+      "lowerLen": 390,
+      "upperLen": 892,
+      "differ": true,
+      "highlighted": [
+        [
+          "stomach",
+          "e9b486",
+          0.55
+        ]
+      ]
+    },
+    "intestine": {
+      "ok": true,
+      "title": "ลำไส้",
+      "lowerLen": 480,
+      "upperLen": 923,
+      "differ": true,
+      "highlighted": [
+        [
+          "intestine",
+          "e9bb88",
+          0.55
+        ]
+      ]
+    },
+    "liver": {
+      "ok": true,
+      "title": "ตับ",
+      "lowerLen": 349,
+      "upperLen": 864,
+      "differ": true,
+      "highlighted": [
+        [
+          "liver",
+          "c48036",
+          0.55
+        ]
+      ]
+    },
+    "gallbladder": {
+      "ok": true,
+      "title": "ถุงน้ำดี",
+      "lowerLen": 351,
+      "upperLen": 746,
+      "differ": true,
+      "highlighted": [
+        [
+          "gallbladder",
+          "af9336",
+          0.55
+        ]
+      ]
+    },
+    "spleen": {
+      "ok": true,
+      "title": "ม้าม",
+      "lowerLen": 300,
+      "upperLen": 716,
+      "differ": true,
+      "highlighted": [
+        [
+          "spleen",
+          "b27529",
+          0.55
+        ]
+      ]
+    },
+    "swim_bladder": {
+      "ok": true,
+      "title": "กระเพาะลม",
+      "lowerLen": 516,
+      "upperLen": 1156,
+      "differ": true,
+      "highlighted": [
+        [
+          "swim_bladder",
+          "efd3b9",
+          0.55
+        ]
+      ]
+    },
+    "kidney": {
+      "ok": true,
+      "title": "ไต",
+      "lowerLen": 417,
+      "upperLen": 1013,
+      "differ": true,
+      "highlighted": [
+        [
+          "kidney",
+          "ba7728",
+          0.55
+        ]
+      ]
+    },
+    "urinary_bladder": {
+      "ok": true,
+      "title": "กระเพาะปัสสาวะ",
+      "lowerLen": 277,
+      "upperLen": 697,
+      "differ": true,
+      "highlighted": [
+        [
+          "urinary_bladder",
+          "f3ce95",
+          0.55
+        ]
+      ]
+    },
+    "gonad": {
+      "ok": true,
+      "title": "ต่อมเพศ (รังไข่หรืออัณฑะ)",
+      "lowerLen": 450,
+      "upperLen": 1008,
+      "differ": true,
+      "highlighted": [
+        [
+          "gonad_l",
+          "efa836",
+          0.55
+        ],
+        [
+          "gonad_r",
+          "efa836",
+          0.55
+        ]
+      ]
+    }
+  },
+  "model": {
+    "atrium": {
+      "ok": true,
+      "x": 304,
+      "y": 554,
+      "setup": {
+        "layers": {
+          "skin": true,
+          "muscle": true,
+          "skeleton": true,
+          "organ": true
+        },
+        "cut": "window",
+        "dir": [
+          0.32,
+          0.22,
+          -1
+        ]
+      }
+    },
+    "body": {
+      "ok": true,
+      "x": 249,
+      "y": 471,
+      "setup": {
+        "layers": {
+          "skin": true,
+          "muscle": false,
+          "skeleton": false,
+          "organ": false
+        },
+        "cut": "none",
+        "dir": [
+          0.32,
+          0.22,
+          -1
+        ]
+      }
+    },
+    "brain": {
+      "ok": true,
+      "x": 256,
+      "y": 455,
+      "setup": {
+        "layers": {
+          "skin": false,
+          "muscle": false,
+          "skeleton": false,
+          "organ": true
+        },
+        "cut": "none",
+        "dir": [
+          0.32,
+          0.22,
+          -1
+        ]
+      }
+    },
+    "bulbus_arteriosus": {
+      "ok": true,
+      "x": 274,
+      "y": 565,
+      "setup": {
+        "layers": {
+          "skin": true,
+          "muscle": true,
+          "skeleton": true,
+          "organ": true
+        },
+        "cut": "window",
+        "dir": [
+          0.32,
+          0.22,
+          -1
+        ]
+      }
+    },
+    "esophagus": {
+      "ok": true,
+      "x": 296,
+      "y": 502,
+      "setup": {
+        "layers": {
+          "skin": true,
+          "muscle": true,
+          "skeleton": true,
+          "organ": true
+        },
+        "cut": "window",
+        "dir": [
+          0.32,
+          0.22,
+          -1
+        ]
+      }
+    },
+    "eye_l": {
+      "ok": true,
+      "x": 213,
+      "y": 474,
+      "setup": {
+        "layers": {
+          "skin": true,
+          "muscle": false,
+          "skeleton": false,
+          "organ": false
+        },
+        "cut": "none",
+        "dir": [
+          0.32,
+          0.22,
+          -1
+        ]
+      }
+    },
+    "eye_r": {
+      "ok": true,
+      "x": 795,
+      "y": 474,
+      "setup": {
+        "layers": {
+          "skin": true,
+          "muscle": false,
+          "skeleton": false,
+          "organ": false
+        },
+        "cut": "none",
+        "dir": [
+          0.32,
+          0.22,
+          1
+        ]
+      }
+    },
+    "fin_anal": {
+      "ok": true,
+      "x": 595,
+      "y": 576,
+      "setup": {
+        "layers": {
+          "skin": true,
+          "muscle": false,
+          "skeleton": false,
+          "organ": false
+        },
+        "cut": "none",
+        "dir": [
+          0.32,
+          0.22,
+          -1
+        ]
+      }
+    },
+    "fin_caudal": {
+      "ok": true,
+      "x": 724,
+      "y": 426,
+      "setup": {
+        "layers": {
+          "skin": true,
+          "muscle": false,
+          "skeleton": false,
+          "organ": false
+        },
+        "cut": "none",
+        "dir": [
+          0.32,
+          0.22,
+          -1
+        ]
+      }
+    },
+    "fin_dorsal": {
+      "ok": true,
+      "x": 377,
+      "y": 332,
+      "setup": {
+        "layers": {
+          "skin": true,
+          "muscle": false,
+          "skeleton": false,
+          "organ": false
+        },
+        "cut": "none",
+        "dir": [
+          0.32,
+          0.22,
+          -1
+        ]
+      }
+    },
+    "fin_pectoral_l": {
+      "ok": true,
+      "x": 428,
+      "y": 492,
+      "setup": {
+        "layers": {
+          "skin": true,
+          "muscle": false,
+          "skeleton": false,
+          "organ": false
+        },
+        "cut": "none",
+        "dir": [
+          0.32,
+          0.22,
+          -1
+        ]
+      }
+    },
+    "fin_pectoral_r": {
+      "ok": true,
+      "x": 580,
+      "y": 492,
+      "setup": {
+        "layers": {
+          "skin": true,
+          "muscle": false,
+          "skeleton": false,
+          "organ": false
+        },
+        "cut": "none",
+        "dir": [
+          0.32,
+          0.22,
+          1
+        ]
+      }
+    },
+    "fin_pelvic_l": {
+      "ok": true,
+      "x": 383,
+      "y": 614,
+      "setup": {
+        "layers": {
+          "skin": true,
+          "muscle": false,
+          "skeleton": false,
+          "organ": false
+        },
+        "cut": "none",
+        "dir": [
+          0.32,
+          0.22,
+          -1
+        ]
+      }
+    },
+    "fin_pelvic_r": {
+      "ok": true,
+      "x": 625,
+      "y": 614,
+      "setup": {
+        "layers": {
+          "skin": true,
+          "muscle": false,
+          "skeleton": false,
+          "organ": false
+        },
+        "cut": "none",
+        "dir": [
+          0.32,
+          0.22,
+          1
+        ]
+      }
+    },
+    "fin_rays": {
+      "ok": true,
+      "x": 350,
+      "y": 350,
+      "setup": {
+        "layers": {
+          "skin": true,
+          "muscle": true,
+          "skeleton": true,
+          "organ": true
+        },
+        "cut": "window",
+        "dir": [
+          0.32,
+          0.22,
+          -1
+        ]
+      }
+    },
+    "fin_supports": {
+      "ok": true,
+      "x": 573,
+      "y": 430,
+      "setup": {
+        "layers": {
+          "skin": true,
+          "muscle": true,
+          "skeleton": true,
+          "organ": true
+        },
+        "cut": "window",
+        "dir": [
+          0.32,
+          0.22,
+          -1
+        ]
+      }
+    },
+    "gallbladder": {
+      "ok": true,
+      "x": 364,
+      "y": 528,
+      "setup": {
+        "layers": {
+          "skin": true,
+          "muscle": true,
+          "skeleton": true,
+          "organ": true
+        },
+        "cut": "window",
+        "dir": [
+          0.32,
+          0.22,
+          -1
+        ]
+      }
+    },
+    "gill_l": {
+      "ok": true,
+      "x": 715,
+      "y": 465,
+      "setup": {
+        "layers": {
+          "skin": true,
+          "muscle": false,
+          "skeleton": false,
+          "organ": false
+        },
+        "cut": "half",
+        "flip": true,
+        "dir": [
+          0.32,
+          0.22,
+          1
+        ]
+      }
+    },
+    "gill_r": {
+      "ok": true,
+      "x": 293,
+      "y": 465,
+      "setup": {
+        "layers": {
+          "skin": true,
+          "muscle": false,
+          "skeleton": false,
+          "organ": false
+        },
+        "cut": "half",
+        "flip": true,
+        "dir": [
+          0.32,
+          0.22,
+          -1
+        ]
+      }
+    },
+    "gonad_l": {
+      "ok": true,
+      "x": 439,
+      "y": 519,
+      "setup": {
+        "layers": {
+          "skin": true,
+          "muscle": true,
+          "skeleton": true,
+          "organ": true
+        },
+        "cut": "window",
+        "dir": [
+          0.32,
+          0.22,
+          -1
+        ]
+      }
+    },
+    "gonad_r": {
+      "ok": true,
+      "x": 569,
+      "y": 519,
+      "setup": {
+        "layers": {
+          "skin": true,
+          "muscle": true,
+          "skeleton": true,
+          "organ": true
+        },
+        "cut": "window",
+        "dir": [
+          0.32,
+          0.22,
+          1
+        ]
+      }
+    },
+    "intestine": {
+      "ok": true,
+      "x": 359,
+      "y": 513,
+      "setup": {
+        "layers": {
+          "skin": true,
+          "muscle": true,
+          "skeleton": true,
+          "organ": true
+        },
+        "cut": "window",
+        "dir": [
+          0.32,
+          0.22,
+          -1
+        ]
+      }
+    },
+    "kidney": {
+      "ok": true,
+      "x": 312,
+      "y": 476,
+      "setup": {
+        "layers": {
+          "skin": true,
+          "muscle": true,
+          "skeleton": true,
+          "organ": true
+        },
+        "cut": "window",
+        "dir": [
+          0.32,
+          0.22,
+          -1
+        ]
+      }
+    },
+    "lateral_line_l": {
+      "ok": true,
+      "x": 360,
+      "y": 424,
+      "setup": {
+        "layers": {
+          "skin": true,
+          "muscle": false,
+          "skeleton": false,
+          "organ": false
+        },
+        "cut": "none",
+        "dir": [
+          0.32,
+          0.22,
+          -1
+        ]
+      }
+    },
+    "lateral_line_r": {
+      "ok": true,
+      "x": 648,
+      "y": 424,
+      "setup": {
+        "layers": {
+          "skin": true,
+          "muscle": false,
+          "skeleton": false,
+          "organ": false
+        },
+        "cut": "none",
+        "dir": [
+          0.32,
+          0.22,
+          1
+        ]
+      }
+    },
+    "liver": {
+      "ok": true,
+      "x": 352,
+      "y": 549,
+      "setup": {
+        "layers": {
+          "skin": true,
+          "muscle": true,
+          "skeleton": true,
+          "organ": true
+        },
+        "cut": "window",
+        "dir": [
+          0.32,
+          0.22,
+          -1
+        ]
+      }
+    },
+    "mouth": {
+      "ok": true,
+      "x": 154,
+      "y": 523,
+      "setup": {
+        "layers": {
+          "skin": true,
+          "muscle": false,
+          "skeleton": false,
+          "organ": false
+        },
+        "cut": "none",
+        "dir": [
+          0.32,
+          0.22,
+          -1
+        ]
+      }
+    },
+    "myomeres_l": {
+      "ok": true,
+      "x": 305,
+      "y": 449,
+      "setup": {
+        "layers": {
+          "skin": false,
+          "muscle": true,
+          "skeleton": false,
+          "organ": false
+        },
+        "cut": "none",
+        "dir": [
+          0.32,
+          0.22,
+          -1
+        ]
+      }
+    },
+    "myomeres_r": {
+      "ok": true,
+      "x": 703,
+      "y": 449,
+      "setup": {
+        "layers": {
+          "skin": false,
+          "muscle": true,
+          "skeleton": false,
+          "organ": false
+        },
+        "cut": "none",
+        "dir": [
+          0.32,
+          0.22,
+          1
+        ]
+      }
+    },
+    "nostril_l": {
+      "ok": true,
+      "x": 170,
+      "y": 478,
+      "setup": {
+        "layers": {
+          "skin": true,
+          "muscle": false,
+          "skeleton": false,
+          "organ": false
+        },
+        "cut": "none",
+        "dir": [
+          0.32,
+          0.22,
+          -1
+        ]
+      }
+    },
+    "nostril_r": {
+      "ok": true,
+      "x": 838,
+      "y": 478,
+      "setup": {
+        "layers": {
+          "skin": true,
+          "muscle": false,
+          "skeleton": false,
+          "organ": false
+        },
+        "cut": "none",
+        "dir": [
+          0.32,
+          0.22,
+          1
+        ]
+      }
+    },
+    "operculum_l": {
+      "ok": true,
+      "x": 285,
+      "y": 460,
+      "setup": {
+        "layers": {
+          "skin": true,
+          "muscle": false,
+          "skeleton": false,
+          "organ": false
+        },
+        "cut": "none",
+        "dir": [
+          0.32,
+          0.22,
+          -1
+        ]
+      }
+    },
+    "operculum_r": {
+      "ok": true,
+      "x": 723,
+      "y": 460,
+      "setup": {
+        "layers": {
+          "skin": true,
+          "muscle": false,
+          "skeleton": false,
+          "organ": false
+        },
+        "cut": "none",
+        "dir": [
+          0.32,
+          0.22,
+          1
+        ]
+      }
+    },
+    "pectoral_girdle_l": {
+      "ok": true,
+      "x": 303,
+      "y": 429,
+      "setup": {
+        "layers": {
+          "skin": true,
+          "muscle": true,
+          "skeleton": true,
+          "organ": true
+        },
+        "cut": "window",
+        "dir": [
+          0.32,
+          0.22,
+          -1
+        ]
+      }
+    },
+    "pectoral_girdle_r": {
+      "ok": true,
+      "x": 705,
+      "y": 429,
+      "setup": {
+        "layers": {
+          "skin": true,
+          "muscle": true,
+          "skeleton": true,
+          "organ": true
+        },
+        "cut": "window",
+        "dir": [
+          0.32,
+          0.22,
+          1
+        ]
+      }
+    },
+    "pelvic_girdle": {
+      "ok": true,
+      "x": 337,
+      "y": 596,
+      "setup": {
+        "layers": {
+          "skin": true,
+          "muscle": true,
+          "skeleton": true,
+          "organ": true
+        },
+        "cut": "window",
+        "dir": [
+          0.32,
+          0.22,
+          -1
+        ]
+      }
+    },
+    "red_muscle_l": {
+      "ok": true,
+      "x": 370,
+      "y": 465,
+      "setup": {
+        "layers": {
+          "skin": false,
+          "muscle": true,
+          "skeleton": false,
+          "organ": false
+        },
+        "cut": "none",
+        "dir": [
+          0.32,
+          0.22,
+          -1
+        ]
+      }
+    },
+    "red_muscle_r": {
+      "ok": true,
+      "x": 638,
+      "y": 465,
+      "setup": {
+        "layers": {
+          "skin": false,
+          "muscle": true,
+          "skeleton": false,
+          "organ": false
+        },
+        "cut": "none",
+        "dir": [
+          0.32,
+          0.22,
+          1
+        ]
+      }
+    },
+    "ribs_l": {
+      "ok": true,
+      "x": 371,
+      "y": 479,
+      "setup": {
+        "layers": {
+          "skin": true,
+          "muscle": true,
+          "skeleton": true,
+          "organ": true
+        },
+        "cut": "window",
+        "dir": [
+          0.32,
+          0.22,
+          -1
+        ]
+      }
+    },
+    "ribs_r": {
+      "ok": true,
+      "x": 567,
+      "y": 511,
+      "setup": {
+        "layers": {
+          "skin": true,
+          "muscle": true,
+          "skeleton": true,
+          "organ": true
+        },
+        "cut": "window",
+        "dir": [
+          0.32,
+          0.22,
+          1
+        ]
+      }
+    },
+    "sinus_venosus": {
+      "ok": true,
+      "x": 322,
+      "y": 554,
+      "setup": {
+        "layers": {
+          "skin": true,
+          "muscle": true,
+          "skeleton": true,
+          "organ": true
+        },
+        "cut": "window",
+        "dir": [
+          0.32,
+          0.22,
+          -1
+        ]
+      }
+    },
+    "skull": {
+      "ok": true,
+      "x": 253,
+      "y": 534,
+      "setup": {
+        "layers": {
+          "skin": true,
+          "muscle": true,
+          "skeleton": true,
+          "organ": true
+        },
+        "cut": "window",
+        "dir": [
+          0.32,
+          0.22,
+          -1
+        ]
+      }
+    },
+    "spinal_cord": {
+      "ok": true,
+      "x": 301,
+      "y": 442,
+      "setup": {
+        "layers": {
+          "skin": true,
+          "muscle": true,
+          "skeleton": true,
+          "organ": true
+        },
+        "cut": "window",
+        "dir": [
+          0.32,
+          0.22,
+          -1
+        ]
+      }
+    },
+    "spleen": {
+      "ok": true,
+      "x": 437,
+      "y": 524,
+      "setup": {
+        "layers": {
+          "skin": true,
+          "muscle": true,
+          "skeleton": true,
+          "organ": true
+        },
+        "cut": "window",
+        "dir": [
+          0.32,
+          0.22,
+          -1
+        ]
+      }
+    },
+    "stomach": {
+      "ok": true,
+      "x": 364,
+      "y": 506,
+      "setup": {
+        "layers": {
+          "skin": true,
+          "muscle": true,
+          "skeleton": true,
+          "organ": true
+        },
+        "cut": "window",
+        "dir": [
+          0.32,
+          0.22,
+          -1
+        ]
+      }
+    },
+    "swim_bladder": {
+      "ok": true,
+      "x": 368,
+      "y": 490,
+      "setup": {
+        "layers": {
+          "skin": true,
+          "muscle": true,
+          "skeleton": true,
+          "organ": true
+        },
+        "cut": "window",
+        "dir": [
+          0.32,
+          0.22,
+          -1
+        ]
+      }
+    },
+    "urinary_bladder": {
+      "ok": true,
+      "x": 544,
+      "y": 525,
+      "setup": {
+        "layers": {
+          "skin": true,
+          "muscle": true,
+          "skeleton": true,
+          "organ": true
+        },
+        "cut": "window",
+        "dir": [
+          0.32,
+          0.22,
+          -1
+        ]
+      }
+    },
+    "vent": {
+      "ok": true,
+      "x": 563,
+      "y": 579,
+      "setup": {
+        "layers": {
+          "skin": true,
+          "muscle": false,
+          "skeleton": false,
+          "organ": false
+        },
+        "cut": "none",
+        "dir": [
+          0.32,
+          0.22,
+          -1
+        ]
+      }
+    },
+    "ventricle": {
+      "ok": true,
+      "x": 301,
+      "y": 572,
+      "setup": {
+        "layers": {
+          "skin": true,
+          "muscle": true,
+          "skeleton": true,
+          "organ": true
+        },
+        "cut": "window",
+        "dir": [
+          0.32,
+          0.22,
+          -1
+        ]
+      }
+    },
+    "vertebral_column": {
+      "ok": true,
+      "x": 356,
+      "y": 445,
+      "setup": {
+        "layers": {
+          "skin": true,
+          "muscle": true,
+          "skeleton": true,
+          "organ": true
+        },
+        "cut": "window",
+        "dir": [
+          0.32,
+          0.22,
+          -1
+        ]
+      }
+    },
+    "": {
+      "ok": false
+    }
+  },
+  "groups": [
+    {
+      "title": "ผิวหนังและครีบ\nSkin and fins",
+      "n": 13
+    },
+    {
+      "title": "กล้ามเนื้อ\nMuscle",
+      "n": 2
+    },
+    {
+      "title": "กระดูก\nSkeleton",
+      "n": 7
+    },
+    {
+      "title": "อวัยวะภายใน\nOrgans",
+      "n": 16
+    }
+  ],
+  "logs": [
+    {
+      "type": "warning",
+      "text": "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
+    }
+  ]
+}
