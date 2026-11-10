@@ -1,0 +1,173 @@
+{
+  "scene": {
+    "paths": {
+      "blood_heart": 7,
+      "blood_to_gills_l": 10,
+      "blood_to_gills_r": 10,
+      "blood_gut": 42,
+      "blood_head": 20,
+      "blood_trunk": 79,
+      "water_l": 22,
+      "water_r": 23,
+      "blood_from_gills_l": 11,
+      "blood_from_gills_r": 11
+    },
+    "anims": null
+  },
+  "picker": [
+    {
+      "t": "ระบบหมุนเวียนเลือดCirculatory system",
+      "disabled": false,
+      "on": "true"
+    },
+    {
+      "t": "ระบบหายใจRespiratory system",
+      "disabled": false,
+      "on": "false"
+    },
+    {
+      "t": "ระบบผิวหนังเร็ว ๆ นี้",
+      "disabled": true,
+      "on": "false"
+    },
+    {
+      "t": "การเคลื่อนที่เร็ว ๆ นี้",
+      "disabled": true,
+      "on": "false"
+    },
+    {
+      "t": "ระบบโครงกระดูกเร็ว ๆ นี้",
+      "disabled": true,
+      "on": "false"
+    },
+    {
+      "t": "ระบบกล้ามเนื้อเร็ว ๆ นี้",
+      "disabled": true,
+      "on": "false"
+    },
+    {
+      "t": "ระบบประสาทและอวัยวะรับความรู้สึกเร็ว ๆ นี้",
+      "disabled": true,
+      "on": "false"
+    },
+    {
+      "t": "ระบบย่อยอาหารเร็ว ๆ นี้",
+      "disabled": true,
+      "on": "false"
+    },
+    {
+      "t": "ระบบขับถ่ายเร็ว ๆ นี้",
+      "disabled": true,
+      "on": "false"
+    },
+    {
+      "t": "ระบบสืบพันธุ์เร็ว ๆ นี้",
+      "disabled": true,
+      "on": "false"
+    },
+    {
+      "t": "การลอยตัวเร็ว ๆ นี้",
+      "disabled": true,
+      "on": "false"
+    }
+  ],
+  "st1": {
+    "title": "วงจรเลือดของปลา",
+    "eyebrow": "ระบบหมุนเวียนเลือด · The fish's blood circuit",
+    "progress": "ขั้นที่ 1 จาก 7",
+    "text": "หัวใจปลาอยู่ใต้เหงือกตรงคอหอย สีม่วงคล้ำคือเลือดที่มีออกซิเจนต่ำ และสีแดงสดคือเลือดที่มีออกซิเจนสูง ลองดูว่าเลือดไหลจากหัวใจไปเหงือก แล้วไปทั่วร่างกาย ก่อนกลับมาที่หัวใจ เลือดผ่านหัวใจเพียงครั้งเดียวในหนึ่งรอบ",
+    "chips": [
+      "ไซนัสวีโนซัสSinus venosus",
+      "เอเทรียมAtrium",
+      "เวนทริเคิลVentricle",
+      "บัลบัสอาร์เทอริโอซัสBulbus arteriosus",
+      "หลอดเลือดแดงใหญ่ด้านท้องVentral aorta",
+      "เหงือกGills",
+      "หลอดเลือดแดงใหญ่ด้านหลังDorsal aorta",
+      "หลอดเลือดดำคาร์ดินัลCardinal veins"
+    ],
+    "flows": [
+      "เลือดออกซิเจนต่ำไหลผ่านหัวใจ 4 ส่วน O2-poor blood through the heart",
+      "เลือดออกซิเจนต่ำจากหัวใจไปเหงือก O2-poor blood from the heart to the gills",
+      "เลือดออกซิเจนสูงจากเหงือกไปหลอดเลือดแดงใหญ่ด้านหลัง O2-rich blood from the gills to the dorsal aorta",
+      "เลือดเลี้ยงหัวและสมอง แล้วกลับหัวใจ Blood to the head and brain and back to the heart",
+      "เลือดเลี้ยงลำตัวและหาง ผ่านไต แล้วกลับหัวใจ Blood to the trunk and tail, through the kidney and back to the heart",
+      "เลือดเลี้ยงลำไส้ ผ่านตับ แล้วกลับหัวใจ Blood to the gut, through the liver and back to the heart"
+    ],
+    "legend": true,
+    "legendWater": false,
+    "inset": [],
+    "inst": [
+      {
+        "count": 447,
+        "ro": 20,
+        "vis": true
+      },
+      {
+        "count": 0,
+        "ro": 21,
+        "vis": true
+      }
+    ],
+    "cam": [
+      0.542,
+      0.372,
+      -1.692
+    ],
+    "labels": [
+      "หลอดเลือดดำคาร์ดินัล",
+      "หลอดเลือดแดงใหญ่ด้านหลัง",
+      "เวนทริเคิล",
+      "เหงือก"
+    ]
+  },
+  "st2": {
+    "title": "น้ำไหลผ่านเหงือกทางเดียว",
+    "eyebrow": "ระบบหายใจ · Water flows one way over the gills",
+    "progress": "ขั้นที่ 1 จาก 7",
+    "text": "ดูจุดสีฟ้าซึ่งแทนน้ำ น้ำเข้าทางปาก ผ่านเหงือกใต้แผ่นปิดเหงือก แล้วออกทางขอบแผ่นปิดเหงือกด้านหลัง น้ำไม่ไหลย้อนกลับออกทางปาก ต่างจากอากาศที่เข้าและออกจากปอดของเราทางจมูกเดิม",
+    "chips": [
+      "ปากMouth",
+      "ช่องปากBuccal cavity",
+      "เหงือกGills",
+      "แผ่นปิดเหงือกOperculum (gill cover)",
+      "ช่องเหงือกOpercular cavity"
+    ],
+    "flows": [
+      "น้ำเข้าปาก ผ่านเหงือก ออกทางช่องเหงือก Water in through the mouth, across the gills, out under the operculum"
+    ],
+    "legend": true,
+    "legendWater": true,
+    "inset": [],
+    "inst": [
+      {
+        "count": 0,
+        "ro": 20,
+        "vis": true
+      },
+      {
+        "count": 96,
+        "ro": 21,
+        "vis": true
+      }
+    ],
+    "cam": [
+      0.542,
+      0.372,
+      -1.692
+    ],
+    "labels": [
+      "ช่องเหงือก",
+      "ช่องปาก",
+      "แผ่นปิดเหงือก",
+      "เหงือก",
+      "ปาก"
+    ]
+  },
+  "logs": [
+    {
+      "type": "warning",
+      "text": "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
+    }
+  ]
+}

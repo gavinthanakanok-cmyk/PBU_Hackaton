@@ -1,0 +1,3302 @@
+[
+  {
+    "level": "lower",
+    "sys": "circulatory",
+    "step": "s1",
+    "cam": "side",
+    "title": "วงจรเลือดของปลา",
+    "titleOk": true,
+    "textOk": true,
+    "chips": 8,
+    "want": 8,
+    "chipsOk": true,
+    "flowsUi": 6,
+    "flowsWant": 6,
+    "inst": [
+      447,
+      0
+    ],
+    "legend": true,
+    "legendWater": false,
+    "inset": [],
+    "camCheck": {
+      "dirDot": 1,
+      "lookDot": 1,
+      "dist": 1.815
+    },
+    "motion": {
+      "b_heart_atrium": 0.2618,
+      "b_heart_bulbus": 0.1523,
+      "b_heart_sv": 0.0481,
+      "b_heart_ventricle": 0.1802,
+      "b_jaw": 0.1548,
+      "b_operc_l": 1.1463,
+      "b_pect_l": 0,
+      "b_spine3": 0,
+      "b_spine4": 0
+    },
+    "hl": {
+      "atrium": {
+        "vis": true,
+        "op": 1,
+        "ei": 0.4,
+        "em": "cb9c3b"
+      },
+      "bulbus_arteriosus": {
+        "vis": true,
+        "op": 1,
+        "ei": 0.4,
+        "em": "f3cc92"
+      },
+      "cardinal_veins": {
+        "vis": true,
+        "op": 1,
+        "ei": 0.4,
+        "em": "c79c48"
+      },
+      "dorsal_aorta": {
+        "vis": true,
+        "op": 1,
+        "ei": 0.4,
+        "em": "f09c3e"
+      },
+      "gill_l": {
+        "vis": true,
+        "op": 0.7,
+        "ei": 0.32,
+        "em": "fff8eb"
+      },
+      "gill_r": {
+        "vis": true,
+        "op": 0.7,
+        "ei": 0.32,
+        "em": "fff8eb"
+      },
+      "sinus_venosus": {
+        "vis": true,
+        "op": 1,
+        "ei": 0.4,
+        "em": "c49c3e"
+      },
+      "ventral_aorta": {
+        "vis": true,
+        "op": 1,
+        "ei": 0.4,
+        "em": "cb9d49"
+      },
+      "ventricle": {
+        "vis": true,
+        "op": 1,
+        "ei": 0.4,
+        "em": "d19c38"
+      }
+    },
+    "ref": {
+      "body": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "gonad_l": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "myomeres_l": {
+        "vis": false,
+        "op": 0.2,
+        "ei": 1
+      },
+      "ribs_l": {
+        "vis": false,
+        "op": 0.2,
+        "ei": 1
+      },
+      "stomach": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "swim_bladder": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      }
+    },
+    "labels": [
+      "หลอดเลือดดำคาร์ดินัล",
+      "หลอดเลือดแดงใหญ่ด้านหลัง",
+      "เวนทริเคิล",
+      "เหงือก"
+    ],
+    "wantAnim": [
+      "heartbeat",
+      "breathe"
+    ],
+    "wantInset": null
+  },
+  {
+    "level": "lower",
+    "sys": "circulatory",
+    "step": "s2",
+    "cam": "ventral",
+    "title": "หัวใจบีบตัวตามลำดับ",
+    "titleOk": true,
+    "textOk": true,
+    "chips": 4,
+    "want": 4,
+    "chipsOk": true,
+    "flowsUi": 1,
+    "flowsWant": 1,
+    "inst": [
+      18,
+      0
+    ],
+    "legend": true,
+    "legendWater": false,
+    "inset": [],
+    "camCheck": {
+      "dirDot": 1,
+      "lookDot": 1,
+      "dist": 0.908
+    },
+    "motion": {
+      "b_heart_atrium": 0.1814,
+      "b_heart_bulbus": 0.1201,
+      "b_heart_sv": 0.0506,
+      "b_heart_ventricle": 0.1406,
+      "b_jaw": 0,
+      "b_operc_l": 0,
+      "b_pect_l": 0,
+      "b_spine3": 0,
+      "b_spine4": 0
+    },
+    "hl": {
+      "atrium": {
+        "vis": true,
+        "op": 1,
+        "ei": 0.4,
+        "em": "cb9c3b"
+      },
+      "bulbus_arteriosus": {
+        "vis": true,
+        "op": 1,
+        "ei": 0.4,
+        "em": "f3cc92"
+      },
+      "sinus_venosus": {
+        "vis": true,
+        "op": 1,
+        "ei": 0.4,
+        "em": "c49c3e"
+      },
+      "ventricle": {
+        "vis": true,
+        "op": 1,
+        "ei": 0.4,
+        "em": "d19c38"
+      }
+    },
+    "ref": {
+      "body": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "gonad_l": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "myomeres_l": {
+        "vis": false,
+        "op": 0.2,
+        "ei": 1
+      },
+      "ribs_l": {
+        "vis": false,
+        "op": 0.2,
+        "ei": 1
+      },
+      "stomach": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "swim_bladder": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      }
+    },
+    "labels": [
+      "เวนทริเคิล",
+      "ไซนัสวีโนซัส"
+    ],
+    "wantAnim": [
+      "heartbeat"
+    ],
+    "wantInset": null
+  },
+  {
+    "level": "lower",
+    "sys": "circulatory",
+    "step": "s3",
+    "cam": "gills",
+    "title": "จากหัวใจสู่เหงือก",
+    "titleOk": true,
+    "textOk": true,
+    "chips": 4,
+    "want": 4,
+    "chipsOk": true,
+    "flowsUi": 2,
+    "flowsWant": 2,
+    "inst": [
+      66,
+      0
+    ],
+    "legend": true,
+    "legendWater": false,
+    "inset": [],
+    "camCheck": {
+      "dirDot": 1,
+      "lookDot": 1,
+      "dist": 0.762
+    },
+    "motion": {
+      "b_heart_atrium": 0.2944,
+      "b_heart_bulbus": 0.1327,
+      "b_heart_sv": 0.0575,
+      "b_heart_ventricle": 0.1672,
+      "b_jaw": 0.0918,
+      "b_operc_l": 1.1213,
+      "b_pect_l": 0,
+      "b_spine3": 0,
+      "b_spine4": 0
+    },
+    "hl": {
+      "afferent_branchial_l": {
+        "vis": true,
+        "op": 1,
+        "ei": 0.4,
+        "em": "cb9d49"
+      },
+      "afferent_branchial_r": {
+        "vis": true,
+        "op": 1,
+        "ei": 0.4,
+        "em": "cb9d49"
+      },
+      "bulbus_arteriosus": {
+        "vis": true,
+        "op": 1,
+        "ei": 0.4,
+        "em": "f3cc92"
+      },
+      "gill_l": {
+        "vis": true,
+        "op": 0.7,
+        "ei": 0.32,
+        "em": "fff8eb"
+      },
+      "gill_r": {
+        "vis": true,
+        "op": 0.7,
+        "ei": 0.32,
+        "em": "fff8eb"
+      },
+      "ventral_aorta": {
+        "vis": true,
+        "op": 1,
+        "ei": 0.4,
+        "em": "cb9d49"
+      }
+    },
+    "ref": {
+      "body": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "gonad_l": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "myomeres_l": {
+        "vis": false,
+        "op": 0.2,
+        "ei": 1
+      },
+      "ribs_l": {
+        "vis": false,
+        "op": 0.2,
+        "ei": 1
+      },
+      "stomach": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "swim_bladder": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      }
+    },
+    "labels": [
+      "หลอดเลือดแดงนำเลือดเข้าเหงือก",
+      "บัลบัสอาร์เทอริโอซัส",
+      "เหงือก"
+    ],
+    "wantAnim": [
+      "heartbeat",
+      "breathe"
+    ],
+    "wantInset": null
+  },
+  {
+    "level": "lower",
+    "sys": "circulatory",
+    "step": "s4",
+    "cam": "gills",
+    "title": "รับออกซิเจนที่เหงือก",
+    "titleOk": true,
+    "textOk": true,
+    "chips": 4,
+    "want": 4,
+    "chipsOk": true,
+    "flowsUi": 2,
+    "flowsWant": 2,
+    "inst": [
+      104,
+      0
+    ],
+    "legend": true,
+    "legendWater": false,
+    "inset": [],
+    "camCheck": {
+      "dirDot": 1,
+      "lookDot": 1,
+      "dist": 0.762
+    },
+    "motion": {
+      "b_heart_atrium": 0.2088,
+      "b_heart_bulbus": 0.1514,
+      "b_heart_sv": 0.0522,
+      "b_heart_ventricle": 0.1793,
+      "b_jaw": 0.1514,
+      "b_operc_l": 1.1516,
+      "b_pect_l": 0,
+      "b_spine3": 0,
+      "b_spine4": 0
+    },
+    "hl": {
+      "afferent_branchial_l": {
+        "vis": true,
+        "op": 1,
+        "ei": 0.4,
+        "em": "cb9d49"
+      },
+      "afferent_branchial_r": {
+        "vis": true,
+        "op": 1,
+        "ei": 0.4,
+        "em": "cb9d49"
+      },
+      "dorsal_aorta": {
+        "vis": true,
+        "op": 1,
+        "ei": 0.4,
+        "em": "f09c3e"
+      },
+      "efferent_branchial_l": {
+        "vis": true,
+        "op": 1,
+        "ei": 0.4,
+        "em": "f09c3e"
+      },
+      "efferent_branchial_r": {
+        "vis": true,
+        "op": 1,
+        "ei": 0.4,
+        "em": "f09c3e"
+      },
+      "gill_l": {
+        "vis": true,
+        "op": 0.7,
+        "ei": 0.32,
+        "em": "fff8eb"
+      },
+      "gill_r": {
+        "vis": true,
+        "op": 0.7,
+        "ei": 0.32,
+        "em": "fff8eb"
+      }
+    },
+    "ref": {
+      "body": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "gonad_l": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "myomeres_l": {
+        "vis": false,
+        "op": 0.2,
+        "ei": 1
+      },
+      "ribs_l": {
+        "vis": false,
+        "op": 0.2,
+        "ei": 1
+      },
+      "stomach": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "swim_bladder": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      }
+    },
+    "labels": [
+      "หลอดเลือดแดงนำเลือดออกจากเหงือก",
+      "หลอดเลือดแดงนำเลือดเข้าเหงือก",
+      "หลอดเลือดแดงใหญ่ด้านหลัง",
+      "เหงือก"
+    ],
+    "wantAnim": [
+      "heartbeat",
+      "breathe"
+    ],
+    "wantInset": null
+  },
+  {
+    "level": "lower",
+    "sys": "circulatory",
+    "step": "s5",
+    "cam": "side",
+    "title": "เลี้ยงสมอง ลำตัว และหาง",
+    "titleOk": true,
+    "textOk": true,
+    "chips": 6,
+    "want": 6,
+    "chipsOk": true,
+    "flowsUi": 2,
+    "flowsWant": 2,
+    "inst": [
+      292,
+      0
+    ],
+    "legend": true,
+    "legendWater": false,
+    "inset": [],
+    "camCheck": {
+      "dirDot": 1,
+      "lookDot": 1,
+      "dist": 1.815
+    },
+    "motion": {
+      "b_heart_atrium": 0.279,
+      "b_heart_bulbus": 0.1436,
+      "b_heart_sv": 0.0529,
+      "b_heart_ventricle": 0.1757,
+      "b_jaw": 0,
+      "b_operc_l": 0,
+      "b_pect_l": 0.0309,
+      "b_spine3": 0.0928,
+      "b_spine4": 0.2054
+    },
+    "hl": {
+      "brain": {
+        "vis": true,
+        "op": 0.5,
+        "ei": 0.4,
+        "em": "f4d295"
+      },
+      "cardinal_veins": {
+        "vis": true,
+        "op": 1,
+        "ei": 0.4,
+        "em": "c79c48"
+      },
+      "dorsal_aorta": {
+        "vis": true,
+        "op": 1,
+        "ei": 0.4,
+        "em": "f09c3e"
+      },
+      "efferent_branchial_l": {
+        "vis": true,
+        "op": 1,
+        "ei": 0.4,
+        "em": "f09c3e"
+      },
+      "efferent_branchial_r": {
+        "vis": true,
+        "op": 1,
+        "ei": 0.4,
+        "em": "f09c3e"
+      },
+      "kidney": {
+        "vis": true,
+        "op": 0.5,
+        "ei": 0.4,
+        "em": "c79c33"
+      },
+      "myomeres_l": {
+        "vis": true,
+        "op": 0.5,
+        "ei": 0.32,
+        "em": "fff8eb"
+      },
+      "myomeres_r": {
+        "vis": true,
+        "op": 0.5,
+        "ei": 0.32,
+        "em": "fff8eb"
+      }
+    },
+    "ref": {
+      "body": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "gonad_l": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "myomeres_l": {
+        "vis": true,
+        "op": 0.5,
+        "ei": 0.32
+      },
+      "ribs_l": {
+        "vis": false,
+        "op": 0.2,
+        "ei": 1
+      },
+      "stomach": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "swim_bladder": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      }
+    },
+    "labels": [
+      "หลอดเลือดดำคาร์ดินัล",
+      "หลอดเลือดแดงใหญ่ด้านหลัง",
+      "กล้ามเนื้อลำตัว (ไมโอเมียร์)"
+    ],
+    "wantAnim": [
+      "heartbeat",
+      "swim"
+    ],
+    "wantInset": null
+  },
+  {
+    "level": "lower",
+    "sys": "circulatory",
+    "step": "s6",
+    "cam": "side",
+    "title": "ลำไส้และตับ",
+    "titleOk": true,
+    "textOk": true,
+    "chips": 6,
+    "want": 6,
+    "chipsOk": true,
+    "flowsUi": 1,
+    "flowsWant": 1,
+    "inst": [
+      108,
+      0
+    ],
+    "legend": true,
+    "legendWater": false,
+    "inset": [],
+    "camCheck": {
+      "dirDot": 1,
+      "lookDot": 1,
+      "dist": 1.815
+    },
+    "motion": {
+      "b_heart_atrium": 0.2269,
+      "b_heart_bulbus": 0.0875,
+      "b_heart_sv": 0.033,
+      "b_heart_ventricle": 0.1747,
+      "b_jaw": 0,
+      "b_operc_l": 0,
+      "b_pect_l": 0,
+      "b_spine3": 0,
+      "b_spine4": 0
+    },
+    "hl": {
+      "dorsal_aorta": {
+        "vis": true,
+        "op": 1,
+        "ei": 0.4,
+        "em": "f09c3e"
+      },
+      "hepatic_portal_vein": {
+        "vis": true,
+        "op": 1,
+        "ei": 0.4,
+        "em": "c89d43"
+      },
+      "hepatic_vein": {
+        "vis": true,
+        "op": 1,
+        "ei": 0.4,
+        "em": "c79c48"
+      },
+      "intestine": {
+        "vis": true,
+        "op": 0.5,
+        "ei": 0.4,
+        "em": "edca81"
+      },
+      "liver": {
+        "vis": true,
+        "op": 0.5,
+        "ei": 0.4,
+        "em": "cfa13d"
+      },
+      "stomach": {
+        "vis": true,
+        "op": 0.5,
+        "ei": 0.4,
+        "em": "edc580"
+      }
+    },
+    "ref": {
+      "body": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "gonad_l": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "myomeres_l": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "ribs_l": {
+        "vis": false,
+        "op": 0.2,
+        "ei": 1
+      },
+      "stomach": {
+        "vis": true,
+        "op": 0.5,
+        "ei": 0.4
+      },
+      "swim_bladder": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      }
+    },
+    "labels": [
+      "ลำไส้",
+      "หลอดเลือดแดงใหญ่ด้านหลัง",
+      "ตับ",
+      "หลอดเลือดดำตับ"
+    ],
+    "wantAnim": [
+      "heartbeat"
+    ],
+    "wantInset": null
+  },
+  {
+    "level": "lower",
+    "sys": "circulatory",
+    "step": "s7",
+    "cam": "ventral",
+    "title": "กลับสู่หัวใจ",
+    "titleOk": true,
+    "textOk": true,
+    "chips": 5,
+    "want": 5,
+    "chipsOk": true,
+    "flowsUi": 4,
+    "flowsWant": 4,
+    "inst": [
+      418,
+      0
+    ],
+    "legend": true,
+    "legendWater": false,
+    "inset": [],
+    "camCheck": {
+      "dirDot": 1,
+      "lookDot": 1,
+      "dist": 0.908
+    },
+    "motion": {
+      "b_heart_atrium": 0.2617,
+      "b_heart_bulbus": 0.1517,
+      "b_heart_sv": 0.0487,
+      "b_heart_ventricle": 0.1802,
+      "b_jaw": 0,
+      "b_operc_l": 0,
+      "b_pect_l": 0,
+      "b_spine3": 0,
+      "b_spine4": 0
+    },
+    "hl": {
+      "atrium": {
+        "vis": true,
+        "op": 1,
+        "ei": 0.4,
+        "em": "cb9c3b"
+      },
+      "cardinal_veins": {
+        "vis": true,
+        "op": 1,
+        "ei": 0.4,
+        "em": "c79c48"
+      },
+      "hepatic_vein": {
+        "vis": true,
+        "op": 1,
+        "ei": 0.4,
+        "em": "c79c48"
+      },
+      "sinus_venosus": {
+        "vis": true,
+        "op": 1,
+        "ei": 0.4,
+        "em": "c49c3e"
+      },
+      "ventricle": {
+        "vis": true,
+        "op": 1,
+        "ei": 0.4,
+        "em": "d19c38"
+      }
+    },
+    "ref": {
+      "body": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "gonad_l": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "myomeres_l": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "ribs_l": {
+        "vis": false,
+        "op": 0.2,
+        "ei": 1
+      },
+      "stomach": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "swim_bladder": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      }
+    },
+    "labels": [
+      "หลอดเลือดดำคาร์ดินัล",
+      "เวนทริเคิล",
+      "ไซนัสวีโนซัส"
+    ],
+    "wantAnim": [
+      "heartbeat"
+    ],
+    "wantInset": null
+  },
+  {
+    "level": "lower",
+    "sys": "respiratory",
+    "step": "s1",
+    "cam": "side",
+    "title": "น้ำไหลผ่านเหงือกทางเดียว",
+    "titleOk": true,
+    "textOk": true,
+    "chips": 5,
+    "want": 5,
+    "chipsOk": true,
+    "flowsUi": 1,
+    "flowsWant": 1,
+    "inst": [
+      0,
+      96
+    ],
+    "legend": true,
+    "legendWater": true,
+    "inset": [],
+    "camCheck": {
+      "dirDot": 1,
+      "lookDot": 1,
+      "dist": 1.815
+    },
+    "motion": {
+      "b_heart_atrium": 0,
+      "b_heart_bulbus": 0,
+      "b_heart_sv": 0,
+      "b_heart_ventricle": 0,
+      "b_jaw": 0.1173,
+      "b_operc_l": 1.1461,
+      "b_pect_l": 0,
+      "b_spine3": 0,
+      "b_spine4": 0
+    },
+    "hl": {
+      "buccal_cavity": {
+        "vis": true,
+        "op": 0.25,
+        "ei": 0.4,
+        "em": "d6d3ad"
+      },
+      "gill_l": {
+        "vis": true,
+        "op": 0.7,
+        "ei": 0.32,
+        "em": "fff8eb"
+      },
+      "gill_r": {
+        "vis": true,
+        "op": 0.7,
+        "ei": 0.32,
+        "em": "fff8eb"
+      },
+      "mouth": {
+        "vis": true,
+        "op": 0.7,
+        "ei": 0.32,
+        "em": "fff8eb"
+      },
+      "opercular_cavity_l": {
+        "vis": true,
+        "op": 0.25,
+        "ei": 0.4,
+        "em": "cccba6"
+      },
+      "opercular_cavity_r": {
+        "vis": true,
+        "op": 0.25,
+        "ei": 0.4,
+        "em": "cccba6"
+      },
+      "operculum_l": {
+        "vis": true,
+        "op": 0.7,
+        "ei": 0.32,
+        "em": "fff8eb"
+      },
+      "operculum_r": {
+        "vis": true,
+        "op": 0.7,
+        "ei": 0.32,
+        "em": "fff8eb"
+      }
+    },
+    "ref": {
+      "body": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "gonad_l": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "myomeres_l": {
+        "vis": false,
+        "op": 0.2,
+        "ei": 1
+      },
+      "ribs_l": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "stomach": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "swim_bladder": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      }
+    },
+    "labels": [
+      "ช่องเหงือก",
+      "ช่องปาก",
+      "เหงือก",
+      "ปาก"
+    ],
+    "wantAnim": [
+      "breathe"
+    ],
+    "wantInset": null
+  },
+  {
+    "level": "lower",
+    "sys": "respiratory",
+    "step": "s2",
+    "cam": "head",
+    "title": "ปั๊มช่องปาก: อ้าปากรับน้ำ",
+    "titleOk": true,
+    "textOk": true,
+    "chips": 2,
+    "want": 2,
+    "chipsOk": true,
+    "flowsUi": 1,
+    "flowsWant": 1,
+    "inst": [
+      0,
+      94
+    ],
+    "legend": true,
+    "legendWater": true,
+    "inset": [],
+    "camCheck": {
+      "dirDot": 1,
+      "lookDot": 1,
+      "dist": 0.998
+    },
+    "motion": {
+      "b_heart_atrium": 0,
+      "b_heart_bulbus": 0,
+      "b_heart_sv": 0,
+      "b_heart_ventricle": 0,
+      "b_jaw": 0.1544,
+      "b_operc_l": 1.1443,
+      "b_pect_l": 0,
+      "b_spine3": 0,
+      "b_spine4": 0
+    },
+    "hl": {
+      "buccal_cavity": {
+        "vis": true,
+        "op": 0.25,
+        "ei": 0.4,
+        "em": "d6d3ad"
+      },
+      "mouth": {
+        "vis": true,
+        "op": 0.7,
+        "ei": 0.32,
+        "em": "fff8eb"
+      }
+    },
+    "ref": {
+      "body": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "gonad_l": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "myomeres_l": {
+        "vis": false,
+        "op": 0.2,
+        "ei": 1
+      },
+      "ribs_l": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "stomach": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "swim_bladder": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      }
+    },
+    "labels": [
+      "ช่องปาก",
+      "ปาก"
+    ],
+    "wantAnim": [
+      "breathe"
+    ],
+    "wantInset": null
+  },
+  {
+    "level": "lower",
+    "sys": "respiratory",
+    "step": "s3",
+    "cam": "gills",
+    "title": "ปั๊มช่องเหงือก: น้ำออกทางแผ่นปิดเหงือก",
+    "titleOk": true,
+    "textOk": true,
+    "chips": 3,
+    "want": 3,
+    "chipsOk": true,
+    "flowsUi": 1,
+    "flowsWant": 1,
+    "inst": [
+      0,
+      96
+    ],
+    "legend": true,
+    "legendWater": true,
+    "inset": [],
+    "camCheck": {
+      "dirDot": 1,
+      "lookDot": 1,
+      "dist": 0.762
+    },
+    "motion": {
+      "b_heart_atrium": 0,
+      "b_heart_bulbus": 0,
+      "b_heart_sv": 0,
+      "b_heart_ventricle": 0,
+      "b_jaw": 0.1533,
+      "b_operc_l": 1.1536,
+      "b_pect_l": 0,
+      "b_spine3": 0,
+      "b_spine4": 0
+    },
+    "hl": {
+      "gill_l": {
+        "vis": true,
+        "op": 0.7,
+        "ei": 0.32,
+        "em": "fff8eb"
+      },
+      "gill_r": {
+        "vis": true,
+        "op": 0.7,
+        "ei": 0.32,
+        "em": "fff8eb"
+      },
+      "opercular_cavity_l": {
+        "vis": true,
+        "op": 0.25,
+        "ei": 0.4,
+        "em": "cccba6"
+      },
+      "opercular_cavity_r": {
+        "vis": true,
+        "op": 0.25,
+        "ei": 0.4,
+        "em": "cccba6"
+      },
+      "operculum_l": {
+        "vis": true,
+        "op": 0.7,
+        "ei": 0.32,
+        "em": "fff8eb"
+      },
+      "operculum_r": {
+        "vis": true,
+        "op": 0.7,
+        "ei": 0.32,
+        "em": "fff8eb"
+      }
+    },
+    "ref": {
+      "body": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "gonad_l": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "myomeres_l": {
+        "vis": false,
+        "op": 0.2,
+        "ei": 1
+      },
+      "ribs_l": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "stomach": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "swim_bladder": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      }
+    },
+    "labels": [
+      "แผ่นปิดเหงือก"
+    ],
+    "wantAnim": [
+      "breathe"
+    ],
+    "wantInset": null
+  },
+  {
+    "level": "lower",
+    "sys": "respiratory",
+    "step": "s4",
+    "cam": "gills",
+    "title": "โครงสร้างของเหงือก",
+    "titleOk": true,
+    "textOk": true,
+    "chips": 2,
+    "want": 2,
+    "chipsOk": true,
+    "flowsUi": 1,
+    "flowsWant": 1,
+    "inst": [
+      0,
+      94
+    ],
+    "legend": true,
+    "legendWater": true,
+    "inset": [],
+    "camCheck": {
+      "dirDot": 1,
+      "lookDot": 1,
+      "dist": 0.762
+    },
+    "motion": {
+      "b_heart_atrium": 0,
+      "b_heart_bulbus": 0,
+      "b_heart_sv": 0,
+      "b_heart_ventricle": 0,
+      "b_jaw": 0.1536,
+      "b_operc_l": 1.1398,
+      "b_pect_l": 0,
+      "b_spine3": 0,
+      "b_spine4": 0
+    },
+    "hl": {
+      "gill_arches_l": {
+        "vis": true,
+        "op": 1,
+        "ei": 0.4,
+        "em": "f3d195"
+      },
+      "gill_arches_r": {
+        "vis": true,
+        "op": 1,
+        "ei": 0.4,
+        "em": "f3d195"
+      },
+      "gill_l": {
+        "vis": true,
+        "op": 0.7,
+        "ei": 0.32,
+        "em": "fff8eb"
+      },
+      "gill_r": {
+        "vis": true,
+        "op": 0.7,
+        "ei": 0.32,
+        "em": "fff8eb"
+      }
+    },
+    "ref": {
+      "body": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "gonad_l": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "myomeres_l": {
+        "vis": false,
+        "op": 0.2,
+        "ei": 1
+      },
+      "ribs_l": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "stomach": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "swim_bladder": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      }
+    },
+    "labels": [
+      "กระดูกโค้งเหงือก",
+      "เหงือก"
+    ],
+    "wantAnim": [
+      "breathe"
+    ],
+    "wantInset": null
+  },
+  {
+    "level": "lower",
+    "sys": "respiratory",
+    "step": "s5",
+    "cam": "gills",
+    "title": "น้ำกับเลือดไหลสวนทางกัน",
+    "titleOk": true,
+    "textOk": true,
+    "chips": 3,
+    "want": 3,
+    "chipsOk": true,
+    "flowsUi": 3,
+    "flowsWant": 3,
+    "inst": [
+      104,
+      98
+    ],
+    "legend": true,
+    "legendWater": true,
+    "inset": [
+      "cc-inset cc-inset--stage"
+    ],
+    "camCheck": {
+      "dirDot": 1,
+      "lookDot": 1,
+      "dist": 0.762
+    },
+    "motion": {
+      "b_heart_atrium": 0,
+      "b_heart_bulbus": 0,
+      "b_heart_sv": 0,
+      "b_heart_ventricle": 0,
+      "b_jaw": 0.0664,
+      "b_operc_l": 1.1209,
+      "b_pect_l": 0,
+      "b_spine3": 0,
+      "b_spine4": 0
+    },
+    "hl": {
+      "afferent_branchial_l": {
+        "vis": true,
+        "op": 1,
+        "ei": 0.4,
+        "em": "cb9d49"
+      },
+      "afferent_branchial_r": {
+        "vis": true,
+        "op": 1,
+        "ei": 0.4,
+        "em": "cb9d49"
+      },
+      "efferent_branchial_l": {
+        "vis": true,
+        "op": 1,
+        "ei": 0.4,
+        "em": "f09c3e"
+      },
+      "efferent_branchial_r": {
+        "vis": true,
+        "op": 1,
+        "ei": 0.4,
+        "em": "f09c3e"
+      },
+      "gill_l": {
+        "vis": true,
+        "op": 0.7,
+        "ei": 0.32,
+        "em": "fff8eb"
+      },
+      "gill_r": {
+        "vis": true,
+        "op": 0.7,
+        "ei": 0.32,
+        "em": "fff8eb"
+      }
+    },
+    "ref": {
+      "body": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "gonad_l": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "myomeres_l": {
+        "vis": false,
+        "op": 0.2,
+        "ei": 1
+      },
+      "ribs_l": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "stomach": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "swim_bladder": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      }
+    },
+    "labels": [
+      "หลอดเลือดแดงนำเลือดออกจากเหงือก",
+      "เหงือก"
+    ],
+    "wantAnim": [
+      "breathe"
+    ],
+    "wantInset": "countercurrent"
+  },
+  {
+    "level": "lower",
+    "sys": "respiratory",
+    "step": "s6",
+    "cam": "side",
+    "title": "เหงือกเชื่อมกับเลือด",
+    "titleOk": true,
+    "textOk": true,
+    "chips": 6,
+    "want": 6,
+    "chipsOk": true,
+    "flowsUi": 3,
+    "flowsWant": 3,
+    "inst": [
+      104,
+      94
+    ],
+    "legend": true,
+    "legendWater": true,
+    "inset": [],
+    "camCheck": {
+      "dirDot": 1,
+      "lookDot": 1,
+      "dist": 1.815
+    },
+    "motion": {
+      "b_heart_atrium": 0.2189,
+      "b_heart_bulbus": 0.1059,
+      "b_heart_sv": 0.057,
+      "b_heart_ventricle": 0.1049,
+      "b_jaw": 0.1414,
+      "b_operc_l": 1.1429,
+      "b_pect_l": 0,
+      "b_spine3": 0,
+      "b_spine4": 0
+    },
+    "hl": {
+      "afferent_branchial_l": {
+        "vis": true,
+        "op": 1,
+        "ei": 0.4,
+        "em": "cb9d49"
+      },
+      "afferent_branchial_r": {
+        "vis": true,
+        "op": 1,
+        "ei": 0.4,
+        "em": "cb9d49"
+      },
+      "dorsal_aorta": {
+        "vis": true,
+        "op": 0.5,
+        "ei": 0.4,
+        "em": "f09c3e"
+      },
+      "efferent_branchial_l": {
+        "vis": true,
+        "op": 1,
+        "ei": 0.4,
+        "em": "f09c3e"
+      },
+      "efferent_branchial_r": {
+        "vis": true,
+        "op": 1,
+        "ei": 0.4,
+        "em": "f09c3e"
+      },
+      "gill_l": {
+        "vis": true,
+        "op": 0.7,
+        "ei": 0.32,
+        "em": "fff8eb"
+      },
+      "gill_r": {
+        "vis": true,
+        "op": 0.7,
+        "ei": 0.32,
+        "em": "fff8eb"
+      },
+      "ventral_aorta": {
+        "vis": true,
+        "op": 0.5,
+        "ei": 0.4,
+        "em": "cb9d49"
+      },
+      "ventricle": {
+        "vis": true,
+        "op": 0.5,
+        "ei": 0.4,
+        "em": "d19c38"
+      }
+    },
+    "ref": {
+      "body": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "gonad_l": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "myomeres_l": {
+        "vis": false,
+        "op": 0.2,
+        "ei": 1
+      },
+      "ribs_l": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "stomach": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "swim_bladder": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      }
+    },
+    "labels": [
+      "หลอดเลือดแดงนำเลือดออกจากเหงือก",
+      "เวนทริเคิล",
+      "หลอดเลือดแดงใหญ่ด้านท้อง"
+    ],
+    "wantAnim": [
+      "breathe",
+      "heartbeat"
+    ],
+    "wantInset": null
+  },
+  {
+    "level": "lower",
+    "sys": "respiratory",
+    "step": "s7",
+    "cam": "side",
+    "title": "ปลานิลทนน้ำออกซิเจนต่ำ",
+    "titleOk": true,
+    "textOk": true,
+    "chips": 4,
+    "want": 4,
+    "chipsOk": true,
+    "flowsUi": 1,
+    "flowsWant": 1,
+    "inst": [
+      0,
+      94
+    ],
+    "legend": true,
+    "legendWater": true,
+    "inset": [],
+    "camCheck": {
+      "dirDot": 1,
+      "lookDot": 1,
+      "dist": 1.815
+    },
+    "motion": {
+      "b_heart_atrium": 0,
+      "b_heart_bulbus": 0,
+      "b_heart_sv": 0,
+      "b_heart_ventricle": 0,
+      "b_jaw": 0.1219,
+      "b_operc_l": 1.1435,
+      "b_pect_l": 0,
+      "b_spine3": 0,
+      "b_spine4": 0
+    },
+    "hl": {
+      "buccal_cavity": {
+        "vis": true,
+        "op": 0.25,
+        "ei": 0.4,
+        "em": "d6d3ad"
+      },
+      "gill_l": {
+        "vis": true,
+        "op": 0.7,
+        "ei": 0.32,
+        "em": "fff8eb"
+      },
+      "gill_r": {
+        "vis": true,
+        "op": 0.7,
+        "ei": 0.32,
+        "em": "fff8eb"
+      },
+      "mouth": {
+        "vis": true,
+        "op": 0.7,
+        "ei": 0.32,
+        "em": "fff8eb"
+      },
+      "operculum_l": {
+        "vis": true,
+        "op": 0.7,
+        "ei": 0.32,
+        "em": "fff8eb"
+      },
+      "operculum_r": {
+        "vis": true,
+        "op": 0.7,
+        "ei": 0.32,
+        "em": "fff8eb"
+      }
+    },
+    "ref": {
+      "body": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "gonad_l": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "myomeres_l": {
+        "vis": false,
+        "op": 0.2,
+        "ei": 1
+      },
+      "ribs_l": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "stomach": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "swim_bladder": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      }
+    },
+    "labels": [
+      "ช่องปาก",
+      "แผ่นปิดเหงือก",
+      "ปาก"
+    ],
+    "wantAnim": [
+      "breathe"
+    ],
+    "wantInset": null
+  },
+  {
+    "level": "lower",
+    "logs": [
+      {
+        "type": "warning",
+        "text": "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
+      }
+    ]
+  },
+  {
+    "level": "upper",
+    "sys": "circulatory",
+    "step": "s1",
+    "cam": "side",
+    "title": "วงจรเลือดของปลา",
+    "titleOk": true,
+    "textOk": true,
+    "chips": 8,
+    "want": 8,
+    "chipsOk": true,
+    "flowsUi": 6,
+    "flowsWant": 6,
+    "inst": [
+      446,
+      0
+    ],
+    "legend": true,
+    "legendWater": false,
+    "inset": [],
+    "camCheck": {
+      "dirDot": 1,
+      "lookDot": 1,
+      "dist": 1.815
+    },
+    "motion": {
+      "b_heart_atrium": 0.2467,
+      "b_heart_bulbus": 0.0785,
+      "b_heart_sv": 0.0654,
+      "b_heart_ventricle": 0.1387,
+      "b_jaw": 0.1111,
+      "b_operc_l": 1.1341,
+      "b_pect_l": 0,
+      "b_spine3": 0,
+      "b_spine4": 0
+    },
+    "hl": {
+      "atrium": {
+        "vis": true,
+        "op": 1,
+        "ei": 0.4,
+        "em": "cb9c3b"
+      },
+      "bulbus_arteriosus": {
+        "vis": true,
+        "op": 1,
+        "ei": 0.4,
+        "em": "f3cc92"
+      },
+      "cardinal_veins": {
+        "vis": true,
+        "op": 1,
+        "ei": 0.4,
+        "em": "c79c48"
+      },
+      "dorsal_aorta": {
+        "vis": true,
+        "op": 1,
+        "ei": 0.4,
+        "em": "f09c3e"
+      },
+      "gill_l": {
+        "vis": true,
+        "op": 0.7,
+        "ei": 0.32,
+        "em": "fff8eb"
+      },
+      "gill_r": {
+        "vis": true,
+        "op": 0.7,
+        "ei": 0.32,
+        "em": "fff8eb"
+      },
+      "sinus_venosus": {
+        "vis": true,
+        "op": 1,
+        "ei": 0.4,
+        "em": "c49c3e"
+      },
+      "ventral_aorta": {
+        "vis": true,
+        "op": 1,
+        "ei": 0.4,
+        "em": "cb9d49"
+      },
+      "ventricle": {
+        "vis": true,
+        "op": 1,
+        "ei": 0.4,
+        "em": "d19c38"
+      }
+    },
+    "ref": {
+      "body": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "gonad_l": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "myomeres_l": {
+        "vis": false,
+        "op": 0.2,
+        "ei": 1
+      },
+      "ribs_l": {
+        "vis": false,
+        "op": 0.2,
+        "ei": 1
+      },
+      "stomach": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "swim_bladder": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      }
+    },
+    "labels": [
+      "หลอดเลือดดำคาร์ดินัล",
+      "หลอดเลือดแดงใหญ่ด้านหลัง",
+      "เวนทริเคิล",
+      "เหงือก"
+    ],
+    "wantAnim": [
+      "heartbeat",
+      "breathe"
+    ],
+    "wantInset": null
+  },
+  {
+    "level": "upper",
+    "sys": "circulatory",
+    "step": "s2",
+    "cam": "ventral",
+    "title": "หัวใจบีบตัวตามลำดับ",
+    "titleOk": true,
+    "textOk": true,
+    "chips": 4,
+    "want": 4,
+    "chipsOk": true,
+    "flowsUi": 1,
+    "flowsWant": 1,
+    "inst": [
+      18,
+      0
+    ],
+    "legend": true,
+    "legendWater": false,
+    "inset": [],
+    "camCheck": {
+      "dirDot": 1,
+      "lookDot": 1,
+      "dist": 0.908
+    },
+    "motion": {
+      "b_heart_atrium": 0.2977,
+      "b_heart_bulbus": 0.1464,
+      "b_heart_sv": 0.0625,
+      "b_heart_ventricle": 0.177,
+      "b_jaw": 0,
+      "b_operc_l": 0,
+      "b_pect_l": 0,
+      "b_spine3": 0,
+      "b_spine4": 0
+    },
+    "hl": {
+      "atrium": {
+        "vis": true,
+        "op": 1,
+        "ei": 0.4,
+        "em": "cb9c3b"
+      },
+      "bulbus_arteriosus": {
+        "vis": true,
+        "op": 1,
+        "ei": 0.4,
+        "em": "f3cc92"
+      },
+      "sinus_venosus": {
+        "vis": true,
+        "op": 1,
+        "ei": 0.4,
+        "em": "c49c3e"
+      },
+      "ventricle": {
+        "vis": true,
+        "op": 1,
+        "ei": 0.4,
+        "em": "d19c38"
+      }
+    },
+    "ref": {
+      "body": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "gonad_l": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "myomeres_l": {
+        "vis": false,
+        "op": 0.2,
+        "ei": 1
+      },
+      "ribs_l": {
+        "vis": false,
+        "op": 0.2,
+        "ei": 1
+      },
+      "stomach": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "swim_bladder": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      }
+    },
+    "labels": [
+      "เวนทริเคิล",
+      "ไซนัสวีโนซัส"
+    ],
+    "wantAnim": [
+      "heartbeat"
+    ],
+    "wantInset": null
+  },
+  {
+    "level": "upper",
+    "sys": "circulatory",
+    "step": "s3",
+    "cam": "gills",
+    "title": "จากหัวใจสู่เหงือก",
+    "titleOk": true,
+    "textOk": true,
+    "chips": 4,
+    "want": 4,
+    "chipsOk": true,
+    "flowsUi": 2,
+    "flowsWant": 2,
+    "inst": [
+      65,
+      0
+    ],
+    "legend": true,
+    "legendWater": false,
+    "inset": [],
+    "camCheck": {
+      "dirDot": 1,
+      "lookDot": 1,
+      "dist": 0.762
+    },
+    "motion": {
+      "b_heart_atrium": 0.2351,
+      "b_heart_bulbus": 0.1165,
+      "b_heart_sv": 0.0596,
+      "b_heart_ventricle": 0.1802,
+      "b_jaw": 0.0932,
+      "b_operc_l": 1.123,
+      "b_pect_l": 0,
+      "b_spine3": 0,
+      "b_spine4": 0
+    },
+    "hl": {
+      "afferent_branchial_l": {
+        "vis": true,
+        "op": 1,
+        "ei": 0.4,
+        "em": "cb9d49"
+      },
+      "afferent_branchial_r": {
+        "vis": true,
+        "op": 1,
+        "ei": 0.4,
+        "em": "cb9d49"
+      },
+      "bulbus_arteriosus": {
+        "vis": true,
+        "op": 1,
+        "ei": 0.4,
+        "em": "f3cc92"
+      },
+      "gill_l": {
+        "vis": true,
+        "op": 0.7,
+        "ei": 0.32,
+        "em": "fff8eb"
+      },
+      "gill_r": {
+        "vis": true,
+        "op": 0.7,
+        "ei": 0.32,
+        "em": "fff8eb"
+      },
+      "ventral_aorta": {
+        "vis": true,
+        "op": 1,
+        "ei": 0.4,
+        "em": "cb9d49"
+      }
+    },
+    "ref": {
+      "body": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "gonad_l": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "myomeres_l": {
+        "vis": false,
+        "op": 0.2,
+        "ei": 1
+      },
+      "ribs_l": {
+        "vis": false,
+        "op": 0.2,
+        "ei": 1
+      },
+      "stomach": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "swim_bladder": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      }
+    },
+    "labels": [
+      "หลอดเลือดแดงนำเลือดเข้าเหงือก",
+      "บัลบัสอาร์เทอริโอซัส",
+      "เหงือก"
+    ],
+    "wantAnim": [
+      "heartbeat",
+      "breathe"
+    ],
+    "wantInset": null
+  },
+  {
+    "level": "upper",
+    "sys": "circulatory",
+    "step": "s4",
+    "cam": "gills",
+    "title": "รับออกซิเจนที่เหงือก",
+    "titleOk": true,
+    "textOk": true,
+    "chips": 4,
+    "want": 4,
+    "chipsOk": true,
+    "flowsUi": 2,
+    "flowsWant": 2,
+    "inst": [
+      104,
+      0
+    ],
+    "legend": true,
+    "legendWater": false,
+    "inset": [],
+    "camCheck": {
+      "dirDot": 1,
+      "lookDot": 1,
+      "dist": 0.762
+    },
+    "motion": {
+      "b_heart_atrium": 0.1507,
+      "b_heart_bulbus": 0.1404,
+      "b_heart_sv": 0.0543,
+      "b_heart_ventricle": 0.1483,
+      "b_jaw": 0.1468,
+      "b_operc_l": 1.155,
+      "b_pect_l": 0,
+      "b_spine3": 0,
+      "b_spine4": 0
+    },
+    "hl": {
+      "afferent_branchial_l": {
+        "vis": true,
+        "op": 1,
+        "ei": 0.4,
+        "em": "cb9d49"
+      },
+      "afferent_branchial_r": {
+        "vis": true,
+        "op": 1,
+        "ei": 0.4,
+        "em": "cb9d49"
+      },
+      "dorsal_aorta": {
+        "vis": true,
+        "op": 1,
+        "ei": 0.4,
+        "em": "f09c3e"
+      },
+      "efferent_branchial_l": {
+        "vis": true,
+        "op": 1,
+        "ei": 0.4,
+        "em": "f09c3e"
+      },
+      "efferent_branchial_r": {
+        "vis": true,
+        "op": 1,
+        "ei": 0.4,
+        "em": "f09c3e"
+      },
+      "gill_l": {
+        "vis": true,
+        "op": 0.7,
+        "ei": 0.32,
+        "em": "fff8eb"
+      },
+      "gill_r": {
+        "vis": true,
+        "op": 0.7,
+        "ei": 0.32,
+        "em": "fff8eb"
+      }
+    },
+    "ref": {
+      "body": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "gonad_l": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "myomeres_l": {
+        "vis": false,
+        "op": 0.2,
+        "ei": 1
+      },
+      "ribs_l": {
+        "vis": false,
+        "op": 0.2,
+        "ei": 1
+      },
+      "stomach": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "swim_bladder": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      }
+    },
+    "labels": [
+      "หลอดเลือดแดงนำเลือดออกจากเหงือก",
+      "หลอดเลือดแดงใหญ่ด้านหลัง",
+      "เหงือก"
+    ],
+    "wantAnim": [
+      "heartbeat",
+      "breathe"
+    ],
+    "wantInset": null
+  },
+  {
+    "level": "upper",
+    "sys": "circulatory",
+    "step": "s5",
+    "cam": "side",
+    "title": "เลี้ยงสมอง ลำตัว และหาง",
+    "titleOk": true,
+    "textOk": true,
+    "chips": 6,
+    "want": 6,
+    "chipsOk": true,
+    "flowsUi": 2,
+    "flowsWant": 2,
+    "inst": [
+      292,
+      0
+    ],
+    "legend": true,
+    "legendWater": false,
+    "inset": [],
+    "camCheck": {
+      "dirDot": 1,
+      "lookDot": 1,
+      "dist": 1.815
+    },
+    "motion": {
+      "b_heart_atrium": 0.2976,
+      "b_heart_bulbus": 0.1433,
+      "b_heart_sv": 0.0315,
+      "b_heart_ventricle": 0.1749,
+      "b_jaw": 0,
+      "b_operc_l": 0,
+      "b_pect_l": 0.0254,
+      "b_spine3": 0.1133,
+      "b_spine4": 0.2032
+    },
+    "hl": {
+      "brain": {
+        "vis": true,
+        "op": 0.5,
+        "ei": 0.4,
+        "em": "f4d295"
+      },
+      "cardinal_veins": {
+        "vis": true,
+        "op": 1,
+        "ei": 0.4,
+        "em": "c79c48"
+      },
+      "dorsal_aorta": {
+        "vis": true,
+        "op": 1,
+        "ei": 0.4,
+        "em": "f09c3e"
+      },
+      "efferent_branchial_l": {
+        "vis": true,
+        "op": 1,
+        "ei": 0.4,
+        "em": "f09c3e"
+      },
+      "efferent_branchial_r": {
+        "vis": true,
+        "op": 1,
+        "ei": 0.4,
+        "em": "f09c3e"
+      },
+      "kidney": {
+        "vis": true,
+        "op": 0.5,
+        "ei": 0.4,
+        "em": "c79c33"
+      },
+      "myomeres_l": {
+        "vis": true,
+        "op": 0.5,
+        "ei": 0.32,
+        "em": "fff8eb"
+      },
+      "myomeres_r": {
+        "vis": true,
+        "op": 0.5,
+        "ei": 0.32,
+        "em": "fff8eb"
+      }
+    },
+    "ref": {
+      "body": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "gonad_l": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "myomeres_l": {
+        "vis": true,
+        "op": 0.5,
+        "ei": 0.32
+      },
+      "ribs_l": {
+        "vis": false,
+        "op": 0.2,
+        "ei": 1
+      },
+      "stomach": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "swim_bladder": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      }
+    },
+    "labels": [
+      "หลอดเลือดดำคาร์ดินัล",
+      "หลอดเลือดแดงนำเลือดออกจากเหงือก",
+      "หลอดเลือดแดงใหญ่ด้านหลัง",
+      "กล้ามเนื้อลำตัว (ไมโอเมียร์)"
+    ],
+    "wantAnim": [
+      "heartbeat",
+      "swim"
+    ],
+    "wantInset": null
+  },
+  {
+    "level": "upper",
+    "sys": "circulatory",
+    "step": "s6",
+    "cam": "side",
+    "title": "ลำไส้และตับ",
+    "titleOk": true,
+    "textOk": true,
+    "chips": 6,
+    "want": 6,
+    "chipsOk": true,
+    "flowsUi": 1,
+    "flowsWant": 1,
+    "inst": [
+      108,
+      0
+    ],
+    "legend": true,
+    "legendWater": false,
+    "inset": [],
+    "camCheck": {
+      "dirDot": 1,
+      "lookDot": 1,
+      "dist": 1.815
+    },
+    "motion": {
+      "b_heart_atrium": 0.2255,
+      "b_heart_bulbus": 0.1381,
+      "b_heart_sv": 0.0656,
+      "b_heart_ventricle": 0.1693,
+      "b_jaw": 0,
+      "b_operc_l": 0,
+      "b_pect_l": 0,
+      "b_spine3": 0,
+      "b_spine4": 0
+    },
+    "hl": {
+      "dorsal_aorta": {
+        "vis": true,
+        "op": 1,
+        "ei": 0.4,
+        "em": "f09c3e"
+      },
+      "hepatic_portal_vein": {
+        "vis": true,
+        "op": 1,
+        "ei": 0.4,
+        "em": "c89d43"
+      },
+      "hepatic_vein": {
+        "vis": true,
+        "op": 1,
+        "ei": 0.4,
+        "em": "c79c48"
+      },
+      "intestine": {
+        "vis": true,
+        "op": 0.5,
+        "ei": 0.4,
+        "em": "edca81"
+      },
+      "liver": {
+        "vis": true,
+        "op": 0.5,
+        "ei": 0.4,
+        "em": "cfa13d"
+      },
+      "stomach": {
+        "vis": true,
+        "op": 0.5,
+        "ei": 0.4,
+        "em": "edc580"
+      }
+    },
+    "ref": {
+      "body": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "gonad_l": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "myomeres_l": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "ribs_l": {
+        "vis": false,
+        "op": 0.2,
+        "ei": 1
+      },
+      "stomach": {
+        "vis": true,
+        "op": 0.5,
+        "ei": 0.4
+      },
+      "swim_bladder": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      }
+    },
+    "labels": [
+      "ลำไส้",
+      "หลอดเลือดแดงใหญ่ด้านหลัง",
+      "ตับ"
+    ],
+    "wantAnim": [
+      "heartbeat"
+    ],
+    "wantInset": null
+  },
+  {
+    "level": "upper",
+    "sys": "circulatory",
+    "step": "s7",
+    "cam": "ventral",
+    "title": "กลับสู่หัวใจ",
+    "titleOk": true,
+    "textOk": true,
+    "chips": 5,
+    "want": 5,
+    "chipsOk": true,
+    "flowsUi": 4,
+    "flowsWant": 4,
+    "inst": [
+      418,
+      0
+    ],
+    "legend": true,
+    "legendWater": false,
+    "inset": [],
+    "camCheck": {
+      "dirDot": 1,
+      "lookDot": 1,
+      "dist": 0.908
+    },
+    "motion": {
+      "b_heart_atrium": 0.2759,
+      "b_heart_bulbus": 0.1423,
+      "b_heart_sv": 0.0142,
+      "b_heart_ventricle": 0.1802,
+      "b_jaw": 0,
+      "b_operc_l": 0,
+      "b_pect_l": 0,
+      "b_spine3": 0,
+      "b_spine4": 0
+    },
+    "hl": {
+      "atrium": {
+        "vis": true,
+        "op": 1,
+        "ei": 0.4,
+        "em": "cb9c3b"
+      },
+      "cardinal_veins": {
+        "vis": true,
+        "op": 1,
+        "ei": 0.4,
+        "em": "c79c48"
+      },
+      "hepatic_vein": {
+        "vis": true,
+        "op": 1,
+        "ei": 0.4,
+        "em": "c79c48"
+      },
+      "sinus_venosus": {
+        "vis": true,
+        "op": 1,
+        "ei": 0.4,
+        "em": "c49c3e"
+      },
+      "ventricle": {
+        "vis": true,
+        "op": 1,
+        "ei": 0.4,
+        "em": "d19c38"
+      }
+    },
+    "ref": {
+      "body": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "gonad_l": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "myomeres_l": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "ribs_l": {
+        "vis": false,
+        "op": 0.2,
+        "ei": 1
+      },
+      "stomach": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "swim_bladder": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      }
+    },
+    "labels": [
+      "หลอดเลือดดำคาร์ดินัล",
+      "เวนทริเคิล",
+      "ไซนัสวีโนซัส"
+    ],
+    "wantAnim": [
+      "heartbeat"
+    ],
+    "wantInset": null
+  },
+  {
+    "level": "upper",
+    "sys": "respiratory",
+    "step": "s1",
+    "cam": "side",
+    "title": "น้ำไหลผ่านเหงือกทางเดียว",
+    "titleOk": true,
+    "textOk": true,
+    "chips": 5,
+    "want": 5,
+    "chipsOk": true,
+    "flowsUi": 1,
+    "flowsWant": 1,
+    "inst": [
+      0,
+      96
+    ],
+    "legend": true,
+    "legendWater": true,
+    "inset": [],
+    "camCheck": {
+      "dirDot": 1,
+      "lookDot": 1,
+      "dist": 1.815
+    },
+    "motion": {
+      "b_heart_atrium": 0,
+      "b_heart_bulbus": 0,
+      "b_heart_sv": 0,
+      "b_heart_ventricle": 0,
+      "b_jaw": 0.1369,
+      "b_operc_l": 1.1347,
+      "b_pect_l": 0,
+      "b_spine3": 0,
+      "b_spine4": 0
+    },
+    "hl": {
+      "buccal_cavity": {
+        "vis": true,
+        "op": 0.25,
+        "ei": 0.4,
+        "em": "d6d3ad"
+      },
+      "gill_l": {
+        "vis": true,
+        "op": 0.7,
+        "ei": 0.32,
+        "em": "fff8eb"
+      },
+      "gill_r": {
+        "vis": true,
+        "op": 0.7,
+        "ei": 0.32,
+        "em": "fff8eb"
+      },
+      "mouth": {
+        "vis": true,
+        "op": 0.7,
+        "ei": 0.32,
+        "em": "fff8eb"
+      },
+      "opercular_cavity_l": {
+        "vis": true,
+        "op": 0.25,
+        "ei": 0.4,
+        "em": "cccba6"
+      },
+      "opercular_cavity_r": {
+        "vis": true,
+        "op": 0.25,
+        "ei": 0.4,
+        "em": "cccba6"
+      },
+      "operculum_l": {
+        "vis": true,
+        "op": 0.7,
+        "ei": 0.32,
+        "em": "fff8eb"
+      },
+      "operculum_r": {
+        "vis": true,
+        "op": 0.7,
+        "ei": 0.32,
+        "em": "fff8eb"
+      }
+    },
+    "ref": {
+      "body": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "gonad_l": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "myomeres_l": {
+        "vis": false,
+        "op": 0.2,
+        "ei": 1
+      },
+      "ribs_l": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "stomach": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "swim_bladder": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      }
+    },
+    "labels": [
+      "ช่องเหงือก",
+      "ช่องปาก",
+      "แผ่นปิดเหงือก",
+      "ปาก"
+    ],
+    "wantAnim": [
+      "breathe"
+    ],
+    "wantInset": null
+  },
+  {
+    "level": "upper",
+    "sys": "respiratory",
+    "step": "s2",
+    "cam": "head",
+    "title": "ปั๊มช่องปาก: อ้าปากรับน้ำ",
+    "titleOk": true,
+    "textOk": true,
+    "chips": 2,
+    "want": 2,
+    "chipsOk": true,
+    "flowsUi": 1,
+    "flowsWant": 1,
+    "inst": [
+      0,
+      96
+    ],
+    "legend": true,
+    "legendWater": true,
+    "inset": [],
+    "camCheck": {
+      "dirDot": 1,
+      "lookDot": 1,
+      "dist": 0.998
+    },
+    "motion": {
+      "b_heart_atrium": 0,
+      "b_heart_bulbus": 0,
+      "b_heart_sv": 0,
+      "b_heart_ventricle": 0,
+      "b_jaw": 0.1283,
+      "b_operc_l": 1.14,
+      "b_pect_l": 0,
+      "b_spine3": 0,
+      "b_spine4": 0
+    },
+    "hl": {
+      "buccal_cavity": {
+        "vis": true,
+        "op": 0.25,
+        "ei": 0.4,
+        "em": "d6d3ad"
+      },
+      "mouth": {
+        "vis": true,
+        "op": 0.7,
+        "ei": 0.32,
+        "em": "fff8eb"
+      }
+    },
+    "ref": {
+      "body": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "gonad_l": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "myomeres_l": {
+        "vis": false,
+        "op": 0.2,
+        "ei": 1
+      },
+      "ribs_l": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "stomach": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "swim_bladder": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      }
+    },
+    "labels": [
+      "ช่องปาก",
+      "ปาก"
+    ],
+    "wantAnim": [
+      "breathe"
+    ],
+    "wantInset": null
+  },
+  {
+    "level": "upper",
+    "sys": "respiratory",
+    "step": "s3",
+    "cam": "gills",
+    "title": "ปั๊มช่องเหงือก: น้ำออกทางแผ่นปิดเหงือก",
+    "titleOk": true,
+    "textOk": true,
+    "chips": 3,
+    "want": 3,
+    "chipsOk": true,
+    "flowsUi": 1,
+    "flowsWant": 1,
+    "inst": [
+      0,
+      96
+    ],
+    "legend": true,
+    "legendWater": true,
+    "inset": [],
+    "camCheck": {
+      "dirDot": 1,
+      "lookDot": 1,
+      "dist": 0.762
+    },
+    "motion": {
+      "b_heart_atrium": 0,
+      "b_heart_bulbus": 0,
+      "b_heart_sv": 0,
+      "b_heart_ventricle": 0,
+      "b_jaw": 0.1554,
+      "b_operc_l": 1.1592,
+      "b_pect_l": 0,
+      "b_spine3": 0,
+      "b_spine4": 0
+    },
+    "hl": {
+      "gill_l": {
+        "vis": true,
+        "op": 0.7,
+        "ei": 0.32,
+        "em": "fff8eb"
+      },
+      "gill_r": {
+        "vis": true,
+        "op": 0.7,
+        "ei": 0.32,
+        "em": "fff8eb"
+      },
+      "opercular_cavity_l": {
+        "vis": true,
+        "op": 0.25,
+        "ei": 0.4,
+        "em": "cccba6"
+      },
+      "opercular_cavity_r": {
+        "vis": true,
+        "op": 0.25,
+        "ei": 0.4,
+        "em": "cccba6"
+      },
+      "operculum_l": {
+        "vis": true,
+        "op": 0.7,
+        "ei": 0.32,
+        "em": "fff8eb"
+      },
+      "operculum_r": {
+        "vis": true,
+        "op": 0.7,
+        "ei": 0.32,
+        "em": "fff8eb"
+      }
+    },
+    "ref": {
+      "body": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "gonad_l": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "myomeres_l": {
+        "vis": false,
+        "op": 0.2,
+        "ei": 1
+      },
+      "ribs_l": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "stomach": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "swim_bladder": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      }
+    },
+    "labels": [
+      "แผ่นปิดเหงือก"
+    ],
+    "wantAnim": [
+      "breathe"
+    ],
+    "wantInset": null
+  },
+  {
+    "level": "upper",
+    "sys": "respiratory",
+    "step": "s4",
+    "cam": "gills",
+    "title": "โครงสร้างของเหงือก",
+    "titleOk": true,
+    "textOk": true,
+    "chips": 2,
+    "want": 2,
+    "chipsOk": true,
+    "flowsUi": 1,
+    "flowsWant": 1,
+    "inst": [
+      0,
+      98
+    ],
+    "legend": true,
+    "legendWater": true,
+    "inset": [],
+    "camCheck": {
+      "dirDot": 1,
+      "lookDot": 1,
+      "dist": 0.762
+    },
+    "motion": {
+      "b_heart_atrium": 0,
+      "b_heart_bulbus": 0,
+      "b_heart_sv": 0,
+      "b_heart_ventricle": 0,
+      "b_jaw": 0.1158,
+      "b_operc_l": 1.1469,
+      "b_pect_l": 0,
+      "b_spine3": 0,
+      "b_spine4": 0
+    },
+    "hl": {
+      "gill_arches_l": {
+        "vis": true,
+        "op": 1,
+        "ei": 0.4,
+        "em": "f3d195"
+      },
+      "gill_arches_r": {
+        "vis": true,
+        "op": 1,
+        "ei": 0.4,
+        "em": "f3d195"
+      },
+      "gill_l": {
+        "vis": true,
+        "op": 0.7,
+        "ei": 0.32,
+        "em": "fff8eb"
+      },
+      "gill_r": {
+        "vis": true,
+        "op": 0.7,
+        "ei": 0.32,
+        "em": "fff8eb"
+      }
+    },
+    "ref": {
+      "body": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "gonad_l": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "myomeres_l": {
+        "vis": false,
+        "op": 0.2,
+        "ei": 1
+      },
+      "ribs_l": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "stomach": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "swim_bladder": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      }
+    },
+    "labels": [
+      "กระดูกโค้งเหงือก",
+      "เหงือก"
+    ],
+    "wantAnim": [
+      "breathe"
+    ],
+    "wantInset": null
+  },
+  {
+    "level": "upper",
+    "sys": "respiratory",
+    "step": "s5",
+    "cam": "gills",
+    "title": "น้ำกับเลือดไหลสวนทางกัน",
+    "titleOk": true,
+    "textOk": true,
+    "chips": 3,
+    "want": 3,
+    "chipsOk": true,
+    "flowsUi": 3,
+    "flowsWant": 3,
+    "inst": [
+      104,
+      96
+    ],
+    "legend": true,
+    "legendWater": true,
+    "inset": [
+      "cc-inset cc-inset--stage"
+    ],
+    "camCheck": {
+      "dirDot": 1,
+      "lookDot": 1,
+      "dist": 0.762
+    },
+    "motion": {
+      "b_heart_atrium": 0,
+      "b_heart_bulbus": 0,
+      "b_heart_sv": 0,
+      "b_heart_ventricle": 0,
+      "b_jaw": 0.1557,
+      "b_operc_l": 1.1505,
+      "b_pect_l": 0,
+      "b_spine3": 0,
+      "b_spine4": 0
+    },
+    "hl": {
+      "afferent_branchial_l": {
+        "vis": true,
+        "op": 1,
+        "ei": 0.4,
+        "em": "cb9d49"
+      },
+      "afferent_branchial_r": {
+        "vis": true,
+        "op": 1,
+        "ei": 0.4,
+        "em": "cb9d49"
+      },
+      "efferent_branchial_l": {
+        "vis": true,
+        "op": 1,
+        "ei": 0.4,
+        "em": "f09c3e"
+      },
+      "efferent_branchial_r": {
+        "vis": true,
+        "op": 1,
+        "ei": 0.4,
+        "em": "f09c3e"
+      },
+      "gill_l": {
+        "vis": true,
+        "op": 0.7,
+        "ei": 0.32,
+        "em": "fff8eb"
+      },
+      "gill_r": {
+        "vis": true,
+        "op": 0.7,
+        "ei": 0.32,
+        "em": "fff8eb"
+      }
+    },
+    "ref": {
+      "body": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "gonad_l": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "myomeres_l": {
+        "vis": false,
+        "op": 0.2,
+        "ei": 1
+      },
+      "ribs_l": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "stomach": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "swim_bladder": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      }
+    },
+    "labels": [
+      "หลอดเลือดแดงนำเลือดออกจากเหงือก",
+      "หลอดเลือดแดงนำเลือดเข้าเหงือก",
+      "เหงือก"
+    ],
+    "wantAnim": [
+      "breathe"
+    ],
+    "wantInset": "countercurrent"
+  },
+  {
+    "level": "upper",
+    "sys": "respiratory",
+    "step": "s6",
+    "cam": "side",
+    "title": "เหงือกเชื่อมกับเลือด",
+    "titleOk": true,
+    "textOk": true,
+    "chips": 6,
+    "want": 6,
+    "chipsOk": true,
+    "flowsUi": 3,
+    "flowsWant": 3,
+    "inst": [
+      104,
+      94
+    ],
+    "legend": true,
+    "legendWater": true,
+    "inset": [],
+    "camCheck": {
+      "dirDot": 1,
+      "lookDot": 1,
+      "dist": 1.815
+    },
+    "motion": {
+      "b_heart_atrium": 0.1087,
+      "b_heart_bulbus": 0.1032,
+      "b_heart_sv": 0.0563,
+      "b_heart_ventricle": 0.0967,
+      "b_jaw": 0.1027,
+      "b_operc_l": 1.1529,
+      "b_pect_l": 0,
+      "b_spine3": 0,
+      "b_spine4": 0
+    },
+    "hl": {
+      "afferent_branchial_l": {
+        "vis": true,
+        "op": 1,
+        "ei": 0.4,
+        "em": "cb9d49"
+      },
+      "afferent_branchial_r": {
+        "vis": true,
+        "op": 1,
+        "ei": 0.4,
+        "em": "cb9d49"
+      },
+      "dorsal_aorta": {
+        "vis": true,
+        "op": 0.5,
+        "ei": 0.4,
+        "em": "f09c3e"
+      },
+      "efferent_branchial_l": {
+        "vis": true,
+        "op": 1,
+        "ei": 0.4,
+        "em": "f09c3e"
+      },
+      "efferent_branchial_r": {
+        "vis": true,
+        "op": 1,
+        "ei": 0.4,
+        "em": "f09c3e"
+      },
+      "gill_l": {
+        "vis": true,
+        "op": 0.7,
+        "ei": 0.32,
+        "em": "fff8eb"
+      },
+      "gill_r": {
+        "vis": true,
+        "op": 0.7,
+        "ei": 0.32,
+        "em": "fff8eb"
+      },
+      "ventral_aorta": {
+        "vis": true,
+        "op": 0.5,
+        "ei": 0.4,
+        "em": "cb9d49"
+      },
+      "ventricle": {
+        "vis": true,
+        "op": 0.5,
+        "ei": 0.4,
+        "em": "d19c38"
+      }
+    },
+    "ref": {
+      "body": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "gonad_l": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "myomeres_l": {
+        "vis": false,
+        "op": 0.2,
+        "ei": 1
+      },
+      "ribs_l": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "stomach": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "swim_bladder": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      }
+    },
+    "labels": [
+      "หลอดเลือดแดงนำเลือดออกจากเหงือก",
+      "หลอดเลือดแดงนำเลือดเข้าเหงือก",
+      "เวนทริเคิล"
+    ],
+    "wantAnim": [
+      "breathe",
+      "heartbeat"
+    ],
+    "wantInset": null
+  },
+  {
+    "level": "upper",
+    "sys": "respiratory",
+    "step": "s7",
+    "cam": "side",
+    "title": "ปลานิลทนน้ำออกซิเจนต่ำ",
+    "titleOk": true,
+    "textOk": true,
+    "chips": 4,
+    "want": 4,
+    "chipsOk": true,
+    "flowsUi": 1,
+    "flowsWant": 1,
+    "inst": [
+      0,
+      96
+    ],
+    "legend": true,
+    "legendWater": true,
+    "inset": [],
+    "camCheck": {
+      "dirDot": 1,
+      "lookDot": 1,
+      "dist": 1.815
+    },
+    "motion": {
+      "b_heart_atrium": 0,
+      "b_heart_bulbus": 0,
+      "b_heart_sv": 0,
+      "b_heart_ventricle": 0,
+      "b_jaw": 0.1525,
+      "b_operc_l": 1.1282,
+      "b_pect_l": 0,
+      "b_spine3": 0,
+      "b_spine4": 0
+    },
+    "hl": {
+      "buccal_cavity": {
+        "vis": true,
+        "op": 0.25,
+        "ei": 0.4,
+        "em": "d6d3ad"
+      },
+      "gill_l": {
+        "vis": true,
+        "op": 0.7,
+        "ei": 0.32,
+        "em": "fff8eb"
+      },
+      "gill_r": {
+        "vis": true,
+        "op": 0.7,
+        "ei": 0.32,
+        "em": "fff8eb"
+      },
+      "mouth": {
+        "vis": true,
+        "op": 0.7,
+        "ei": 0.32,
+        "em": "fff8eb"
+      },
+      "operculum_l": {
+        "vis": true,
+        "op": 0.7,
+        "ei": 0.32,
+        "em": "fff8eb"
+      },
+      "operculum_r": {
+        "vis": true,
+        "op": 0.7,
+        "ei": 0.32,
+        "em": "fff8eb"
+      }
+    },
+    "ref": {
+      "body": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "gonad_l": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "myomeres_l": {
+        "vis": false,
+        "op": 0.2,
+        "ei": 1
+      },
+      "ribs_l": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "stomach": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      },
+      "swim_bladder": {
+        "vis": true,
+        "op": 0.2,
+        "ei": 1
+      }
+    },
+    "labels": [
+      "ช่องปาก",
+      "แผ่นปิดเหงือก",
+      "ปาก"
+    ],
+    "wantAnim": [
+      "breathe"
+    ],
+    "wantInset": null
+  },
+  {
+    "level": "upper",
+    "logs": [
+      {
+        "type": "warning",
+        "text": "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
+      }
+    ]
+  }
+]

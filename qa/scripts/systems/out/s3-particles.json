@@ -1,0 +1,732 @@
+{
+  "colour": {
+    "dir": {
+      "blood_heart": {
+        "fwd": 10,
+        "back": 5,
+        "same": 2
+      },
+      "blood_to_gills_l": {
+        "fwd": 15,
+        "back": 0,
+        "same": 1
+      },
+      "blood_to_gills_r": {
+        "fwd": 13,
+        "back": 0,
+        "same": 0
+      },
+      "blood_from_gills_l": {
+        "fwd": 20,
+        "back": 3,
+        "same": 3
+      },
+      "blood_from_gills_r": {
+        "fwd": 20,
+        "back": 0,
+        "same": 0
+      },
+      "blood_gut": {
+        "fwd": 89,
+        "back": 0,
+        "same": 0
+      },
+      "blood_head": {
+        "fwd": 39,
+        "back": 1,
+        "same": 0
+      },
+      "blood_trunk": {
+        "fwd": 100,
+        "back": 24,
+        "same": 1
+      }
+    },
+    "colAvg": {
+      "blood_heart": {
+        "0": 0.35,
+        "1": 0.35,
+        "2": 0.35,
+        "4": 0.35,
+        "5": 0.35,
+        "7": 0.35,
+        "8": 0.35
+      },
+      "blood_to_gills_l": {
+        "1": 0.35,
+        "2": 0.35,
+        "3": 0.35,
+        "4": 0.35,
+        "5": 0.35,
+        "6": 0.35,
+        "7": 0.35,
+        "8": 0.35,
+        "9": 0.35
+      },
+      "blood_to_gills_r": {
+        "2": 0.35,
+        "3": 0.35,
+        "4": 0.35,
+        "5": 0.35,
+        "6": 0.35,
+        "7": 0.35,
+        "8": 0.35,
+        "9": 0.35
+      },
+      "blood_from_gills_l": {
+        "0": 0.95,
+        "1": 0.95,
+        "2": 0.95,
+        "3": 0.95,
+        "4": 0.95,
+        "5": 0.95,
+        "6": 0.95,
+        "7": 0.95,
+        "8": 0.95,
+        "9": 0.84
+      },
+      "blood_from_gills_r": {
+        "0": 0.95,
+        "1": 0.95,
+        "2": 0.95,
+        "3": 0.95,
+        "4": 0.95,
+        "5": 0.95,
+        "6": 0.95,
+        "7": 0.95
+      },
+      "blood_gut": {
+        "0": 0.92,
+        "1": 0.84,
+        "2": 0.79,
+        "3": 0.67,
+        "4": 0.7,
+        "5": 0.64,
+        "6": 0.58,
+        "7": 0.53,
+        "8": 0.47,
+        "9": 0.38
+      },
+      "blood_head": {
+        "0": 0.92,
+        "1": 0.86,
+        "2": 0.81,
+        "3": 0.76,
+        "4": 0.69,
+        "5": 0.63,
+        "6": 0.57,
+        "7": 0.47,
+        "8": 0.41,
+        "9": 0.36
+      },
+      "blood_trunk": {
+        "0": 0.86,
+        "1": 0.82,
+        "2": 0.68,
+        "3": 0.69,
+        "4": 0.68,
+        "5": 0.67,
+        "6": 0.68,
+        "7": 0.53,
+        "8": 0.55,
+        "9": 0.4
+      }
+    },
+    "n": 447,
+    "distToNearestEmpty": {
+      "med": 0.0044,
+      "p90": 0.0076,
+      "max": 0.0092
+    },
+    "radius": 0.0056
+  },
+  "insideS1": {
+    "n": 447,
+    "inVessel": 176,
+    "share": 0.39,
+    "inBody": 407,
+    "outsideBodyAndVessels": [
+      [
+        0.1927,
+        -0.0476,
+        0.0331
+      ],
+      [
+        0.1969,
+        -0.042,
+        0.0363
+      ],
+      [
+        0.1991,
+        -0.0262,
+        0.0433
+      ],
+      [
+        0.2046,
+        -0.0153,
+        0.0405
+      ],
+      [
+        0.2049,
+        -0.0068,
+        0.0413
+      ],
+      [
+        0.2138,
+        -0.0114,
+        0.0471
+      ],
+      [
+        0.1843,
+        -0.0677,
+        0.0265
+      ],
+      [
+        0.1865,
+        -0.0639,
+        -0.0289
+      ]
+    ],
+    "nOutside": 26
+  },
+  "insideSwim": [
+    {
+      "n": 292,
+      "inVessel": 89,
+      "share": 0.3,
+      "inBody": 292,
+      "outsideBodyAndVessels": [],
+      "nOutside": 0
+    },
+    {
+      "n": 292,
+      "inVessel": 85,
+      "share": 0.29,
+      "inBody": 292,
+      "outsideBodyAndVessels": [],
+      "nOutside": 0
+    },
+    {
+      "n": 292,
+      "inVessel": 72,
+      "share": 0.25,
+      "inBody": 292,
+      "outsideBodyAndVessels": [],
+      "nOutside": 0
+    }
+  ],
+  "water": [
+    {
+      "t": 5,
+      "jaw": 8.4,
+      "op": 9.6,
+      "alive": 30,
+      "enter": 0,
+      "buccal": 26,
+      "gills": 0,
+      "cavity": 0,
+      "exit": 4
+    },
+    {
+      "t": 84,
+      "jaw": 10.6,
+      "op": 7.4,
+      "alive": 30,
+      "enter": 0,
+      "buccal": 26,
+      "gills": 0,
+      "cavity": 0,
+      "exit": 4
+    },
+    {
+      "t": 223,
+      "jaw": 14.5,
+      "op": 3.5,
+      "alive": 34,
+      "enter": 4,
+      "buccal": 25,
+      "gills": 1,
+      "cavity": 0,
+      "exit": 4
+    },
+    {
+      "t": 308,
+      "jaw": 14.5,
+      "op": 3.5,
+      "alive": 34,
+      "enter": 4,
+      "buccal": 25,
+      "gills": 1,
+      "cavity": 0,
+      "exit": 4
+    },
+    {
+      "t": 387,
+      "jaw": 17.2,
+      "op": 0.8,
+      "alive": 36,
+      "enter": 8,
+      "buccal": 22,
+      "gills": 4,
+      "cavity": 0,
+      "exit": 2
+    },
+    {
+      "t": 464,
+      "jaw": 17.7,
+      "op": 0.3,
+      "alive": 38,
+      "enter": 10,
+      "buccal": 20,
+      "gills": 6,
+      "cavity": 0,
+      "exit": 2
+    },
+    {
+      "t": 589,
+      "jaw": 17.7,
+      "op": 0.3,
+      "alive": 42,
+      "enter": 11,
+      "buccal": 18,
+      "gills": 9,
+      "cavity": 2,
+      "exit": 2
+    },
+    {
+      "t": 667,
+      "jaw": 17.7,
+      "op": 0.3,
+      "alive": 42,
+      "enter": 11,
+      "buccal": 18,
+      "gills": 9,
+      "cavity": 2,
+      "exit": 2
+    },
+    {
+      "t": 747,
+      "jaw": 15.7,
+      "op": 2.3,
+      "alive": 46,
+      "enter": 12,
+      "buccal": 17,
+      "gills": 11,
+      "cavity": 4,
+      "exit": 2
+    },
+    {
+      "t": 824,
+      "jaw": 14.4,
+      "op": 3.6,
+      "alive": 48,
+      "enter": 10,
+      "buccal": 20,
+      "gills": 7,
+      "cavity": 9,
+      "exit": 2
+    },
+    {
+      "t": 903,
+      "jaw": 12.6,
+      "op": 5.4,
+      "alive": 50,
+      "enter": 10,
+      "buccal": 19,
+      "gills": 8,
+      "cavity": 11,
+      "exit": 2
+    },
+    {
+      "t": 981,
+      "jaw": 10.7,
+      "op": 7.3,
+      "alive": 52,
+      "enter": 11,
+      "buccal": 17,
+      "gills": 8,
+      "cavity": 14,
+      "exit": 2
+    },
+    {
+      "t": 1107,
+      "jaw": 6.4,
+      "op": 11.6,
+      "alive": 54,
+      "enter": 7,
+      "buccal": 20,
+      "gills": 6,
+      "cavity": 19,
+      "exit": 2
+    },
+    {
+      "t": 1188,
+      "jaw": 6.4,
+      "op": 11.6,
+      "alive": 54,
+      "enter": 7,
+      "buccal": 20,
+      "gills": 6,
+      "cavity": 19,
+      "exit": 2
+    },
+    {
+      "t": 1265,
+      "jaw": 2.9,
+      "op": 15.1,
+      "alive": 54,
+      "enter": 4,
+      "buccal": 23,
+      "gills": 3,
+      "cavity": 22,
+      "exit": 2
+    },
+    {
+      "t": 1346,
+      "jaw": 1.5,
+      "op": 16.5,
+      "alive": 52,
+      "enter": 3,
+      "buccal": 23,
+      "gills": 1,
+      "cavity": 19,
+      "exit": 6
+    },
+    {
+      "t": 1479,
+      "jaw": 0.1,
+      "op": 17.9,
+      "alive": 52,
+      "enter": 1,
+      "buccal": 25,
+      "gills": 0,
+      "cavity": 7,
+      "exit": 19
+    },
+    {
+      "t": 1563,
+      "jaw": 0.1,
+      "op": 17.9,
+      "alive": 52,
+      "enter": 1,
+      "buccal": 25,
+      "gills": 0,
+      "cavity": 7,
+      "exit": 19
+    },
+    {
+      "t": 1641,
+      "jaw": 0.6,
+      "op": 17.4,
+      "alive": 44,
+      "enter": 0,
+      "buccal": 26,
+      "gills": 0,
+      "cavity": 2,
+      "exit": 16
+    },
+    {
+      "t": 1720,
+      "jaw": 1.4,
+      "op": 16.6,
+      "alive": 38,
+      "enter": 0,
+      "buccal": 26,
+      "gills": 0,
+      "cavity": 1,
+      "exit": 11
+    },
+    {
+      "t": 1799,
+      "jaw": 2.7,
+      "op": 15.3,
+      "alive": 34,
+      "enter": 0,
+      "buccal": 26,
+      "gills": 0,
+      "cavity": 0,
+      "exit": 8
+    },
+    {
+      "t": 1874,
+      "jaw": 4.3,
+      "op": 13.7,
+      "alive": 30,
+      "enter": 0,
+      "buccal": 26,
+      "gills": 0,
+      "cavity": 0,
+      "exit": 4
+    },
+    {
+      "t": 1988,
+      "jaw": 8.3,
+      "op": 9.7,
+      "alive": 27,
+      "enter": 0,
+      "buccal": 26,
+      "gills": 0,
+      "cavity": 0,
+      "exit": 1
+    },
+    {
+      "t": 2069,
+      "jaw": 8.3,
+      "op": 9.7,
+      "alive": 27,
+      "enter": 0,
+      "buccal": 26,
+      "gills": 0,
+      "cavity": 0,
+      "exit": 1
+    },
+    {
+      "t": 2147,
+      "jaw": 12.2,
+      "op": 5.8,
+      "alive": 26,
+      "enter": 0,
+      "buccal": 26,
+      "gills": 0,
+      "cavity": 0,
+      "exit": 0
+    },
+    {
+      "t": 2222,
+      "jaw": 14.1,
+      "op": 3.9,
+      "alive": 28,
+      "enter": 2,
+      "buccal": 26,
+      "gills": 0,
+      "cavity": 0,
+      "exit": 0
+    },
+    {
+      "t": 2353,
+      "jaw": 16.9,
+      "op": 1.1,
+      "alive": 32,
+      "enter": 6,
+      "buccal": 23,
+      "gills": 3,
+      "cavity": 0,
+      "exit": 0
+    },
+    {
+      "t": 2439,
+      "jaw": 16.9,
+      "op": 1.1,
+      "alive": 32,
+      "enter": 6,
+      "buccal": 23,
+      "gills": 3,
+      "cavity": 0,
+      "exit": 0
+    },
+    {
+      "t": 2517,
+      "jaw": 18,
+      "op": 0,
+      "alive": 36,
+      "enter": 10,
+      "buccal": 20,
+      "gills": 6,
+      "cavity": 0,
+      "exit": 0
+    },
+    {
+      "t": 2595,
+      "jaw": 17.8,
+      "op": 0.2,
+      "alive": 38,
+      "enter": 12,
+      "buccal": 17,
+      "gills": 9,
+      "cavity": 0,
+      "exit": 0
+    },
+    {
+      "t": 2672,
+      "jaw": 17.2,
+      "op": 0.8,
+      "alive": 40,
+      "enter": 12,
+      "buccal": 17,
+      "gills": 10,
+      "cavity": 1,
+      "exit": 0
+    },
+    {
+      "t": 2749,
+      "jaw": 16.1,
+      "op": 1.9,
+      "alive": 42,
+      "enter": 12,
+      "buccal": 16,
+      "gills": 10,
+      "cavity": 4,
+      "exit": 0
+    },
+    {
+      "t": 2944,
+      "jaw": 10.9,
+      "op": 7.1,
+      "alive": 48,
+      "enter": 13,
+      "buccal": 17,
+      "gills": 6,
+      "cavity": 12,
+      "exit": 0
+    },
+    {
+      "t": 3021,
+      "jaw": 8.9,
+      "op": 9.1,
+      "alive": 48,
+      "enter": 9,
+      "buccal": 19,
+      "gills": 7,
+      "cavity": 13,
+      "exit": 0
+    },
+    {
+      "t": 3102,
+      "jaw": 6.8,
+      "op": 11.2,
+      "alive": 48,
+      "enter": 6,
+      "buccal": 19,
+      "gills": 5,
+      "cavity": 18,
+      "exit": 0
+    },
+    {
+      "t": 3246,
+      "jaw": 3,
+      "op": 15,
+      "alive": 48,
+      "enter": 0,
+      "buccal": 23,
+      "gills": 3,
+      "cavity": 21,
+      "exit": 1
+    },
+    {
+      "t": 3333,
+      "jaw": 3,
+      "op": 15,
+      "alive": 48,
+      "enter": 0,
+      "buccal": 23,
+      "gills": 3,
+      "cavity": 21,
+      "exit": 1
+    },
+    {
+      "t": 3412,
+      "jaw": 0.5,
+      "op": 17.5,
+      "alive": 48,
+      "enter": 0,
+      "buccal": 22,
+      "gills": 3,
+      "cavity": 11,
+      "exit": 12
+    },
+    {
+      "t": 3489,
+      "jaw": 0.1,
+      "op": 17.9,
+      "alive": 48,
+      "enter": 0,
+      "buccal": 22,
+      "gills": 2,
+      "cavity": 8,
+      "exit": 16
+    },
+    {
+      "t": 3566,
+      "jaw": 0,
+      "op": 18,
+      "alive": 48,
+      "enter": 0,
+      "buccal": 22,
+      "gills": 1,
+      "cavity": 6,
+      "exit": 19
+    },
+    {
+      "t": 3642,
+      "jaw": 0.4,
+      "op": 17.6,
+      "alive": 37,
+      "enter": 0,
+      "buccal": 22,
+      "gills": 0,
+      "cavity": 4,
+      "exit": 11
+    },
+    {
+      "t": 3762,
+      "jaw": 2.6,
+      "op": 15.4,
+      "alive": 30,
+      "enter": 0,
+      "buccal": 22,
+      "gills": 0,
+      "cavity": 2,
+      "exit": 6
+    },
+    {
+      "t": 3844,
+      "jaw": 2.6,
+      "op": 15.4,
+      "alive": 30,
+      "enter": 0,
+      "buccal": 22,
+      "gills": 0,
+      "cavity": 2,
+      "exit": 6
+    },
+    {
+      "t": 3918,
+      "jaw": 6.1,
+      "op": 11.9,
+      "alive": 27,
+      "enter": 0,
+      "buccal": 22,
+      "gills": 0,
+      "cavity": 1,
+      "exit": 4
+    },
+    {
+      "t": 3996,
+      "jaw": 8.2,
+      "op": 9.8,
+      "alive": 26,
+      "enter": 0,
+      "buccal": 22,
+      "gills": 0,
+      "cavity": 0,
+      "exit": 4
+    },
+    {
+      "t": 4140,
+      "jaw": 12.5,
+      "op": 5.5,
+      "alive": 26,
+      "enter": 2,
+      "buccal": 22,
+      "gills": 0,
+      "cavity": 0,
+      "exit": 2
+    }
+  ],
+  "logs": [
+    {
+      "type": "warning",
+      "text": "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
+    }
+  ]
+}

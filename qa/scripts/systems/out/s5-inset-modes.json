@@ -1,0 +1,229 @@
+{
+  "insetCounter": {
+    "svgClass": "cc-svg is-counter",
+    "texts": [
+      "น้ำ →",
+      "แผ่นเหงือกย่อย",
+      "← เลือด",
+      "ออกซิเจน",
+      "ตามความยาวแผ่นเหงือก",
+      "น้ำ",
+      "เลือด",
+      "เลือดที่ออกจากเหงือก: 90%"
+    ],
+    "toggle": [
+      "ไหลสวนทาง:true",
+      "ไหลทางเดียวกัน:false"
+    ],
+    "box": [
+      12,
+      489,
+      260,
+      307
+    ],
+    "fontPx": "8.5px",
+    "fontPxReg": "8.5px",
+    "svgW": 234,
+    "legend": [
+      12,
+      797,
+      172,
+      91
+    ]
+  },
+  "insetConcurrent": {
+    "svgClass": "cc-svg is-concurrent",
+    "texts": [
+      "น้ำ →",
+      "แผ่นเหงือกย่อย",
+      "เลือด →",
+      "ออกซิเจน",
+      "ตามความยาวแผ่นเหงือก",
+      "น้ำ",
+      "เลือด",
+      "เลือดที่ออกจากเหงือก: 54%"
+    ],
+    "toggle": [
+      "ไหลสวนทาง:false",
+      "ไหลทางเดียวกัน:true"
+    ],
+    "box": [
+      12,
+      489,
+      260,
+      307
+    ],
+    "fontPx": "8.5px",
+    "fontPxReg": "8.5px",
+    "svgW": 234,
+    "legend": [
+      12,
+      797,
+      172,
+      91
+    ]
+  },
+  "upperLogs": [
+    {
+      "type": "warning",
+      "text": "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
+    }
+  ],
+  "insetLower": {
+    "n": 1,
+    "toggle": 0
+  },
+  "insetAfterNext": 0,
+  "before": {
+    "layers": {
+      "skin": true,
+      "muscle": false,
+      "skeleton": true,
+      "organ": true
+    },
+    "skin": "60%",
+    "zoomFade": true,
+    "cut": "เปิดผนังลำตัวด้านใกล้ผู้ดู",
+    "system": "digestive",
+    "bodyOpacity": 0.2,
+    "stomach": {
+      "vis": true,
+      "op": 1
+    },
+    "skull": {
+      "vis": true,
+      "op": 0.2
+    }
+  },
+  "camBefore": [
+    0.794,
+    0.546,
+    -2.482
+  ],
+  "inSystemsPanelOpen": 0,
+  "inSystems": {
+    "layers": {
+      "skin": true,
+      "muscle": false,
+      "skeleton": false,
+      "organ": true
+    },
+    "skin": "25%",
+    "zoomFade": false,
+    "cut": "ไม่ผ่า",
+    "system": "circulatory",
+    "bodyOpacity": 0.2,
+    "stomach": {
+      "vis": true,
+      "op": 0.2
+    },
+    "skull": {
+      "vis": false,
+      "op": 0.2
+    }
+  },
+  "afterLeaveExplore": {
+    "layers": {
+      "skin": true,
+      "muscle": false,
+      "skeleton": true,
+      "organ": true
+    },
+    "skin": "60%",
+    "zoomFade": true,
+    "cut": "เปิดผนังลำตัวด้านใกล้ผู้ดู",
+    "system": "digestive",
+    "bodyOpacity": 0.2,
+    "stomach": {
+      "vis": true,
+      "op": 1
+    },
+    "skull": {
+      "vis": true,
+      "op": 0.2
+    }
+  },
+  "camAfter": [
+    0.794,
+    0.546,
+    -2.482
+  ],
+  "motionAfterLeave": {
+    "spine": 0,
+    "heart": 0,
+    "jaw": 0,
+    "heartScaleNow": 1
+  },
+  "particlesAfterLeave": 0,
+  "afterLeaveAnimate": {
+    "layers": {
+      "skin": true,
+      "muscle": false,
+      "skeleton": true,
+      "organ": true
+    },
+    "skin": "60%",
+    "zoomFade": true,
+    "cut": "เปิดผนังลำตัวด้านใกล้ผู้ดู",
+    "system": "digestive",
+    "bodyOpacity": 0.2,
+    "stomach": {
+      "vis": true,
+      "op": 1
+    },
+    "skull": {
+      "vis": true,
+      "op": 0.2
+    }
+  },
+  "animMotion": {
+    "spine": 0.1755,
+    "heart": 0,
+    "jaw": 0,
+    "heartScaleNow": 1
+  },
+  "anim_หายใจ": {
+    "spine": 0,
+    "heart": 0,
+    "jaw": 0.1733,
+    "heartScaleNow": 1
+  },
+  "anim_ลอยตัว": {
+    "spine": 0.014,
+    "heart": 0,
+    "jaw": 0,
+    "heartScaleNow": 1
+  },
+  "exploreSelect": "ตับ",
+  "miniCard": 1,
+  "afterOpenPart": {
+    "title": "หลอดเลือดแดงนำเลือดออกจากเหงือก",
+    "view": {
+      "layers": {
+        "skin": true,
+        "muscle": false,
+        "skeleton": true,
+        "organ": true
+      },
+      "skin": "60%",
+      "zoomFade": true,
+      "cut": "เปิดผนังลำตัวด้านใกล้ผู้ดู",
+      "system": "digestive",
+      "bodyOpacity": 0.2,
+      "stomach": {
+        "vis": true,
+        "op": 1
+      },
+      "skull": {
+        "vis": true,
+        "op": 0.2
+      }
+    }
+  },
+  "logs": [
+    {
+      "type": "warning",
+      "text": "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
+    }
+  ]
+}

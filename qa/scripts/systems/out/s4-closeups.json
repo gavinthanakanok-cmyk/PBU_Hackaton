@@ -1,0 +1,188 @@
+{
+  "heartPhase": [
+    {
+      "_atrium": 1,
+      "_bulbus": 1.001,
+      "_sv": 1,
+      "_ventricle": 1
+    },
+    {
+      "_atrium": 1,
+      "_bulbus": 1.001,
+      "_sv": 1,
+      "_ventricle": 1
+    },
+    {
+      "_atrium": 0.708,
+      "_bulbus": 1,
+      "_sv": 1,
+      "_ventricle": 1
+    },
+    {
+      "_atrium": 0.798,
+      "_bulbus": 1,
+      "_sv": 1,
+      "_ventricle": 0.998
+    },
+    {
+      "_atrium": 0.902,
+      "_bulbus": 1.048,
+      "_sv": 1,
+      "_ventricle": 0.911
+    },
+    {
+      "_atrium": 0.926,
+      "_bulbus": 1.135,
+      "_sv": 1,
+      "_ventricle": 0.828
+    },
+    {
+      "_atrium": 0.926,
+      "_bulbus": 1.135,
+      "_sv": 1,
+      "_ventricle": 0.828
+    },
+    {
+      "_atrium": 0.944,
+      "_bulbus": 1.103,
+      "_sv": 1,
+      "_ventricle": 0.903
+    },
+    {
+      "_atrium": 0.954,
+      "_bulbus": 1.078,
+      "_sv": 1,
+      "_ventricle": 0.975
+    },
+    {
+      "_atrium": 0.968,
+      "_bulbus": 1.051,
+      "_sv": 1,
+      "_ventricle": 1
+    },
+    {
+      "_atrium": 0.981,
+      "_bulbus": 1.029,
+      "_sv": 1,
+      "_ventricle": 1
+    },
+    {
+      "_atrium": 0.981,
+      "_bulbus": 1.029,
+      "_sv": 1,
+      "_ventricle": 1
+    },
+    {
+      "_atrium": 0.992,
+      "_bulbus": 1.014,
+      "_sv": 1,
+      "_ventricle": 1
+    },
+    {
+      "_atrium": 0.999,
+      "_bulbus": 1.003,
+      "_sv": 1,
+      "_ventricle": 1
+    },
+    {
+      "_atrium": 0.999,
+      "_bulbus": 1.003,
+      "_sv": 1,
+      "_ventricle": 1
+    },
+    {
+      "_atrium": 0.959,
+      "_bulbus": 1,
+      "_sv": 0.934,
+      "_ventricle": 1
+    },
+    {
+      "_atrium": 0.742,
+      "_bulbus": 1,
+      "_sv": 0.987,
+      "_ventricle": 1
+    },
+    {
+      "_atrium": 0.917,
+      "_bulbus": 1.068,
+      "_sv": 1,
+      "_ventricle": 0.886
+    },
+    {
+      "_atrium": 0.919,
+      "_bulbus": 1.078,
+      "_sv": 1,
+      "_ventricle": 0.876
+    },
+    {
+      "_atrium": 0.927,
+      "_bulbus": 1.153,
+      "_sv": 1,
+      "_ventricle": 0.82
+    }
+  ],
+  "ph": [
+    {
+      "jaw": 16.8,
+      "op": 1.2
+    },
+    {
+      "jaw": 5.8,
+      "op": 12.2
+    },
+    {
+      "jaw": 16.8,
+      "op": 1.2
+    },
+    {
+      "jaw": 0.1,
+      "op": 17.9
+    },
+    {
+      "jaw": 16.8,
+      "op": 1.2
+    },
+    {
+      "jaw": 6,
+      "op": 12
+    },
+    {
+      "jaw": 17,
+      "op": 1
+    },
+    {
+      "jaw": 2.5,
+      "op": 15.5
+    },
+    {
+      "jaw": 10.3,
+      "op": 7.7
+    },
+    {
+      "jaw": 8.8,
+      "op": 9.2
+    },
+    {
+      "jaw": 5.4,
+      "op": 12.6
+    },
+    {
+      "jaw": 15.2,
+      "op": 2.8
+    },
+    {
+      "jaw": 2.2,
+      "op": 15.8
+    },
+    {
+      "jaw": 14.8,
+      "op": 3.2
+    }
+  ],
+  "logs": [
+    {
+      "type": "warning",
+      "text": "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
+    }
+  ]
+}

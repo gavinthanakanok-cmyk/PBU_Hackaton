@@ -1,0 +1,246 @@
+== blood_heart
+    0 [0.242,-0.072,0] sinus_venosus
+    1 [0.2266,-0.0723,0.0086] atrium
+    2 [0.2114,-0.08,0.0064] atrium
+    3 [0.2161,-0.096,0.0013] ventricle
+    4 [0.2135,-0.1019,0] ventricle
+    5 [0.1981,-0.0928,0] bulbus_arteriosus
+    6 [0.181,-0.087,0] bulbus_arteriosus+ventral_aorta
+== blood_to_gills_l
+    0 [0.181,-0.087,0] bulbus_arteriosus+ventral_aorta
+    1 [0.1663,-0.0818,0] ventral_aorta
+    2 [0.1662,-0.0779,0.0095] afferent_branchial_l
+    3 [0.1764,-0.0734,0.0204] afferent_branchial_l
+    4 [0.1846,-0.0641,0.0285] afferent_branchial_l
+    5 [0.1908,-0.0509,0.0341] afferent_branchial_l
+    6 [0.196,-0.0366,0.0384] afferent_branchial_l
+    7 [0.2009,-0.0218,0.0415] afferent_branchial_l
+    8 [0.2056,-0.0069,0.0436] afferent_branchial_l
+    9 [0.218,-0.01,0.045] (OUTSIDE)
+== blood_to_gills_r
+    0 [0.181,-0.087,0] bulbus_arteriosus+ventral_aorta
+    1 [0.1663,-0.0818,0] ventral_aorta
+    2 [0.1662,-0.0779,-0.0095] afferent_branchial_r
+    3 [0.1764,-0.0734,-0.0204] afferent_branchial_r
+    4 [0.1846,-0.0641,-0.0285] afferent_branchial_r
+    5 [0.1908,-0.0509,-0.0341] afferent_branchial_r
+    6 [0.196,-0.0366,-0.0384] afferent_branchial_r
+    7 [0.2009,-0.0218,-0.0415] afferent_branchial_r+gill_r
+    8 [0.2056,-0.0069,-0.0436] afferent_branchial_r
+    9 [0.218,-0.01,-0.045] gill_r
+== blood_from_gills_l
+    0 [0.218,-0.006,0.045] gill_l
+    1 [0.2091,0.0026,0.0402] efferent_branchial_l
+    2 [0.2136,0.0181,0.0403] efferent_branchial_l
+    3 [0.2175,0.034,0.0396] efferent_branchial_l
+    4 [0.2173,0.0503,0.0324] efferent_branchial_l
+    5 [0.214,0.0449,0.025] efferent_branchial_l
+    6 [0.2097,0.0328,0.0153] efferent_branchial_l
+    7 [0.2167,0.0282,0.0064] efferent_branchial_l
+    8 [0.2291,0.0315,0] dorsal_aorta
+    9 [0.2466,0.0369,0] dorsal_aorta
+   10 [0.2601,0.0442,0.0002] dorsal_aorta
+== blood_from_gills_r
+    0 [0.218,-0.006,-0.045] gill_r
+    1 [0.2091,0.0026,-0.0402] efferent_branchial_r
+    2 [0.2136,0.0181,-0.0403] efferent_branchial_r
+    3 [0.2175,0.034,-0.0396] efferent_branchial_r
+    4 [0.2173,0.0503,-0.0324] efferent_branchial_r
+    5 [0.214,0.0449,-0.025] efferent_branchial_r
+    6 [0.2097,0.0328,-0.0153] efferent_branchial_r
+    7 [0.2167,0.0282,-0.0064] efferent_branchial_r
+    8 [0.2291,0.0315,0] dorsal_aorta
+    9 [0.2466,0.0369,0] dorsal_aorta
+   10 [0.2601,0.0442,0.0002] dorsal_aorta
+== blood_head
+    0 [0.208,0.029,0.012] (body only)
+    1 [0.191,0.0266,0.012] (body only)
+    2 [0.1739,0.0278,0.0104] efferent_branchial_l
+    3 [0.157,0.0288,0.0079] efferent_branchial_l
+    4 [0.146,0.0295,0.0061] efferent_branchial_l
+    5 [0.1508,0.0399,0.0054] (body only)
+    6 [0.1557,0.0503,0.0048] (body only)
+    7 [0.1701,0.0591,0.007] brain
+    8 [0.1847,0.0543,0.0109] (body only)
+    9 [0.183,0.0401,0.019] skull
+   10 [0.183,0.0275,0.0241] cardinal_veins
+   11 [0.1999,0.0242,0.0247] cardinal_veins
+   12 [0.2166,0.0207,0.0247] cardinal_veins
+   13 [0.2333,0.017,0.0235] cardinal_veins
+   14 [0.2423,0.0064,0.0269] cardinal_veins
+   15 [0.2436,-0.0103,0.0301] cardinal_veins
+   16 [0.2441,-0.0274,0.029] cardinal_veins
+   17 [0.2438,-0.044,0.0245] cardinal_veins
+   18 [0.2426,-0.059,0.0161] cardinal_veins
+   19 [0.242,-0.071,0.004] sinus_venosus
+== blood_trunk
+    0 [0.2601,0.0442,0.0002] dorsal_aorta
+    1 [0.2777,0.0435,0] dorsal_aorta
+    2 [0.2953,0.0427,0] dorsal_aorta
+    3 [0.3129,0.0419,0] dorsal_aorta
+    4 [0.3305,0.041,0] dorsal_aorta
+    5 [0.3482,0.0403,0] dorsal_aorta
+    6 [0.3658,0.0395,0] dorsal_aorta
+    7 [0.3834,0.0381,0] dorsal_aorta
+    8 [0.401,0.0368,0] dorsal_aorta
+    9 [0.4186,0.0353,0] dorsal_aorta
+   10 [0.4362,0.0339,0] dorsal_aorta
+   11 [0.4537,0.0325,0] dorsal_aorta
+   12 [0.4713,0.0312,0] dorsal_aorta
+   13 [0.489,0.0299,0] dorsal_aorta
+   14 [0.5066,0.0287,0] dorsal_aorta
+   15 [0.5242,0.0274,0] dorsal_aorta
+   16 [0.5333,0.024,0.0021] kidney
+   17 [0.5424,0.0206,0.0041] cardinal_veins
+   18 [0.5588,0.0185,0] (body only)
+   19 [0.5769,0.0229,0] dorsal_aorta
+   20 [0.5945,0.0216,0] dorsal_aorta
+   21 [0.6119,0.0197,0] dorsal_aorta
+   22 [0.6295,0.0173,0] dorsal_aorta
+   23 [0.6465,0.0104,0] (body only)
+   24 [0.6646,0.0123,0] dorsal_aorta
+   25 [0.6821,0.0102,0] dorsal_aorta
+   26 [0.6996,0.0081,0] dorsal_aorta
+   27 [0.7171,0.0062,0] dorsal_aorta
+   28 [0.7347,0.0044,0] dorsal_aorta
+   29 [0.7523,0.0027,0] dorsal_aorta
+   30 [0.7698,0.0011,0] dorsal_aorta
+   31 [0.7871,-0.0042,0] (body only)
+   32 [0.805,-0.0021,0] dorsal_aorta
+   33 [0.8223,-0.0072,0] (body only)
+   34 [0.8349,-0.0074,0] (body only)
+   35 [0.8175,-0.0068,0] (body only)
+   36 [0.8003,-0.0017,0] dorsal_aorta
+   37 [0.7824,-0.0038,0] (body only)
+   38 [0.7651,0.0015,0] dorsal_aorta
+   39 [0.7476,0.0032,0] dorsal_aorta
+   40 [0.7296,0.0009,0] (body only)
+   41 [0.7121,0.0026,0] (body only)
+   42 [0.6945,0.0045,0] (body only)
+   43 [0.6775,0.0107,0] dorsal_aorta
+   44 [0.6595,0.0087,0] (body only)
+   45 [0.642,0.011,0] (body only)
+   46 [0.6245,0.0132,0] (body only)
+   47 [0.6069,0.0152,0] (body only)
+   48 [0.5896,0.0218,0] dorsal_aorta
+   49 [0.5724,0.0233,0] dorsal_aorta
+   50 [0.5542,0.0189,0] (body only)
+   51 [0.5371,0.0213,0.0052] cardinal_veins+kidney
+   52 [0.5286,0.0245,0.0026] kidney
+   53 [0.52,0.0278,0] dorsal_aorta
+   54 [0.5024,0.029,0] dorsal_aorta
+   55 [0.4934,0.0272,0.0037] kidney
+   56 [0.4844,0.0254,0.0074] cardinal_veins+kidney
+   57 [0.4668,0.0267,0.0078] cardinal_veins+kidney
+   58 [0.4492,0.0281,0.008] cardinal_veins+kidney
+   59 [0.4317,0.0295,0.0081] cardinal_veins+kidney
+   60 [0.4141,0.0309,0.0081] cardinal_veins+kidney
+   61 [0.3965,0.0323,0.0081] cardinal_veins+kidney
+   62 [0.3789,0.0337,0.008] cardinal_veins+kidney
+   63 [0.3613,0.035,0.008] cardinal_veins+kidney
+   64 [0.3526,0.0377,0.004] kidney
+   65 [0.3438,0.0405,0] dorsal_aorta
+   66 [0.3263,0.0412,0] dorsal_aorta
+   67 [0.3174,0.0399,0.004] kidney
+   68 [0.3085,0.0387,0.0079] cardinal_veins+kidney
+   69 [0.2908,0.0391,0.0082] cardinal_veins+kidney
+   70 [0.2732,0.0385,0.0089] cardinal_veins+kidney
+   71 [0.2564,0.0348,0.0112] cardinal_veins
+   72 [0.2456,0.023,0.018] cardinal_veins
+   73 [0.2419,0.0087,0.0259] cardinal_veins
+   74 [0.2435,-0.0082,0.03] cardinal_veins
+   75 [0.2441,-0.0258,0.0293] cardinal_veins
+   76 [0.2439,-0.043,0.0249] cardinal_veins
+   77 [0.2426,-0.0586,0.0164] cardinal_veins
+   78 [0.242,-0.071,0.004] sinus_venosus
+== blood_gut
+    0 [0.2466,0.0371,0] dorsal_aorta
+    1 [0.2539,0.0221,-0.0009] dorsal_aorta
+    2 [0.2663,0.0103,-0.0054] dorsal_aorta
+    3 [0.2775,-0.0013,-0.0126] dorsal_aorta
+    4 [0.2878,-0.0151,-0.0174] dorsal_aorta
+    5 [0.2926,-0.0244,-0.024] (body only)
+    6 [0.2975,-0.0337,-0.0306] intestine
+    7 [0.3104,-0.0343,-0.031] intestine
+    8 [0.3265,-0.0363,-0.0303] intestine
+    9 [0.3373,-0.0409,-0.029] intestine
+   10 [0.348,-0.0455,-0.0277] intestine
+   11 [0.3556,-0.0514,-0.025] intestine
+   12 [0.3633,-0.0573,-0.0222] intestine
+   13 [0.3665,-0.069,-0.0136] (body only)
+   14 [0.3696,-0.0806,-0.0049] hepatic_portal_vein
+   15 [0.3797,-0.0842,-0.0092] (body only)
+   16 [0.3897,-0.0878,-0.0134] (body only)
+   17 [0.3998,-0.0913,-0.0177] intestine
+   18 [0.4006,-0.0903,-0.0184] intestine
+   19 [0.4095,-0.0967,-0.0197] (body only)
+   20 [0.4184,-0.1031,-0.021] intestine
+   21 [0.4321,-0.1137,-0.021] intestine
+   22 [0.4473,-0.1148,-0.021] intestine
+   23 [0.4594,-0.1092,-0.021] intestine
+   24 [0.4678,-0.0988,-0.021] intestine
+   25 [0.4759,-0.0942,-0.0105] (body only)
+   26 [0.484,-0.0896,0] intestine
+   27 [0.4756,-0.0853,0] hepatic_portal_vein+intestine
+   28 [0.4651,-0.0816,0.0001] (body only)
+   29 [0.4546,-0.0779,0.0001] hepatic_portal_vein
+   30 [0.4363,-0.0768,-0.0006] hepatic_portal_vein
+   31 [0.4186,-0.0771,-0.0021] hepatic_portal_vein
+   32 [0.4009,-0.0781,-0.0036] hepatic_portal_vein
+   33 [0.3831,-0.0804,-0.0051] hepatic_portal_vein
+   34 [0.3654,-0.0811,-0.0048] hepatic_portal_vein
+   35 [0.3478,-0.0832,-0.0036] hepatic_portal_vein
+   36 [0.3302,-0.081,-0.001] liver
+   37 [0.3127,-0.0775,-0.0001] liver
+   38 [0.295,-0.0747,0] liver
+   39 [0.2774,-0.072,0] hepatic_vein+liver
+   40 [0.2596,-0.0699,0] hepatic_vein+liver
+   41 [0.242,-0.072,0] sinus_venosus
+== water_l
+    0 [-0.01,-0.01,0] (OUTSIDE)
+    1 [0.0081,-0.0103,0.0004] mouth
+    2 [0.0258,-0.0131,0.0028] mouth
+    3 [0.0433,-0.0166,0.0055] (body only)
+    4 [0.0611,-0.0191,0.0081] (body only)
+    5 [0.079,-0.0209,0.0099] buccal_cavity
+    6 [0.097,-0.022,0.0116] buccal_cavity
+    7 [0.1149,-0.0214,0.0142] buccal_cavity
+    8 [0.1327,-0.0198,0.0168] buccal_cavity
+    9 [0.1504,-0.0175,0.0199] buccal_cavity
+   10 [0.1678,-0.0147,0.0241] buccal_cavity
+   11 [0.185,-0.012,0.029] buccal_cavity
+   12 [0.2023,-0.0109,0.0342] (body only)
+   13 [0.2177,-0.0101,0.0431] (OUTSIDE)
+   14 [0.2289,-0.0077,0.0401] (body only)
+   15 [0.2401,-0.0053,0.037] (body only)
+   16 [0.2497,-0.0051,0.0378] (body only)
+   17 [0.2592,-0.0049,0.0385] (body only)
+   18 [0.2688,-0.0051,0.0389] (body only)
+   19 [0.2784,-0.0054,0.0394] (body only)
+   20 [0.2944,-0.0056,0.0483] (body only)
+   21 [0.3121,-0.0058,0.0549] (body only)
+== water_r
+    0 [-0.01,-0.01,0] (OUTSIDE)
+    1 [0.0081,-0.0103,-0.0004] mouth
+    2 [0.0258,-0.0131,-0.0028] mouth
+    3 [0.0433,-0.0166,-0.0055] (body only)
+    4 [0.0611,-0.0191,-0.0081] (body only)
+    5 [0.079,-0.0209,-0.0099] buccal_cavity
+    6 [0.097,-0.022,-0.0116] buccal_cavity
+    7 [0.1149,-0.0214,-0.0142] buccal_cavity
+    8 [0.1327,-0.0198,-0.0168] buccal_cavity
+    9 [0.1504,-0.0175,-0.0199] buccal_cavity
+   10 [0.1678,-0.0147,-0.0241] buccal_cavity
+   11 [0.185,-0.012,-0.029] buccal_cavity
+   12 [0.2023,-0.0109,-0.0342] (body only)
+   13 [0.2177,-0.0101,-0.0431] gill_r
+   14 [0.229,-0.0079,-0.0415] (OUTSIDE)
+   15 [0.2402,-0.0056,-0.0399] (body only)
+   16 [0.2498,-0.0055,-0.0409] (body only)
+   17 [0.2595,-0.0053,-0.042] (body only)
+   18 [0.2691,-0.0056,-0.0427] (body only)
+   19 [0.2787,-0.0059,-0.0434] (body only)
+   20 [0.2951,-0.0061,-0.0529] (body only)
+   21 [0.3041,-0.0062,-0.0564] (body only)
+   22 [0.3131,-0.0063,-0.06] (body only)
+[{"from":"blood_heart","to":"blood_to_gills_l","endToStart":0,"nearestIdx":0,"nearest":0},{"from":"blood_to_gills_l","to":"blood_from_gills_l","endToStart":0.004,"nearestIdx":0,"nearest":0.004},{"from":"blood_from_gills_l","to":"blood_trunk","endToStart":0,"nearestIdx":0,"nearest":0},{"from":"blood_from_gills_l","to":"blood_head","endToStart":0.0555,"nearestIdx":13,"nearest":0.0448},{"from":"blood_trunk","to":"blood_heart","endToStart":0.0041,"nearestIdx":0,"nearest":0.0041},{"from":"blood_head","to":"blood_heart","endToStart":0.0041,"nearestIdx":0,"nearest":0.0041},{"from":"blood_gut","to":"blood_heart","endToStart":0,"nearestIdx":0,"nearest":0},{"from":"blood_from_gills_l","to":"blood_gut","endToStart":0.0153,"nearestIdx":0,"nearest":0.0153}]
