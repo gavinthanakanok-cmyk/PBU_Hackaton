@@ -81,7 +81,7 @@
     }
   ],
   "flows": [
-    { "id": "water_ventilation", "kind": "water", "paths": ["water_l", "water_r"], "o2_start": 1.0, "o2_end": 0.4, "speed": 1.0, "label_th": "น้ำเข้าปาก ผ่านเหงือก ออกทางช่องเหงือก", "label_en": "Water in through the mouth, across the gills, out under the operculum" },
+    { "id": "water_ventilation", "kind": "water", "paths": ["water_l", "water_r"], "o2_start": 1.0, "o2_end": 0.15, "speed": 1.0, "label_th": "น้ำเข้าปาก ผ่านเหงือก ออกทางช่องเหงือก", "label_en": "Water in through the mouth, across the gills, out under the operculum" },
     { "id": "blood_into_gills", "kind": "blood", "paths": ["blood_to_gills_l", "blood_to_gills_r"], "o2_start": 0.35, "o2_end": 0.35, "speed": 1.0, "label_th": "เลือดออกซิเจนต่ำเข้าเหงือก", "label_en": "O2-poor blood into the gills" },
     { "id": "blood_out_of_gills", "kind": "blood", "paths": ["blood_from_gills_l", "blood_from_gills_r"], "o2_start": 0.95, "o2_end": 0.95, "speed": 0.8, "label_th": "เลือดออกซิเจนสูงออกจากเหงือก", "label_en": "O2-rich blood out of the gills" }
   ],
@@ -177,6 +177,7 @@
   "sources": [
     { "title": "OpenStax Biology 2e, 39.1 Systems of Gas Exchange (gills; oxygen in water vs air)", "url": "https://openstax.org/books/biology-2e/pages/39-1-systems-of-gas-exchange" },
     { "title": "Urry L.A. et al. Campbell Biology, 12th ed. (2020), ch. 42 Circulation and Gas Exchange (countercurrent exchange removes more than 80 % of O2; bird air sacs and one-way airflow)", "url": "https://www.pearson.com/en-us/search.html?q=campbell%20biology" },
+    { "title": "Phelan J. What Is Life? A Guide to Biology with Physiology, 3rd ed. (W.H. Freeman), ch. 21: concurrent flow would let the gills extract only about 50 % of the O2 in the water, countercurrent flow about 85 %", "url": "https://digfir-published.macmillanusa.com/phelanphys3e/phelanphys3e_ch21_16.html" },
     { "title": "Sadava D. et al. Life: The Science of Biology, 11th ed., 48.2 Fish gills use countercurrent flow to maximize gas exchange", "url": "https://digfir-published.macmillanusa.com/life11e/life11e_ch48_14.html" },
     { "title": "Hughes G.M., Shelton G. (1958) The mechanism of gill ventilation in three freshwater teleosts. J. Exp. Biol. 35: 807", "url": "https://typeset.io/pdf/the-mechanism-of-gill-ventilation-in-three-freshwater-hoz45f3rra.pdf" },
     { "title": "Hughes G.M. (1960) A comparative study of gill ventilation in marine teleosts. J. Exp. Biol. 37: 28", "url": "https://scilit.com/publications/4d5f7a1107bb0d81f5d3f3d8144e7418" },
