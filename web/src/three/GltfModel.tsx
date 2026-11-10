@@ -1,13 +1,14 @@
-import { useAnimations, useGLTF } from '@react-three/drei'
+import { useAnimations } from '@react-three/drei'
 import { useEffect, useRef } from 'react'
 import { LoopRepeat } from 'three'
+import { useModelGLTF } from './loader'
 import type { ModelComponentProps } from './types'
 
 const FADE = 0.3
 
 /** Loads a .glb and plays its glTF actions by name (spec section 2). */
 export default function GltfModel({ url, activeAnimation, speed, paused, pose, onReady }: ModelComponentProps & { url: string }) {
-  const { scene, animations } = useGLTF(url)
+  const { scene, animations } = useModelGLTF(url)
   const { actions, mixer } = useAnimations(animations, scene)
   const onReadyRef = useRef(onReady)
   onReadyRef.current = onReady

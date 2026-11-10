@@ -1,16 +1,17 @@
 import { ContactShadows, OrbitControls } from '@react-three/drei'
 import { Canvas, useFrame, useThree, type ThreeEvent } from '@react-three/fiber'
 import { Component, Suspense, useCallback, useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react'
-import { Box3, MathUtils, Vector3, type Intersection, type Object3D, type PerspectiveCamera } from 'three'
+import { MathUtils, Vector3, type Box3, type Intersection, type Object3D, type PerspectiveCamera } from 'three'
 import type { LessonContent } from '../content/types'
 import { useAssetExists } from '../hooks/useAssetExists'
 import { th } from '../i18n/th'
 import type { LessonDef } from '../registry'
 import GltfModel from './GltfModel'
-import { LAYER_RENDER_ORDER, LayerRuntime, SEE_THROUGH, type ViewParams } from './layers'
+import { LAYER_RENDER_ORDER, LayerRuntime, SEE_THROUGH, restPointOfHit, type ViewParams } from './layers'
 import { applyHighlights, buildPartIndex, reportMismatches, resolvePart, type PartIndex } from './partIndex'
-import { LabelLayer, LabelProjector, type HullProxy, type LabelItem } from './PartLabels'
+import { LabelLayer, LabelProjector, type LabelItem } from './PartLabels'
 import type { HighlightKind, ModelComponentProps, ModelKind, ModelPose } from './types'
+import { VisibilityPass } from './visibility'
 
 export interface ModelInfo {
   kind: ModelKind
@@ -45,6 +46,10 @@ export interface StageProps {
 }
 
 const MIN_DISTANCE = 0.45
+/** The camera stays at least this far outside the model's bounds along the view direction (QA N-6). */
+const BODY_CLEARANCE = 0.1
+/** Device pixel ratio cap: lower on phones, where fill rate is the limit (QA N-5). */
+const DPR_MAX = typeof window !== 'undefined' && window.matchMedia('(max-width: 899px), (pointer: coarse)').matches ? 1.5 : 1.75
 
 const NO_INSET = { right: 0, bottom: 0 }
 
@@ -96,9 +101,27 @@ function CameraRig({ lesson, resetSignal, fitRef, inset }: { lesson: LessonDef; 
  * Per-frame view work: zoom-based skin fade and the camera-facing cut side.
  * Both are cheap no-ops when nothing changed.
  */
-function ViewDriver({ runtime, zoomFade, fitRef }: { runtime: LayerRuntime | null; zoomFade: boolean; fitRef: RefObject<number> }) {
-  const controls = useThree((s) => s.controls) as unknown as { target: Vector3 } | null
+const viewDir = new Vector3()
+/** Distance from `from` along unit `dir` to where the ray leaves `box` (0 if `from` is outside it). */
+function exitDistance(box: Box3, from: Vector3, dir: Vector3): number {
+  let t = Infinity
+  for (const ax of ['x', 'y', 'z'] as const) {
+    const d = dir[ax]
+    if (Math.abs(d) < 1e-6) continue
+    const edge = d > 0 ? box.max[ax] : box.min[ax]
+    t = Math.min(t, (edge - from[ax]) / d)
+  }
+  return Number.isFinite(t) ? Math.max(0, t) : 0
+}
+
+function ViewDriver({ runtime, zoomFade, fitRef, bounds }: { runtime: LayerRuntime | null; zoomFade: boolean; fitRef: RefObject<number>; bounds: Box3 | null }) {
+  const controls = useThree((s) => s.controls) as unknown as { target: Vector3; minDistance: number } | null
   useFrame(({ camera }) => {
+    if (controls && bounds && !bounds.isEmpty()) {
+      // Never zoom into the body: the minimum distance follows the model's extent in the view direction.
+      viewDir.subVectors(camera.position, controls.target).normalize()
+      controls.minDistance = Math.max(MIN_DISTANCE, exitDistance(bounds, controls.target, viewDir) + BODY_CLEARANCE)
+    }
     if (!runtime) return
     runtime.updateCut(camera.position)
     let f = 1
@@ -167,49 +190,6 @@ function LessonModel({
   )
 }
 
-/** The body hull for label occlusion: the largest skin-layer part, shrunk a little. */
-function hullFrom(index: PartIndex, content: LessonContent): HullProxy | null {
-  let bestVol = 0
-  let hull: HullProxy | null = null
-  const box = new Box3()
-  const size = new Vector3()
-  for (const p of content.parts) {
-    if (p.layer !== 'skin') continue
-    for (const o of index.objects.get(p.id) ?? []) {
-      box.setFromObject(o).getSize(size)
-      const vol = size.x * size.y * size.z
-      if (vol > bestVol) {
-        bestVol = vol
-        hull = { center: box.getCenter(new Vector3()), radii: size.clone().multiplyScalar(0.425) }
-      }
-    }
-  }
-  if (!hull) return null
-  // For inner-layer parts, find the vertex farthest out relative to the hull: a part whose
-  // outermost point is still inside the hull (an organ) is hidden by a solid body wall,
-  // one that reaches the surface (eye) is not.
-  const v = new Vector3()
-  for (const p of content.parts) {
-    if (p.layer === 'skin') continue
-    for (const a of index.anchors.get(p.id) ?? []) {
-      const n = a.mesh.geometry.attributes.position.count
-      let best = a.vertex
-      let bestR = -1
-      for (let i = 0; i < n; i++) {
-        a.mesh.getVertexPosition(i, v)
-        a.mesh.localToWorld(v).sub(hull.center).divide(hull.radii)
-        const r = v.lengthSq()
-        if (r > bestR) {
-          bestR = r
-          best = i
-        }
-      }
-      a.probe = best
-    }
-  }
-  return hull
-}
-
 const isShown = (o: Object3D | null) => {
   for (; o; o = o.parent) if (!o.visible) return false
   return true
@@ -217,7 +197,7 @@ const isShown = (o: Object3D | null) => {
 
 export default function Stage(props: StageProps) {
   const { lesson, content, highlights, labelIds, emphasisId, hoverEnabled, onHoverPart, onPartTap, onModelInfo, view } = props
-  const [model, setModel] = useState<{ index: PartIndex; runtime: LayerRuntime; hull: HullProxy | null } | null>(null)
+  const [model, setModel] = useState<{ index: PartIndex; runtime: LayerRuntime; pass: VisibilityPass } | null>(null)
   const [modelKey, setModelKey] = useState(0)
   const [failed, setFailed] = useState(false)
   const [focusIdx, setFocusIdx] = useState<number | null>(null)
@@ -238,7 +218,7 @@ export default function Stage(props: StageProps) {
       const label = `${lesson.key} ${kind === 'glb' ? lesson.modelUrl : 'dev placeholder'}`
       reportMismatches(label, root, idx, content.parts, content.animations.map((a) => a.id), animationNames)
       const rt = new LayerRuntime(idx, content.parts, lesson.lateral)
-      setModel({ index: idx, runtime: rt, hull: hullFrom(idx, content) })
+      setModel({ index: idx, runtime: rt, pass: new VisibilityPass(root, idx, rt) })
       setModelKey((k) => k + 1)
       onModelInfo({ kind, animationNames, partIds: content.parts.map((p) => p.id).filter((id) => idx.objects.has(id)) })
     },
@@ -249,6 +229,9 @@ export default function Stage(props: StageProps) {
   useEffect(() => {
     runtime?.setParams(view)
   }, [runtime, view])
+
+  const pass = model?.pass ?? null
+  useEffect(() => () => pass?.dispose(), [pass])
 
   useEffect(() => {
     if (index) applyHighlights(index, highlights)
@@ -277,6 +260,7 @@ export default function Stage(props: StageProps) {
   }, [index, content, labelIds, emphasisId, view.visible])
 
   /** First hit that is shown, solid enough, and not cut away: clicks pass through hidden or faded layers. */
+  const restHit = useMemo(() => new Vector3(), [])
   const pick = (hits: Intersection[]): string | null => {
     if (!index || !runtime) return null
     for (const h of hits) {
@@ -284,7 +268,7 @@ export default function Stage(props: StageProps) {
       const id = resolvePart(index, h.object)
       if (!id) continue
       if (runtime.factorOf(id) < SEE_THROUGH) continue
-      if (runtime.pointClipped(id, h.point)) continue
+      if (runtime.pointClipped(id, restPointOfHit(h, restHit))) continue
       return id
     }
     return null
@@ -359,6 +343,13 @@ export default function Stage(props: StageProps) {
 
   useEffect(() => () => void (document.body.style.cursor = ''), [])
 
+  // Memoised: ContactShadows re-renders its shadow whenever it re-renders, and Stage re-renders on every view change.
+  const hasModel = !!index
+  const shadows = useMemo(
+    () => (hasModel ? <ContactShadows key={modelKey} position={[0, -0.32, 0]} opacity={0.28} scale={1.8} blur={2.6} far={0.8} frames={1} /> : null),
+    [hasModel, modelKey],
+  )
+
   return (
     <div
       ref={wrapRef}
@@ -377,7 +368,7 @@ export default function Stage(props: StageProps) {
       }}
     >
       <Canvas
-        dpr={[1, 1.75]}
+        dpr={[1, DPR_MAX]}
         camera={{ fov: 35, near: 0.01, far: 50, position: [0.3, 0.2, -2] }}
         gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
         onCreated={({ gl }) => {
@@ -390,7 +381,7 @@ export default function Stage(props: StageProps) {
         <directionalLight position={[-1.5, 0.6, 1.8]} intensity={0.7} />
         <OrbitControls makeDefault enablePan={false} enableDamping minDistance={MIN_DISTANCE} maxDistance={5} />
         <CameraRig lesson={lesson} resetSignal={props.resetSignal} fitRef={fitRef} inset={props.inset ?? NO_INSET} />
-        <ViewDriver runtime={runtime} zoomFade={props.zoomFade} fitRef={fitRef} />
+        <ViewDriver runtime={runtime} zoomFade={props.zoomFade} fitRef={fitRef} bounds={index?.bounds ?? null} />
         <group onPointerMove={onPointerMove} onPointerOut={onPointerOut} onClick={onClick}>
           <LessonModel
             key={lesson.key}
@@ -403,8 +394,8 @@ export default function Stage(props: StageProps) {
             onError={onModelError}
           />
         </group>
-        {index && <ContactShadows key={modelKey} position={[0, -0.32, 0]} opacity={0.28} scale={1.8} blur={2.6} far={0.8} frames={1} />}
-        <LabelProjector items={labelItems} elements={labelEls} runtime={runtime} hull={model?.hull ?? null} />
+        {shadows}
+        <LabelProjector items={labelItems} elements={labelEls} runtime={runtime} pass={pass} />
       </Canvas>
       <LabelLayer items={labelItems} elements={labelEls} />
       {!index && (

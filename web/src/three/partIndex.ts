@@ -1,4 +1,4 @@
-import { Box3, Color, Mesh, MeshBasicMaterial, SphereGeometry, Vector3, type Material, type Object3D } from 'three'
+import { Box3, Color, Mesh, MeshBasicMaterial, SphereGeometry, Vector3, type Material, type Object3D, type Texture } from 'three'
 import type { PartContent } from '../content/types'
 import type { HighlightKind } from './types'
 
@@ -20,8 +20,12 @@ export function expectedObjectNames(part: PartContent): string[] {
 export interface PartAnchor {
   mesh: Mesh
   vertex: number
-  /** The vertex that sticks out of the body hull most (for "is this part visible from outside?"). */
-  probe?: number
+  /**
+   * A few vertices spread over the part (the anchor vertex first). The label
+   * moves to the first one the visibility pass sees, so a part that is only
+   * partly hidden still gets its label on the visible bit.
+   */
+  candidates: number[]
 }
 
 export interface PartIndex {
@@ -36,6 +40,8 @@ export interface PartIndex {
   byObject: Map<string, string>
   /** Bounds of the model at load (world space). */
   bounds: Box3
+  /** Part id -> its bounds at load (rest pose, world space). */
+  boxes: Map<string, Box3>
 }
 
 const isMesh = (o: Object3D): o is Mesh => (o as Mesh).isMesh === true
@@ -56,7 +62,7 @@ const c = new Vector3()
  */
 export function buildPartIndex(root: Object3D, parts: PartContent[]): PartIndex {
   const ids = new Set(parts.map((p) => p.id))
-  const index: PartIndex = { objects: new Map(), meshes: new Map(), anchors: new Map(), proxies: new Map(), byObject: new Map(), bounds: new Box3() }
+  const index: PartIndex = { objects: new Map(), meshes: new Map(), anchors: new Map(), proxies: new Map(), byObject: new Map(), bounds: new Box3(), boxes: new Map() }
   root.updateWorldMatrix(true, true)
 
   root.traverse((o) => {
@@ -88,6 +94,9 @@ export function buildPartIndex(root: Object3D, parts: PartContent[]): PartIndex 
 
     const box = new Box3().setFromObject(o)
     index.bounds.union(box)
+    const partBox = index.boxes.get(id)
+    if (partBox) partBox.union(box)
+    else index.boxes.set(id, box.clone())
     const anchorMesh = biggest as Mesh | null
     if (anchorMesh) {
       // Vertex nearest the centre of the object's bounds (bind pose, world space).
@@ -105,7 +114,7 @@ export function buildPartIndex(root: Object3D, parts: PartContent[]): PartIndex 
         }
       }
       const anchors = index.anchors.get(id) ?? []
-      anchors.push({ mesh: anchorMesh, vertex: best })
+      anchors.push({ mesh: anchorMesh, vertex: best, candidates: spreadVertices(anchorMesh, best) })
       index.anchors.set(id, anchors)
 
       const size = box.getSize(v)
@@ -128,9 +137,38 @@ export function buildPartIndex(root: Object3D, parts: PartContent[]): PartIndex 
   return index
 }
 
+const CANDIDATES = 8
+const SAMPLE = 320
+/** Farthest-point sampling over a subsample of the mesh's vertices, starting at `first` (bind pose). */
+function spreadVertices(mesh: Mesh, first: number): number[] {
+  const n = mesh.geometry.attributes.position.count
+  const step = Math.max(1, Math.floor(n / SAMPLE))
+  const idx: number[] = []
+  const pts: Vector3[] = []
+  for (let i = 0; i < n; i += step) {
+    idx.push(i)
+    pts.push(mesh.localToWorld(mesh.getVertexPosition(i, new Vector3())))
+  }
+  const out = [first]
+  const minD = pts.map((p) => p.distanceToSquared(mesh.localToWorld(mesh.getVertexPosition(first, v))))
+  while (out.length < Math.min(CANDIDATES, idx.length)) {
+    let bi = -1
+    let bd = 0
+    for (let k = 0; k < pts.length; k++)
+      if (minD[k] > bd) {
+        bd = minD[k]
+        bi = k
+      }
+    if (bi < 0 || bd < 1e-8) break
+    out.push(idx[bi])
+    for (let k = 0; k < pts.length; k++) minD[k] = Math.min(minD[k], pts[k].distanceToSquared(pts[bi]))
+  }
+  return out
+}
+
 /** World position of an anchor right now (follows skinning). */
-export function anchorWorld(a: PartAnchor, target: Vector3): Vector3 {
-  a.mesh.getVertexPosition(a.vertex, target)
+export function anchorWorld(a: PartAnchor, target: Vector3, vertex = a.vertex): Vector3 {
+  a.mesh.getVertexPosition(vertex, target)
   return a.mesh.localToWorld(target)
 }
 
@@ -187,8 +225,10 @@ export function reportMismatches(
 
 /**
  * Highlights glow in the part's own colour, nudged toward the highlight hue,
- * so a red gill stays red when selected (QA I-3).
+ * so a red gill stays red when selected (QA I-3). Textured parts glow through
+ * their own texture (emissiveMap = map), so the glow keeps the texture's hue.
  */
+const WHITE = new Color('#ffffff')
 const HIGHLIGHT: Record<HighlightKind, { color: Color; mix: number; intensity: number }> = {
   selected: { color: new Color('#ffb02e'), mix: 0.4, intensity: 0.55 },
   hover: { color: new Color('#3cc6f0'), mix: 0.45, intensity: 0.35 },
@@ -196,7 +236,7 @@ const HIGHLIGHT: Record<HighlightKind, { color: Color; mix: number; intensity: n
   system: { color: new Color('#5fe0c0'), mix: 0.35, intensity: 0.2 },
 }
 
-type Emissive = Material & { emissive?: Color; emissiveIntensity?: number; color?: Color }
+type Emissive = Material & { emissive?: Color; emissiveIntensity?: number; color?: Color; map?: Texture | null; emissiveMap?: Texture | null }
 
 /** Apply emissive tints. Parts not in `states` go back to their original look. */
 export function applyHighlights(index: PartIndex, states: Map<string, HighlightKind>) {
@@ -212,11 +252,18 @@ export function applyHighlights(index: PartIndex, states: Map<string, HighlightK
           }
           if (kind) {
             const h = HIGHLIGHT[kind]
-            // Textured materials have a white base colour: use the hue itself, more softly.
-            const textured = !!(m as { map?: unknown }).map
-            if (m.color && !textured) m.emissive.copy(m.color).lerp(h.color, h.mix)
+            const textured = !!m.map
+            if (textured) {
+              // Glow with the texture's own colours, only lightly tinted (one-off shader recompile).
+              if (m.emissiveMap === null || m.emissiveMap === undefined) {
+                m.emissiveMap = m.map!
+                m.needsUpdate = true
+              }
+              if (m.emissiveMap === m.map) m.emissive.copy(WHITE).lerp(h.color, h.mix * 0.35)
+              else m.emissive.copy(h.color)
+            } else if (m.color) m.emissive.copy(m.color).lerp(h.color, h.mix)
             else m.emissive.copy(h.color)
-            m.emissiveIntensity = textured ? h.intensity * 0.75 : h.intensity
+            m.emissiveIntensity = textured ? h.intensity * 0.8 : h.intensity
           } else {
             m.emissive.copy(m.userData.__origEmissive as Color)
             m.emissiveIntensity = m.userData.__origIntensity as number

@@ -775,6 +775,7 @@ a {
 }
 
 .part-label {
+  position: relative;
   display: flex;
   flex-direction: column-reverse;
   align-items: center;
@@ -812,6 +813,37 @@ a {
 
 .part-label--active .part-label__dot {
   background: var(--warm);
+}
+
+/* Leader line from a nudged label down to its dot (QA N-7). */
+.part-label__leader {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--ink);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.85);
+  border-radius: 1px;
+}
+
+.part-label__leader[hidden] {
+  display: none;
+}
+
+.part-label--active .part-label__leader {
+  background: var(--warm);
+}
+
+/* Selected part that is hidden inside the body: label stays, drawn as "inside". */
+.part-label--inside .part-label__text {
+  border-style: dashed;
+  opacity: 0.85;
+}
+
+.part-label--inside .part-label__dot {
+  background: transparent;
+  border-color: var(--warm);
 }
 
 /* ---------- panel content ---------- */
@@ -1270,7 +1302,7 @@ a {
 
 .vp__range input[type='range'] {
   width: 100%;
-  min-height: 32px;
+  min-height: 44px; /* touch target (QA N-13) */
   margin: 0;
   accent-color: var(--accent);
 }

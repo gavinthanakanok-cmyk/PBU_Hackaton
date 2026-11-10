@@ -33,33 +33,7 @@ export const th = {
 
   modes: {
     label: 'โหมด',
-    view: {
-    open: 'ชั้นและมุมมอง',
-    openEn: 'Layers & view',
-    close: 'ปิดแผงชั้นและมุมมอง',
-    layers: 'ชั้น',
-    layersEn: 'Layers',
-    tabLayers: 'ชั้น',
-    tabCut: 'ผ่าซีก',
-    tabSystem: 'ระบบ',
-    layerNotInModel: 'ยังไม่มีในโมเดล',
-    layerNoContent: 'ยังไม่มีข้อมูล',
-    skinOpacity: 'ความทึบของผิว',
-    zoomFade: 'ผิวจางเมื่อซูมเข้า',
-    zoomFadeHint: 'ทำงานเมื่อเปิดชั้นภายในอย่างน้อย 1 ชั้น',
-    cutaway: 'มุมมองผ่าซีก',
-    cut: {
-      none: { th: 'ไม่ผ่า', en: 'Whole' },
-      window: { th: 'เปิดผนังลำตัวด้านใกล้ผู้ดู', en: 'Open near body wall' },
-      half: { th: 'ผ่าครึ่งตามแนวกลางตัว', en: 'Midline half' },
-    },
-    cutHint: 'ด้านที่ถูกเปิดจะหันเข้าหาผู้ดูเสมอเมื่อหมุนโมเดล',
-    system: 'ตัวกรองตามระบบ',
-    systemEn: 'System filter',
-    allSystems: 'ทุกระบบ (ไม่กรอง)',
-  },
-
-  explore: { th: 'สำรวจ', en: 'Explore' },
+    explore: { th: 'สำรวจ', en: 'Explore' },
     animate: { th: 'การทำงาน', en: 'In action' },
   },
 
