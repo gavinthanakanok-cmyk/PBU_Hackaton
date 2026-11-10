@@ -566,3 +566,447 @@ No geometry changes. `eye` stays as built. `gill` stays as built, with one check
 14. OpenStax Biology 2e, 40.1 Overview of the Circulatory System (single circulation, 2-chambered fish heart). https://openstax.org/books/biology-2e/pages/40-1-overview-of-the-circulatory-system
 15. Setthawong P. et al. (2024) Ultrasonography for non-invasive sex identification and reproductive assessment in Nile tilapia (vent openings, gonad position). https://www.frontiersin.org/journals/veterinary-science/articles/10.3389/fvets.2024.1467158/full
 16. Textbooks used for general teleost anatomy: Helfman G.S., Collette B.B., Facey D.E., Bowen B.W. (2009) *The Diversity of Fishes*, 2nd ed., Wiley-Blackwell; Evans D.H., Claiborne J.B. (eds.) (2006) *The Physiology of Fishes*, 3rd ed., CRC Press.
+
+
+---
+
+# Circulatory and respiratory detail (ระบบหมุนเวียนเลือดและระบบหายใจ, for `specs/tilapia-systems-circ-resp.md`)
+
+Author: biology-content. Status: v1 (2026-11-10). Part ids, object names and path ids are exactly those in `specs/tilapia-systems-circ-resp.md` sections 1 and 2. This section adds no ids. Proposals are in C-8.
+
+## C-0. Conventions
+
+- Same axes as sections 0 and I-0: **x** = fraction of TL from the snout, **y** = vertical offset from the snout-to-caudal-base axis (+ up), **Y** = lateral offset from the median plane (+ = left side, the side shown in all tables; mirror Y for `_r`). Blender: `X = 0.5 − x`, `Z = y`, `Y = Y`.
+- **f** = Y / w(x), where w(x) is the **station maximum half-width** from the lofting table in section 2, interpolated linearly. Because the cross-section is egg-shaped, the skin at a given height is narrower than w(x), so f is a reference value, not "distance to the skin". Both Y and f are given; **Y is authoritative**.
+- Positions match the heart, kidney, liver, oesophagus, skull and gill geometry **as built** in `models/tilapia/int_organs.py`, `int_skeleton.py` and `build_tilapia.py` (I read these to fit the new parts into the gaps; I changed nothing).
+- Tolerance: all new positions are **(est.)**, ±0.005 TL for vessels, unless a source is given. Vessel diameters are **(est.)**, ±25 %. The rule that beats every number: **a vessel must not cut through a neighbouring organ**. If it would, move it up to 0.006 sideways or bend it around the organ; keep the order of connections.
+- **Allowed overlaps (new):** these mirror real anatomy, and the vessels need them.
+  1. `cardinal_veins` (posterior cardinal veins) may run **inside `kidney`**. In teleosts the posterior cardinal veins pass through the kidney tissue (renal portal system).
+  2. `dorsal_aorta` may lie in a **groove carved into the top of `kidney`**. The kidney mesh needs the groove because the kidney already touches the vertebrae.
+  3. `hepatic_portal_vein` may enter **`liver`** for up to 0.012, and `hepatic_vein` may start inside it.
+  4. `afferent_branchial` and `efferent_branchial` may touch `gill_arches` and the filament bases of `gill`.
+  5. `buccal_cavity` and `opercular_cavity` are see-through volumes. Each may touch, but not enclose, the parts around it, and particles inside them may pass through `gill` filaments.
+- **Bones for parenting and skinning.** Head vessels and the heart region use the head bone, and trunk vessels use the spine bones under them, as for the organs. `opercular_cavity` uses a split weight (C-2.3). Path empties take the bone of the part they sit in.
+
+## C-1. New parts: route, diameter, colour, connections
+
+Colours follow spec section 6: arteries carrying **oxygen-rich** blood are bright red, and vessels carrying **oxygen-poor** blood are dark purplish red. In fish, the vessels from the heart to the gills carry oxygen-poor blood (the heart pumps only oxygen-poor blood). So `ventral_aorta` and `afferent_branchial` take the dark colour even though they are arteries, which is a good teaching point.
+
+| Part | Blood | Colour | Diameter (TL) | Notes |
+|---|---|---|---|---|
+| `ventral_aorta` | O2-poor | `#7B2D52` | 0.0045 at the bulbus → 0.0030 at the front | Single median tube |
+| `afferent_branchial` | O2-poor | `#7B2D52` | 0.0025 from aorta to arch; along the arch 0.0025 → 0.0012 (tapers upward) | 4 per side in one object per side |
+| `efferent_branchial` | O2-rich | `#E0283C` | along the arch 0.0012 → 0.0025 (widens upward); epibranchial 0.0025; aortic root 0.0030 → 0.0035; carotid 0.0022 → 0.0015 | 4 per side + aortic root + carotid, one object per side |
+| `dorsal_aorta` | O2-rich | `#E0283C` | 0.0045 to x 0.45 → 0.0035 at x 0.60 → 0.0022 at x 0.83; gut artery 0.0025 → 0.0018 | Includes the caudal artery and the gut (coeliacomesenteric) artery |
+| `cardinal_veins` | O2-poor | `#6A2A50` | anterior cardinal 0.0030; posterior cardinal 0.0032; caudal vein 0.0040 → 0.0030; duct of Cuvier 0.0045 | One object, both sides plus the median caudal vein |
+| `hepatic_portal_vein` | O2-poor, rich in absorbed food | `#6E3346` (slightly browner than the other veins) | 0.0035 | |
+| `hepatic_vein` | O2-poor | `#6A2A50` | 0.0040 | Short |
+| `buccal_cavity` | water | `#9FD3E6`, alpha 0.25 | volume | Closed mesh |
+| `opercular_cavity` | water | `#7FC3DC`, alpha 0.25 | volume | Closed mesh per side |
+| `gill_arches` | bone | `#E6CFC4` (the gill-arch swatch already used in `gill`) | bar 0.0030 mid-arch → 0.0020 at the ends | layer `skeleton` |
+
+A 0.0045 TL vessel is about 1.1 mm in a 25 cm fish. That is about life-size or slightly thin for the aortae, which is fine for the web.
+
+### Routes (x, y, Y | f), left side
+
+Each route is a smooth curve (Catmull-Rom) through the points. Build tubes with 8 sides and rounded ends.
+
+**`ventral_aorta`.** It continues forward and slightly up from the front tip of the built bulbus (a tube from (0.201, −0.093) to (0.1785, −0.086), radius 0.0075 → 0.0033), on the midline, under the basibranchial rod of `gill_arches` (C-2.1) and above the throat skin.
+- Route: (0.1785, −0.0860, 0) → (0.170, −0.0835, 0) → (0.160, −0.0790, 0) → (0.150, −0.0750, 0) → (0.145, −0.0730, 0) (front end).
+- Connections: bulbus (behind); afferent 3+4 trunk at x 0.177, afferent 2 at x 0.162, afferent 1 at x 0.150 (paired branches). The front end stops at afferent 1 (in teleosts the ventral aorta ends at the first arch).
+
+**`afferent_branchial`** (`_l`, `_r`). Each afferent branchial artery (ABA) has two segments: a short connection from the ventral aorta, then a run **up along its gill arch**. Along the arch it sits on the **outer (lateral) face of the arch bar, 0.002 outward of the bar centreline, at the filament bases**. It tapers as it gives blood to the filaments.
+- Afferent 1: (0.150, −0.0750, +0.003 | 0.06) → (0.155, −0.068, +0.015 | 0.29) → (0.162, −0.060, +0.025 | 0.47) → lower end of arch 1 at (0.168, −0.053, +0.030 | 0.56), then up arch 1 to its top (C-2.1).
+- Afferent 2: (0.162, −0.0800, +0.003 | 0.06) → (0.168, −0.077, +0.012 | 0.22) → (0.176, −0.074, +0.020 | 0.36) → lower end of arch 2 at (0.182, −0.070, +0.026 | 0.47), then up arch 2.
+- Afferent 3 and 4 share a short trunk (common in teleosts): (0.177, −0.0855, +0.003 | 0.05) → (0.183, −0.0895, +0.012 | 0.21). Then:
+  - afferent 3: → (0.190, −0.089, +0.018 | 0.32) → lower end of arch 3 at (0.195, −0.087, +0.022 | 0.38), then up arch 3;
+  - afferent 4: → (0.194, −0.096, +0.018 | 0.31) → (0.203, −0.101, +0.020 | 0.34) → lower end of arch 4 at (0.209, −0.104, +0.021 | 0.35), then up arch 4. Afferent 4 passes **lateral to** the bulbus and in front of the ventricle (built ventricle front at x 0.2015, Y ≤ 0.011). Keep a gap of at least 0.002.
+- Upper end: each ABA ends, blind and pointed, at the top filament base of its arch.
+
+**`efferent_branchial`** (`_l`, `_r`). Each efferent branchial artery (EBA) runs **along the arch on the inner (medial) face of the bar, 0.002 inward of the bar centreline**, from the lowest filament base to the top of the arch. It widens upward. At the top it continues as an **epibranchial artery** that turns medially to the **aortic root (lateral dorsal aorta)**. The left and right aortic roots unite at (0.222, +0.029, 0) to form `dorsal_aorta`. The **carotid artery** leaves the front of each aortic root and runs forward under the skull floor to the brain. I put the epibranchial arteries, aortic roots and carotids in this object, because they are paired and carry the same oxygen-rich blood (see C-8).
+- Epibranchial 1: top of arch 1 (0.196, +0.051, +0.030 | 0.52) → (0.192, +0.040, +0.022 | 0.38) → (0.186, +0.030, +0.014 | 0.25) → aortic root at (0.182, +0.026, +0.012 | 0.22).
+- Epibranchial 2: (0.217, +0.054, +0.031 | 0.51) → (0.214, +0.045, +0.025 | 0.41) → (0.211, +0.036, +0.018 | 0.30) → root at (0.208, +0.029, +0.012 | 0.20).
+- Epibranchial 3: (0.239, +0.059, +0.034 | 0.54) → (0.232, +0.049, +0.027 | 0.43) → (0.222, +0.038, +0.020 | 0.33) → root at (0.214, +0.029, +0.010 | 0.17).
+- Epibranchial 4: (0.260, +0.065, +0.038 | 0.58) → (0.247, +0.053, +0.031 | 0.48) → (0.234, +0.040, +0.026 | 0.42) → (0.224, +0.033, +0.018 | 0.29) → root at (0.218, +0.029, +0.006 | 0.10). It runs above and lateral to the front of the head-kidney lobe; keep a gap of at least 0.001.
+- Aortic root (lateral dorsal aorta): (0.180, +0.026, +0.012 | 0.22) → (0.196, +0.027, +0.012 | 0.21) → (0.208, +0.029, +0.012 | 0.20) → (0.215, +0.028, +0.008 | 0.13) → union with the right root at (0.222, +0.029, 0). It lies under the skull floor (built `skull` underside at y +0.032 to +0.040 here), above the pharynx roof and the upper pharyngeal plates (y −0.0035), and medial to the anterior cardinal vein (Y 0.024).
+- Carotid: from the aortic root (0.196, +0.027, +0.012 | 0.21) → (0.170, +0.028, +0.010 | 0.19) → (0.146, +0.031, +0.006 | 0.12) → blind end at the skull floor, under the hypothalamus, at (0.132, +0.033, +0.005 | 0.10). The real internal carotid enters the braincase through an opening in its floor. Particles of `blood_head` jump into `brain` at that point (C-3).
+- Connections: filaments of `gill` (all along the arch), `dorsal_aorta`, and the head and brain through the carotid.
+
+**`dorsal_aorta`.** A single median vessel from the union of the aortic roots, back along the midline **directly under the vertebral centra** (gap ≥ 0.001 to the centra). In the trunk it lies in a groove on top of the kidney; from x 0.555 it runs **inside the haemal arches** as the caudal artery, above the caudal vein. Centre line = centrum bottom − 0.001 − radius.
+- Route: (0.222, +0.0290) → (0.232, +0.0320) between the head-kidney lobes → (0.245, +0.0370) → (0.260, +0.0410) → (0.300, +0.0425) → (0.375, +0.0385) → (0.450, +0.0325) → (0.525, +0.0265) → (0.570, +0.0225) → (0.625, +0.0165) → (0.700, +0.0075) → (0.760, +0.0015) → (0.810, −0.0025) → blind end at (0.834, −0.0045), just in front of the hypural plate. All Y 0.
+- **Gut (coeliacomesenteric) artery** (same object): leaves the underside of the aorta at (0.256, +0.040, 0) → (0.262, +0.029, 0) through a notch at the front of the trunk kidney → (0.268, +0.017, −0.002) in front of the swim bladder (swim bladder front x 0.2755) and behind the end of the oesophagus → (0.273, +0.005, −0.010) on the right of the stomach entrance → (0.282, −0.008, −0.015 | 0.22) → (0.292, −0.020, −0.019 | 0.28) → ends on the hepatic loop of `intestine` at about (0.300, −0.028, −0.022 | 0.32). Optional short branch to the stomach, ending at the stomach wall near (0.300, −0.012, +0.012).
+- Checked clearances against the built centra: top of the vessel ≥ 0.001 below the centrum at x 0.30, 0.525, 0.60, 0.70, 0.79 and 0.83.
+- Connections: `efferent_branchial` (front), the head kidney lobes (beside it), the trunk kidney (below it), `intestine` (gut artery). The capillary turn at the tail tip leads into the caudal vein (`cardinal_veins`).
+
+**`cardinal_veins`** (one object). Four pieces per side, plus the median caudal vein:
+- **Caudal vein** (median, inside the haemal arches, below the caudal artery, gap ≥ 0.0008): (0.836, −0.0085) → (0.780, −0.0045) → (0.700, +0.0030) → (0.625, +0.0120) → (0.565, +0.0180) → it enters the back of the trunk kidney at (0.548, +0.0195). All Y 0. Check the haemal arches of `vertebral_column`: the canal must hold both the artery and the vein (about 0.0085 tall at x 0.60). If it can't, enlarge the arch rather than shrink the vessels below 0.0022.
+- **Posterior cardinal vein** (left and right, **inside the trunk kidney**, see allowed overlap 1): (0.548, +0.0195, +0.002 | 0.03) → (0.530, +0.0220, +0.006 | 0.10) → (0.450, +0.0280, +0.008 | 0.12) → (0.375, +0.0340, +0.008 | 0.11) → (0.300, +0.0390, +0.008 | 0.12) → (0.262, +0.0370, +0.010 | 0.15) → through the head-kidney lobe (0.249, +0.0280, +0.015 | 0.23) → junction (0.241, +0.0150, +0.023 | 0.36). Optional: make the **right** vein 0.0036 and the left 0.0028. In many teleosts the right posterior cardinal is the larger one (general teleost anatomy, est. for tilapia).
+- **Anterior cardinal vein** (left and right): from behind the eye, beside the skull base, (0.125, +0.032, +0.022 | 0.47) → (0.150, +0.029, +0.024 | 0.47) → (0.180, +0.028, +0.024 | 0.43) → (0.210, +0.022, +0.025 | 0.42) → (0.225, +0.019, +0.024 | 0.39) → junction (0.241, +0.015, +0.023 | 0.36). It lies outside the built skull (skull half-width ≤ 0.0215 here), medial to the gill arches, and lateral to the aortic root and the head kidney (moved lobe ends at Y 0.019, see C-8).
+- **Duct of Cuvier** (common cardinal vein, left and right): from the junction it runs down the front face of the transverse septum, behind the gill chamber and in front of the liver: (0.241, +0.015, +0.023 | 0.36) → (0.243, 0.000, +0.029 | 0.46) → (0.244, −0.020, +0.030 | 0.47) → (0.244, −0.040, +0.026 | 0.41) → (0.243, −0.055, +0.019 | 0.30) → into the **left (or right) horn of `sinus_venosus`** at (0.242, −0.064, +0.012 | 0.19). Liver front x 0.2525: gap ≥ 0.006. Built atrium back x ≤ 0.236: gap ≥ 0.004.
+- Connections: caudal vein ← tail; posterior cardinal ← kidney (and caudal vein); anterior cardinal ← head and brain; duct of Cuvier → sinus venosus.
+
+**`hepatic_portal_vein`.** It collects blood from the intestine and runs forward in the midline gap between the left (proximal) and right (distal) intestinal coils (the coils sit at Y +0.005 to +0.040 and −0.005 to −0.040), then under the stomach's fundus into the liver. Branches over the coils are optional (2–3 short twigs of 0.002 lying on the coil surfaces).
+- Route: (0.478, −0.094, 0) → (0.470, −0.090, 0) → (0.445, −0.085, 0) → (0.420, −0.080, −0.002) → (0.395, −0.078, −0.004) → (0.370, −0.080, −0.005) → (0.350, −0.083, −0.004) → it enters the liver at (0.338, −0.084, −0.002) and ends 0.010 inside it.
+- This region is crowded (coils, gastric loop, fundus, left liver lobe, spleen). The **order** is what matters: intestine → this vein → liver. Move the vein by up to ±0.008 in y or Y to find the gap, and do not shrink it below 0.0025.
+- Connections: `intestine` (behind), `liver` (front).
+
+**`hepatic_vein`.** It leaves the front of the liver and crosses the transverse septum to the **back face of `sinus_venosus`**: (0.280, −0.072, 0), starting inside the liver → (0.265, −0.070, 0) → (0.2525, −0.070, 0) (liver front) → (0.2468, −0.071, 0), touching the sinus venosus (built back face at x 0.2472). Real fish have 1–2 hepatic veins; one median vessel is enough.
+
+## C-2. Gill arches, buccal cavity and opercular cavity
+
+### C-2.1 `gill_arches` (`gill_arches_l`, `gill_arches_r`; layer `skeleton`)
+
+- **4 arches per side**, standard for bony fishes (the 5th arch has no gills, and in cichlids it forms the lower pharyngeal jaw, which is already in `skull`).
+- Each arch has 3 parts:
+  1. the **lateral bar** (ceratobranchial below + epibranchial above, meeting at the angle of the "<") that carries the filaments;
+  2. an **upper limb** that turns medially to the pharynx roof (pharyngobranchial);
+  3. a **lower limb** that turns medially to the floor (hypobranchial), joining a median **basibranchial rod**.
+- **Lateral bar = the filament-base line of the existing `gill` arch, offset 0.0025 deeper.** The built gill's arch strip lies at depth `dbase + 0.0025` under the skin, with `dbase` = 0.016, 0.0135, 0.0105 and 0.0065 for arches 1–4 (`ARCHES` in `build_tilapia.py`). The bar follows these base points (computed from `OP_R` and the `ARCHES` gaps; top → bottom):
+
+| Arch | Base points (x, y), top → bottom | Depth under skin | Approx. Y / f at mid-arch |
+|---|---|---|---|
+| 1 | (0.196, +0.051) (0.193, +0.033) (0.188, +0.017) (0.183, 0.000) (0.178, −0.017) (0.172, −0.035) (0.168, −0.052) | 0.0185 | 0.037 / 0.65 |
+| 2 | (0.217, +0.056) (0.215, +0.034) (0.210, +0.014) (0.204, −0.006) (0.198, −0.026) (0.191, −0.047) (0.182, −0.070) | 0.0160 | 0.042 / 0.71 |
+| 3 | (0.239, +0.061) (0.237, +0.036) (0.232, +0.011) (0.225, −0.012) (0.218, −0.034) (0.210, −0.058) (0.195, −0.087) | 0.0130 | 0.048 / 0.78 |
+| 4 | (0.260, +0.067) (0.259, +0.037) (0.253, +0.008) (0.247, −0.017) (0.238, −0.043) (0.228, −0.070) (0.209, −0.104) | 0.0090 | 0.055 / 0.85 |
+
+  The existing `gill` object already contains a thin arch strip under its filaments. Either delete that strip from `gill`, or put `gill_arches` 0.0015 deeper than the strip to avoid z-fighting (see C-8).
+- **Upper limbs** (from the top base point, medially and down; end knob 0.004):
+  - arch 1: → (0.193, +0.038, +0.022) → (0.190, +0.012, +0.013)
+  - arch 2: → (0.212, +0.040, +0.024) → (0.200, +0.010, +0.013)
+  - arch 3: → (0.232, +0.044, +0.029) → (0.208, +0.009, +0.013)
+  - arch 4: → (0.250, +0.048, +0.033) → (0.226, +0.020, +0.030) → (0.214, +0.008, +0.013)
+  All ends lie above the upper pharyngeal plates (built at x 0.186–0.204, y −0.0035, Y ±0.0075), below the aortic roots (y +0.026–0.029) and medial to the anterior cardinal vein. The limbs pass **under** the epibranchial arteries, which run above them on the same course.
+- **Lower limbs** (from the bottom base point, medially to the basibranchial):
+  - arch 1: → (0.160, −0.060, +0.012) → (0.155, −0.062, 0)
+  - arch 2: → (0.172, −0.064, +0.010) → (0.168, −0.062, 0)
+  - arch 3: → (0.188, −0.072, +0.012) → (0.182, −0.063, 0)
+  - arch 4: → (0.203, −0.084, +0.018) → (0.196, −0.068, +0.008) → (0.192, −0.064, 0). It stays in front of the built atrium (front x 0.206) and lateral to the bulbus.
+- **Basibranchial rod** (median, shared by both sides: put it in `gill_arches_l` only): (0.150, −0.061, 0) → (0.195, −0.064, 0), diameter 0.003. The ventral aorta runs under it (gap ≥ 0.008) and the lower pharyngeal jaw sits above and behind it.
+- Gill rakers: not modelled.
+- Bones: head bone (rigid). The arches must **not** follow the operculum in `breathe`.
+
+**Where the arteries run on each arch** (simplified, after the general teleost pattern in Olson 2002 and Evans et al. 1999, 2005; no tilapia-specific description found). Both branchial arteries lie in the groove of the arch, on the side facing the filaments. The **afferent** artery is on the outer side, nearer the filament bases; it brings O2-poor blood up the arch and sends one **afferent filament artery** into each filament. The **efferent** artery lies alongside it, slightly deeper (closer to the bone). It collects O2-rich blood from the **efferent filament arteries** and carries it up and out of the arch. In both vessels blood flows **upward** (from the throat end to the top of the arch).
+- In the model: ABA centre = bar centre + 0.002 toward the filaments (lateral); EBA centre = bar centre − 0.002 (medial). Both end 0.003 short of the bar ends, except that the EBA continues as the epibranchial artery.
+- Inside a filament (not modelled, used for the countercurrent inset), water crosses the lamellae from the **pharyngeal (inner) side to the opercular (outer) side**. Blood crosses each lamella in the **opposite direction**: it enters from the afferent filament artery and leaves through the efferent filament artery, which lies along the filament edge nearer the water's entry (Evans et al. 1999 fig. 1b; Sadava et al., *Life* 11e §48.2). The exact edge is drawn differently in different textbooks, so treat it as (simplified).
+
+### C-2.2 `buccal_cavity` (median, see-through)
+
+The space inside the mouth and pharynx where water collects before it is pushed across the gills. It is a closed mesh, lofted through these sections (centre on the midline; half-width = lateral half-width at the widest height):
+
+| x | y top | y bottom | half-width | Notes |
+|---|---|---|---|---|
+| 0.010 | −0.003 | −0.016 | 0.006 | Just inside the lips; the front face is the mouth opening. Weight the floor to the jaw bone, the roof to the head |
+| 0.030 | +0.004 | −0.027 | 0.013 | |
+| 0.060 | +0.010 | −0.040 | 0.019 | Inside the jaw hinges (0.060, −0.035) |
+| 0.090 | +0.013 | −0.050 | 0.023 | Below the eyes (eye bottom y +0.0155) |
+| 0.120 | +0.018 | −0.056 | 0.027 | Under the skull floor (y +0.032) |
+| 0.150 | +0.020 | −0.057 | 0.030 | Above the basibranchial rod (top y −0.0595) |
+| 0.180 | +0.018 | −0.055 | 0.032 | Lateral pockets reach the inner face of arch 1 |
+| 0.205 | +0.012 | −0.050 | 0.034 | Behind x 0.181, cut out a midline notch for the pharyngeal jaws: no cavity below y −0.031 within Y ±0.014, nor above y −0.007 within Y ±0.012. The midline joins the oesophagus at x 0.2105 |
+| 0.225 | +0.008 | −0.040 | pocket Y 0.012–0.036 | Two lateral pockets only (the oesophagus is on the midline). Top below the anterior cardinal vein |
+| 0.238 | +0.004 | −0.030 | pocket Y 0.020–0.038 | Rounded end cap, in front of the duct of Cuvier (x 0.241) |
+
+- Lateral rule: the cavity wall stays **0.002 medial to the `gill_arches` bars** (and therefore inside the filaments). Where a section value would cross a bar, use the bar.
+- Volume as built from these sections ≈ **4 × 10⁻⁴ TL³ ≈ 2 % of body volume** (est.). In a 25 cm, ~300 g fish that is about 6 mL.
+- **Shape keys for breathing** (driven by the same curve as `breathe`, so they can be keyed into `breathe`): `expand` = sections from x 0.06 back gain +15 % in depth (floor lowered; this is the hyoid/branchiostegal floor dropping) and +8 % in half-width. Key `expand` = 1 at t = 1.8–2.0/0.0 s and 0 at t = 0.9–1.1 s (C-5). Optional; the particles carry the story without it.
+
+### C-2.3 `opercular_cavity` (`_l`, `_r`, see-through)
+
+The space between the outer surface of the gill sieve (filament tips) and the inner surface of the operculum, open to the outside at the operculum's free edge.
+- **Outer wall:** the inner surface of `operculum` (operculum outer offset −0.0010, as built) moved a further 0.0005 inward. Outline = the operculum patch, from just behind the preopercle bar (front edge `OP_F` + 0.012) to the free edge `OP_R`. Upper limit y +0.095, lower limit along the branchiostegal margin.
+- **Inner wall:** a smooth sheet through the filament **tips** of arches 1–4 (built tip depths 0.011, 0.0085, 0.0055 and 0.0024 under the skin), offset 0.0005 outward. Ahead of arch 1, it meets the outer wall in a rounded edge.
+- **Skinning:** outer-wall vertices 100 % to the operculum bone; inner-wall vertices 100 % to the head bone. The cavity therefore **grows when the operculum swings out** in `breathe`. At rest it is a thin lens (0.001–0.008 thick, thinnest at the back). At t = 1.0 s (cover fully open, 18°) it is roughly 4–6 × larger.
+- Volume (est., per side): ≈ 0.6 × 10⁻⁴ TL³ at rest, ≈ 3 × 10⁻⁴ TL³ fully open.
+- **Teaching simplification:** in a real fish the opercular cavity expands *before* the opercular valve opens (suction phase), and shrinks while water leaves. Our `breathe` combines "cover swings out" with "slit opens", so the model's cavity is largest while water leaves. That is acceptable for ม.ต้น and ม.ปลาย and is explained in the content as two pumps working in turn (C-5).
+
+## C-3. Flow paths (waypoints)
+
+- The tables give **control points in flow order**. For the empties `path_<path_id>_<NN>`, fit a smooth curve (Catmull-Rom) through them and **resample so that consecutive empties are ≤ 0.02 TL apart** (spec section 2). The long paths `blood_trunk` and `blood_gut` need resampling; the others are already within or close to it. Then renumber from `00`. The "sits in" column is the part that each control point (and the resampled points next to it) belongs to. Use it to pick the parent bone.
+- `_r` paths: mirror Y (and f). Paths without a side (`blood_heart`, `blood_head`, `blood_trunk`, `blood_gut`) are drawn through the **left** veins and left aortic root, which face the default camera.
+- Points marked **(snap)** should be moved to the nearest point on that part's centre line (the intestine coils are complex), keeping the order.
+- `blood_to_gills_*` and `blood_from_gills_*` use **arch 2** as the representative arch. The other three arches have the same pattern (C-8 proposes optional per-arch paths).
+- Water points in the opercular cavity are given for the **open** pose (t = 1.0 s). Parent them with 50 % operculum bone + 50 % head bone so they sit inside the cavity as it opens and closes.
+- The **gas exchange** happens between the last point of `blood_to_gills_*` and the first point of `blood_from_gills_*`: both lie in the same filament. That is where particle colour should jump from O2-poor to O2-rich.
+
+#### `blood_heart`
+
+| NN | x | y | Y | f | sits in | note |
+|---|---|---|---|---|---|---|
+| 00 | 0.2420 | -0.0720 | +0.000 | +0.00 | `sinus_venosus` | centre; the veins arrive here |
+| 01 | 0.2370 | -0.0710 | +0.004 | +0.06 | `sinus_venosus` | sinoatrial opening |
+| 02 | 0.2290 | -0.0720 | +0.008 | +0.13 | `atrium` |  |
+| 03 | 0.2190 | -0.0740 | +0.009 | +0.15 | `atrium` |  |
+| 04 | 0.2110 | -0.0810 | +0.006 | +0.10 | `atrium` | atrioventricular opening |
+| 05 | 0.2140 | -0.0930 | +0.002 | +0.03 | `ventricle` |  |
+| 06 | 0.2220 | -0.1030 | +0.000 | +0.00 | `ventricle` | near the apex |
+| 07 | 0.2110 | -0.1010 | +0.000 | +0.00 | `ventricle` |  |
+| 08 | 0.2030 | -0.0950 | +0.000 | +0.00 | `ventricle` | outflow valve (short conus) |
+| 09 | 0.1930 | -0.0910 | +0.000 | +0.00 | `bulbus_arteriosus` |  |
+| 10 | 0.1810 | -0.0870 | +0.000 | +0.00 | `bulbus_arteriosus` | front tip |
+
+11 control points, length ≈ 0.107 TL, largest gap 0.013 TL.
+
+#### `blood_to_gills_l`
+
+| NN | x | y | Y | f | sits in | note |
+|---|---|---|---|---|---|---|
+| 00 | 0.1810 | -0.0870 | +0.000 | +0.00 | `bulbus_arteriosus` | front tip |
+| 01 | 0.1720 | -0.0840 | +0.000 | +0.00 | `ventral_aorta` |  |
+| 02 | 0.1620 | -0.0800 | +0.000 | +0.00 | `ventral_aorta` | branch point of afferent artery 2 |
+| 03 | 0.1680 | -0.0770 | +0.012 | +0.22 | `afferent_branchial` | afferent 2 leaves the aorta |
+| 04 | 0.1760 | -0.0740 | +0.020 | +0.36 | `afferent_branchial` |  |
+| 05 | 0.1820 | -0.0700 | +0.026 | +0.47 | `afferent_branchial` | enters the lower end of arch 2 |
+| 06 | 0.1870 | -0.0580 | +0.031 | +0.55 | `afferent_branchial` | along arch 2 |
+| 07 | 0.1910 | -0.0470 | +0.034 | +0.59 | `afferent_branchial` |  |
+| 08 | 0.1950 | -0.0360 | +0.036 | +0.62 | `afferent_branchial` |  |
+| 09 | 0.1980 | -0.0260 | +0.038 | +0.65 | `afferent_branchial` |  |
+| 10 | 0.2010 | -0.0160 | +0.039 | +0.66 | `afferent_branchial` |  |
+| 11 | 0.2040 | -0.0060 | +0.040 | +0.68 | `afferent_branchial` | mid-arch |
+| 12 | 0.2110 | -0.0080 | +0.043 | +0.72 | `gill` | into a filament of arch 2 (lamellae) |
+| 13 | 0.2180 | -0.0100 | +0.045 | +0.74 | `gill` | half-way along the filament |
+
+14 control points, length ≈ 0.140 TL, largest gap 0.014 TL.
+
+#### `blood_from_gills_l`
+
+| NN | x | y | Y | f | sits in | note |
+|---|---|---|---|---|---|---|
+| 00 | 0.2180 | -0.0060 | +0.045 | +0.74 | `gill` | filament of arch 2, returning |
+| 01 | 0.2100 | -0.0020 | +0.041 | +0.68 | `gill` | filament base |
+| 02 | 0.2070 | +0.0040 | +0.040 | +0.67 | `efferent_branchial` | efferent 2 on arch 2 |
+| 03 | 0.2100 | +0.0140 | +0.039 | +0.65 | `efferent_branchial` |  |
+| 04 | 0.2130 | +0.0240 | +0.038 | +0.63 | `efferent_branchial` |  |
+| 05 | 0.2150 | +0.0340 | +0.037 | +0.61 | `efferent_branchial` |  |
+| 06 | 0.2160 | +0.0450 | +0.034 | +0.56 | `efferent_branchial` |  |
+| 07 | 0.2170 | +0.0540 | +0.031 | +0.51 | `efferent_branchial` | top of arch 2 |
+| 08 | 0.2140 | +0.0450 | +0.025 | +0.41 | `efferent_branchial` | epibranchial artery turns medially |
+| 09 | 0.2110 | +0.0360 | +0.018 | +0.30 | `efferent_branchial` |  |
+| 10 | 0.2080 | +0.0290 | +0.012 | +0.20 | `efferent_branchial` | joins the left aortic root (lateral dorsal aorta) |
+| 11 | 0.2150 | +0.0280 | +0.008 | +0.13 | `efferent_branchial` |  |
+| 12 | 0.2220 | +0.0290 | +0.000 | +0.00 | `dorsal_aorta` | left and right roots unite |
+| 13 | 0.2320 | +0.0320 | +0.000 | +0.00 | `dorsal_aorta` | between the head-kidney lobes |
+| 14 | 0.2450 | +0.0370 | +0.000 | +0.00 | `dorsal_aorta` |  |
+| 15 | 0.2600 | +0.0410 | +0.000 | +0.00 | `dorsal_aorta` | under the first vertebrae |
+
+16 control points, length ≈ 0.160 TL, largest gap 0.016 TL.
+
+#### `blood_head`
+
+| NN | x | y | Y | f | sits in | note |
+|---|---|---|---|---|---|---|
+| 00 | 0.2080 | +0.0290 | +0.012 | +0.20 | `efferent_branchial` | left aortic root |
+| 01 | 0.1960 | +0.0270 | +0.012 | +0.21 | `efferent_branchial` | carotid artery (part of the efferent_branchial object) |
+| 02 | 0.1830 | +0.0270 | +0.011 | +0.20 | `efferent_branchial` | carotid |
+| 03 | 0.1700 | +0.0280 | +0.010 | +0.19 | `efferent_branchial` | carotid |
+| 04 | 0.1570 | +0.0290 | +0.008 | +0.15 | `efferent_branchial` | carotid |
+| 05 | 0.1460 | +0.0310 | +0.006 | +0.12 | `efferent_branchial` | carotid at the skull-floor opening |
+| 06 | 0.1500 | +0.0440 | +0.004 | +0.08 | `brain` | under the hypothalamus |
+| 07 | 0.1620 | +0.0550 | +0.006 | +0.11 | `brain` | optic lobe (capillaries) |
+| 08 | 0.1760 | +0.0600 | +0.008 | +0.15 | `brain` | optic lobe and cerebellum |
+| 09 | 0.1860 | +0.0520 | +0.012 | +0.21 | `brain` | back of the brain, leaving |
+| 10 | 0.1830 | +0.0400 | +0.019 | +0.34 | `cardinal_veins` | vein through the skull wall (particles may cross bone here) |
+| 11 | 0.1800 | +0.0280 | +0.024 | +0.43 | `cardinal_veins` | left anterior cardinal vein |
+| 12 | 0.1950 | +0.0240 | +0.025 | +0.43 | `cardinal_veins` |  |
+| 13 | 0.2100 | +0.0220 | +0.025 | +0.42 | `cardinal_veins` |  |
+| 14 | 0.2250 | +0.0190 | +0.024 | +0.39 | `cardinal_veins` |  |
+| 15 | 0.2400 | +0.0150 | +0.023 | +0.36 | `cardinal_veins` | meets the posterior cardinal; the duct of Cuvier begins |
+| 16 | 0.2430 | +0.0000 | +0.029 | +0.46 | `cardinal_veins` | duct of Cuvier |
+| 17 | 0.2440 | -0.0180 | +0.030 | +0.47 | `cardinal_veins` |  |
+| 18 | 0.2440 | -0.0360 | +0.027 | +0.42 | `cardinal_veins` |  |
+| 19 | 0.2430 | -0.0520 | +0.020 | +0.31 | `cardinal_veins` |  |
+| 20 | 0.2420 | -0.0640 | +0.012 | +0.19 | `cardinal_veins` | enters the left horn of the sinus venosus |
+| 21 | 0.2420 | -0.0710 | +0.004 | +0.06 | `sinus_venosus` |  |
+
+22 control points, length ≈ 0.306 TL, largest gap 0.018 TL.
+
+#### `blood_trunk`
+
+| NN | x | y | Y | f | sits in | note |
+|---|---|---|---|---|---|---|
+| 00 | 0.2600 | +0.0410 | +0.000 | +0.00 | `dorsal_aorta` |  |
+| 01 | 0.3000 | +0.0425 | +0.000 | +0.00 | `dorsal_aorta` | in the groove on top of the trunk kidney |
+| 02 | 0.3400 | +0.0410 | +0.000 | +0.00 | `dorsal_aorta` |  |
+| 03 | 0.3750 | +0.0385 | +0.000 | +0.00 | `dorsal_aorta` |  |
+| 04 | 0.4500 | +0.0325 | +0.000 | +0.00 | `dorsal_aorta` |  |
+| 05 | 0.5250 | +0.0265 | +0.000 | +0.00 | `dorsal_aorta` |  |
+| 06 | 0.5700 | +0.0225 | +0.000 | +0.00 | `dorsal_aorta` | caudal artery from here on, inside the haemal arches |
+| 07 | 0.6250 | +0.0165 | +0.000 | +0.00 | `dorsal_aorta` |  |
+| 08 | 0.7000 | +0.0075 | +0.000 | +0.00 | `dorsal_aorta` |  |
+| 09 | 0.7600 | +0.0015 | +0.000 | +0.00 | `dorsal_aorta` |  |
+| 10 | 0.8100 | -0.0025 | +0.000 | +0.00 | `dorsal_aorta` |  |
+| 11 | 0.8340 | -0.0045 | +0.000 | +0.00 | `dorsal_aorta` | end of the caudal artery |
+| 12 | 0.8360 | -0.0065 | +0.000 | +0.00 | `cardinal_veins` | capillary turn in the tail |
+| 13 | 0.8260 | -0.0085 | +0.000 | +0.00 | `cardinal_veins` | start of the caudal vein |
+| 14 | 0.7800 | -0.0045 | +0.000 | +0.00 | `cardinal_veins` | caudal vein |
+| 15 | 0.7000 | +0.0030 | +0.000 | +0.00 | `cardinal_veins` |  |
+| 16 | 0.6250 | +0.0120 | +0.000 | +0.00 | `cardinal_veins` |  |
+| 17 | 0.5650 | +0.0180 | +0.000 | +0.00 | `cardinal_veins` | caudal vein enters the back of the kidney |
+| 18 | 0.5300 | +0.0220 | +0.006 | +0.10 | `cardinal_veins` | left posterior cardinal vein, inside the kidney |
+| 19 | 0.4500 | +0.0280 | +0.008 | +0.12 | `cardinal_veins` | inside the kidney |
+| 20 | 0.3750 | +0.0340 | +0.008 | +0.11 | `cardinal_veins` | inside the kidney |
+| 21 | 0.3000 | +0.0390 | +0.008 | +0.12 | `cardinal_veins` | inside the kidney |
+| 22 | 0.2620 | +0.0370 | +0.010 | +0.15 | `cardinal_veins` | inside the kidney |
+| 23 | 0.2490 | +0.0280 | +0.015 | +0.23 | `cardinal_veins` | through the head kidney |
+| 24 | 0.2410 | +0.0150 | +0.023 | +0.36 | `cardinal_veins` | duct of Cuvier begins |
+| 25 | 0.2430 | +0.0000 | +0.029 | +0.46 | `cardinal_veins` | duct of Cuvier |
+| 26 | 0.2440 | -0.0250 | +0.029 | +0.46 | `cardinal_veins` |  |
+| 27 | 0.2430 | -0.0500 | +0.021 | +0.33 | `cardinal_veins` |  |
+| 28 | 0.2420 | -0.0640 | +0.012 | +0.19 | `cardinal_veins` | enters the sinus venosus |
+| 29 | 0.2420 | -0.0710 | +0.004 | +0.06 | `sinus_venosus` |  |
+
+30 control points, length ≈ 1.285 TL, largest gap 0.080 TL.
+
+#### `blood_gut`
+
+| NN | x | y | Y | f | sits in | note |
+|---|---|---|---|---|---|---|
+| 00 | 0.2450 | +0.0370 | +0.000 | +0.00 | `dorsal_aorta` |  |
+| 01 | 0.2560 | +0.0400 | +0.000 | +0.00 | `dorsal_aorta` | the gut (coeliacomesenteric) artery leaves the aorta |
+| 02 | 0.2620 | +0.0290 | +0.000 | +0.00 | `dorsal_aorta` | gut artery, through a notch at the front of the trunk kidney |
+| 03 | 0.2680 | +0.0170 | -0.002 | -0.03 | `dorsal_aorta` | gut artery, in front of the swim bladder |
+| 04 | 0.2730 | +0.0050 | -0.010 | -0.15 | `dorsal_aorta` | gut artery, right of the stomach entrance |
+| 05 | 0.2820 | -0.0080 | -0.015 | -0.22 | `dorsal_aorta` | gut artery in the mesentery |
+| 06 | 0.2920 | -0.0200 | -0.019 | -0.28 | `dorsal_aorta` | gut artery |
+| 07 | 0.3000 | -0.0300 | -0.024 | -0.35 | `intestine` | hepatic loop (snap to the nearest intestine centreline point) |
+| 08 | 0.3300 | -0.0580 | -0.030 | -0.43 | `intestine` | hepatic loop (snap) |
+| 09 | 0.4000 | -0.0950 | -0.028 | -0.41 | `intestine` | distal coil, outer turn (snap) |
+| 10 | 0.4550 | -0.1200 | -0.020 | -0.30 | `intestine` | distal coil (snap) |
+| 11 | 0.4850 | -0.0900 | -0.012 | -0.19 | `intestine` | distal coil (snap) |
+| 12 | 0.4700 | -0.0900 | +0.000 | +0.00 | `hepatic_portal_vein` | starts in the midline gap between the two coils |
+| 13 | 0.4450 | -0.0850 | +0.000 | +0.00 | `hepatic_portal_vein` |  |
+| 14 | 0.4200 | -0.0800 | -0.002 | -0.03 | `hepatic_portal_vein` |  |
+| 15 | 0.3950 | -0.0780 | -0.004 | -0.06 | `hepatic_portal_vein` |  |
+| 16 | 0.3700 | -0.0800 | -0.005 | -0.07 | `hepatic_portal_vein` |  |
+| 17 | 0.3500 | -0.0830 | -0.004 | -0.06 | `hepatic_portal_vein` | enters the liver |
+| 18 | 0.3300 | -0.0810 | -0.001 | -0.01 | `liver` | portal branches and sinusoids |
+| 19 | 0.3100 | -0.0770 | +0.000 | +0.00 | `liver` |  |
+| 20 | 0.2900 | -0.0740 | +0.000 | +0.00 | `liver` |  |
+| 21 | 0.2700 | -0.0710 | +0.000 | +0.00 | `liver` | the hepatic vein starts |
+| 22 | 0.2580 | -0.0700 | +0.000 | +0.00 | `hepatic_vein` |  |
+| 23 | 0.2500 | -0.0700 | +0.000 | +0.00 | `hepatic_vein` | through the transverse septum |
+| 24 | 0.2455 | -0.0710 | +0.000 | +0.00 | `sinus_venosus` | enters the back of the sinus venosus |
+| 25 | 0.2420 | -0.0720 | +0.000 | +0.00 | `sinus_venosus` |  |
+
+26 control points, length ≈ 0.574 TL, largest gap 0.079 TL.
+
+#### `water_l`
+
+| NN | x | y | Y | f | sits in | note |
+|---|---|---|---|---|---|---|
+| 00 | -0.0100 | -0.0100 | +0.000 | +0.00 | (outside) | in front of the open mouth |
+| 01 | 0.0040 | -0.0100 | +0.000 | +0.00 | `mouth` | between the lips |
+| 02 | 0.0200 | -0.0120 | +0.002 | +0.13 | `buccal_cavity` |  |
+| 03 | 0.0400 | -0.0160 | +0.005 | +0.21 | `buccal_cavity` |  |
+| 04 | 0.0600 | -0.0190 | +0.008 | +0.25 | `buccal_cavity` |  |
+| 05 | 0.0800 | -0.0210 | +0.010 | +0.27 | `buccal_cavity` |  |
+| 06 | 0.1000 | -0.0220 | +0.012 | +0.29 | `buccal_cavity` |  |
+| 07 | 0.1200 | -0.0210 | +0.015 | +0.33 | `buccal_cavity` |  |
+| 08 | 0.1400 | -0.0190 | +0.018 | +0.37 | `buccal_cavity` |  |
+| 09 | 0.1600 | -0.0160 | +0.022 | +0.42 | `buccal_cavity` |  |
+| 10 | 0.1780 | -0.0130 | +0.027 | +0.49 | `buccal_cavity` | pharynx, lateral pocket |
+| 11 | 0.1950 | -0.0110 | +0.032 | +0.55 | `buccal_cavity` | against the inner face of arches 2 and 3 |
+| 12 | 0.2100 | -0.0110 | +0.037 | +0.62 | `gill_arches` | gill slit between arch 2 and arch 3 |
+| 13 | 0.2190 | -0.0100 | +0.044 | +0.72 | `gill` | between the filaments, across the lamellae |
+| 14 | 0.2300 | -0.0090 | +0.050 | +0.80 | `opercular_cavity` | behind the gill sieve |
+| 15 | 0.2450 | -0.0090 | +0.054 | +0.85 | `opercular_cavity` |  |
+| 16 | 0.2600 | -0.0100 | +0.058 | +0.89 | `opercular_cavity` |  |
+| 17 | 0.2730 | -0.0110 | +0.061 | +0.91 | `opercular_cavity` | under the rear edge of the operculum |
+| 18 | 0.2840 | -0.0120 | +0.072 | +1.06 | (outside) | out through the opercular slit |
+| 19 | 0.2980 | -0.0130 | +0.080 | +1.16 | (outside) | beside the body; fade out here |
+
+20 control points, length ≈ 0.326 TL, largest gap 0.021 TL.
+
+## C-4. Heartbeat timing (action `heartbeat`, 1.0 s loop)
+
+**Real heart rate.** Resting Nile tilapia at 26 °C (450–500 g fish, ECG electrodes): **about 41–45 beats min⁻¹** (Gyamfi et al. 2024: control 44.7 ± 4.0 and 40.9 ± 12.5 bpm). A swimming study measured a resting rate of 46.75 ± 1.13 bpm, rising at higher swimming speeds. Heart rate rises with temperature (Maricondi-Massari et al. 1998, fish acclimated to 15 and 35 °C) and is higher in small fish and during activity. **Use "about 40–60 beats per minute at rest at 25–30 °C, faster when active, warmer or small"** in the content. The upper value of 60 is an estimate for smaller fish. The 1.0 s loop is **60 bpm**, at the top of that range, which is fine for teaching. If the web wants a "real-time resting" option, play the action at 0.75× (45 bpm).
+
+**Contraction order** (fish heart, Farrell & Smith 2017): `sinus_venosus` → `atrium` → `ventricle`, each contraction starting just after the previous one. The `bulbus_arteriosus` does **not** contract. It is elastic, swells as the ventricle ejects, then slowly recoils, which keeps blood flowing into the gills between beats (a windkessel). In fishes the **atrial contraction does most of the filling of the ventricle**, unlike in mammals, where most ventricular filling is passive.
+
+Keys (t in seconds within the 1.0 s loop, value = shape-key weight 0–1; ease in and out between keys):
+
+| Chamber | Shape key | 0 → 1 (contract / expand) | Held | 1 → 0 (relax) | Full-key size change (volume) | Linear scale at full key |
+|---|---|---|---|---|---|---|
+| `sinus_venosus` | `contract` | 0.00 → 0.08 | — | 0.08 → 0.20 | −20 % | ≈ 0.93 |
+| `atrium` | `contract` | 0.06 → 0.20 | — | 0.20 → 0.40, then slow refill to 1.00 | −60 % | ≈ 0.74 (shrink mostly in height and width, pull toward the AV opening) |
+| `ventricle` | `fill` (optional) | 0.10 → 0.28 (+10 % volume as the atrium empties into it) | — | back to 0 at 0.30 | +10 % | ≈ 1.03 |
+| `ventricle` | `contract` | 0.28 → 0.45 | 0.45 → 0.50 | 0.50 → 0.70 | −45 % (stroke volume / end-diastolic volume, est.; ejection is strong in this spongy ventricle) | ≈ 0.82 |
+| `bulbus_arteriosus` | `expand` | 0.30 → 0.48 | — | 0.48 → 1.00 (slow, ease-out: half gone by 0.65) | +35 % | radius ≈ 1.16, length ≈ 1.02 |
+
+Notes:
+- With these keys the sinus venosus contracts first (0.00–0.08). The atrium peaks at 0.20, the ventricle at 0.45–0.50, and the bulbus at about 0.48. The gap of about 0.25 s between atrial and ventricular peaks is about right for the fish atrioventricular delay at this heart rate (est. from fish ECG P–R intervals of 0.2–0.3 s at 40–60 bpm). Ventricular contraction (0.28–0.70) takes about 40 % of the cycle, which is typical.
+- The magnitudes are **slightly exaggerated for visibility**: real atrial and ventricular volume changes are of this order, but the sinus venosus change is smaller (est.).
+- Use only shape keys or heart bones (spec section 3). The heart sits on the head bone; `breathe` does not move it.
+- Particle timing on `blood_heart` (suggested): particles advance SV→atrium in 0.00–0.15, atrium→ventricle in 0.10–0.30, and ventricle→bulbus in 0.30–0.50. The bulbus then releases them into `blood_to_gills_*` at a steadier rate (speed ×0.6 at minimum, ×1.4 at maximum) through the rest of the loop. This is what the bulbus is for.
+
+## C-5. Buccal and opercular pumps against `breathe` (2.0 s loop)
+
+The existing `breathe`: lower jaw opening `m(t) = 0.5 + 0.5 cos(πt)`, so the **mouth is fully open at t = 0 and 2.0 s and closed at t = 1.0 s**. The operculum opens as `1 − m`, so it is **most open at t = 1.0 s** and closed at 0/2.0 s.
+
+Real pattern (Hughes & Shelton 1958; Hughes 1960; the classic "double pump"): **buccal pressure pump** in front of the gills, **opercular suction pump** behind them. The pressure in the buccal cavity is higher than in the opercular cavity for almost the whole cycle, so water flows across the gills in one direction almost continuously. A brief reversal can occur at the changeover.
+
+| Phase (t, s) | Mouth | Operculum slit | Buccal cavity | Opercular cavity | Water |
+|---|---|---|---|---|---|
+| 1.5 → 2.0 / 0.0 | opening → fully open | closing → closed (the valve-like membrane seals the slit) | **expanding** (floor drops), pressure just below outside → water **enters the mouth** | expanding (suction), pressure lower still | **enters at the mouth**; continues slowly across the gills, pulled by the opercular suction |
+| 0.0 → 0.5 | open → half-closed | closed → starting to open | at its largest, starts to shrink | at its largest | inflow through the mouth tapers off and ends by about 0.5 |
+| 0.5 → 1.5 | closing (closed at 1.0) → opening | opening → fully open at 1.0 → closing | **shrinking** (pressure pump), pressure above the opercular cavity | shrinking, water pushed out | **flows fast across the gills and exits** under the operculum's free edge |
+| ≈ 1.5 | half open | half open | changeover | changeover | across-gill flow slowest (brief near-zero) |
+
+**Rules for the particles (water_l, water_r):**
+- **Enter** (spawn at `water_*_00` and move through the mouth to `_02`) only while `m(t) > 0.5`, i.e. **t ∈ [1.5, 2.0) ∪ [0, 0.5]**. Spawn rate ∝ m(t), so it peaks at t = 0/2.0.
+- **Through the buccal cavity:** speed ×0.6–1.0 throughout.
+- **Across the gills** (the `gill_arches` slit and `gill` points): continuous. Speed ∝ 0.4 + 0.6 · (1 − m(t)): fastest at t = 1.0, slowest (×0.4, never zero) at t = 0/2.0.
+- **Exit** (pass the operculum's free edge, the `opercular_cavity` → outside points) only while `1 − m(t) > 0.5`, i.e. **t ∈ [0.5, 1.5]**, peaking at t = 1.0. Before then, particles wait (slowly drift) in the opercular cavity.
+- This matches spec section 5 ("water enters when the mouth is open, leaves when the operculum is open"). It is a two-stroke simplification of the real near-continuous flow. **Do not animate the brief reversal.**
+
+**Real rate:** resting Nile tilapia at 26 °C ventilate about **50 breaths min⁻¹** (opercular beats; Gyamfi et al. 2024: 49.5 ± 1.7 min⁻¹), i.e. one cycle every 1.2 s. The 2.0 s loop (30 per minute) is slowed down for teaching. In hypoxia, Nile tilapia increase gill ventilation mainly by making each breath bigger rather than more frequent (Fernandes & Rantin 1994, abstract only).
+
+## C-6. Key numbers for the content (sources in the C list)
+
+| Quantity | Value | Use in content |
+|---|---|---|
+| Oxygen in water vs air | Water holds about 1/30 as much O2 as the same volume of air (at 20–25 °C, about 8 mg L⁻¹ vs about 280 mg L⁻¹) | lower + upper |
+| O2 extraction from water by the gills | Countercurrent gills can take up **more than 80 %** of the O2 in water passing over them; a parallel (concurrent) system could reach at most about 50 % | upper |
+| Pressure before and after the gills (rainbow trout, resting, swimming freely) | Ventral aorta 40/32 mmHg, dorsal aorta 29/25 mmHg, veins about 9 mmHg: **about a quarter to a third of the pressure is lost in the gills** | upper |
+| Share of cardiac output through the gills | **100 %**: the whole cardiac output passes through the gills | lower + upper |
+| Water flow vs blood flow (ventilation-perfusion) | Fish pump about **10–20 times more water over the gills than blood through them** (est., textbook range), because water carries so little O2 | upper |
+| Tilapia low-O2 tolerance | Survive dawn DO **< 0.3 mg L⁻¹** in ponds (SRAC 283); critical O2 level about **11 % air saturation at 25 °C** (Fernandes & Rantin 1989, in Collins et al. 2013 table 1), very low for a fish | upper |
+| Tilapia resting heart rate | 40–60 bpm at 25–30 °C (C-4) | lower + upper |
+| Tilapia breathing rate | about 50 per minute at 26 °C (C-5) | lower + upper |
+| O2 saturation for particle colours | Blood leaving the gills ≈ 0.95; venous blood returning to the heart ≈ 0.3–0.5 (est.; set to 0.35 for a clear colour contrast); water entering 1.0, leaving ≈ 0.4 (est.) | `o2_start` and `o2_end` |
+
+## C-7. Changes to earlier sections of this file
+
+- **I-5, "Ventral aorta (not a part id)"**: superseded. `ventral_aorta` is now its own part (C-1). Do **not** put it in the `bulbus_arteriosus` object.
+- **I-5, "Animation: none required"**: superseded by C-4.
+- **I-9, head kidney lobes**: move the lobe centres from Y ±0.0100 to **Y ±0.0115** (inner faces from Y ±0.0025 to ±0.0040), so `dorsal_aorta` (radius 0.00225) passes between them with ≥ 0.0015 clearance. Also carve the dorsal groove and allow the posterior cardinal veins inside (C-0, allowed overlaps 1–2).
+- **I-12**: `gill` stays as built. The new `gill_arches` follow its filament bases (C-2.1).
+
+## C-8. Uncertainties and proposals (not applied)
+
+1. **Artery positions within the arch.** The ABA lateral and EBA medial, both on the filament side of the bar, are a simplification of the general teleost pattern. I found no tilapia-specific cross-section of the arch vessels, and the textbook figures I know differ in detail. Visual risk is low (0.004 apart).
+2. **Carotid and aortic roots inside `efferent_branchial`, gut artery inside `dorsal_aorta`, caudal vein inside `cardinal_veins`.** Proposal: optional separate ids `carotid_artery`, `coeliacomesenteric_artery` and `caudal_vein` if the content later wants to highlight them alone.
+3. **Optional per-arch paths:** `blood_to_gills_l_a1` … `_a4` and `blood_from_gills_l_a1` … `_a4`, so that particles visibly use all 4 arches. With the current paths only arch 2 carries particles. The web could also spawn a few particles along the other arches using the part geometry.
+4. **Opercular cavity timing** is simplified (C-2.3, C-5).
+5. **Heart rate:** the only tilapia bpm values I could read directly are from large fish (≈ 450 g, 26 °C). The upper value of "60" for small fish is an estimate.
+6. **Ventilation-perfusion ratio** of 10–20 and water O2 leaving ≈ 0.4 are textbook-range estimates, not tilapia measurements.
+7. **The hepatic portal route** threads a crowded region. Coordinates are guidance; the order is binding.
+
+## Circulatory and respiratory sources
+
+C1. Gyamfi S., Edziyie R.E., Obirikorang K.A., Adjei-Boateng D., Skov P.V. (2024) Nile tilapia (*Oreochromis niloticus*) show high tolerance to acute ammonia exposure but lose metabolic scope during prolonged exposure at low concentration. *Aquatic Toxicology* 271: 106932 (26 °C; control HR 44.7 bpm, ventilation 49.5 min⁻¹). https://doi.org/10.1016/j.aquatox.2024.106932
+C2. Maricondi-Massari M., Kalinin A.L., Glass M.L., Rantin F.T. (1998) The effects of temperature on oxygen uptake, gill ventilation and ECG waveforms in the Nile tilapia, *Oreochromis niloticus*. *J. Thermal Biology* 23(5): 283–290 (abstract only). https://scholarhub.vn/publication/The-effects-of-temperature-on-oxygen-uptake-gill-ventilation-and-ecg-waveforms-in-the-nile-tilapia-Oreochromis-niloticus/bbac5b51-1afc-4405-bfc4-6b9660cd88e4
+C3. Farrell A.P., Smith F. (2017) Cardiac form, function and physiology. In Gamperl A.K. et al. (eds.) *Fish Physiology* 36A, *The Cardiovascular System: Morphology, Control and Function*, pp. 155–264. https://doi.org/10.1016/bs.fp.2017.07.001
+C4. Stevens E.D., Randall D.J. (1967) Changes in blood pressure, heart rate and breathing rate during moderate swimming activity in rainbow trout. *J. Exp. Biol.* 46: 307–315. https://cob.silverchair.com/jeb/article/46/2/307/21194/Changes-in-Blood-Pressure-Heart-Rate-and-Breathing
+C5. Hughes G.M., Shelton G. (1958) The mechanism of gill ventilation in three freshwater teleosts. *J. Exp. Biol.* 35: 807–823. https://typeset.io/pdf/the-mechanism-of-gill-ventilation-in-three-freshwater-hoz45f3rra.pdf
+C6. Hughes G.M. (1960) A comparative study of gill ventilation in marine teleosts. *J. Exp. Biol.* 37: 28–45. https://scilit.com/publications/4d5f7a1107bb0d81f5d3f3d8144e7418
+C7. Evans D.H., Piermarini P.M., Potts W.T.W. (1999) Ionic transport in the fish gill epithelium. *J. Exp. Zool.* 283: 641–652 (whole cardiac output passes the gills; countercurrent; filament and lamella circulation, fig. 1b). https://people.clas.ufl.edu/devans/files/DHEJEZ.pdf
+C8. Evans D.H., Piermarini P.M., Choe K.P. (2005) The multifunctional fish gill. *Physiol. Rev.* 85: 97–177. https://doi.org/10.1152/physrev.00050.2003
+C9. Olson K.R. (2002) Vascular anatomy of the fish gill. *J. Exp. Zool.* 293(3) (pages not verified; same issue as Wilson J.M., Laurent P. (2002) Fish gill morphology: inside out, *J. Exp. Zool.* 293: 192–213). Afferent arteries bring O2-poor blood to the filaments and efferent arteries return O2-rich blood. Related: Olson K.R. (1991) Vasculature of the fish gill: anatomical correlates of physiological functions. *J. Electron Microsc. Tech.* https://data.zhenzhi.com/details/1/983490667
+C10. Monteiro S.M., Oliveira E., Fontaínhas-Fernandes A., Sousa M. (2010) Fine structure of the branchial epithelium in the teleost *Oreochromis niloticus*. *J. Morphol.* (2010) (abstract only). https://www.pubmed.gov/20143320/
+C11. Kisia S.M., Hughes G.M. (1992) Estimation of oxygen-diffusing capacity in the gills of different sizes of a tilapia, *Oreochromis niloticus*. *J. Zool.* 227 (citation only; not read). Listed at https://cambridge.org/core/journals/journal-of-the-marine-biological-association-of-the-united-kingdom/article/on-different-methods-available-for-measuring-the-area-of-gill-secondary-lamellae-of-fishes/0F541F5C770BD5D62069789301FE6A42
+C12. Fernandes M.N., Rantin F.T. (1989) Respiratory responses of *Oreochromis niloticus* (Pisces, Cichlidae) to environmental hypoxia under different thermal conditions. *J. Fish Biol.* 35: 509–519. Its O2crit values (11 % saturation at 25 °C, 19 % at 35 °C) were read in Collins G.M. et al. (2013) *Conservation Physiology* 1: cot029, table 1. https://doi.org/10.1093/conphys/cot029
+C13. Popma T., Masser M. (1999) *Tilapia: Life History and Biology.* SRAC Publication 283 (survive dawn DO < 0.3 mg L⁻¹). https://thefishsite.com/articles/tilapia-life-history-and-biology
+C14. Urry L.A. et al. *Campbell Biology*, 12th ed. (2020), ch. 42, Gas exchange (countercurrent exchange removes > 80 % of the O2 in water passing the gills; O2 in water vs air). Pearson.
+C15. Sadava D. et al. *Life: The Science of Biology*, 11th ed., §48.2, Fish gills use countercurrent flow to maximize gas exchange.
+C16. Helfman G.S. et al. (2009) *The Diversity of Fishes*, 2nd ed., chapters on circulation and respiration (ventral aorta, afferent and efferent branchial arteries, dorsal aorta, cardinal and hepatic portal veins, ducts of Cuvier).

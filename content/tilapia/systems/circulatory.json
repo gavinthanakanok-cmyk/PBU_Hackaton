@@ -1,0 +1,284 @@
+{
+  "system": { "id": "circulatory", "name_th": "ระบบหมุนเวียนเลือด", "name_en": "Circulatory system" },
+  "overview": {
+    "lower": "หัวใจของปลานิลมี 2 ห้อง คือเอเทรียมและเวนทริเคิล หัวใจสูบฉีดเลือดที่มีออกซิเจนต่ำไปที่เหงือกก่อน เลือดรับแก๊สออกซิเจนที่เหงือก แล้วไหลต่อไปเลี้ยงสมอง กล้ามเนื้อ ลำไส้ และอวัยวะอื่นทั่วร่างกาย จากนั้นจึงไหลกลับเข้าหัวใจ เลือดผ่านหัวใจเพียงครั้งเดียวในหนึ่งรอบ ต่างจากคนที่เลือดผ่านหัวใจ 2 ครั้ง คือไปปอดครั้งหนึ่งและไปทั่วร่างกายอีกครั้งหนึ่ง",
+    "upper": "ปลามีระบบหมุนเวียนเลือดแบบปิด (closed circulatory system) และเป็นวงจรเดียว (single circulation) ลำดับคือ ไซนัสวีโนซัส → เอเทรียม → เวนทริเคิล → บัลบัสอาร์เทอริโอซัส → หลอดเลือดแดงใหญ่ด้านท้อง → หลอดเลือดแดงนำเลือดเข้าเหงือก → หลอดเลือดฝอยในแผ่นเหงือกย่อย → หลอดเลือดแดงนำเลือดออกจากเหงือก → หลอดเลือดแดงใหญ่ด้านหลัง → หลอดเลือดฝอยทั่วร่างกาย → หลอดเลือดดำ → ไซนัสวีโนซัส หัวใจมีแต่เลือดที่มีออกซิเจนต่ำ เลือดที่ผ่านเหงือกแล้วไม่ได้กลับมารับแรงดันจากหัวใจอีก ความดันจึงลดลงหลังผ่านหลอดเลือดฝอยในเหงือก และเลือดไหลไปทั่วร่างกายด้วยความดันที่เหลืออยู่ ซึ่งเพียงพอสำหรับปลาที่มีน้ำช่วยพยุงตัวและมีอัตราเมแทบอลิซึมต่ำกว่าสัตว์เลือดอุ่น"
+  },
+  "parts": [
+    {
+      "id": "ventral_aorta",
+      "name_th": "หลอดเลือดแดงใหญ่ด้านท้อง",
+      "name_en": "Ventral aorta",
+      "paired": false,
+      "layer": "organ",
+      "systems": ["circulatory"],
+      "lower": {
+        "summary": "หลอดเลือดแดงใหญ่ด้านท้องเป็นหลอดเลือดเส้นเดียวที่ต่อจากหัวใจ ทอดไปข้างหน้าใต้เหงือกตรงบริเวณคอหอยของปลา",
+        "function": "หลอดเลือดนี้รับเลือดที่หัวใจสูบฉีดออกมา แล้วส่งต่อไปยังเหงือกทั้งสองข้าง เลือดในหลอดเลือดนี้มีออกซิเจนต่ำ เพราะยังไม่ได้ผ่านเหงือก หลอดเลือดแดงหมายถึงหลอดเลือดที่นำเลือดออกจากหัวใจ ไม่ได้หมายความว่ามีออกซิเจนสูงเสมอ"
+      },
+      "upper": {
+        "summary": "หลอดเลือดแดงใหญ่ด้านท้อง (ventral aorta) ต่อจากบัลบัสอาร์เทอริโอซัส ทอดไปทางหัวตามแนวกลางลำตัวใต้กระดูกโค้งเหงือก และแตกแขนงเป็นหลอดเลือดแดงนำเลือดเข้าเหงือก (afferent branchial artery) 4 คู่ ไปยังกระดูกโค้งเหงือกทั้ง 4 คู่",
+        "function": "เลือดทั้งหมดที่หัวใจสูบฉีดออกมา (cardiac output) ต้องผ่านหลอดเลือดนี้ไปเหงือก ความดันเลือดในหลอดเลือดนี้จึงสูงที่สุดในร่างกายปลา ในปลาเทราต์ที่ว่ายน้ำอิสระวัดได้ประมาณ 40/32 มิลลิเมตรปรอท ผนังบัลบัสที่ยืดหยุ่นช่วยให้ความดันในหลอดเลือดนี้ขึ้นลงไม่มากระหว่างจังหวะการเต้นของหัวใจ",
+        "detail": "หลอดเลือดแดงใหญ่ด้านท้องเป็นโครงสร้างพื้นฐานของสัตว์มีกระดูกสันหลังทุกกลุ่มในระยะเอ็มบริโอ ในสัตว์บก แขนงที่เคยไปเหงือกเปลี่ยนไปเป็นหลอดเลือดแดงที่ไปหัว (carotid) ส่วนโค้งเอออร์ตา (aortic arch) และหลอดเลือดแดงที่ไปปอด (pulmonary artery) จึงพบหลอดเลือดที่ไปเหงือกเฉพาะในสัตว์ที่หายใจด้วยเหงือก"
+      },
+      "animation": null,
+      "fun_fact": "หลอดเลือดแดงใหญ่ด้านท้องของปลาเป็นหลอดเลือดแดงที่มีเลือดออกซิเจนต่ำ ต่างจากเอออร์ตาของคนที่มีเลือดออกซิเจนสูง",
+      "sources": [
+        { "title": "Helfman G.S. et al. (2009) The Diversity of Fishes, 2nd ed. Wiley-Blackwell (circulation chapter)", "url": "https://www.wiley.com/en-us/The+Diversity+of+Fishes%3A+Biology%2C+Evolution%2C+and+Ecology%2C+2nd+Edition-p-9781405124942" },
+        { "title": "Stevens E.D., Randall D.J. (1967) Changes in blood pressure, heart rate and breathing rate during moderate swimming activity in rainbow trout. J. Exp. Biol. 46: 307", "url": "https://cob.silverchair.com/jeb/article/46/2/307/21194/Changes-in-Blood-Pressure-Heart-Rate-and-Breathing" },
+        { "title": "Evans D.H., Piermarini P.M., Potts W.T.W. (1999) Ionic transport in the fish gill epithelium. J. Exp. Zool. 283: 641–652", "url": "https://people.clas.ufl.edu/devans/files/DHEJEZ.pdf" }
+      ]
+    },
+    {
+      "id": "afferent_branchial",
+      "name_th": "หลอดเลือดแดงนำเลือดเข้าเหงือก",
+      "name_en": "Afferent branchial arteries",
+      "paired": true,
+      "layer": "organ",
+      "systems": ["circulatory", "respiratory"],
+      "lower": {
+        "summary": "หลอดเลือดแดงนำเลือดเข้าเหงือกเป็นหลอดเลือดเล็ก ๆ ข้างละ 4 เส้น แยกจากหลอดเลือดแดงใหญ่ด้านท้องไปตามกระดูกโค้งเหงือกแต่ละอัน",
+        "function": "หลอดเลือดนี้นำเลือดที่มีออกซิเจนต่ำเข้าไปในซี่เหงือก เพื่อให้เลือดรับแก๊สออกซิเจนจากน้ำ และปล่อยแก๊สคาร์บอนไดออกไซด์ออกสู่น้ำ"
+      },
+      "upper": {
+        "summary": "หลอดเลือดแดงนำเลือดเข้าเหงือก (afferent branchial artery) มี 4 คู่ ทอดขึ้นไปตามร่องของกระดูกโค้งเหงือกจากด้านล่างขึ้นด้านบน และแตกแขนงเข้าซี่เหงือกทุกซี่เป็นหลอดเลือดแดงในซี่เหงือก (afferent filament artery)",
+        "function": "จากหลอดเลือดแดงในซี่เหงือก เลือดไหลผ่านหลอดเลือดเล็ก ๆ เข้าสู่แผ่นเหงือกย่อย (lamella) ซึ่งเป็นช่องเลือดบางมากที่มีเซลล์ค้ำ (pillar cell) กั้นเป็นช่อง เลือดในแผ่นเหงือกย่อยไหลสวนทางกับน้ำ การไหลสวนทางนี้ทำให้รับออกซิเจนได้มาก หลอดเลือดนี้จึงมีขนาดเล็กลงเรื่อย ๆ จากล่างขึ้นบน เพราะเลือดถูกแบ่งเข้าซี่เหงือกไปตลอดทาง",
+        "detail": "ในปลานิลแขนงที่ไปกระดูกโค้งเหงือกคู่ที่ 3 และ 4 มักแยกออกจากหลอดเลือดแดงใหญ่ด้านท้องร่วมกันใกล้หัวใจ ส่วนแขนงคู่ที่ 1 และ 2 แยกออกไปทางด้านหน้า ลักษณะนี้พบทั่วไปในปลากระดูกแข็ง ในโมเดลวางหลอดเลือดนี้ไว้ด้านนอกของกระดูกโค้งเหงือก ชิดฐานซี่เหงือก ซึ่งเป็นภาพอย่างง่ายของการจัดเรียงจริง"
+      },
+      "animation": null,
+      "fun_fact": null,
+      "sources": [
+        { "title": "Evans D.H., Piermarini P.M., Choe K.P. (2005) The multifunctional fish gill. Physiological Reviews 85: 97–177", "url": "https://doi.org/10.1152/physrev.00050.2003" },
+        { "title": "Evans D.H., Piermarini P.M., Potts W.T.W. (1999) Ionic transport in the fish gill epithelium. J. Exp. Zool. 283: 641–652 (fig. 1b: filament and lamella circulation)", "url": "https://people.clas.ufl.edu/devans/files/DHEJEZ.pdf" },
+        { "title": "Helfman G.S. et al. (2009) The Diversity of Fishes, 2nd ed. Wiley-Blackwell (circulation chapter)", "url": "https://www.wiley.com/en-us/The+Diversity+of+Fishes%3A+Biology%2C+Evolution%2C+and+Ecology%2C+2nd+Edition-p-9781405124942" }
+      ]
+    },
+    {
+      "id": "efferent_branchial",
+      "name_th": "หลอดเลือดแดงนำเลือดออกจากเหงือก",
+      "name_en": "Efferent branchial arteries",
+      "paired": true,
+      "layer": "organ",
+      "systems": ["circulatory", "respiratory"],
+      "lower": {
+        "summary": "หลอดเลือดแดงนำเลือดออกจากเหงือกเป็นหลอดเลือดข้างละ 4 เส้น ทอดตามกระดูกโค้งเหงือกคู่กับหลอดเลือดที่นำเลือดเข้า แล้วไปรวมกันใต้กะโหลก",
+        "function": "หลอดเลือดนี้รับเลือดที่มีออกซิเจนสูงจากซี่เหงือก แล้วนำไปส่งให้หลอดเลือดแดงใหญ่ด้านหลัง เพื่อส่งต่อไปเลี้ยงทั่วร่างกาย บางส่วนแยกไปเลี้ยงสมองโดยตรง"
+      },
+      "upper": {
+        "summary": "หลอดเลือดแดงนำเลือดออกจากเหงือก (efferent branchial artery) มี 4 คู่ เก็บเลือดจากหลอดเลือดแดงออกจากซี่เหงือก (efferent filament artery) แล้วไหลขึ้นไปทางด้านบนของกระดูกโค้งเหงือก ต่อเป็นหลอดเลือดที่ไปรวมกันเป็นรากของหลอดเลือดแดงใหญ่ด้านหลัง (lateral dorsal aorta) ทั้งสองข้าง",
+        "function": "เลือดในหลอดเลือดนี้มีออกซิเจนสูงที่สุดในร่างกายปลา ทางด้านหน้าของรากหลอดเลือดแดงใหญ่ด้านหลังมีหลอดเลือดแดงคาโรติด (carotid artery) แยกไปเลี้ยงสมองและตา สมองจึงได้รับเลือดที่มีออกซิเจนสูงที่สุดก่อนอวัยวะอื่น",
+        "detail": "หลอดเลือดแดงนำเลือดเข้าและออกจากเหงือกเป็นหลอดเลือดแดงทั้งคู่ แต่มีหลอดเลือดฝอยของแผ่นเหงือกย่อยคั่นอยู่ตรงกลาง ซึ่งต่างจากสัตว์ส่วนใหญ่ที่หลอดเลือดฝอยอยู่ระหว่างหลอดเลือดแดงกับหลอดเลือดดำ ความดันเลือดลดลงเมื่อผ่านหลอดเลือดฝอยนี้ ในปลาเทราต์ความดันในหลอดเลือดแดงหลังเหงือกประมาณ 29/25 มิลลิเมตรปรอท เทียบกับ 40/32 มิลลิเมตรปรอทก่อนเข้าเหงือก"
+      },
+      "animation": null,
+      "fun_fact": null,
+      "sources": [
+        { "title": "Evans D.H., Piermarini P.M., Choe K.P. (2005) The multifunctional fish gill. Physiological Reviews 85: 97–177", "url": "https://doi.org/10.1152/physrev.00050.2003" },
+        { "title": "Stevens E.D., Randall D.J. (1967) Changes in blood pressure, heart rate and breathing rate during moderate swimming activity in rainbow trout. J. Exp. Biol. 46: 307", "url": "https://cob.silverchair.com/jeb/article/46/2/307/21194/Changes-in-Blood-Pressure-Heart-Rate-and-Breathing" },
+        { "title": "Helfman G.S. et al. (2009) The Diversity of Fishes, 2nd ed. Wiley-Blackwell (circulation chapter)", "url": "https://www.wiley.com/en-us/The+Diversity+of+Fishes%3A+Biology%2C+Evolution%2C+and+Ecology%2C+2nd+Edition-p-9781405124942" }
+      ]
+    },
+    {
+      "id": "dorsal_aorta",
+      "name_th": "หลอดเลือดแดงใหญ่ด้านหลัง",
+      "name_en": "Dorsal aorta",
+      "paired": false,
+      "layer": "organ",
+      "systems": ["circulatory"],
+      "lower": {
+        "summary": "หลอดเลือดแดงใหญ่ด้านหลังเป็นหลอดเลือดเส้นใหญ่ที่ทอดยาวใต้กระดูกสันหลัง ตั้งแต่บริเวณเหงือกไปจนถึงโคนหาง",
+        "function": "หลอดเลือดนี้นำเลือดที่มีออกซิเจนสูงจากเหงือกไปเลี้ยงร่างกาย มีแขนงแยกไปยังกล้ามเนื้อ ไต ลำไส้ และอวัยวะต่าง ๆ ทำหน้าที่คล้ายเอออร์ตาของคน แต่เลือดที่ไหลในหลอดเลือดนี้มาจากเหงือก ไม่ได้มาจากหัวใจโดยตรง"
+      },
+      "upper": {
+        "summary": "หลอดเลือดแดงใหญ่ด้านหลัง (dorsal aorta) เกิดจากรากทั้งสองข้างมารวมกันใต้ฐานกะโหลก ทอดไปตามแนวกลางใต้ปล้องกระดูกสันหลังและเหนือไต ช่วงหางผ่านในช่องของส่วนโค้งฮีมัล (haemal arch) เรียกว่าหลอดเลือดแดงหาง (caudal artery)",
+        "function": "แขนงสำคัญคือหลอดเลือดแดงไปทางเดินอาหาร (coeliacomesenteric artery) ซึ่งแยกลงไปเลี้ยงกระเพาะอาหาร ลำไส้ ตับ และม้าม แขนงอื่นไปเลี้ยงไต ต่อมเพศ และกล้ามเนื้อลำตัวแต่ละปล้อง เลือดไหลในหลอดเลือดนี้ด้วยความดันที่เหลือหลังผ่านเหงือก กล้ามเนื้อลำตัวที่หดตัวตอนว่ายน้ำยังช่วยบีบหลอดเลือดดำให้เลือดไหลกลับหัวใจ",
+        "detail": "ในสัตว์เลี้ยงลูกด้วยนม เอออร์ตารับเลือดจากเวนทริเคิลซ้ายโดยตรง ความดันจึงสูงประมาณ 120/80 มิลลิเมตรปรอท แต่ในปลา หลอดเลือดแดงใหญ่ด้านหลังอยู่หลังเหงือก ความดันจึงต่ำกว่ามาก ข้อจำกัดนี้เป็นเหตุผลหนึ่งที่ปลามีอัตราเมแทบอลิซึมต่ำกว่านกและสัตว์เลี้ยงลูกด้วยนม"
+      },
+      "animation": null,
+      "fun_fact": null,
+      "sources": [
+        { "title": "OpenStax Biology 2e, 40.1 Overview of the Circulatory System", "url": "https://openstax.org/books/biology-2e/pages/40-1-overview-of-the-circulatory-system" },
+        { "title": "Stevens E.D., Randall D.J. (1967) Changes in blood pressure, heart rate and breathing rate during moderate swimming activity in rainbow trout. J. Exp. Biol. 46: 307", "url": "https://cob.silverchair.com/jeb/article/46/2/307/21194/Changes-in-Blood-Pressure-Heart-Rate-and-Breathing" },
+        { "title": "Helfman G.S. et al. (2009) The Diversity of Fishes, 2nd ed. Wiley-Blackwell (circulation chapter)", "url": "https://www.wiley.com/en-us/The+Diversity+of+Fishes%3A+Biology%2C+Evolution%2C+and+Ecology%2C+2nd+Edition-p-9781405124942" }
+      ]
+    },
+    {
+      "id": "cardinal_veins",
+      "name_th": "หลอดเลือดดำคาร์ดินัล",
+      "name_en": "Cardinal veins",
+      "paired": false,
+      "layer": "organ",
+      "systems": ["circulatory"],
+      "lower": {
+        "summary": "หลอดเลือดดำคาร์ดินัลเป็นหลอดเลือดดำใหญ่ที่รวบรวมเลือดจากหัว ลำตัว และหาง แล้วนำกลับเข้าหัวใจ",
+        "function": "เลือดที่ให้ออกซิเจนแก่เซลล์ไปแล้วจะมีออกซิเจนต่ำและมีแก๊สคาร์บอนไดออกไซด์มาก หลอดเลือดดำเหล่านี้นำเลือดนั้นกลับไปที่ไซนัสวีโนซัสของหัวใจ เหมือนหลอดเลือดดำของคนที่นำเลือดกลับเข้าหัวใจ"
+      },
+      "upper": {
+        "summary": "หลอดเลือดดำคาร์ดินัล (cardinal veins) ประกอบด้วยหลอดเลือดดำคาร์ดินัลส่วนหน้า (anterior cardinal vein) ที่รับเลือดจากหัวและสมอง หลอดเลือดดำคาร์ดินัลส่วนหลัง (posterior cardinal vein) ที่ทอดผ่านไต และหลอดเลือดดำหาง (caudal vein) ทั้งสองส่วนรวมกันเป็นท่อคูเวียร์ (duct of Cuvier) ข้างละหนึ่งท่อ ซึ่งเทเลือดเข้าไซนัสวีโนซัส",
+        "function": "หลอดเลือดดำหางนำเลือดจากกล้ามเนื้อหางเข้าสู่ไต แล้วผ่านหลอดเลือดฝอยในไตก่อนออกทางหลอดเลือดดำคาร์ดินัลส่วนหลัง ระบบนี้เรียกว่าระบบพอร์ทัลไต (renal portal system) พบในปลาและสัตว์มีกระดูกสันหลังชั้นต่ำ ความดันในหลอดเลือดดำต่ำมาก การหดตัวของกล้ามเนื้อลำตัวขณะว่ายน้ำจึงช่วยดันเลือดกลับหัวใจ",
+        "detail": "ท่อคูเวียร์และหลอดเลือดดำคาร์ดินัลพบในเอ็มบริโอของสัตว์มีกระดูกสันหลังทุกกลุ่ม ในสัตว์เลี้ยงลูกด้วยนม หลอดเลือดดำคาร์ดินัลเปลี่ยนไปเป็นหลอดเลือดดำใหญ่ (vena cava) ซึ่งเทเลือดเข้าเอเทรียมขวาแทนไซนัสวีโนซัส สัตว์เลี้ยงลูกด้วยนมไม่มีระบบพอร์ทัลไต ส่วนนกและสัตว์เลื้อยคลานยังมีระบบนี้อยู่บางส่วน"
+      },
+      "animation": null,
+      "fun_fact": null,
+      "sources": [
+        { "title": "Helfman G.S. et al. (2009) The Diversity of Fishes, 2nd ed. Wiley-Blackwell (circulation chapter)", "url": "https://www.wiley.com/en-us/The+Diversity+of+Fishes%3A+Biology%2C+Evolution%2C+and+Ecology%2C+2nd+Edition-p-9781405124942" },
+        { "title": "Farrell A.P., Smith F. (2017) Cardiac form, function and physiology. Fish Physiology 36A: 155–264", "url": "https://doi.org/10.1016/bs.fp.2017.07.001" }
+      ]
+    },
+    {
+      "id": "hepatic_portal_vein",
+      "name_th": "หลอดเลือดดำพอร์ทัลตับ",
+      "name_en": "Hepatic portal vein",
+      "paired": false,
+      "layer": "organ",
+      "systems": ["circulatory", "digestive"],
+      "lower": {
+        "summary": "หลอดเลือดดำพอร์ทัลตับเป็นหลอดเลือดดำที่รวบรวมเลือดจากลำไส้ แล้วนำไปที่ตับ",
+        "function": "เลือดจากลำไส้มีสารอาหารที่ย่อยและดูดซึมแล้วอยู่มาก หลอดเลือดนี้นำเลือดไปผ่านตับก่อนกลับเข้าหัวใจ ตับจึงเก็บสะสมสารอาหารและกำจัดสารพิษบางชนิดได้ก่อนเลือดไหลไปทั่วร่างกาย เหมือนในร่างกายของคน"
+      },
+      "upper": {
+        "summary": "หลอดเลือดดำพอร์ทัลตับ (hepatic portal vein) ทอดระหว่างหลอดเลือดฝอย 2 ชุด คือหลอดเลือดฝอยที่ผนังลำไส้ และช่องเลือด (sinusoid) ในตับ ระบบนี้เรียกว่าระบบพอร์ทัลตับ (hepatic portal system)",
+        "function": "ตับใช้สารอาหารจากลำไส้ เช่น สะสมกลูโคสเป็นไกลโคเจน และเปลี่ยนสารพิษบางชนิด ในปลานิล เนื้อเยื่อตับอ่อนส่วนที่สร้างน้ำย่อยกระจายอยู่ในตับรอบหลอดเลือดดำพอร์ทัล จึงเรียกตับของปลานิลว่าตับและตับอ่อนรวมกัน (hepatopancreas)",
+        "detail": "ระบบพอร์ทัลตับพบในสัตว์มีกระดูกสันหลังทุกกลุ่ม รวมทั้งคน ในเว็บนี้ เส้นทางเลือดของทางเดินอาหารจึงยาวกว่าเส้นทางอื่น เพราะผ่านหลอดเลือดฝอย 2 ชุด เลือดในหลอดเลือดดำพอร์ทัลตับมีออกซิเจนต่ำ แต่มีสารอาหารสูงหลังปลากินอาหาร"
+      },
+      "animation": null,
+      "fun_fact": null,
+      "sources": [
+        { "title": "OpenStax Biology 2e, 40.1 Overview of the Circulatory System", "url": "https://openstax.org/books/biology-2e/pages/40-1-overview-of-the-circulatory-system" },
+        { "title": "A gross, histological and cytological study of the liver of Talapia nilotica (1973, University of Houston)", "url": "https://uh-ir.tdl.org/items/fff435fa-eee4-4150-adbc-37dec8fd16ef" },
+        { "title": "Helfman G.S. et al. (2009) The Diversity of Fishes, 2nd ed. Wiley-Blackwell (circulation chapter)", "url": "https://www.wiley.com/en-us/The+Diversity+of+Fishes%3A+Biology%2C+Evolution%2C+and+Ecology%2C+2nd+Edition-p-9781405124942" }
+      ]
+    },
+    {
+      "id": "hepatic_vein",
+      "name_th": "หลอดเลือดดำตับ",
+      "name_en": "Hepatic vein",
+      "paired": false,
+      "layer": "organ",
+      "systems": ["circulatory"],
+      "lower": {
+        "summary": "หลอดเลือดดำตับเป็นหลอดเลือดดำสั้น ๆ ที่ออกจากด้านหน้าของตับไปยังหัวใจ",
+        "function": "หลอดเลือดนี้นำเลือดที่ผ่านตับแล้วกลับไปเข้าไซนัสวีโนซัสของหัวใจ"
+      },
+      "upper": {
+        "summary": "หลอดเลือดดำตับ (hepatic vein) รวบรวมเลือดจากช่องเลือดในตับ แล้วผ่านแผ่นกั้นระหว่างช่องท้องกับช่องหัวใจ (transverse septum) เข้าทางด้านหลังของไซนัสวีโนซัส",
+        "function": "หลอดเลือดดำตับเป็นปลายทางของระบบพอร์ทัลตับ เลือดจากทางเดินอาหารจึงไม่ไหลเข้าหัวใจโดยตรง แต่ต้องผ่านตับก่อนเสมอ หัวใจปลาอยู่ชิดตับ หลอดเลือดนี้จึงสั้นมาก",
+        "detail": "ในคน หลอดเลือดดำตับเทเลือดเข้าหลอดเลือดดำใหญ่ส่วนล่าง (inferior vena cava) ก่อนเข้าเอเทรียมขวา ส่วนในปลา หลอดเลือดดำตับเทเลือดเข้าไซนัสวีโนซัสโดยตรง"
+      },
+      "animation": null,
+      "fun_fact": null,
+      "sources": [
+        { "title": "Helfman G.S. et al. (2009) The Diversity of Fishes, 2nd ed. Wiley-Blackwell (circulation chapter)", "url": "https://www.wiley.com/en-us/The+Diversity+of+Fishes%3A+Biology%2C+Evolution%2C+and+Ecology%2C+2nd+Edition-p-9781405124942" },
+        { "title": "OpenStax Biology 2e, 40.1 Overview of the Circulatory System", "url": "https://openstax.org/books/biology-2e/pages/40-1-overview-of-the-circulatory-system" }
+      ]
+    }
+  ],
+  "flows": [
+    { "id": "through_heart", "kind": "blood", "paths": ["blood_heart"], "o2_start": 0.35, "o2_end": 0.35, "speed": 1.0, "label_th": "เลือดออกซิเจนต่ำไหลผ่านหัวใจ 4 ส่วน", "label_en": "O2-poor blood through the heart" },
+    { "id": "deoxygenated_to_gills", "kind": "blood", "paths": ["blood_to_gills_l", "blood_to_gills_r"], "o2_start": 0.35, "o2_end": 0.35, "speed": 1.0, "label_th": "เลือดออกซิเจนต่ำจากหัวใจไปเหงือก", "label_en": "O2-poor blood from the heart to the gills" },
+    { "id": "oxygenated_from_gills", "kind": "blood", "paths": ["blood_from_gills_l", "blood_from_gills_r"], "o2_start": 0.95, "o2_end": 0.95, "speed": 0.8, "label_th": "เลือดออกซิเจนสูงจากเหงือกไปหลอดเลือดแดงใหญ่ด้านหลัง", "label_en": "O2-rich blood from the gills to the dorsal aorta" },
+    { "id": "head_loop", "kind": "blood", "paths": ["blood_head"], "o2_start": 0.95, "o2_end": 0.35, "speed": 0.8, "label_th": "เลือดเลี้ยงหัวและสมอง แล้วกลับหัวใจ", "label_en": "Blood to the head and brain and back to the heart" },
+    { "id": "trunk_loop", "kind": "blood", "paths": ["blood_trunk"], "o2_start": 0.95, "o2_end": 0.35, "speed": 0.8, "label_th": "เลือดเลี้ยงลำตัวและหาง ผ่านไต แล้วกลับหัวใจ", "label_en": "Blood to the trunk and tail, through the kidney and back to the heart" },
+    { "id": "gut_liver_loop", "kind": "blood", "paths": ["blood_gut"], "o2_start": 0.95, "o2_end": 0.35, "speed": 0.7, "label_th": "เลือดเลี้ยงลำไส้ ผ่านตับ แล้วกลับหัวใจ", "label_en": "Blood to the gut, through the liver and back to the heart" }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title_th": "วงจรเลือดของปลา",
+      "title_en": "The fish's blood circuit",
+      "lower": "หัวใจปลาอยู่ใต้เหงือกตรงคอหอย สีม่วงคล้ำคือเลือดที่มีออกซิเจนต่ำ และสีแดงสดคือเลือดที่มีออกซิเจนสูง ลองดูว่าเลือดไหลจากหัวใจไปเหงือก แล้วไปทั่วร่างกาย ก่อนกลับมาที่หัวใจ เลือดผ่านหัวใจเพียงครั้งเดียวในหนึ่งรอบ",
+      "upper": "ปลามีระบบหมุนเวียนเลือดแบบปิดและเป็นวงจรเดียว (single circulation) คือ หัวใจ → เหงือก → ร่างกาย → หัวใจ หลอดเลือดฝอยเรียงต่อกัน 2 ชุดในหนึ่งรอบ คือในเหงือกและในอวัยวะของร่างกาย หัวใจปลาจึงมีเพียงเลือดที่มีออกซิเจนต่ำ ต่างจากสัตว์ที่มีปอด ซึ่งเลือดกลับเข้าหัวใจหลังรับออกซิเจน",
+      "highlight": ["sinus_venosus", "atrium", "ventricle", "bulbus_arteriosus", "ventral_aorta", "gill", "dorsal_aorta", "cardinal_veins"],
+      "flows": ["through_heart", "deoxygenated_to_gills", "oxygenated_from_gills", "head_loop", "trunk_loop", "gut_liver_loop"],
+      "animations": ["heartbeat", "breathe"],
+      "camera": "side",
+      "inset": null
+    },
+    {
+      "id": "s2",
+      "title_th": "หัวใจบีบตัวตามลำดับ",
+      "title_en": "The heart contracts in order",
+      "lower": "หัวใจปลามี 2 ห้อง คือเอเทรียมและเวนทริเคิล และมีส่วนรับเลือดกับส่วนส่งเลือดอยู่หัวท้าย เลือดไหลเป็นทางเดียว คือ ไซนัสวีโนซัส → เอเทรียม → เวนทริเคิล → บัลบัสอาร์เทอริโอซัส ส่วนต่าง ๆ บีบตัวตามลำดับนี้ เลือดจึงไม่ไหลย้อนกลับ ปลานิลที่พักอยู่ในน้ำอุ่น 25 ถึง 30 องศาเซลเซียส มีหัวใจเต้นประมาณ 40 ถึง 60 ครั้งต่อนาที",
+      "upper": "ไซนัสวีโนซัสบีบตัวก่อนเล็กน้อย ตามด้วยเอเทรียม ซึ่งบีบเลือดเกือบทั้งหมดลงสู่เวนทริเคิล ในปลา การบีบตัวของเอเทรียมเป็นแรงหลักที่เติมเลือดให้เวนทริเคิล จากนั้นเวนทริเคิลที่มีผนังหนาบีบตัวแรง ลิ้นกั้นทางเข้าและทางออกของเวนทริเคิลป้องกันเลือดไหลย้อน บัลบัสอาร์เทอริโอซัสไม่บีบตัวเอง แต่ขยายเก็บเลือดแล้วค่อย ๆ หดกลับ ปลานิลขนาดประมาณ 450 กรัมที่ 26 องศาเซลเซียส มีหัวใจเต้นขณะพักประมาณ 41 ถึง 45 ครั้งต่อนาที และเต้นเร็วขึ้นเมื่อว่ายน้ำหรือน้ำอุ่นขึ้น จังหวะในภาพเท่ากับ 60 ครั้งต่อนาที",
+      "highlight": ["sinus_venosus", "atrium", "ventricle", "bulbus_arteriosus"],
+      "flows": ["through_heart"],
+      "animations": ["heartbeat"],
+      "camera": "ventral",
+      "inset": null
+    },
+    {
+      "id": "s3",
+      "title_th": "จากหัวใจสู่เหงือก",
+      "title_en": "From the heart to the gills",
+      "lower": "เลือดออกจากหัวใจทางหลอดเลือดแดงใหญ่ด้านท้อง แล้วแยกเข้าหลอดเลือดแดงนำเลือดเข้าเหงือกข้างละ 4 เส้น ตามกระดูกโค้งเหงือกทั้ง 4 คู่ เลือดที่ไปเหงือกยังมีออกซิเจนต่ำ",
+      "upper": "เลือดทั้งหมดที่หัวใจสูบฉีดออกมาไหลผ่านเหงือก ความดันเลือดก่อนเข้าเหงือกสูงที่สุดในร่างกาย และบัลบัสที่ยืดหยุ่นช่วยให้เลือดไหลเข้าเหงือกค่อนข้างสม่ำเสมอ ไม่กระแทกแผ่นเหงือกย่อยที่บางมาก หลอดเลือดแดงนำเลือดเข้าเหงือกแตกแขนงเข้าซี่เหงือกทุกซี่ แล้วเข้าสู่แผ่นเหงือกย่อยที่เป็นบริเวณแลกเปลี่ยนแก๊ส",
+      "highlight": ["bulbus_arteriosus", "ventral_aorta", "afferent_branchial", "gill"],
+      "flows": ["through_heart", "deoxygenated_to_gills"],
+      "animations": ["heartbeat", "breathe"],
+      "camera": "gills",
+      "inset": null
+    },
+    {
+      "id": "s4",
+      "title_th": "รับออกซิเจนที่เหงือก",
+      "title_en": "Picking up oxygen at the gills",
+      "lower": "ในซี่เหงือก เลือดอยู่ใกล้น้ำมาก แก๊สออกซิเจนจึงแพร่จากน้ำเข้าสู่เลือด และแก๊สคาร์บอนไดออกไซด์แพร่จากเลือดออกสู่น้ำ เลือดเปลี่ยนเป็นสีแดงสด แล้วไหลออกทางหลอดเลือดแดงนำเลือดออกจากเหงือก ไปรวมกันเป็นหลอดเลือดแดงใหญ่ด้านหลัง",
+      "upper": "เลือดในแผ่นเหงือกย่อยไหลสวนทางกับน้ำ (countercurrent exchange) จึงรับออกซิเจนได้มาก ดูรายละเอียดในระบบหายใจ หลังผ่านหลอดเลือดฝอยในเหงือก ความดันเลือดลดลง ในปลาเทราต์ความดันลดจากประมาณ 40/32 เหลือประมาณ 29/25 มิลลิเมตรปรอท หรือหายไปประมาณหนึ่งในสี่ถึงหนึ่งในสาม ที่เหลือต้องพอดันเลือดไปทั่วร่างกาย นี่คือข้อจำกัดของวงจรเดียว",
+      "highlight": ["gill", "afferent_branchial", "efferent_branchial", "dorsal_aorta"],
+      "flows": ["deoxygenated_to_gills", "oxygenated_from_gills"],
+      "animations": ["heartbeat", "breathe"],
+      "camera": "gills",
+      "inset": null
+    },
+    {
+      "id": "s5",
+      "title_th": "เลี้ยงสมอง ลำตัว และหาง",
+      "title_en": "Supplying the brain, trunk and tail",
+      "lower": "เลือดออกซิเจนสูงส่วนหนึ่งไปเลี้ยงสมองและตาก่อน ส่วนใหญ่ไหลไปตามหลอดเลือดแดงใหญ่ด้านหลังใต้กระดูกสันหลังจนถึงหาง เซลล์กล้ามเนื้อใช้ออกซิเจนสำหรับว่ายน้ำ เลือดจึงมีออกซิเจนต่ำลง แล้วไหลกลับทางหลอดเลือดดำคาร์ดินัล",
+      "upper": "หลอดเลือดแดงคาโรติด (carotid artery) แยกจากรากของหลอดเลือดแดงใหญ่ด้านหลังไปเลี้ยงสมอง สมองจึงได้เลือดที่มีออกซิเจนสูงที่สุด เลือดจากหางกลับทางหลอดเลือดดำหาง และผ่านหลอดเลือดฝอยในไตก่อน (ระบบพอร์ทัลไต) แล้วออกทางหลอดเลือดดำคาร์ดินัลส่วนหลัง ความดันในหลอดเลือดดำต่ำมาก การหดตัวของกล้ามเนื้อลำตัวขณะว่ายน้ำจึงช่วยดันเลือดกลับหัวใจ",
+      "highlight": ["efferent_branchial", "dorsal_aorta", "brain", "myomeres", "kidney", "cardinal_veins"],
+      "flows": ["head_loop", "trunk_loop"],
+      "animations": ["heartbeat", "swim"],
+      "camera": "side",
+      "inset": null
+    },
+    {
+      "id": "s6",
+      "title_th": "ลำไส้และตับ",
+      "title_en": "Gut and liver",
+      "lower": "หลอดเลือดแดงแขนงหนึ่งไปเลี้ยงกระเพาะอาหารและลำไส้ เลือดที่ออกจากลำไส้มีสารอาหารมาก และไหลไปตามหลอดเลือดดำพอร์ทัลตับเข้าสู่ตับก่อน ตับเก็บสะสมสารอาหารและกำจัดสารพิษบางชนิด แล้วเลือดจึงไหลออกทางหลอดเลือดดำตับไปเข้าหัวใจ เหมือนในร่างกายของคน",
+      "upper": "หลอดเลือดแดงไปทางเดินอาหาร (coeliacomesenteric artery) แยกจากหลอดเลือดแดงใหญ่ด้านหลัง เลือดผ่านหลอดเลือดฝอยในผนังลำไส้ แล้วผ่านช่องเลือดในตับอีกชุดหนึ่ง ระบบนี้เรียกว่าระบบพอร์ทัลตับ (hepatic portal system) ปลานิลกินพืชและมีลำไส้ยาวหลายเท่าของความยาวลำตัว เส้นทางนี้จึงยาว ตับของปลานิลมีเนื้อเยื่อตับอ่อนแทรกอยู่รอบหลอดเลือดดำพอร์ทัล",
+      "highlight": ["dorsal_aorta", "stomach", "intestine", "hepatic_portal_vein", "liver", "hepatic_vein"],
+      "flows": ["gut_liver_loop"],
+      "animations": ["heartbeat"],
+      "camera": "side",
+      "inset": null
+    },
+    {
+      "id": "s7",
+      "title_th": "กลับสู่หัวใจ",
+      "title_en": "Back to the heart",
+      "lower": "เลือดจากหัว ลำตัว หาง และตับไหลกลับมารวมกันที่ไซนัสวีโนซัส แล้วเริ่มรอบใหม่ หัวใจปลาจึงมีแต่เลือดที่มีออกซิเจนต่ำ ส่วนหัวใจของคนมี 4 ห้อง และแยกเลือดที่มีออกซิเจนต่ำกับสูงออกจากกัน",
+      "upper": "หลอดเลือดดำคาร์ดินัลส่วนหน้าและส่วนหลังรวมกันเป็นท่อคูเวียร์ (duct of Cuvier) ข้างละท่อ แล้วเทเลือดเข้าไซนัสวีโนซัสพร้อมกับหลอดเลือดดำตับ ความดันเลือดดำที่กลับเข้าหัวใจต่ำมาก ไซนัสวีโนซัสที่มีผนังบางจึงทำหน้าที่เป็นที่พักเลือดก่อนเข้าเอเทรียม วงจรเดียวนี้เหมาะกับปลาที่มีอัตราเมแทบอลิซึมต่ำ แต่สัตว์ที่มีปอดได้พัฒนาวงจรคู่ ซึ่งเลือดกลับมารับแรงดันจากหัวใจอีกครั้งหลังรับออกซิเจน",
+      "highlight": ["cardinal_veins", "hepatic_vein", "sinus_venosus", "atrium", "ventricle"],
+      "flows": ["head_loop", "trunk_loop", "gut_liver_loop", "through_heart"],
+      "animations": ["heartbeat"],
+      "camera": "ventral",
+      "inset": null
+    }
+  ],
+  "comparison": {
+    "upper": "ปลามีหัวใจ 2 ห้อง (เอเทรียม 1 ห้อง และเวนทริเคิล 1 ห้อง) และเป็นวงจรเดียว เลือดผ่านหัวใจครั้งเดียวต่อรอบ และความดันลดลงหลังผ่านเหงือก สัตว์สะเทินน้ำสะเทินบกตัวเต็มวัยมีหัวใจ 3 ห้อง (เอเทรียม 2 ห้อง และเวนทริเคิล 1 ห้อง) และมีวงจรคู่ (double circulation) คือวงจรปอดและผิวหนัง (pulmocutaneous circuit) กับวงจรร่างกาย (systemic circuit) เลือดจากปอดกลับเข้าหัวใจก่อนแล้วถูกสูบฉีดออกไปทั่วร่างกายด้วยความดันสูงอีกครั้ง แต่เลือดที่มีออกซิเจนสูงและต่ำผสมกันได้บางส่วนในเวนทริเคิลห้องเดียว ซึ่งเหมาะกับสัตว์ที่แลกเปลี่ยนแก๊สทางผิวหนังด้วย สัตว์เลื้อยคลานส่วนใหญ่มีหัวใจ 3 ห้อง โดยมีผนังกั้นเวนทริเคิลไม่สมบูรณ์ ส่วนจระเข้มีหัวใจ 4 ห้อง นกและสัตว์เลี้ยงลูกด้วยนมมีหัวใจ 4 ห้อง และแยกวงจรคู่อย่างสมบูรณ์ หัวใจซีกขวาส่งเลือดไปปอดด้วยความดันต่ำ ซึ่งไม่ทำลายหลอดเลือดฝอยในปอดที่บาง หัวใจซีกซ้ายส่งเลือดออกซิเจนสูงไปทั่วร่างกายด้วยความดันสูง เลือดจึงไหลแรงพอสำหรับสัตว์เลือดอุ่นที่มีอัตราเมแทบอลิซึมสูง สิ่งที่ปลาทำไม่ได้คือการเพิ่มแรงดันเลือดหลังรับออกซิเจน เพราะเหงือกอยู่ระหว่างหัวใจกับร่างกาย ถึงอย่างนั้น น้ำช่วยพยุงตัวปลา และปลาเป็นสัตว์เลือดเย็นที่ใช้พลังงานน้อยกว่า วงจรเดียวจึงเพียงพอ"
+  },
+  "sources": [
+    { "title": "OpenStax Biology 2e, 40.1 Overview of the Circulatory System (single and double circulation; 2-, 3- and 4-chambered hearts)", "url": "https://openstax.org/books/biology-2e/pages/40-1-overview-of-the-circulatory-system" },
+    { "title": "Farrell A.P., Smith F. (2017) Cardiac form, function and physiology. In Fish Physiology 36A: The Cardiovascular System, pp. 155–264", "url": "https://doi.org/10.1016/bs.fp.2017.07.001" },
+    { "title": "Gyamfi S. et al. (2024) Nile tilapia (Oreochromis niloticus) show high tolerance to acute ammonia exposure but lose metabolic scope during prolonged exposure at low concentration. Aquatic Toxicology 271: 106932 (26 °C, resting heart rate 41–45 bpm)", "url": "https://doi.org/10.1016/j.aquatox.2024.106932" },
+    { "title": "Maricondi-Massari M., Kalinin A.L., Glass M.L., Rantin F.T. (1998) The effects of temperature on oxygen uptake, gill ventilation and ECG waveforms in the Nile tilapia, Oreochromis niloticus. Journal of Thermal Biology 23(5): 283–290", "url": "https://scholarhub.vn/publication/The-effects-of-temperature-on-oxygen-uptake-gill-ventilation-and-ecg-waveforms-in-the-nile-tilapia-Oreochromis-niloticus/bbac5b51-1afc-4405-bfc4-6b9660cd88e4" },
+    { "title": "Stevens E.D., Randall D.J. (1967) Changes in blood pressure, heart rate and breathing rate during moderate swimming activity in rainbow trout. J. Exp. Biol. 46: 307 (ventral aorta 40/32, dorsal aorta 29/25 mmHg)", "url": "https://cob.silverchair.com/jeb/article/46/2/307/21194/Changes-in-Blood-Pressure-Heart-Rate-and-Breathing" },
+    { "title": "Evans D.H., Piermarini P.M., Potts W.T.W. (1999) Ionic transport in the fish gill epithelium. J. Exp. Zool. 283: 641–652 (whole cardiac output passes the gills)", "url": "https://people.clas.ufl.edu/devans/files/DHEJEZ.pdf" },
+    { "title": "Evans D.H., Piermarini P.M., Choe K.P. (2005) The multifunctional fish gill. Physiological Reviews 85: 97–177", "url": "https://doi.org/10.1152/physrev.00050.2003" },
+    { "title": "Helfman G.S. et al. (2009) The Diversity of Fishes, 2nd ed. Wiley-Blackwell (circulation chapter)", "url": "https://www.wiley.com/en-us/The+Diversity+of+Fishes%3A+Biology%2C+Evolution%2C+and+Ecology%2C+2nd+Edition-p-9781405124942" },
+    { "title": "A gross, histological and cytological study of the liver of Talapia nilotica (1973, University of Houston)", "url": "https://uh-ir.tdl.org/items/fff435fa-eee4-4150-adbc-37dec8fd16ef" },
+    { "title": "Pieperhoff S., Bennett W., Farrell A.P. (2009) The intercellular organization of the two muscular systems in the adult salmonid heart (tilapia: spongy myocardium only). Journal of Anatomy 215: 536–547", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2780571/" }
+  ]
+}

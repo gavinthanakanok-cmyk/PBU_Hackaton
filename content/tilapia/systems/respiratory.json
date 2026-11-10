@@ -1,0 +1,196 @@
+{
+  "system": { "id": "respiratory", "name_th": "ระบบหายใจ", "name_en": "Respiratory system" },
+  "overview": {
+    "lower": "ปลานิลหายใจด้วยเหงือก ปลาอ้าปากรับน้ำเข้าช่องปาก แล้วปิดปากดันน้ำผ่านเหงือกออกทางช่องใต้แผ่นปิดเหงือก ขณะที่น้ำไหลผ่าน เหงือกรับแก๊สออกซิเจนที่ละลายในน้ำเข้าสู่เลือด และปล่อยแก๊สคาร์บอนไดออกไซด์ออกสู่น้ำ น้ำไหลผ่านเหงือกทางเดียว ต่างจากคนที่หายใจเข้าและออกทางเดิม",
+    "upper": "ปลากระดูกแข็งใช้ปั๊ม 2 ตัวทำงานต่อกัน คือปั๊มช่องปาก (buccal pump) ด้านหน้าเหงือก และปั๊มช่องเหงือก (opercular pump) ด้านหลังเหงือก ความดันในช่องปากสูงกว่าในช่องเหงือกเกือบตลอดรอบการหายใจ น้ำจึงไหลผ่านเหงือกทางเดียวเกือบต่อเนื่อง ในแผ่นเหงือกย่อย เลือดไหลสวนทางกับน้ำ (countercurrent exchange) จึงดึงออกซิเจนจากน้ำได้มากกว่าร้อยละ 80 ซึ่งจำเป็นเพราะน้ำมีออกซิเจนเพียงประมาณ 1 ใน 30 ของอากาศปริมาตรเท่ากัน ระบบหายใจเชื่อมกับระบบหมุนเวียนเลือดที่เหงือก โดยหัวใจส่งเลือดทั้งหมดผ่านเหงือกก่อนไปเลี้ยงร่างกาย"
+  },
+  "parts": [
+    {
+      "id": "buccal_cavity",
+      "name_th": "ช่องปาก",
+      "name_en": "Buccal cavity",
+      "paired": false,
+      "layer": "organ",
+      "systems": ["respiratory", "digestive"],
+      "lower": {
+        "summary": "ช่องปากเป็นช่องว่างภายในปากและคอหอยของปลา อยู่ด้านหน้าและด้านในของเหงือก",
+        "function": "ช่องปากเป็นทางผ่านของทั้งน้ำและอาหาร เมื่อปลาอ้าปาก ช่องปากขยายและน้ำไหลเข้ามา เมื่อปลาปิดปาก ช่องปากหดและดันน้ำผ่านช่องระหว่างกระดูกโค้งเหงือกไปยังเหงือก ส่วนอาหารถูกกลืนผ่านคอหอยเข้าหลอดอาหาร"
+      },
+      "upper": {
+        "summary": "ช่องปาก (buccal cavity) รวมกับคอหอย (pharynx) เป็นปั๊มแรงดัน (pressure pump) ของการหายใจ พื้นช่องปากยกขึ้นและลดลงได้ด้วยกระดูกไฮออยด์ (hyoid) และเยื่อใต้คาง (branchiostegal membrane)",
+        "function": "จังหวะดูด ปากเปิด พื้นช่องปากลดต่ำ ช่องปากขยายจนความดันต่ำกว่าน้ำภายนอกเล็กน้อย น้ำจึงไหลเข้า จังหวะดัน ปากปิด และมีแผ่นเยื่อด้านในริมฝีปาก (oral valve) กันน้ำไหลออกทางปาก พื้นช่องปากยกขึ้นจนความดันสูงกว่าช่องเหงือก น้ำจึงถูกดันผ่านเหงือก ในปลานิลที่ 26 องศาเซลเซียส จังหวะนี้เกิดประมาณ 50 ครั้งต่อนาทีขณะพัก",
+        "detail": "ปลานิลเป็นปลาหมอสี (cichlid) ที่มีขากรรไกรคอหอย (pharyngeal jaw) อยู่ท้ายช่องปาก ใช้บดอาหาร และปลานิลตัวเมียยังอมไข่และลูกปลาไว้ในช่องปาก (mouthbrooding) ขณะอมไข่ ปลายังต้องสูบน้ำผ่านเหงือกต่อไป สัตว์สะเทินน้ำสะเทินบกก็ใช้ปั๊มช่องปากแบบเดียวกันดันอากาศเข้าปอด"
+      },
+      "animation": "breathe",
+      "fun_fact": "ปลานิลตัวเมียอมไข่และลูกปลาไว้ในช่องปาก จึงต้องหายใจและดูแลลูกไปพร้อมกัน",
+      "sources": [
+        { "title": "Hughes G.M., Shelton G. (1958) The mechanism of gill ventilation in three freshwater teleosts. J. Exp. Biol. 35: 807", "url": "https://typeset.io/pdf/the-mechanism-of-gill-ventilation-in-three-freshwater-hoz45f3rra.pdf" },
+        { "title": "Gyamfi S. et al. (2024) Nile tilapia show high tolerance to acute ammonia exposure. Aquatic Toxicology 271: 106932 (26 °C, ventilation 49.5 breaths per minute)", "url": "https://doi.org/10.1016/j.aquatox.2024.106932" },
+        { "title": "FAO Cultured Aquatic Species Information Programme: Oreochromis niloticus (mouthbrooding)", "url": "https://www.fao.org/fishery/docs/CDrom/aquaculture/I1129m/file/en/en_niletilapia.htm" },
+        { "title": "Brainerd E.L., Owerkowicz T. (2006) Functional morphology and evolution of aspiration breathing in tetrapods. Respiratory Physiology & Neurobiology 154: 73–88", "url": "https://doi.org/10.1016/j.resp.2006.06.003" }
+      ]
+    },
+    {
+      "id": "opercular_cavity",
+      "name_th": "ช่องเหงือก",
+      "name_en": "Opercular cavity",
+      "paired": true,
+      "layer": "organ",
+      "systems": ["respiratory"],
+      "lower": {
+        "summary": "ช่องเหงือกเป็นช่องว่างใต้แผ่นปิดเหงือก อยู่ด้านนอกของเหงือกทั้งสองข้าง",
+        "function": "น้ำที่ผ่านเหงือกแล้วไหลเข้ามาในช่องนี้ แล้วออกไปทางขอบด้านหลังของแผ่นปิดเหงือกเมื่อแผ่นปิดเหงือกเปิด"
+      },
+      "upper": {
+        "summary": "ช่องเหงือก (opercular cavity) ทำหน้าที่เป็นปั๊มดูด (suction pump) อยู่ด้านหลังเหงือก มีแผ่นปิดเหงือกเป็นผนังด้านนอก และมีเยื่อที่ขอบแผ่นปิดเหงือกทำหน้าที่เป็นลิ้นปิดเปิด",
+        "function": "ขณะปลาอ้าปาก แผ่นปิดเหงือกกางออกแต่ขอบยังแนบลำตัว ช่องเหงือกขยายจนความดันต่ำกว่าช่องปาก น้ำจึงถูกดูดผ่านเหงือก จากนั้นแผ่นปิดเหงือกหุบเข้าและขอบยกขึ้น น้ำจึงไหลออกด้านหลัง ปั๊มช่องปากดันน้ำจากด้านหน้า และปั๊มช่องเหงือกดูดน้ำจากด้านหลัง สลับกันทำงาน น้ำจึงไหลผ่านเหงือกเกือบตลอดเวลา มีเพียงช่วงสั้น ๆ ตอนเปลี่ยนจังหวะที่น้ำไหลช้าลงมาก",
+        "detail": "ในภาพจำลอง จังหวะกางแผ่นปิดเหงือกและจังหวะปล่อยน้ำออกถูกรวมเป็นท่าเดียว เพื่อให้ดูง่าย ปลาที่ว่ายเร็วอย่างปลาทูน่าว่ายอ้าปากให้น้ำไหลผ่านเหงือกเอง (ram ventilation) แทนการใช้ปั๊ม ส่วนปลานิลว่ายช้าและอยู่นิ่งบ่อย จึงใช้ปั๊มทั้ง 2 ตัวตลอด"
+      },
+      "animation": "breathe",
+      "fun_fact": null,
+      "sources": [
+        { "title": "Hughes G.M., Shelton G. (1958) The mechanism of gill ventilation in three freshwater teleosts. J. Exp. Biol. 35: 807", "url": "https://typeset.io/pdf/the-mechanism-of-gill-ventilation-in-three-freshwater-hoz45f3rra.pdf" },
+        { "title": "Hughes G.M. (1960) A comparative study of gill ventilation in marine teleosts. J. Exp. Biol. 37: 28 (double pump; ram ventilation in fast swimmers)", "url": "https://scilit.com/publications/4d5f7a1107bb0d81f5d3f3d8144e7418" },
+        { "title": "Helfman G.S. et al. (2009) The Diversity of Fishes, 2nd ed. Wiley-Blackwell (respiration chapter)", "url": "https://www.wiley.com/en-us/The+Diversity+of+Fishes%3A+Biology%2C+Evolution%2C+and+Ecology%2C+2nd+Edition-p-9781405124942" }
+      ]
+    },
+    {
+      "id": "gill_arches",
+      "name_th": "กระดูกโค้งเหงือก",
+      "name_en": "Gill arches",
+      "paired": true,
+      "layer": "skeleton",
+      "systems": ["respiratory", "skeletal"],
+      "lower": {
+        "summary": "กระดูกโค้งเหงือกเป็นกระดูกรูปโค้งข้างละ 4 อัน อยู่ใต้แผ่นปิดเหงือก เป็นโครงค้ำซี่เหงือกสีแดง",
+        "function": "กระดูกโค้งเหงือกค้ำซี่เหงือกให้กางอยู่ในกระแสน้ำ ระหว่างกระดูกโค้งเหงือกแต่ละอันมีช่องให้น้ำไหลผ่านจากช่องปากไปยังช่องเหงือก ภายในกระดูกโค้งเหงือกมีหลอดเลือดที่นำเลือดเข้าและออกจากเหงือก"
+      },
+      "upper": {
+        "summary": "กระดูกโค้งเหงือก (gill arch) แต่ละอันประกอบด้วยกระดูกหลายชิ้นต่อกันเป็นรูปตัว V ตะแคง ส่วนบนยึดกับเพดานคอหอย ส่วนล่างยึดกับกระดูกแกนกลางพื้นคอหอย (basibranchial) ด้านนอกมีซี่เหงือก (gill filament) 2 แถว และด้านในมีซี่กรองเหงือก (gill raker)",
+        "function": "ปลายซี่เหงือกของกระดูกโค้งเหงือกที่อยู่ติดกันชนกัน จึงเป็นตะแกรง (gill sieve) ที่บังคับให้น้ำไหลผ่านระหว่างแผ่นเหงือกย่อย แทนการไหลอ้อมไป กล้ามเนื้อเล็ก ๆ ที่กระดูกโค้งเหงือกปรับมุมของซี่เหงือกได้ ในร่องของกระดูกโค้งเหงือกมีหลอดเลือดแดงนำเลือดเข้าและออกจากเหงือกทอดคู่กันไป",
+        "detail": "กระดูกโค้งเหงือกเกิดจากโครงคอหอยของเอ็มบริโอ (pharyngeal arch) ในปลาหมอสี กระดูกโค้งคู่ที่ 5 ไม่มีซี่เหงือก แต่กลายเป็นขากรรไกรคอหอยด้านล่าง ปลานิลมีซี่กรองเหงือก 27 ถึง 33 ซี่บนกระดูกโค้งอันแรก"
+      },
+      "animation": null,
+      "fun_fact": "ปลานิลมีขากรรไกร 2 ชุด คือขากรรไกรที่ปาก และขากรรไกรคอหอยที่เกิดจากกระดูกโค้งเหงือกคู่ที่ 5 ซึ่งไม่มีซี่เหงือก",
+      "sources": [
+        { "title": "FAO Cultured Aquatic Species Information Programme: Oreochromis niloticus (27–33 gill rakers on the first arch)", "url": "https://www.fao.org/fishery/docs/CDrom/aquaculture/I1129m/file/en/en_niletilapia.htm" },
+        { "title": "Evans D.H., Piermarini P.M., Choe K.P. (2005) The multifunctional fish gill. Physiological Reviews 85: 97–177", "url": "https://doi.org/10.1152/physrev.00050.2003" },
+        { "title": "Helfman G.S. et al. (2009) The Diversity of Fishes, 2nd ed. Wiley-Blackwell (skeleton and respiration chapters; cichlid pharyngeal jaws)", "url": "https://www.wiley.com/en-us/The+Diversity+of+Fishes%3A+Biology%2C+Evolution%2C+and+Ecology%2C+2nd+Edition-p-9781405124942" },
+        { "title": "OpenStax Biology 2e, 29.1 Chordates (pharyngeal slits and arches)", "url": "https://openstax.org/books/biology-2e/pages/29-1-chordates" }
+      ]
+    }
+  ],
+  "flows": [
+    { "id": "water_ventilation", "kind": "water", "paths": ["water_l", "water_r"], "o2_start": 1.0, "o2_end": 0.4, "speed": 1.0, "label_th": "น้ำเข้าปาก ผ่านเหงือก ออกทางช่องเหงือก", "label_en": "Water in through the mouth, across the gills, out under the operculum" },
+    { "id": "blood_into_gills", "kind": "blood", "paths": ["blood_to_gills_l", "blood_to_gills_r"], "o2_start": 0.35, "o2_end": 0.35, "speed": 1.0, "label_th": "เลือดออกซิเจนต่ำเข้าเหงือก", "label_en": "O2-poor blood into the gills" },
+    { "id": "blood_out_of_gills", "kind": "blood", "paths": ["blood_from_gills_l", "blood_from_gills_r"], "o2_start": 0.95, "o2_end": 0.95, "speed": 0.8, "label_th": "เลือดออกซิเจนสูงออกจากเหงือก", "label_en": "O2-rich blood out of the gills" }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title_th": "น้ำไหลผ่านเหงือกทางเดียว",
+      "title_en": "Water flows one way over the gills",
+      "lower": "ดูจุดสีฟ้าซึ่งแทนน้ำ น้ำเข้าทางปาก ผ่านเหงือกใต้แผ่นปิดเหงือก แล้วออกทางขอบแผ่นปิดเหงือกด้านหลัง น้ำไม่ไหลย้อนกลับออกทางปาก ต่างจากอากาศที่เข้าและออกจากปอดของเราทางจมูกเดิม",
+      "upper": "การไหลทางเดียว (unidirectional flow) ทำให้น้ำใหม่ที่มีออกซิเจนสูงสัมผัสเหงือกตลอดเวลา ส่วนปอดของสัตว์เลี้ยงลูกด้วยนมมีอากาศเข้าและออกทางเดิม (tidal ventilation) อากาศใหม่จึงผสมกับอากาศเก่าที่ค้างอยู่ การหายใจด้วยน้ำต้องใช้พลังงานมาก เพราะน้ำหนักและหนืดกว่าอากาศมาก แต่มีออกซิเจนน้อยกว่า การไหลทางเดียวจึงช่วยไม่ให้เสียแรงเปล่าในการเร่งน้ำกลับไปกลับมา",
+      "highlight": ["mouth", "buccal_cavity", "gill", "operculum", "opercular_cavity"],
+      "flows": ["water_ventilation"],
+      "animations": ["breathe"],
+      "camera": "side",
+      "inset": null
+    },
+    {
+      "id": "s2",
+      "title_th": "ปั๊มช่องปาก: อ้าปากรับน้ำ",
+      "title_en": "Buccal pump: mouth opens, water enters",
+      "lower": "เมื่อปลาอ้าปาก ช่องปากขยายใหญ่ขึ้น น้ำจึงไหลเข้ามาในปาก ขณะนั้นแผ่นปิดเหงือกปิดอยู่ น้ำจึงไม่ไหลย้อนเข้าทางช่องเหงือก จากนั้นปลาปิดปาก ช่องปากหดตัวและดันน้ำไปยังเหงือก",
+      "upper": "จังหวะดูด พื้นช่องปากลดต่ำด้วยกระดูกไฮออยด์ ช่องปากขยายจนความดันต่ำกว่าน้ำภายนอกเล็กน้อย น้ำจึงไหลเข้าปาก ในภาพ น้ำเข้าช่วงที่ปากเปิดกว้างกว่าครึ่ง คือเวลา 1.5 ถึง 2.0 และ 0 ถึง 0.5 วินาทีของรอบ 2 วินาที จังหวะดัน ปากปิด และแผ่นเยื่อในปากกันน้ำออก พื้นช่องปากยกขึ้น ความดันในช่องปากจึงสูงกว่าช่องเหงือก แล้วดันน้ำผ่านเหงือก ปลานิลหายใจประมาณ 50 ครั้งต่อนาทีที่ 26 องศาเซลเซียส ภาพจำลองแสดงช้าลงเป็น 30 ครั้งต่อนาที",
+      "highlight": ["mouth", "buccal_cavity"],
+      "flows": ["water_ventilation"],
+      "animations": ["breathe"],
+      "camera": "head",
+      "inset": null
+    },
+    {
+      "id": "s3",
+      "title_th": "ปั๊มช่องเหงือก: น้ำออกทางแผ่นปิดเหงือก",
+      "title_en": "Opercular pump: water leaves under the operculum",
+      "lower": "เมื่อปลาปิดปาก แผ่นปิดเหงือกเปิดออก น้ำที่ผ่านเหงือกแล้วจึงไหลออกทางขอบด้านหลังของแผ่นปิดเหงือก ปากกับแผ่นปิดเหงือกเปิดสลับกันเป็นจังหวะ เหมือนประตู 2 บานที่ไม่เปิดพร้อมกัน",
+      "upper": "ช่องเหงือกเป็นปั๊มดูดที่อยู่หลังเหงือก เมื่อแผ่นปิดเหงือกกางออกขณะที่ขอบยังแนบลำตัว ช่องเหงือกขยายและมีความดันต่ำกว่าช่องปาก น้ำจึงถูกดูดผ่านเหงือกแม้ในช่วงที่ปากกำลังเปิด จากนั้นขอบแผ่นปิดเหงือกเปิด และน้ำไหลออก ในภาพ น้ำออกช่วง 0.5 ถึง 1.5 วินาที และมากที่สุดที่ 1.0 วินาทีเมื่อแผ่นปิดเหงือกเปิดกว้างที่สุด ปั๊ม 2 ตัวทำงานเหลื่อมกัน ความดันด้านหน้าเหงือกจึงสูงกว่าด้านหลังเกือบตลอดรอบ และน้ำไหลผ่านเหงือกเกือบต่อเนื่อง",
+      "highlight": ["operculum", "opercular_cavity", "gill"],
+      "flows": ["water_ventilation"],
+      "animations": ["breathe"],
+      "camera": "gills",
+      "inset": null
+    },
+    {
+      "id": "s4",
+      "title_th": "โครงสร้างของเหงือก",
+      "title_en": "How a gill is built",
+      "lower": "เหงือกแต่ละข้างมีกระดูกโค้งเหงือก 4 อัน แต่ละอันมีซี่เหงือกสีแดงเรียงกัน 2 แถวคล้ายหวี ซี่เหงือกแต่ละซี่มีแผ่นบาง ๆ จำนวนมากเรียกว่าแผ่นเหงือกย่อย ทำให้มีพื้นที่ผิวมากสำหรับแลกเปลี่ยนแก๊ส เหมือนถุงลมจำนวนมากในปอดของคน",
+      "upper": "บนซี่เหงือก (gill filament) มีแผ่นเหงือกย่อย (lamella) เรียงถี่ ประมาณ 10 ถึง 60 แผ่นต่อมิลลิเมตร ขึ้นกับชนิดปลา ปลาที่ว่ายเร็วมีแผ่นเหงือกย่อยถี่กว่า ภายในแผ่นเหงือกย่อยมีช่องเลือดที่กั้นด้วยเซลล์ค้ำ (pillar cell) และปกคลุมด้วยเซลล์เยื่อบุผิวแบน (pavement cell) บาง ๆ เลือดกับน้ำจึงอยู่ใกล้กันมาก และแก๊สแพร่ได้เร็ว ในปลานิล เยื่อบุผิวของเหงือกยังมีเซลล์ที่มีไมโทคอนเดรียมาก (mitochondria-rich cell) ทำหน้าที่ดูดเกลือแร่จากน้ำจืดกลับเข้าร่างกาย",
+      "highlight": ["gill_arches", "gill"],
+      "flows": ["water_ventilation"],
+      "animations": ["breathe"],
+      "camera": "gills",
+      "inset": null
+    },
+    {
+      "id": "s5",
+      "title_th": "น้ำกับเลือดไหลสวนทางกัน",
+      "title_en": "Countercurrent exchange",
+      "lower": "ในแผ่นเหงือกย่อย น้ำไหลไปทางหนึ่ง และเลือดไหลสวนไปอีกทางหนึ่ง น้ำที่สัมผัสเลือดจึงมีออกซิเจนมากกว่าเลือดเสมอ ออกซิเจนจึงแพร่จากน้ำเข้าสู่เลือดได้ตลอดทาง ดูภาพขยายที่มุมจอ",
+      "upper": "การแลกเปลี่ยนแบบไหลสวนทาง (countercurrent exchange) ทำให้ความเข้มข้นของออกซิเจนในน้ำสูงกว่าในเลือดตลอดความยาวของแผ่นเหงือกย่อย เลือดที่กำลังจะออกจากแผ่นเหงือกย่อยพบน้ำใหม่ที่เพิ่งเข้ามาและมีออกซิเจนสูงที่สุด ส่วนน้ำที่กำลังจะออกพบเลือดที่เพิ่งเข้ามาและมีออกซิเจนต่ำที่สุด เหงือกจึงดึงออกซิเจนจากน้ำได้มากกว่าร้อยละ 80 ถ้าน้ำกับเลือดไหลไปทางเดียวกัน (concurrent flow) ความเข้มข้นจะเท่ากันกลางทาง และดึงได้ไม่เกินประมาณร้อยละ 50 หลักการนี้ต้องอาศัยน้ำที่ไหลทางเดียวจากปั๊มทั้ง 2 ตัว",
+      "highlight": ["gill", "afferent_branchial", "efferent_branchial"],
+      "flows": ["water_ventilation", "blood_into_gills", "blood_out_of_gills"],
+      "animations": ["breathe"],
+      "camera": "gills",
+      "inset": "countercurrent"
+    },
+    {
+      "id": "s6",
+      "title_th": "เหงือกเชื่อมกับเลือด",
+      "title_en": "Where breathing meets the blood",
+      "lower": "หัวใจส่งเลือดที่มีออกซิเจนต่ำมาที่เหงือก และเลือดที่ได้รับออกซิเจนแล้วไหลออกจากเหงือกไปเลี้ยงร่างกาย สีของเลือดเปลี่ยนจากม่วงคล้ำเป็นแดงสดตรงเหงือก ระบบหายใจและระบบหมุนเวียนเลือดจึงทำงานร่วมกัน เหมือนปอดกับหัวใจของคน",
+      "upper": "เลือดทั้งหมดที่หัวใจสูบฉีดออกมาผ่านเหงือก การแลกเปลี่ยนแก๊สได้ผลดีเมื่อปริมาณน้ำกับปริมาณเลือดที่ไหลผ่านเหงือกเหมาะสมกัน (ventilation-perfusion matching) น้ำมีออกซิเจนน้อย ปลาจึงต้องสูบน้ำผ่านเหงือกมากกว่าปริมาณเลือดที่ไหลผ่านหลายเท่า โดยประมาณ 10 ถึง 20 เท่า เมื่อปลาต้องการออกซิเจนมากขึ้น เช่นตอนว่ายน้ำหรือน้ำอุ่น ปลาจะหายใจแรงขึ้น หัวใจเต้นเร็วขึ้น และแผ่นเหงือกย่อยที่เดิมมีเลือดไหลน้อยจะได้รับเลือดมากขึ้น เหงือกยังเป็นทางขับแก๊สคาร์บอนไดออกไซด์และแอมโมเนียออกจากร่างกายด้วย",
+      "highlight": ["ventricle", "ventral_aorta", "afferent_branchial", "gill", "efferent_branchial", "dorsal_aorta"],
+      "flows": ["blood_into_gills", "blood_out_of_gills", "water_ventilation"],
+      "animations": ["breathe", "heartbeat"],
+      "camera": "side",
+      "inset": null
+    },
+    {
+      "id": "s7",
+      "title_th": "ปลานิลทนน้ำออกซิเจนต่ำ",
+      "title_en": "Tilapia tolerate low oxygen",
+      "lower": "น้ำในบ่อเลี้ยงปลาตอนเช้ามืดมักมีออกซิเจนต่ำ เพราะสาหร่ายและสิ่งมีชีวิตในน้ำใช้ออกซิเจนตลอดคืน ปลานิลทนสภาพนี้ได้ดีกว่าปลาหลายชนิด จึงเลี้ยงง่ายและนิยมเลี้ยงทั่วโลก แต่ถ้าออกซิเจนต่ำนานเกินไป ปลาก็ตายได้",
+      "upper": "ปลานิลมีชีวิตรอดได้ในบ่อที่มีออกซิเจนละลายตอนเช้ามืดต่ำกว่า 0.3 มิลลิกรัมต่อลิตร แต่ควรรักษาระดับให้สูงกว่า 1 มิลลิกรัมต่อลิตร ที่ 25 องศาเซลเซียส ปลานิลยังรักษาอัตราการใช้ออกซิเจนให้คงที่ได้จนออกซิเจนในน้ำลดเหลือประมาณร้อยละ 11 ของค่าอิ่มตัว (critical oxygen level) ซึ่งต่ำมากสำหรับปลา และค่านี้สูงขึ้นเมื่อน้ำอุ่นขึ้น เมื่อออกซิเจนต่ำ ปลานิลเพิ่มปริมาณน้ำที่สูบผ่านเหงือกต่อครั้ง และหัวใจเต้นช้าลงเป็นปฏิกิริยารีเฟล็กซ์ น้ำอุ่นมีออกซิเจนละลายได้น้อยลง แต่ปลาต้องการออกซิเจนมากขึ้น ฤดูร้อนจึงเป็นช่วงเสี่ยง",
+      "highlight": ["gill", "operculum", "mouth", "buccal_cavity"],
+      "flows": ["water_ventilation"],
+      "animations": ["breathe"],
+      "camera": "side",
+      "inset": null
+    }
+  ],
+  "comparison": {
+    "upper": "เหงือกของปลาเหมาะกับน้ำ เพราะน้ำไหลผ่านทางเดียวและแลกเปลี่ยนแก๊สแบบไหลสวนทาง แต่ในอากาศ ซี่เหงือกยุบติดกันจนใช้การไม่ได้ ปอดเป็นถุงที่อยู่ภายในร่างกาย จึงไม่แห้งและไม่ยุบในอากาศ อากาศมีออกซิเจนมากกว่าน้ำประมาณ 30 เท่าและเบากว่ามาก ปอดจึงใช้การหายใจเข้าออกทางเดิมได้ แม้จะมีอากาศเก่าค้างอยู่ ลูกอ๊อดของสัตว์สะเทินน้ำสะเทินบกหายใจด้วยเหงือก ส่วนตัวเต็มวัยหายใจด้วยปอดรูปถุงและผิวหนัง และใช้ปั๊มช่องปากดันอากาศเข้าปอด คล้ายที่ปลาใช้ช่องปากดันน้ำผ่านเหงือก สัตว์เลื้อยคลาน นก และสัตว์เลี้ยงลูกด้วยนมขยายช่องลำตัวด้วยซี่โครงและกล้ามเนื้อ เพื่อดูดอากาศเข้าปอด (aspiration breathing) สัตว์เลี้ยงลูกด้วยนมใช้กะบังลมด้วย นกมีถุงลม (air sac) ช่วยให้อากาศไหลผ่านปอดทางเดียว และเลือดในปอดไหลตัดขวางกับอากาศ (crosscurrent exchange) จึงแลกเปลี่ยนแก๊สได้ดีกว่าปอดของสัตว์เลี้ยงลูกด้วยนม ซึ่งเป็นหลักการคล้ายเหงือกปลา ระบบหายใจทุกแบบเชื่อมกับระบบหมุนเวียนเลือด เมื่อสัตว์เปลี่ยนจากเหงือกเป็นปอด หัวใจก็เปลี่ยนจาก 2 ห้องและวงจรเดียว เป็นหัวใจที่มีเอเทรียม 2 ห้องและวงจรคู่ เพื่อรับเลือดที่กลับจากปอด"
+  },
+  "sources": [
+    { "title": "OpenStax Biology 2e, 39.1 Systems of Gas Exchange (gills; oxygen in water vs air)", "url": "https://openstax.org/books/biology-2e/pages/39-1-systems-of-gas-exchange" },
+    { "title": "Urry L.A. et al. Campbell Biology, 12th ed. (2020), ch. 42 Circulation and Gas Exchange (countercurrent exchange removes more than 80 % of O2; bird air sacs and one-way airflow)", "url": "https://www.pearson.com/en-us/search.html?q=campbell%20biology" },
+    { "title": "Sadava D. et al. Life: The Science of Biology, 11th ed., 48.2 Fish gills use countercurrent flow to maximize gas exchange", "url": "https://digfir-published.macmillanusa.com/life11e/life11e_ch48_14.html" },
+    { "title": "Hughes G.M., Shelton G. (1958) The mechanism of gill ventilation in three freshwater teleosts. J. Exp. Biol. 35: 807", "url": "https://typeset.io/pdf/the-mechanism-of-gill-ventilation-in-three-freshwater-hoz45f3rra.pdf" },
+    { "title": "Hughes G.M. (1960) A comparative study of gill ventilation in marine teleosts. J. Exp. Biol. 37: 28", "url": "https://scilit.com/publications/4d5f7a1107bb0d81f5d3f3d8144e7418" },
+    { "title": "Evans D.H., Piermarini P.M., Potts W.T.W. (1999) Ionic transport in the fish gill epithelium. J. Exp. Zool. 283: 641–652 (countercurrent flow; entire cardiac output through the gills; pavement and mitochondria-rich cells)", "url": "https://people.clas.ufl.edu/devans/files/DHEJEZ.pdf" },
+    { "title": "Evans D.H., Piermarini P.M., Choe K.P. (2005) The multifunctional fish gill. Physiological Reviews 85: 97–177 (gas exchange, ion regulation, ammonia and CO2 excretion)", "url": "https://doi.org/10.1152/physrev.00050.2003" },
+    { "title": "Monteiro S.M., Oliveira E., Fontaínhas-Fernandes A., Sousa M. (2010) Fine structure of the branchial epithelium in the teleost Oreochromis niloticus. Journal of Morphology (pavement and mitochondria-rich cells)", "url": "https://www.pubmed.gov/20143320/" },
+    { "title": "Hughes G.M. (1982), cited in a review of gill morphometry: secondary lamellae 10–60 per mm, more in active species", "url": "https://taylorandfrancis.com/knowledge/Engineering_and_technology/Biomedical_engineering/Gills" },
+    { "title": "Gyamfi S. et al. (2024) Nile tilapia show high tolerance to acute ammonia exposure but lose metabolic scope. Aquatic Toxicology 271: 106932 (26 °C: ventilation 49.5 per min, heart rate 41–45 bpm)", "url": "https://doi.org/10.1016/j.aquatox.2024.106932" },
+    { "title": "Popma T., Masser M. (1999) Tilapia: Life History and Biology. SRAC Publication 283 (survive dawn DO below 0.3 mg/L; keep above 1 mg/L)", "url": "https://thefishsite.com/articles/tilapia-life-history-and-biology" },
+    { "title": "Fernandes M.N., Rantin F.T. (1989) Respiratory responses of Oreochromis niloticus to environmental hypoxia under different thermal conditions. J. Fish Biol. 35: 509–519; O2crit 11 % saturation at 25 °C and 19 % at 35 °C as tabulated in Collins G.M. et al. (2013) Conservation Physiology 1: cot029", "url": "https://doi.org/10.1093/conphys/cot029" },
+    { "title": "Hypoxic bradycardia and gill O2 chemoreceptors in Nile tilapia: A influência da hipóxia severa na sensibilidade barorreflexa de tilápia-do-Nilo (UFSCar thesis)", "url": "https://repositorio.ufscar.br/handle/ufscar/11310" },
+    { "title": "A comparison of directly measured and estimated gill ventilation in the Nile tilapia, Oreochromis niloticus (hypoxia raises breath volume more than breathing frequency)", "url": "https://scholarhub.vn/publication/A-comparison-of-directly-measured-and-estimated-gill-ventilation-in-the-Nile-tilapia-Oreochromis-niloticus/16641b4b-f6c0-405d-b520-b03da50cc72b" },
+    { "title": "Brainerd E.L., Owerkowicz T. (2006) Functional morphology and evolution of aspiration breathing in tetrapods. Respiratory Physiology & Neurobiology 154: 73–88", "url": "https://doi.org/10.1016/j.resp.2006.06.003" },
+    { "title": "Gargaglioni L.H., Milsom W.K. (2007) Control of breathing in anuran amphibians. Comparative Biochemistry and Physiology Part A", "url": "https://doi.org/10.1016/j.cbpa.2006.06.040" },
+    { "title": "Helfman G.S. et al. (2009) The Diversity of Fishes, 2nd ed. Wiley-Blackwell (respiration chapter)", "url": "https://www.wiley.com/en-us/The+Diversity+of+Fishes%3A+Biology%2C+Evolution%2C+and+Ecology%2C+2nd+Edition-p-9781405124942" }
+  ]
+}
