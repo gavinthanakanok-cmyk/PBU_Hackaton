@@ -1,4 +1,4 @@
-﻿"""Internal anatomy of the Nile tilapia (specs/tilapia-internal.md, anatomy reference I-0 .. I-13).
+"""Internal anatomy of the Nile tilapia (specs/tilapia-internal.md, anatomy reference I-0 .. I-13).
 
 Imported and called by build_tilapia.py:  build_internal.build(module, objs, arm)
 Adds the 30 internal objects (skeleton, muscle, organ layers), each with its own Principled BSDF
@@ -95,6 +95,50 @@ def kid_top(x):
 
 def kid_hw(x):
     return interp(x, [0.25, 0.555], [0.012, 0.008])
+
+
+# dorsal aorta / caudal artery and caudal vein (anatomy reference C-1): centre lines shared by the
+# kidney groove, the haemal canal of the caudal vertebrae, the muscle slot and int_circ.py
+def da_r(x):
+    return interp(x, [0.20, 0.45, 0.60, 0.83, 0.84], [0.00225, 0.00225, 0.00175, 0.0011, 0.0011])
+
+
+def da_z(x):
+    """Centre of the dorsal aorta: the route of C-1 in front, then centrum bottom - 0.001 - radius."""
+    # (rises to the centra by the front of the trunk kidney at x 0.2505, about 0.004 above the
+    #  reference point (0.245, +0.037), so it does not pass through the kidney's front face)
+    front = interp(x, [0.222, 0.232, 0.245], [0.0290, 0.0320, 0.0370])
+    under = col_y(x) - cen_r(x) - 0.0014 - da_r(x)
+    if x <= 0.232:
+        return front
+    if x >= 0.2475:
+        return under
+    f = ss(0.232, 0.2475, x)
+    return front * (1 - f) + under * f
+
+
+def cv_r(x):
+    """Caudal vein radius: 0.0040 TL diameter at the kidney -> 0.0030 at the tail."""
+    return interp(x, [0.548, 0.84], [0.0020, 0.0015])
+
+
+def cv_z(x):
+    """Centre of the caudal vein: under the caudal artery with a 0.0009 gap (C-1: >= 0.0008)."""
+    under = da_z(x) - da_r(x) - 0.0009 - cv_r(x)
+    front = interp(x, [0.548, 0.565], [0.0195, 0.0180])
+    if x >= 0.580:
+        return min(under, front) if x < 0.6 else under
+    f = ss(0.548, 0.580, x)
+    return front * (1 - f) + min(under, front) * f
+
+
+def canal_floor(x):
+    """Floor of the haemal canal (inside face of the haemal arch) of the caudal vertebrae."""
+    return cv_z(x) - cv_r(x) - 0.0012
+
+
+def canal_hw(x):
+    return max(da_r(x), cv_r(x)) + 0.0013
 
 
 def carve(x, z):
@@ -375,6 +419,8 @@ COLORS = {
     "swim_bladder": "#E4E7E6", "kidney": "#6B2424", "urinary_bladder": "#EADFB8", "gonad_l": "#E3A23A",
     "gonad_r": "#E3A23A",
 }
+HEART_RIG = {"sinus_venosus": "b_heart_sv", "atrium": "b_heart_atrium", "ventricle": "b_heart_ventricle",
+             "bulbus_arteriosus": "b_heart_bulbus"}
 SKELETON = ["skull", "vertebral_column", "ribs_l", "ribs_r", "fin_rays", "fin_supports", "pectoral_girdle_l",
             "pectoral_girdle_r", "pelvic_girdle"]
 MUSCLE = ["myomeres_l", "myomeres_r", "red_muscle_l", "red_muscle_r"]
@@ -549,7 +595,24 @@ def run_checks(allobjs):
 
 
 # ----------------------------------------------------------------------------
+def heart_weight_fn(name):
+    bn = HEART_RIG[name]
+    if name != "bulbus_arteriosus":
+        return lambda co, i: {bn: 1.0}
+    # the bulbus swells away from its ventricular end: the base ring stays on the head bone
+    a, c = V((X(0.2010), 0.0, -0.0930)), V((X(0.1785), 0.0, -0.0860))
+    ax = c - a
+
+    def f(co, i):
+        u = max(0.0, min(1.0, (co - a).dot(ax) / ax.length_squared))
+        w = ss(0.0, 0.35, u)
+        return {bn: w, "b_head": 1 - w}
+    return f
+
+
 def weight_fn(name):
+    if name in HEART_RIG:
+        return heart_weight_fn(name)
     tags = ob_tags[name]
     rigid = {"jaw": "b_jaw", "pect_l": "b_pect_l", "pect_r": "b_pect_r", "pelv_l": "b_pelv_l", "pelv_r": "b_pelv_r"}
 
@@ -616,10 +679,15 @@ def build(mod, objs, arm):
         T.skin(ob, arm, weight_fn(n))
     allobjs = dict(objs)
     allobjs.update(new)
+    import int_circ
+    circ = int_circ.build(T, allobjs, arm)
+    allobjs.update(circ)
     run_checks(allobjs)
+    int_circ.run_checks(allobjs)
     tri = {"skeleton": 0, "muscle": 0, "organ": 0}
     for n, ob in new.items():
         ob.data.calc_loop_triangles()
         tri[LAYER[n]] += len(ob.data.loop_triangles)
     print("INTERNAL TRIANGLES BY LAYER", tri)
+    new.update(circ)
     return new

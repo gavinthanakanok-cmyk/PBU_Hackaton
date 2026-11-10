@@ -1,4 +1,4 @@
-﻿"""Muscle layer: myomeres_l/_r and red_muscle_l/_r (anatomy reference I-3).
+"""Muscle layer: myomeres_l/_r and red_muscle_l/_r (anatomy reference I-3).
 
 Each myomere half is one object made of two closed solids that meet at the horizontal septum
 (the level of the vertebral column): the epaxial mass (x 0.17 -> 0.845, over the skull at the front)
@@ -142,6 +142,12 @@ def inner_zs(x, zlo, zhi, upper):
         ct = B.col_y(x) + 0.016 + 0.0025 + 0.003
         us, zs = [0.0, 0.25, 1.0], [zlo, min(max(ct, zlo + 0.003), zhi - 0.003), zhi]
         n = N_IN_E
+    elif x >= 0.592:
+        # behind the body cavity: half of the samples between the haemal-canal slot floor and the
+        # septum, so the slot that holds the caudal artery and vein is cut cleanly
+        cb = min(max(slot_floor(x) - 0.0015, zlo + 0.002), zhi - 0.004)
+        us, zs = [0.0, 0.5, 1.0], [zlo, cb, zhi]
+        n = N_IN_H
     else:
         f, rf, kt = B.floor_(x), B.roof(x) - 0.005, B.kid_top(x) + 0.003
         bp = [min(max(v, zlo + 0.002), zhi - 0.002) for v in (f - 0.003, rf, kt)]
@@ -151,10 +157,17 @@ def inner_zs(x, zlo, zhi, upper):
     return [float(np.interp((k + 1) / (n + 1), us, zs)) for k in range(n)]
 
 
+def slot_floor(x):
+    """Bottom of the median slot left for the caudal artery and vein (haemal canal), x >= 0.54."""
+    return B.cv_z(x) - B.cv_r(x) - 0.004
+
+
 def inner_y(x, z, upper, ylim):
     cv = B.carve(x, z)
     if cv > 0:
         return min(cv + CAV_GAP, max(ylim, MID)), "c"
+    if 0.54 <= x <= 0.85 and slot_floor(x) <= z <= B.col_y(x):
+        return min(SLOT, max(ylim, MID)), "m"
     if 0.215 <= x <= 0.85 and B.col_y(x) - 0.012 <= z <= B.col_y(x) + 0.0215:
         return min(SLOT, max(ylim, MID)), "m"
     return MID, "m"

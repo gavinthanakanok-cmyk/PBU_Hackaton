@@ -1,4 +1,4 @@
-﻿"""Organ layer (anatomy reference I-4 .. I-11): brain, spinal_cord, heart (4 chambers), digestive
+"""Organ layer (anatomy reference I-4 .. I-11): brain, spinal_cord, heart (4 chambers), digestive
 tract, liver, gallbladder, spleen, swim_bladder, kidney, urinary_bladder, gonads."""
 import math
 from mathutils import Vector as V, Matrix
@@ -85,17 +85,32 @@ def build_swim_bladder(mat):
 
 
 def build_kidney(mat):
-    xs = [0.2505 + (0.5450 - 0.2505) * k / 25 for k in range(26)]
-    lo = lambda x: B.roof(x) + 0.0004
-    hi = lambda x: B.kid_top(x)
-
-    def w(x, z):
+    """Trunk kidney strip tight under the centra, with a median groove on top that holds the dorsal
+    aorta (anatomy reference C-0 overlap 2, C-7), and the two head-kidney lobes at Y +-0.0115."""
+    xs = [0.2505 + (0.5450 - 0.2505) * k / 29 for k in range(30)]
+    MS = 21
+    rings = []
+    for x in xs:
+        lo, hi = B.roof(x) + 0.0004, B.kid_top(x)
         tp = min(1.0, (0.5455 - x) / 0.010) ** 0.5
-        return B.kid_hw(x) * round_w(z, lo(x), hi(x), 0.003) * tp
+        hw = max(B.kid_hw(x) * tp, 0.0006)
+        zc, h = 0.5 * (lo + hi), max(0.5 * (hi - lo) * (0.35 + 0.65 * tp), 0.0004)
+        zg = B.da_z(x) - B.da_r(x) - 0.0010 - 0.0010 * (x < 0.258)   # groove floor under the aorta
+        gd = min(max(0.0, zc + h - zg), 1.3 * h)
+        gw = B.da_r(x) + 0.0024
+        top, bot = [], []
+        for k in range(MS):
+            Y = -hw * math.cos(math.pi * k / (MS - 1))
+            fr = min(abs(Y) / hw, 1.0)
+            zo = h * max(0.0, 1 - fr ** 2.6) ** (1 / 2.6)
+            g = gd * math.exp(-(Y / gw) ** 4) * min(1.0, zo / max(h, 1e-9) * 3)
+            top.append(V((X(x), Y, zc + zo - g)))
+            bot.append(V((X(x), Y, zc - zo)))
+        rings.append(top + list(reversed(bot))[1:-1])
     M = Mesh()
-    M.add(wloft(xs, lo, hi, w, nz=8))
+    M.add(B.loft(rings, "c", "c"))
     for s in (1, -1):                                                    # head kidney lobes
-        M.add(ellipsoid(P(0.2365, 0.0275, s * 0.0100), (0.0135, 0.0075, 0.0160), nu=12, nv=8))
+        M.add(ellipsoid(P(0.2365, 0.0275, s * 0.0115), (0.0135, 0.0075, 0.0160), nu=12, nv=8))
     return M.obj("kidney", mat)
 
 

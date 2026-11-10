@@ -1,5 +1,7 @@
-﻿"""Validate the tilapia model against specs/tilapia-external.md (sections 1-3) and
-specs/tilapia-internal.md (sections 2-3): 20 external + 30 internal objects, 3 animations, budgets.
+"""Validate the tilapia model against specs/tilapia-external.md (sections 1-3),
+specs/tilapia-internal.md (sections 2-3) and specs/tilapia-systems-circ-resp.md (sections 1-3, 6):
+20 external + 30 internal + 14 circulatory/respiratory objects, 4 animations (heartbeat keys only the
+heart bones; swim, breathe and hover key none of them), flow-path empties path_<id>_<NN>, budgets.
 
   python models/tilapia/check_glb.py [web.glb] [--raw raw.glb]
 
@@ -33,8 +35,28 @@ INTERNAL_OBJECTS = [
     "spinal_cord", "sinus_venosus", "atrium", "ventricle", "bulbus_arteriosus", "esophagus", "stomach", "intestine",
     "liver", "gallbladder", "spleen", "swim_bladder", "kidney", "urinary_bladder", "gonad_l", "gonad_r",
 ]
-ALL_OBJECTS = REQUIRED_OBJECTS + INTERNAL_OBJECTS
-REQUIRED_ANIMS = {"swim": 1.0, "breathe": 2.0, "hover": 1.5}
+# specs/tilapia-systems-circ-resp.md section 1: 10 groups -> 14 objects
+CIRC_GROUPS = {
+    "ventral_aorta": ["ventral_aorta"],
+    "afferent_branchial": ["afferent_branchial_l", "afferent_branchial_r"],
+    "efferent_branchial": ["efferent_branchial_l", "efferent_branchial_r"],
+    "dorsal_aorta": ["dorsal_aorta"],
+    "cardinal_veins": ["cardinal_veins"],
+    "hepatic_portal_vein": ["hepatic_portal_vein"],
+    "hepatic_vein": ["hepatic_vein"],
+    "buccal_cavity": ["buccal_cavity"],
+    "opercular_cavity": ["opercular_cavity_l", "opercular_cavity_r"],
+    "gill_arches": ["gill_arches_l", "gill_arches_r"],
+}
+CIRC_OBJECTS = [n for g in CIRC_GROUPS.values() for n in g]
+ALL_OBJECTS = REQUIRED_OBJECTS + INTERNAL_OBJECTS + CIRC_OBJECTS
+REQUIRED_ANIMS = {"swim": 1.0, "breathe": 2.0, "hover": 1.5, "heartbeat": 1.0}
+HEART_BONE_PREFIX = "b_heart"
+HEART_PARTS = ["sinus_venosus", "atrium", "ventricle", "bulbus_arteriosus"]
+# specs/tilapia-systems-circ-resp.md section 2 (minimum list)
+PATH_IDS = ["blood_heart", "blood_to_gills_l", "blood_to_gills_r", "blood_from_gills_l", "blood_from_gills_r",
+            "blood_head", "blood_trunk", "blood_gut", "water_l", "water_r"]
+PATH_MAX_GAP = 0.02
 MAX_BYTES = 5 * 1024 * 1024          # spec limit
 WEB_TARGET_BYTES = int(1.5 * 1024 * 1024)   # QA N-4: page load < 5 s on Fast 4G without host gzip
 MAX_TRIS = 120000
@@ -134,10 +156,13 @@ def contract_checks(S, label):
     """Checks that hold for both the raw and the web file."""
     g = S["g"]
     print("\nchecks (%s):" % label)
-    check(len(REQUIRED_OBJECTS) == 20 and len(INTERNAL_OBJECTS) == 30 and len(set(ALL_OBJECTS)) == 50,
-          "contract lists: 20 external + 30 internal names")
+    check(len(REQUIRED_OBJECTS) == 20 and len(INTERNAL_OBJECTS) == 30 and len(CIRC_GROUPS) == 10
+          and len(set(ALL_OBJECTS)) == 64, "contract lists: 20 external + 30 internal + 10 circ/resp groups (14 names)")
     missing = [n for n in ALL_OBJECTS if n not in S["tris"]]
-    check(not missing, "all 50 objects exist as mesh nodes %s" % (missing or ""))
+    check(not missing, "all 64 objects exist as mesh nodes %s" % (missing or ""))
+    for grp, names in CIRC_GROUPS.items():
+        miss = [n for n in names if n not in S["tris"]]
+        check(not miss, "circ/resp group %-20s -> %s %s" % (grp, ", ".join(names), ("MISSING %s" % miss) if miss else ""))
     unskinned = [n for n in ALL_OBJECTS if n in S["skin"] and not S["skin"][n]]
     check(not unskinned, "every object is skinned to the armature %s" % (unskinned or ""))
     multi = [n for n in ALL_OBJECTS if S["prims"].get(n, 1) != 1]
@@ -147,7 +172,7 @@ def contract_checks(S, label):
     gm = g.get("materials", [])
     names_ok = all(gm[S["mat"][n][0]].get("name") == "mat_" + n for n in ALL_OBJECTS if n in S["mat"])
     check(names_ok, "material of part <id> is named mat_<id>")
-    ds = [n for n in INTERNAL_OBJECTS if n in S["mat"] and gm[S["mat"][n][0]].get("doubleSided", False)]
+    ds = [n for n in INTERNAL_OBJECTS + CIRC_OBJECTS if n in S["mat"] and gm[S["mat"][n][0]].get("doubleSided", False)]
     check(not ds, "internal objects have single-sided materials %s" % (ds or ""))
     names = [n.get("name") for n in g.get("nodes", [])]
     dup = sorted({n for n in names if names.count(n) > 1})
@@ -156,10 +181,105 @@ def contract_checks(S, label):
         found = S["anims"].get(name, (None,))[0]
         check(found is not None and abs(found - dur) < 1e-3,
               "animation '%s' exists with duration %.1f s (found %s)" % (name, dur, found))
+    anim_checks(S)
+    path_checks(S)
     check(S["size"] <= MAX_BYTES, "file size %.2f MB <= 5 MB" % (S["size"] / 1048576))
     check(S["total"] <= MAX_TRIS, "triangles %d <= 120000" % S["total"])
     check("KHR_draco_mesh_compression" not in S["ext_used"], "no Draco compression")
     check(g.get("asset", {}).get("version") == "2.0", "glTF 2.0")
+
+
+def anim_checks(S):
+    """heartbeat keys only heart bones; swim, breathe and hover key no heart bone (so they can play together)."""
+    g = S["g"]
+    nodes = g.get("nodes", [])
+    joints = set()
+    for sk in g.get("skins", []):
+        joints.update(sk["joints"])
+    heart_bones = sorted(nodes[j]["name"] for j in joints if nodes[j].get("name", "").startswith(HEART_BONE_PREFIX))
+    check(len(heart_bones) == 4, "4 heart bones in the skin %s" % heart_bones)
+    for a in g.get("animations", []):
+        targets = {nodes[c["target"]["node"]]["name"] for c in a["channels"]}
+        hb = sorted(t for t in targets if t.startswith(HEART_BONE_PREFIX))
+        if a["name"] == "heartbeat":
+            other = sorted(t for t in targets if not t.startswith(HEART_BONE_PREFIX))
+            check(not other and len(hb) == 4, "heartbeat keys only the 4 heart bones (%s)%s" % (
+                ", ".join(hb), (" ALSO %s" % other) if other else ""))
+        elif a["name"] in ("swim", "breathe", "hover"):
+            check(not hb, "%s keys no heart bone %s" % (a["name"], hb or ""))
+    # the heart chambers must be weighted to the heart bones, or heartbeat would move nothing
+    for n in HEART_PARTS:
+        node = next((x for x in nodes if x.get("name") == n and "skin" in x), None)
+        prims = g["meshes"][node["mesh"]]["primitives"] if node else []
+        check(node is not None and all("JOINTS_0" in p["attributes"] for p in prims), "heart part %s is skinned" % n)
+
+
+def _qmat(t, r, s):
+    x, y, z, w = r
+    R = [[1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w)],
+         [2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w)],
+         [2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)]]
+    return [[R[i][j] * s[j] for j in range(3)] + [t[i]] for i in range(3)] + [[0, 0, 0, 1]]
+
+
+def _mm(A, Bm):
+    return [[sum(A[i][k] * Bm[k][j] for k in range(4)) for j in range(4)] for i in range(4)]
+
+
+def world_matrices(g):
+    nodes = g.get("nodes", [])
+    parent = {}
+    for i, n in enumerate(nodes):
+        for c in n.get("children", []):
+            parent[c] = i
+    cache = {}
+
+    def W(i):
+        if i not in cache:
+            n = nodes[i]
+            if "matrix" in n:
+                m = n["matrix"]
+                L = [[m[c * 4 + r] for c in range(4)] for r in range(4)]
+            else:
+                L = _qmat(n.get("translation", [0, 0, 0]), n.get("rotation", [0, 0, 0, 1]), n.get("scale", [1, 1, 1]))
+            cache[i] = _mm(W(parent[i]), L) if i in parent else L
+        return cache[i]
+    return parent, W
+
+
+def path_checks(S):
+    """Flow-path empties path_<path_id>_<NN>: NN contiguous from 00, >= 2 per path, no mesh, parented to a
+    bone (so they follow the animations), rest-pose spacing <= 0.02 TL (spec section 2)."""
+    import re
+    g = S["g"]
+    nodes = g.get("nodes", [])
+    joints = set()
+    for sk in g.get("skins", []):
+        joints.update(sk["joints"])
+    parent, W = world_matrices(g)
+    rx = re.compile(r"^path_(.+)_(\d\d)$")
+    paths = {}
+    for i, n in enumerate(nodes):
+        m = rx.match(n.get("name", ""))
+        if m:
+            paths.setdefault(m.group(1), []).append((int(m.group(2)), i))
+    total = sum(len(v) for v in paths.values())
+    missing = sorted(set(PATH_IDS) - set(paths))
+    check(not missing, "all %d spec paths present, %d empties in %d paths %s" % (
+        len(PATH_IDS), total, len(paths), missing or ""))
+    for pid in sorted(paths):
+        pts = sorted(paths[pid])
+        nn = [k for k, _ in pts]
+        contiguous = nn == list(range(len(nn)))
+        mesh = [nodes[i]["name"] for _, i in pts if "mesh" in nodes[i]]
+        nobone = [nodes[i]["name"] for _, i in pts if parent.get(i) not in joints]
+        pos = [[W(i)[r][3] for r in range(3)] for _, i in pts]
+        gap = max((sum((a[c] - b[c]) ** 2 for c in range(3)) ** 0.5 for a, b in zip(pos, pos[1:])), default=0.0)
+        bones = sorted({nodes[parent[i]]["name"] for _, i in pts if i in parent})
+        check(contiguous and len(pts) >= 2 and not mesh and not nobone and gap <= PATH_MAX_GAP,
+              "path %-18s %3d empties NN 00..%02d contiguous=%s bone-parented=%s max gap %.4f TL  [%s]" % (
+                  pid, len(pts), len(pts) - 1, contiguous, not nobone, gap, ", ".join(bones)))
+    S["path_pos"] = {pid: [[W(i)[r][3] for r in range(3)] for _, i in sorted(v)] for pid, v in paths.items()}
 
 
 def seam_checks(S):
@@ -220,6 +340,12 @@ def main():
         rm = sorted(m.get("name") for m in R["g"].get("materials", []))
         check(wm == rm, "same materials (%d)" % len(wm))
         check(W["anims"] == R["anims"], "same animations, durations and channel counts %s" % W["anims"])
+        dmax = 0.0
+        for pid, pw in W.get("path_pos", {}).items():
+            for a, b in zip(pw, R.get("path_pos", {}).get(pid, [])):
+                dmax = max(dmax, sum((a[c] - b[c]) ** 2 for c in range(3)) ** 0.5)
+        check(W.get("path_pos", {}).keys() == R.get("path_pos", {}).keys() and dmax < 1e-4,
+              "path empties survive compression unchanged (max position change %.1e TL)" % dmax)
         print("  size: raw %.2f MB -> web %.2f MB (%.1f %%)" % (R["size"] / 1048576, W["size"] / 1048576,
                                                              100.0 * W["size"] / R["size"]))
     elif not compressed:

@@ -1,4 +1,4 @@
-﻿"""Skeleton layer: skull, vertebral_column, ribs_l/_r, fin_rays, fin_supports, pectoral_girdle_l/_r,
+"""Skeleton layer: skull, vertebral_column, ribs_l/_r, fin_rays, fin_supports, pectoral_girdle_l/_r,
 pelvic_girdle (anatomy reference I-2)."""
 import math
 from mathutils import Vector as V, Matrix
@@ -73,20 +73,33 @@ def build_vertebral_column(mat):
         tips.append((xt, tip_y))
         # haemal spines on the 16 caudal vertebrae (16..31)
         if i >= 15:
-            zb = c - 0.6 * r
+            # haemal arch: two pillars around the canal that holds the caudal artery and vein
+            # (anatomy reference C-1), joined under it by a bar, then the median haemal spine
+            zf = B.canal_floor(xm)
+            ya = B.canal_hw(xm) + 0.0006
+            x0 = xm
             if i <= 16:                        # first two: long, along the cavity back wall
                 zt = -0.080
-                pm = V((X(B.xb(-0.02) + 0.006 + 0.012 * (i - 15)), 0.0, -0.02))
+                xpm = B.xb(-0.02) + 0.006 + 0.012 * (i - 15)
+                pm = V((X(xpm), 0.0, -0.02))
                 pt = V((X(B.xb(zt) + 0.006 + 0.012 * (i - 15)), 0.0, zt))
-                p0 = V((X(xm), 0.0, zb))
-                M.add(blade(p0, pm, 0.004, 0.003, 0.0018))
+                z0 = c - 0.6 * r                 # keep the original slant: start where it crosses the floor
+                x0 = xm + (xpm - xm) * (z0 - zf) / (z0 + 0.02)
+            for s in (1, -1):
+                M.add(blade(V((X(xm), s * ya, c - 0.55 * r)), V((X(x0), s * ya, zf - 0.0006)), wv, wv, 0.0012,
+                            wdir=V((1, 0, 0))))
+            M.add(blade(V((X(x0), -ya - 0.0006, zf - 0.0008)), V((X(x0), ya + 0.0006, zf - 0.0008)), wv, wv, 0.0016,
+                        wdir=V((1, 0, 0)), side=V((0, 0, 1))))
+            zb = zf - 0.0020
+            if i <= 16:
+                M.add(blade(V((X(x0), 0.0, zb)), pm, 0.004, 0.003, 0.0018))
                 M.add(blade(pm, pt, 0.003, 0.0008, 0.0018))
             else:
                 zt = interp(xm, [0.58, 0.65, 0.72, 0.80, 0.84], [-0.072, -0.068, -0.055, -0.040, -0.033])
                 zt = max(zt, T.YL(xm) + 0.014, anal_top(xm + 0.02) + 0.005)
                 a = math.radians(32)
                 L = (zb - zt) / math.cos(a)
-                M.add(blade(V((X(xm), 0.0, zb + 0.001)), V((X(xm + L * math.sin(a)), 0.0, zt)), 0.004, 0.0008,
+                M.add(blade(V((X(xm), 0.0, zb)), V((X(xm + L * math.sin(a)), 0.0, zt)), 0.004, 0.0008,
                             0.0018))
     return M.obj("vertebral_column", mat)
 

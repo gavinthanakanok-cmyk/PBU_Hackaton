@@ -1,4 +1,4 @@
-﻿"""Build the Nile tilapia (Oreochromis niloticus) external-features model from scratch.
+"""Build the Nile tilapia (Oreochromis niloticus) external-features model from scratch.
 
 Run (from the project root):
   "C:/Program Files/Blender Foundation/Blender 5.2/blender.exe" --background --factory-startup \
@@ -993,17 +993,8 @@ def build_gills(side, mats):
             st = patch_inv(b)
             ok = st is not None and op_mask(*st) >= 0.8     # keep the arch inside the chamber
             rows.append((b, tip, OP_R.tangent(t), o2, ok))
-        # arch bar along the filament bases
-        o = len(verts)
-        for b, tip, tn, o2, ok in rows:
-            for w_ in (-0.0024, 0.0016):
-                verts.append(P3(b + o2 * w_, dbase + 0.0025))
-                uvs.append((0.5, 0.0))
-        for k in range(NF - 1):
-            if rows[k][4] and rows[k + 1][4]:
-                a0 = o + 2 * k
-                faces.append((a0, a0 + 2, a0 + 3, a0 + 1))
-                fm.append(1)
+        # (the thin arch strip that used to run along the filament bases is replaced by the separate,
+        #  closed `gill_arches` bar built in int_circ.py)
         # two rows of filaments (double comb) pointing back toward the free edge
         spacing = (rows[-1][0] - rows[0][0]).length / (NF - 1)
         for b, tip, tn, o2, ok in rows:
@@ -1272,6 +1263,12 @@ def build_armature():
         bone("b_pect" + sfx, Bt, Bb, "b_head")
         Bf, Bk = pelvic_base(side)
         bone("b_pelv" + sfx, Bf, Bk, "b_head")
+        # helper (non-deforming) bone that follows the gill cover half-way in `breathe`: parent of the
+        # water-path empties inside the opercular cavity (anatomy reference C-3)
+        bone("b_operc_half" + sfx, surf(f0.x, f0.y, side), surf(f1.x, f1.y, side), "b_head", deform=False)
+    # heart bones (anatomy reference C-4): keyed only by `heartbeat`; children of the head bone
+    for n, (h, t) in HEART_BONES.items():
+        bone(n, (X(h[0]), h[2], h[1]), (X(t[0]), t[2], t[1]), "b_head")
     bpy.ops.object.mode_set(mode="OBJECT")
     for pb in arm.pose.bones:
         pb.rotation_mode = "QUATERNION"
@@ -1302,13 +1299,55 @@ def rigid(bn):
 
 
 # ----------------------------------------------------------------------------
-# animation: swim (1 s), breathe (2 s), hover (1.5 s); every action keys every bone
+# animation: swim (1 s), breathe (2 s), hover (1.5 s) key every bone except the heart bones;
+# heartbeat (1 s) keys only the heart bones
 # ----------------------------------------------------------------------------
 BREATHE_OPEN_TIME = 1.0      # seconds into `breathe` where the operculum is fully open (frame 24)
 OP_OPEN_DEG = 18.0           # peak abduction of the gill cover about its front (preopercle) hinge
 OP_SHORTEN = 0.14            # peak front-back shortening of the cover so the slit reads from the side
 JAW_OPEN_DEG = 18.0          # peak lower-jaw opening in `breathe` (about world Y through the b_jaw head)
 JAW_HINGE = (0.055, -0.020)  # reference (x, y) of the b_jaw head = the jaw joint
+
+
+# heart bones: head = pivot of the chamber's size change, tail = direction of the bone's local Y axis
+# (reference coordinates (x, y, Y)).  The atrium pivots on the atrioventricular opening, the bulbus
+# on its ventricular end (its long axis is the bone's Y axis).
+HEART_BONES = {
+    "b_heart_sv": ((0.2420, -0.0725, 0.0), (0.2420, -0.0625, 0.0)),
+    "b_heart_atrium": ((0.2110, -0.0810, 0.0060), (0.2210, -0.0760, 0.0075)),
+    "b_heart_ventricle": ((0.2190, -0.1010, 0.0), (0.2190, -0.0910, 0.0)),
+    "b_heart_bulbus": ((0.2010, -0.0930, 0.0), (0.1785, -0.0860, 0.0)),
+}
+HEART_PREFIX = "b_heart"
+
+
+def heart_keys(t):
+    """Key values (0..1) of the four chambers at time t of the 1.0 s beat (anatomy reference C-4)."""
+    e = smoothstep
+    sv = e(0.00, 0.08, t) * (1 - e(0.08, 0.20, t))                       # contract 0-0.08, relax by 0.20
+    if t <= 0.20:
+        at = e(0.06, 0.20, t)                                            # contract 0.06-0.20
+    elif t <= 0.40:
+        at = 1 - 0.75 * e(0.20, 0.40, t)                                 # relax by 0.40 ...
+    else:
+        at = 0.25 * (1 - e(0.40, 1.00, t))                               # ... then slow refill to 1.00
+    vc = e(0.28, 0.45, t) * (1 - e(0.50, 0.70, t))                       # 0.28-0.45, hold, relax by 0.70
+    if t <= 0.48:
+        bu = e(0.30, 0.48, t)                                            # expands 0.30-0.48
+    else:
+        bu = (1 - (t - 0.48) / 0.52) ** 1.75                             # slow recoil, half gone by 0.65
+    return sv, at, vc, bu
+
+
+def heart_scales(t):
+    """Scale of each heart bone along its local (X, Y, Z) axes; Y = the bone axis."""
+    sv, at, vc, bu = heart_keys(t)
+    s_sv = 1 - 0.07 * sv                                                 # -20 % volume
+    s_v = 1 - 0.18 * vc                                                  # -45 %
+    return {"b_heart_sv": (s_sv, s_sv, s_sv),
+            "b_heart_atrium": (1 - 0.30 * at, 1 - 0.18 * at, 1 - 0.30 * at),   # -60 %, mostly height/width
+            "b_heart_ventricle": (s_v, s_v, s_v),
+            "b_heart_bulbus": (1 + 0.16 * bu, 1 + 0.02 * bu, 1 + 0.16 * bu)}   # +35 %: radius 1.16, length 1.02
 
 
 def build_actions(arm, hinge_axes):
@@ -1357,6 +1396,8 @@ def build_actions(arm, hinge_axes):
             ax, sg = hinge_axes["op" + sfx]
             q["b_operc" + sfx] = Q("b_operc" + sfx, ax, sg * rad(OP_OPEN_DEG) * (1 - m))   # open at t=1 s
             sc["b_operc" + sfx] = op_scale(sfx, 1 - m)
+            q["b_operc_half" + sfx] = Q("b_operc_half" + sfx, ax, sg * rad(OP_OPEN_DEG) * 0.5 * (1 - m))
+            sc["b_operc_half" + sfx] = op_scale(sfx, 0.5 * (1 - m))
         return q, sc
 
     def pose_hover(t):
@@ -1374,7 +1415,10 @@ def build_actions(arm, hinge_axes):
 
     adata = arm.animation_data_create()
     acts = []
-    for name, T, fn in (("swim", 1.0, pose_swim), ("breathe", 2.0, pose_breathe), ("hover", 1.5, pose_hover)):
+    # swim, breathe and hover key every bone except the heart bones; heartbeat keys only the heart
+    # bones (scale), so the web app can play heartbeat together with any of the others.
+    for name, T, fn in (("swim", 1.0, pose_swim), ("breathe", 2.0, pose_breathe), ("hover", 1.5, pose_hover),
+                        ("heartbeat", 1.0, None)):
         act = bpy.data.actions.new(name)
         act.use_fake_user = True
         adata.action = act
@@ -1382,11 +1426,18 @@ def build_actions(arm, hinge_axes):
         prev = {}
         for f in range(nf + 1):
             t = (f % nf) / FPS            # last key == first key -> seamless loop
+            if fn is None:
+                for bn, scl in heart_scales(t).items():
+                    pbs[bn].scale = scl
+                    pbs[bn].keyframe_insert("scale", frame=f, group=bn)
+                continue
             poses = fn(t)
             scales = {}
             if isinstance(poses, tuple):
                 poses, scales = poses
             for pb in pbs:
+                if pb.name.startswith(HEART_PREFIX):
+                    continue
                 q = poses.get(pb.name, Quaternion((1, 0, 0, 0)))
                 if pb.name in prev and prev[pb.name].dot(q) < 0:
                     q = -q
@@ -1396,6 +1447,9 @@ def build_actions(arm, hinge_axes):
                 if pb.name.startswith("b_operc"):
                     pb.scale = scales.get(pb.name, Vector((1, 1, 1)))
                     pb.keyframe_insert("scale", frame=f, group=pb.name)
+        for pb in pbs:
+            pb.rotation_quaternion = Quaternion((1, 0, 0, 0))
+            pb.scale = (1, 1, 1)
         acts.append(act)
     adata.action = None
     for act in acts:
@@ -1544,6 +1598,9 @@ def main():
     objs.update(build_internal.build(sys.modules[__name__], objs, arm))
 
     build_actions(arm, hinge)
+    # flow-path empties (specs/tilapia-systems-circ-resp.md section 2), parented to bones
+    import int_circ
+    int_circ.build_paths(arm)
 
     # stats
     tris = 0
@@ -1560,7 +1617,8 @@ def main():
         filepath=RAW_GLB_PATH, export_format="GLB", use_selection=False, export_yup=True, export_apply=False,
         export_texcoords=True, export_normals=True, export_materials="EXPORT", export_image_format="AUTO",
         export_animations=True, export_animation_mode="ACTIONS", export_force_sampling=True,
-        export_optimize_animation_size=False, export_reset_pose_bones=True, export_skins=True,
+        export_optimize_animation_size=False, export_optimize_animation_keep_anim_armature=False,
+        export_reset_pose_bones=True, export_skins=True,
         export_morph=False, export_def_bones=False, export_cameras=False, export_lights=False,
         export_draco_mesh_compression_enable=False)
     print("EXPORTED", RAW_GLB_PATH, os.path.getsize(RAW_GLB_PATH), "bytes")
