@@ -1,0 +1,342 @@
+[
+  {
+    "label": "vite-preview (no gzip)",
+    "net": "fast4g",
+    "run": 0,
+    "modelFrame": 2559,
+    "fcp": 2008,
+    "domContentLoaded": 1350,
+    "res": [
+      {
+        "n": "index-mN4xDX-T.js",
+        "start": 195,
+        "end": 1179,
+        "method": "script"
+      },
+      {
+        "n": "tilapia.glb",
+        "start": 197,
+        "end": 1747,
+        "method": "link"
+      }
+    ],
+    "totalKB": 1339,
+    "transferred": [
+      "/assets/index-B_wlPCFO.css gzip 6KB",
+      "/assets/index-mN4xDX-T.js gzip 387KB",
+      "/assets/noto-sans-thai-thai-700-normal-Cm52XUnT.woff2  9KB",
+      "/assets/noto-sans-thai-thai-400-normal-BEOmKAI1.woff2  9KB",
+      "/assets/noto-sans-thai-thai-600-normal-Cs73sVjl.woff2  9KB",
+      "/assets/noto-sans-thai-latin-400-normal-BaWBrqFP.woff2  10KB",
+      "/assets/noto-sans-thai-latin-600-normal-CemcjnVR.woff2  10KB",
+      "/models/tilapia.glb  886KB",
+      "/assets/noto-sans-thai-latin-700-normal-_dn-40wb.woff2  10KB"
+    ]
+  },
+  {
+    "label": "vite-preview (no gzip)",
+    "net": "fast4g",
+    "run": 1,
+    "modelFrame": 2601,
+    "fcp": 1836,
+    "domContentLoaded": 1383,
+    "res": [
+      {
+        "n": "index-mN4xDX-T.js",
+        "start": 220,
+        "end": 1209,
+        "method": "script"
+      },
+      {
+        "n": "tilapia.glb",
+        "start": 221,
+        "end": 1777,
+        "method": "link"
+      }
+    ],
+    "totalKB": 1339,
+    "transferred": [
+      "/assets/index-B_wlPCFO.css gzip 6KB",
+      "/assets/index-mN4xDX-T.js gzip 387KB",
+      "/assets/noto-sans-thai-thai-700-normal-Cm52XUnT.woff2  9KB",
+      "/assets/noto-sans-thai-thai-400-normal-BEOmKAI1.woff2  9KB",
+      "/assets/noto-sans-thai-thai-600-normal-Cs73sVjl.woff2  9KB",
+      "/assets/noto-sans-thai-latin-400-normal-BaWBrqFP.woff2  10KB",
+      "/assets/noto-sans-thai-latin-600-normal-CemcjnVR.woff2  10KB",
+      "/models/tilapia.glb  886KB",
+      "/assets/noto-sans-thai-latin-700-normal-_dn-40wb.woff2  10KB"
+    ]
+  },
+  {
+    "label": "vite-preview (no gzip)",
+    "net": "fast4g",
+    "run": 2,
+    "modelFrame": 3184,
+    "fcp": 1880,
+    "domContentLoaded": 1407,
+    "res": [
+      {
+        "n": "index-mN4xDX-T.js",
+        "start": 203,
+        "end": 1200,
+        "method": "script"
+      },
+      {
+        "n": "tilapia.glb",
+        "start": 204,
+        "end": 1775,
+        "method": "link"
+      }
+    ],
+    "totalKB": 1339,
+    "transferred": [
+      "/assets/index-B_wlPCFO.css gzip 6KB",
+      "/assets/index-mN4xDX-T.js gzip 387KB",
+      "/assets/noto-sans-thai-thai-700-normal-Cm52XUnT.woff2  9KB",
+      "/assets/noto-sans-thai-thai-400-normal-BEOmKAI1.woff2  9KB",
+      "/assets/noto-sans-thai-thai-600-normal-Cs73sVjl.woff2  9KB",
+      "/assets/noto-sans-thai-latin-600-normal-CemcjnVR.woff2  10KB",
+      "/assets/noto-sans-thai-latin-400-normal-BaWBrqFP.woff2  10KB",
+      "/models/tilapia.glb  886KB",
+      "/assets/noto-sans-thai-latin-700-normal-_dn-40wb.woff2  10KB"
+    ]
+  },
+  {
+    "label": "vite-preview (no gzip)",
+    "net": "slow4g",
+    "run": 0,
+    "modelFrame": 9787,
+    "fcp": 6832,
+    "domContentLoaded": 6060,
+    "res": [
+      {
+        "n": "index-mN4xDX-T.js",
+        "start": 614,
+        "end": 5633,
+        "method": "script"
+      },
+      {
+        "n": "tilapia.glb",
+        "start": 615,
+        "end": 8868,
+        "method": "link"
+      }
+    ],
+    "totalKB": 1339,
+    "transferred": [
+      "/assets/index-B_wlPCFO.css gzip 6KB",
+      "/assets/index-mN4xDX-T.js gzip 387KB",
+      "/assets/noto-sans-thai-thai-700-normal-Cm52XUnT.woff2  9KB",
+      "/assets/noto-sans-thai-thai-400-normal-BEOmKAI1.woff2  9KB",
+      "/assets/noto-sans-thai-thai-600-normal-Cs73sVjl.woff2  9KB",
+      "/assets/noto-sans-thai-latin-400-normal-BaWBrqFP.woff2  10KB",
+      "/assets/noto-sans-thai-latin-600-normal-CemcjnVR.woff2  10KB",
+      "/assets/noto-sans-thai-latin-700-normal-_dn-40wb.woff2  10KB",
+      "/models/tilapia.glb  886KB"
+    ]
+  },
+  {
+    "label": "vite-preview (no gzip)",
+    "net": "slow4g",
+    "run": 1,
+    "modelFrame": 9927,
+    "fcp": 6624,
+    "domContentLoaded": 6030,
+    "res": [
+      {
+        "n": "index-mN4xDX-T.js",
+        "start": 617,
+        "end": 5639,
+        "method": "script"
+      },
+      {
+        "n": "tilapia.glb",
+        "start": 619,
+        "end": 8884,
+        "method": "link"
+      }
+    ],
+    "totalKB": 1339,
+    "transferred": [
+      "/assets/index-B_wlPCFO.css gzip 6KB",
+      "/assets/index-mN4xDX-T.js gzip 387KB",
+      "/assets/noto-sans-thai-thai-700-normal-Cm52XUnT.woff2  9KB",
+      "/assets/noto-sans-thai-thai-400-normal-BEOmKAI1.woff2  9KB",
+      "/assets/noto-sans-thai-thai-600-normal-Cs73sVjl.woff2  9KB",
+      "/assets/noto-sans-thai-latin-400-normal-BaWBrqFP.woff2  10KB",
+      "/assets/noto-sans-thai-latin-600-normal-CemcjnVR.woff2  10KB",
+      "/assets/noto-sans-thai-latin-700-normal-_dn-40wb.woff2  10KB",
+      "/models/tilapia.glb  886KB"
+    ]
+  },
+  {
+    "label": "static+gzip",
+    "net": "fast4g",
+    "run": 0,
+    "modelFrame": 2739,
+    "fcp": 1912,
+    "domContentLoaded": 1406,
+    "res": [
+      {
+        "n": "index-mN4xDX-T.js",
+        "start": 223,
+        "end": 1205,
+        "method": "script"
+      },
+      {
+        "n": "tilapia.glb",
+        "start": 225,
+        "end": 1375,
+        "method": "link"
+      }
+    ],
+    "totalKB": 1008,
+    "transferred": [
+      "/assets/index-B_wlPCFO.css gzip 5KB",
+      "/assets/index-mN4xDX-T.js gzip 387KB",
+      "/models/tilapia.glb gzip 556KB",
+      "/assets/noto-sans-thai-thai-700-normal-Cm52XUnT.woff2  9KB",
+      "/assets/noto-sans-thai-thai-400-normal-BEOmKAI1.woff2  9KB",
+      "/assets/noto-sans-thai-latin-400-normal-BaWBrqFP.woff2  10KB",
+      "/assets/noto-sans-thai-thai-600-normal-Cs73sVjl.woff2  9KB",
+      "/assets/noto-sans-thai-latin-600-normal-CemcjnVR.woff2  10KB",
+      "/assets/noto-sans-thai-latin-700-normal-_dn-40wb.woff2  10KB"
+    ]
+  },
+  {
+    "label": "static+gzip",
+    "net": "fast4g",
+    "run": 1,
+    "modelFrame": 2800,
+    "fcp": 1948,
+    "domContentLoaded": 1417,
+    "res": [
+      {
+        "n": "index-mN4xDX-T.js",
+        "start": 208,
+        "end": 1191,
+        "method": "script"
+      },
+      {
+        "n": "tilapia.glb",
+        "start": 209,
+        "end": 1366,
+        "method": "link"
+      }
+    ],
+    "totalKB": 1008,
+    "transferred": [
+      "/assets/index-B_wlPCFO.css gzip 5KB",
+      "/assets/index-mN4xDX-T.js gzip 387KB",
+      "/models/tilapia.glb gzip 556KB",
+      "/assets/noto-sans-thai-thai-700-normal-Cm52XUnT.woff2  9KB",
+      "/assets/noto-sans-thai-thai-400-normal-BEOmKAI1.woff2  9KB",
+      "/assets/noto-sans-thai-latin-400-normal-BaWBrqFP.woff2  10KB",
+      "/assets/noto-sans-thai-thai-600-normal-Cs73sVjl.woff2  9KB",
+      "/assets/noto-sans-thai-latin-600-normal-CemcjnVR.woff2  10KB",
+      "/assets/noto-sans-thai-latin-700-normal-_dn-40wb.woff2  10KB"
+    ]
+  },
+  {
+    "label": "static+gzip",
+    "net": "fast4g",
+    "run": 2,
+    "modelFrame": 2739,
+    "fcp": 1880,
+    "domContentLoaded": 1393,
+    "res": [
+      {
+        "n": "index-mN4xDX-T.js",
+        "start": 211,
+        "end": 1204,
+        "method": "script"
+      },
+      {
+        "n": "tilapia.glb",
+        "start": 213,
+        "end": 1375,
+        "method": "link"
+      }
+    ],
+    "totalKB": 1008,
+    "transferred": [
+      "/assets/index-B_wlPCFO.css gzip 5KB",
+      "/assets/index-mN4xDX-T.js gzip 387KB",
+      "/models/tilapia.glb gzip 556KB",
+      "/assets/noto-sans-thai-thai-700-normal-Cm52XUnT.woff2  9KB",
+      "/assets/noto-sans-thai-thai-600-normal-Cs73sVjl.woff2  9KB",
+      "/assets/noto-sans-thai-latin-600-normal-CemcjnVR.woff2  10KB",
+      "/assets/noto-sans-thai-thai-400-normal-BEOmKAI1.woff2  9KB",
+      "/assets/noto-sans-thai-latin-400-normal-BaWBrqFP.woff2  10KB",
+      "/assets/noto-sans-thai-latin-700-normal-_dn-40wb.woff2  10KB"
+    ]
+  },
+  {
+    "label": "static+gzip",
+    "net": "slow4g",
+    "run": 0,
+    "modelFrame": 7377,
+    "fcp": 6240,
+    "domContentLoaded": 5795,
+    "res": [
+      {
+        "n": "index-mN4xDX-T.js",
+        "start": 606,
+        "end": 5614,
+        "method": "script"
+      },
+      {
+        "n": "tilapia.glb",
+        "start": 608,
+        "end": 6879,
+        "method": "link"
+      }
+    ],
+    "totalKB": 1008,
+    "transferred": [
+      "/assets/index-B_wlPCFO.css gzip 5KB",
+      "/assets/index-mN4xDX-T.js gzip 387KB",
+      "/assets/noto-sans-thai-thai-700-normal-Cm52XUnT.woff2  9KB",
+      "/assets/noto-sans-thai-thai-400-normal-BEOmKAI1.woff2  9KB",
+      "/assets/noto-sans-thai-thai-600-normal-Cs73sVjl.woff2  9KB",
+      "/assets/noto-sans-thai-latin-400-normal-BaWBrqFP.woff2  10KB",
+      "/assets/noto-sans-thai-latin-600-normal-CemcjnVR.woff2  10KB",
+      "/models/tilapia.glb gzip 556KB",
+      "/assets/noto-sans-thai-latin-700-normal-_dn-40wb.woff2  10KB"
+    ]
+  },
+  {
+    "label": "static+gzip",
+    "net": "slow4g",
+    "run": 1,
+    "modelFrame": 7332,
+    "fcp": 6272,
+    "domContentLoaded": 5822,
+    "res": [
+      {
+        "n": "index-mN4xDX-T.js",
+        "start": 610,
+        "end": 5624,
+        "method": "script"
+      },
+      {
+        "n": "tilapia.glb",
+        "start": 611,
+        "end": 6794,
+        "method": "link"
+      }
+    ],
+    "totalKB": 1008,
+    "transferred": [
+      "/assets/index-B_wlPCFO.css gzip 5KB",
+      "/assets/index-mN4xDX-T.js gzip 387KB",
+      "/models/tilapia.glb gzip 556KB",
+      "/assets/noto-sans-thai-thai-700-normal-Cm52XUnT.woff2  9KB",
+      "/assets/noto-sans-thai-thai-400-normal-BEOmKAI1.woff2  9KB",
+      "/assets/noto-sans-thai-latin-400-normal-BaWBrqFP.woff2  10KB",
+      "/assets/noto-sans-thai-thai-600-normal-Cs73sVjl.woff2  9KB",
+      "/assets/noto-sans-thai-latin-600-normal-CemcjnVR.woff2  10KB",
+      "/assets/noto-sans-thai-latin-700-normal-_dn-40wb.woff2  10KB"
+    ]
+  }
+]

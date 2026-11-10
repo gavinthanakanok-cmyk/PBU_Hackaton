@@ -1,0 +1,473 @@
+{
+ "load": {
+  "meshes": 51,
+  "textured": 23,
+  "hasFin": true,
+  "offscreen": 6,
+  "frames": 27
+ },
+ "default": {
+  "labels": [
+   "ลำตัวและเกล็ด [skin]",
+   "ปาก [skin]",
+   "ตา [skin]",
+   "แผ่นปิดเหงือก [skin]",
+   "เส้นข้างลำตัว [skin]",
+   "ครีบหลัง [skin]",
+   "ครีบสะโพก [skin]",
+   "ครีบก้น [skin]",
+   "ครีบหาง [skin]"
+  ],
+  "inner": [],
+  "overlaps": [],
+  "overToolbars": [],
+  "dotOnText": [],
+  "leaders": [],
+  "inside": []
+ },
+ "allSkin100": {
+  "labels": [
+   "ก้านครีบ [skeleton]",
+   "ลำตัวและเกล็ด [skin]",
+   "ปาก [skin]",
+   "ตา [skin]",
+   "รูจมูก [skin]",
+   "แผ่นปิดเหงือก [skin]",
+   "เส้นข้างลำตัว [skin]",
+   "ครีบหลัง [skin]",
+   "ครีบอก [skin]",
+   "ครีบสะโพก [skin]",
+   "ครีบก้น [skin]",
+   "ครีบหาง [skin]"
+  ],
+  "inner": [
+   "ก้านครีบ"
+  ],
+  "overlaps": [],
+  "overToolbars": [],
+  "dotOnText": [],
+  "leaders": [
+   "รูจมูก:30px"
+  ],
+  "inside": []
+ },
+ "allSkin35": {
+  "labels": [
+   "ไซนัสวีโนซัส [organ]",
+   "หลอดอาหาร [organ]",
+   "กะโหลกศีรษะและขากรรไกร [skeleton]",
+   "กระดูกซี่โครง [skeleton]",
+   "ก้านครีบ [skeleton]",
+   "กระดูกค้ำครีบ [skeleton]",
+   "กล้ามเนื้อลำตัว (ไมโอเมียร์) [muscle]"
+  ],
+  "inner": [
+   "ไซนัสวีโนซัส",
+   "หลอดอาหาร",
+   "กะโหลกศีรษะและขากรรไกร",
+   "กระดูกซี่โครง",
+   "ก้านครีบ",
+   "กระดูกค้ำครีบ",
+   "กล้ามเนื้อลำตัว (ไมโอเมียร์)"
+  ],
+  "overlaps": [],
+  "overToolbars": [],
+  "dotOnText": [],
+  "leaders": [
+   "กระดูกซี่โครง:30px"
+  ],
+  "inside": []
+ },
+ "windowSkin100": {
+  "labels": [
+   "ไขสันหลัง [organ]",
+   "ไซนัสวีโนซัส [organ]",
+   "หลอดอาหาร [organ]",
+   "กระเพาะอาหาร [organ]",
+   "ลำไส้ [organ]",
+   "กระเพาะลม [organ]",
+   "กระเพาะปัสสาวะ [organ]",
+   "กะโหลกศีรษะและขากรรไกร [skeleton]",
+   "กระดูกสันหลัง [skeleton]",
+   "ก้านครีบ [skeleton]",
+   "กระดูกค้ำครีบ [skeleton]",
+   "กล้ามเนื้อลำตัว (ไมโอเมียร์) [muscle]",
+   "ลำตัวและเกล็ด [skin]",
+   "ปาก [skin]"
+  ],
+  "inner": [
+   "ไขสันหลัง",
+   "ไซนัสวีโนซัส",
+   "หลอดอาหาร",
+   "กระเพาะอาหาร",
+   "ลำไส้",
+   "กระเพาะลม",
+   "กระเพาะปัสสาวะ",
+   "กะโหลกศีรษะและขากรรไกร",
+   "กระดูกสันหลัง",
+   "ก้านครีบ",
+   "กระดูกค้ำครีบ",
+   "กล้ามเนื้อลำตัว (ไมโอเมียร์)"
+  ],
+  "overlaps": [],
+  "overToolbars": [],
+  "dotOnText": [],
+  "leaders": [
+   "กระเพาะอาหาร:57px",
+   "กระเพาะลม:30px"
+  ],
+  "inside": []
+ },
+ "selectedHidden": {
+  "title": "ตับ",
+  "labels": [
+   "ตับ [organ]",
+   "ก้านครีบ [skeleton]",
+   "ลำตัวและเกล็ด [skin]",
+   "ปาก [skin]",
+   "ตา [skin]",
+   "รูจมูก [skin]",
+   "แผ่นปิดเหงือก [skin]",
+   "เส้นข้างลำตัว [skin]",
+   "ครีบหลัง [skin]",
+   "ครีบอก [skin]",
+   "ครีบสะโพก [skin]",
+   "ครีบก้น [skin]",
+   "ครีบหาง [skin]"
+  ],
+  "inner": [
+   "ตับ",
+   "ก้านครีบ"
+  ],
+  "overlaps": [],
+  "overToolbars": [],
+  "dotOnText": [],
+  "leaders": [
+   "รูจมูก:30px"
+  ],
+  "inside": [
+   "ตับ"
+  ]
+ },
+ "capColor": {
+  "expectedMuscle_e9a597": 70208,
+  "oldWrong_d0604f": 0,
+  "reference_f0d6cc": 16,
+  "expectedBone_efe6cc": 14
+ },
+ "capUniforms": {
+  "body": {
+   "defines": [
+    "STANDARD",
+    "CUT_ON",
+    "CUT_CAP"
+   ],
+   "side": 2,
+   "aRest": true
+  },
+  "liver": {
+   "defines": [
+    "STANDARD",
+    "CUT_ON",
+    "CUT_CAP"
+   ],
+   "side": 2,
+   "aRest": true
+  },
+  "myomeres_l": {
+   "defines": [
+    "STANDARD",
+    "CUT_ON",
+    "CUT_CAP"
+   ],
+   "side": 2,
+   "aRest": true
+  },
+  "swim_bladder": {
+   "defines": [
+    "STANDARD",
+    "CUT_ON",
+    "CUT_CAP"
+   ],
+   "side": 2,
+   "aRest": true
+  },
+  "vertebral_column": {
+   "defines": [
+    "STANDARD",
+    "CUT_ON",
+    "CUT_CAP"
+   ],
+   "side": 2,
+   "aRest": true
+  }
+ },
+ "swimCut": [
+  13,
+  -9.7,
+  12.4,
+  -11.8,
+  9.7,
+  -17.9
+ ],
+ "pickLiverWindow": "ตับ",
+ "maxZoom": {
+  "front": 0.603,
+  "rear": 0.6,
+  "side": 0.45,
+  "top": 0.45
+ },
+ "bodyBounds": {
+  "mn": [
+   -0.392,
+   -0.155,
+   -0.07
+  ],
+  "mx": [
+   0.502,
+   0.178,
+   0.07
+  ]
+ },
+ "I3": {
+  "gill_l": {
+   "visible": true,
+   "opacity": 1,
+   "transparent": false,
+   "depthWrite": true,
+   "clip": false,
+   "side": 2,
+   "renderOrder": 3,
+   "emissive": "fff6ef",
+   "ei": 0.44000000000000006
+  },
+  "map": {
+   "color": "ffffff",
+   "emissiveMap": true,
+   "texType": "image/webp"
+  },
+  "orangePixels": {
+   "highlight_ffb02e": 0
+  }
+ },
+ "desktopLogs": [
+  {
+   "type": "warning",
+   "text": "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
+  },
+  {
+   "type": "warning",
+   "text": "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
+  }
+ ],
+ "externalRequests": [],
+ "m360": {
+  "default": {
+   "labels": [
+    "ลำตัวและเกล็ด [skin]",
+    "ปาก [skin]",
+    "แผ่นปิดเหงือก [skin]",
+    "ครีบหลัง [skin]",
+    "ครีบสะโพก [skin]",
+    "ครีบก้น [skin]",
+    "ครีบหาง [skin]"
+   ],
+   "inner": [],
+   "overlaps": [],
+   "overToolbars": [],
+   "dotOnText": [],
+   "leaders": [
+    "แผ่นปิดเหงือก:57px"
+   ],
+   "inside": []
+  },
+  "slider": {
+   "x": 19,
+   "y": 510,
+   "width": 322,
+   "height": 44
+  },
+  "allSkin100": {
+   "labels": [
+    "ลำตัวและเกล็ด [skin]",
+    "ปาก [skin]",
+    "แผ่นปิดเหงือก [skin]",
+    "ครีบหลัง [skin]",
+    "ครีบสะโพก [skin]",
+    "ครีบก้น [skin]",
+    "ครีบหาง [skin]"
+   ],
+   "inner": [],
+   "overlaps": [],
+   "overToolbars": [],
+   "dotOnText": [],
+   "leaders": [
+    "แผ่นปิดเหงือก:57px"
+   ],
+   "inside": []
+  },
+  "window": {
+   "labels": [
+    "ไขสันหลัง [organ]",
+    "ไซนัสวีโนซัส [organ]",
+    "กระดูกค้ำครีบ [skeleton]",
+    "กล้ามเนื้อลำตัว (ไมโอเมียร์) [muscle]",
+    "ลำตัวและเกล็ด [skin]",
+    "ครีบก้น [skin]"
+   ],
+   "inner": [
+    "ไขสันหลัง",
+    "ไซนัสวีโนซัส",
+    "กระดูกค้ำครีบ",
+    "กล้ามเนื้อลำตัว (ไมโอเมียร์)"
+   ],
+   "overlaps": [],
+   "overToolbars": [],
+   "dotOnText": [],
+   "leaders": [
+    "กล้ามเนื้อลำตัว (ไมโอเมียร์):30px",
+    "ลำตัวและเกล็ด:30px"
+   ],
+   "inside": []
+  },
+  "overflow": {
+   "sw": 360,
+   "iw": 360
+  },
+  "animate": {
+   "labels": [
+    "ไขสันหลัง [organ]",
+    "ไซนัสวีโนซัส [organ]",
+    "กระดูกค้ำครีบ [skeleton]",
+    "กล้ามเนื้อลำตัว (ไมโอเมียร์) [muscle]",
+    "ครีบก้น [skin]"
+   ],
+   "inner": [
+    "ไขสันหลัง",
+    "ไซนัสวีโนซัส",
+    "กระดูกค้ำครีบ",
+    "กล้ามเนื้อลำตัว (ไมโอเมียร์)"
+   ],
+   "overlaps": [],
+   "overToolbars": [],
+   "dotOnText": [],
+   "leaders": [
+    "ลำตัวและเกล็ด:30px"
+   ],
+   "inside": []
+  },
+  "logs": [
+   {
+    "type": "warning",
+    "text": "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
+   }
+  ]
+ },
+ "m390": {
+  "default": {
+   "labels": [
+    "ลำตัวและเกล็ด [skin]",
+    "ปาก [skin]",
+    "แผ่นปิดเหงือก [skin]",
+    "ครีบหลัง [skin]",
+    "ครีบสะโพก [skin]",
+    "ครีบก้น [skin]",
+    "ครีบหาง [skin]"
+   ],
+   "inner": [],
+   "overlaps": [],
+   "overToolbars": [],
+   "dotOnText": [],
+   "leaders": [
+    "แผ่นปิดเหงือก:57px"
+   ],
+   "inside": []
+  },
+  "slider": {
+   "x": 19,
+   "y": 614,
+   "width": 352,
+   "height": 44
+  },
+  "allSkin100": {
+   "labels": [
+    "ลำตัวและเกล็ด [skin]",
+    "ปาก [skin]",
+    "แผ่นปิดเหงือก [skin]",
+    "ครีบหลัง [skin]",
+    "ครีบสะโพก [skin]",
+    "ครีบก้น [skin]",
+    "ครีบหาง [skin]"
+   ],
+   "inner": [],
+   "overlaps": [],
+   "overToolbars": [],
+   "dotOnText": [],
+   "leaders": [
+    "แผ่นปิดเหงือก:57px"
+   ],
+   "inside": []
+  },
+  "window": {
+   "labels": [
+    "ไขสันหลัง [organ]",
+    "ไซนัสวีโนซัส [organ]",
+    "ลำไส้ [organ]",
+    "กระเพาะปัสสาวะ [organ]",
+    "กล้ามเนื้อลำตัว (ไมโอเมียร์) [muscle]",
+    "ลำตัวและเกล็ด [skin]",
+    "ตา [skin]"
+   ],
+   "inner": [
+    "ไขสันหลัง",
+    "ไซนัสวีโนซัส",
+    "ลำไส้",
+    "กระเพาะปัสสาวะ",
+    "กล้ามเนื้อลำตัว (ไมโอเมียร์)"
+   ],
+   "overlaps": [],
+   "overToolbars": [],
+   "dotOnText": [],
+   "leaders": [
+    "ลำไส้:30px",
+    "กระเพาะปัสสาวะ:57px",
+    "กล้ามเนื้อลำตัว (ไมโอเมียร์):57px",
+    "ลำตัวและเกล็ด:57px"
+   ],
+   "inside": []
+  },
+  "overflow": {
+   "sw": 390,
+   "iw": 390
+  },
+  "animate": {
+   "labels": [
+    "ไขสันหลัง [organ]",
+    "ไซนัสวีโนซัส [organ]",
+    "กระดูกค้ำครีบ [skeleton]",
+    "ลำตัวและเกล็ด [skin]",
+    "ครีบหลัง [skin]",
+    "ครีบก้น [skin]",
+    "ครีบหาง [skin]"
+   ],
+   "inner": [
+    "ไขสันหลัง",
+    "ไซนัสวีโนซัส",
+    "กระดูกค้ำครีบ"
+   ],
+   "overlaps": [],
+   "overToolbars": [],
+   "dotOnText": [],
+   "leaders": [
+    "ลำตัวและเกล็ด:30px"
+   ],
+   "inside": []
+  },
+  "logs": [
+   {
+    "type": "warning",
+    "text": "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
+   }
+  ]
+ }
+}

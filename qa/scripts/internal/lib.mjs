@@ -5,7 +5,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 export const QA = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
-export const SHOTS = path.join(QA, 'screenshots', 'tilapia-internal')
+export const SHOTS = path.join(QA, 'screenshots', 'tilapia-internal', ...(process.env.QA_SHOTS_SUB ? [process.env.QA_SHOTS_SUB] : []))
 fs.mkdirSync(SHOTS, { recursive: true })
 export const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe'
 export const BASE = process.env.QA_BASE || 'http://127.0.0.1:4192/'
@@ -36,7 +36,8 @@ const INIT = () => {
     if (o && typeof o.render === 'function' && o.domElement) {
       window.__QA.renderers.push(o)
       const orig = o.render.bind(o)
-      o.render = (s, c) => { window.__QA.camera = c; window.__QA.scene = s; window.__QA.frames++; return orig(s, c) }
+      // Count only frame renders of a Scene: the label visibility pass also calls gl.render on the model root (offscreen).
+      o.render = (s, c) => { if (s && s.isScene) { window.__QA.camera = c; window.__QA.scene = s; window.__QA.frames++ } else window.__QA.offscreen = (window.__QA.offscreen || 0) + 1; return orig(s, c) }
     }
   })
   window.__THREE_DEVTOOLS__ = t
@@ -123,7 +124,7 @@ export async function shot(page, name, opts = {}) {
 }
 
 export function save(name, data) {
-  fs.writeFileSync(path.join(QA, 'scripts', 'internal', 'out', name), typeof data === 'string' ? data : JSON.stringify(data, null, 2))
+  fs.writeFileSync(path.join(QA, 'scripts', 'internal', 'out', (process.env.QA_OUT_PREFIX || '') + name), typeof data === 'string' ? data : JSON.stringify(data, null, 2))
 }
 fs.mkdirSync(path.join(QA, 'scripts', 'internal', 'out'), { recursive: true })
 

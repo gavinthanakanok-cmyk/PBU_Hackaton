@@ -17,9 +17,9 @@ for (const dev of ['desktop', 'm390']) {
   await setCut(page, 'window')
   if (dev !== 'desktop') { await page.locator('.vp__close').tap(); await page.waitForTimeout(300) }
   await swim(); o.allLayers_window_swim = await fps(page); await explore()
-  o.renderInfo = await page.evaluate(() => { const i = window.__QA.renderers[0].info; return { calls: i.render.calls, triangles: i.render.triangles, programs: i.programs?.length, geometries: i.memory.geometries, textures: i.memory.textures, dpr: devicePixelRatio, pr: window.__QA.renderers[0].getPixelRatio() } })
+  o.renderInfo = await page.evaluate(() => { const i = window.__QA.renderers[0].info; return { offscreen: window.__QA.offscreen || 0, frames: window.__QA.frames, calls: i.render.calls, triangles: i.render.triangles, programs: i.programs?.length, geometries: i.memory.geometries, textures: i.memory.textures, dpr: devicePixelRatio, pr: window.__QA.renderers[0].getPixelRatio() } })
   await page.context().close()
 }
 console.log(JSON.stringify(out, null, 1))
-save('perf-fps.json', out)
+save(process.env.QA_OUT || 'perf-fps.json', out)
 await b.close()

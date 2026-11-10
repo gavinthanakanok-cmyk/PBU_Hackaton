@@ -1,0 +1,72 @@
+clickThrough {
+  skin100_organ: 'ลำตัวและเกล็ด',
+  skin60_organ: 'ลำตัวและเกล็ด',
+  skin40_organ: 'ตับ',
+  skin40_muscle100_organ: 'กล้ามเนื้อลำตัว (ไมโอเมียร์)',
+  window_skin40_muscle_organ: 'ตับ',
+  window_skin100_muscle_organ: 'ตับ',
+  skinOff_skeleton_organ: 'ตับ',
+  systemDigestive_skin100: 'ตับ'
+}
+groups [{"title":"ผิวหนังและครีบ\nSkin and fins","n":13},{"title":"กล้ามเนื้อ\nMuscle","n":2},{"title":"กระดูก\nSkeleton","n":7},{"title":"อวัยวะภายใน\nOrgans","n":16}]
+list ok 38 / 38
+[]
+atrium OK window{"skin":true,"muscle":true,"skeleton":true,"organ":true}[0.32,0.22,-1]
+body OK none{"skin":true,"muscle":false,"skeleton":false,"organ":false}[0.32,0.22,-1]
+brain OK none{"skin":false,"muscle":false,"skeleton":false,"organ":true}[0.32,0.22,-1]
+bulbus_arteriosus OK window{"skin":true,"muscle":true,"skeleton":true,"organ":true}[0.32,0.22,-1]
+esophagus OK window{"skin":true,"muscle":true,"skeleton":true,"organ":true}[0.32,0.22,-1]
+eye_l OK none{"skin":true,"muscle":false,"skeleton":false,"organ":false}[0.32,0.22,-1]
+eye_r OK none{"skin":true,"muscle":false,"skeleton":false,"organ":false}[0.32,0.22,1]
+fin_anal OK none{"skin":true,"muscle":false,"skeleton":false,"organ":false}[0.32,0.22,-1]
+fin_caudal OK none{"skin":true,"muscle":false,"skeleton":false,"organ":false}[0.32,0.22,-1]
+fin_dorsal OK none{"skin":true,"muscle":false,"skeleton":false,"organ":false}[0.32,0.22,-1]
+fin_pectoral_l OK none{"skin":true,"muscle":false,"skeleton":false,"organ":false}[0.32,0.22,-1]
+fin_pectoral_r OK none{"skin":true,"muscle":false,"skeleton":false,"organ":false}[0.32,0.22,1]
+fin_pelvic_l OK none{"skin":true,"muscle":false,"skeleton":false,"organ":false}[0.32,0.22,-1]
+fin_pelvic_r OK none{"skin":true,"muscle":false,"skeleton":false,"organ":false}[0.32,0.22,1]
+fin_rays OK window{"skin":true,"muscle":true,"skeleton":true,"organ":true}[0.32,0.22,-1]
+fin_supports OK window{"skin":true,"muscle":true,"skeleton":true,"organ":true}[0.32,0.22,-1]
+gallbladder OK window{"skin":true,"muscle":true,"skeleton":true,"organ":true}[0.32,0.22,-1]
+gill_l OK half{"skin":true,"muscle":false,"skeleton":false,"organ":false}[0.32,0.22,1]
+gill_r OK half{"skin":true,"muscle":false,"skeleton":false,"organ":false}[0.32,0.22,-1]
+gonad_l OK window{"skin":true,"muscle":true,"skeleton":true,"organ":true}[0.32,0.22,-1]
+gonad_r OK window{"skin":true,"muscle":true,"skeleton":true,"organ":true}[0.32,0.22,1]
+intestine OK window{"skin":true,"muscle":true,"skeleton":true,"organ":true}[0.32,0.22,-1]
+kidney OK window{"skin":true,"muscle":true,"skeleton":true,"organ":true}[0.32,0.22,-1]
+lateral_line_l OK none{"skin":true,"muscle":false,"skeleton":false,"organ":false}[0.32,0.22,-1]
+lateral_line_r OK none{"skin":true,"muscle":false,"skeleton":false,"organ":false}[0.32,0.22,1]
+liver OK window{"skin":true,"muscle":true,"skeleton":true,"organ":true}[0.32,0.22,-1]
+mouth OK none{"skin":true,"muscle":false,"skeleton":false,"organ":false}[0.32,0.22,-1]
+myomeres_l OK none{"skin":false,"muscle":true,"skeleton":false,"organ":false}[0.32,0.22,-1]
+myomeres_r OK none{"skin":false,"muscle":true,"skeleton":false,"organ":false}[0.32,0.22,1]
+nostril_l OK none{"skin":true,"muscle":false,"skeleton":false,"organ":false}[0.32,0.22,-1]
+nostril_r OK none{"skin":true,"muscle":false,"skeleton":false,"organ":false}[0.32,0.22,1]
+operculum_l OK none{"skin":true,"muscle":false,"skeleton":false,"organ":false}[0.32,0.22,-1]
+operculum_r OK none{"skin":true,"muscle":false,"skeleton":false,"organ":false}[0.32,0.22,1]
+pectoral_girdle_l OK window{"skin":true,"muscle":true,"skeleton":true,"organ":true}[0.32,0.22,-1]
+pectoral_girdle_r OK window{"skin":true,"muscle":true,"skeleton":true,"organ":true}[0.32,0.22,1]
+pelvic_girdle OK window{"skin":true,"muscle":true,"skeleton":true,"organ":true}[0.32,0.22,-1]
+red_muscle_l OK none{"skin":false,"muscle":true,"skeleton":false,"organ":false}[0.32,0.22,-1]
+red_muscle_r OK none{"skin":false,"muscle":true,"skeleton":false,"organ":false}[0.32,0.22,1]
+ribs_l OK window{"skin":true,"muscle":true,"skeleton":true,"organ":true}[0.32,0.22,-1]
+ribs_r OK window{"skin":true,"muscle":true,"skeleton":true,"organ":true}[0.32,0.22,1]
+sinus_venosus OK window{"skin":true,"muscle":true,"skeleton":true,"organ":true}[0.32,0.22,-1]
+skull OK window{"skin":true,"muscle":true,"skeleton":true,"organ":true}[0.32,0.22,-1]
+spinal_cord OK window{"skin":true,"muscle":true,"skeleton":true,"organ":true}[0.32,0.22,-1]
+spleen OK window{"skin":true,"muscle":true,"skeleton":true,"organ":true}[0.32,0.22,-1]
+stomach OK window{"skin":true,"muscle":true,"skeleton":true,"organ":true}[0.32,0.22,-1]
+swim_bladder OK window{"skin":true,"muscle":true,"skeleton":true,"organ":true}[0.32,0.22,-1]
+urinary_bladder OK window{"skin":true,"muscle":true,"skeleton":true,"organ":true}[0.32,0.22,-1]
+vent OK none{"skin":true,"muscle":false,"skeleton":false,"organ":false}[0.32,0.22,-1]
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.waitForTimeout: Page crashed
+    at setCamera (C:\Users\DrySkies\PBU_Hackaton\qa\scripts\internal\lib.mjs:117:14)
+    at async file:///C:/Users/DrySkies/PBU_Hackaton/qa/scripts/internal/s4-pick.mjs:89:7 {
+  log: []
+}
+
+Node.js v24.19.0

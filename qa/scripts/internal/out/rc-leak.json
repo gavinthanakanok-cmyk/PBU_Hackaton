@@ -1,0 +1,67 @@
+{
+  "crashed": null,
+  "out": [
+    {
+      "i": 0,
+      "programs": 12,
+      "geometries": 22,
+      "textures": 34,
+      "heapMB": 15,
+      "offscreen": 5
+    },
+    {
+      "i": 10,
+      "programs": 27,
+      "geometries": 52,
+      "textures": 65,
+      "heapMB": 17.6,
+      "offscreen": 90
+    },
+    {
+      "i": 20,
+      "programs": 27,
+      "geometries": 52,
+      "textures": 65,
+      "heapMB": 20.6,
+      "offscreen": 178
+    },
+    {
+      "i": 30,
+      "programs": 27,
+      "geometries": 52,
+      "textures": 65,
+      "heapMB": 20.1,
+      "offscreen": 262
+    },
+    {
+      "i": 40,
+      "programs": 27,
+      "geometries": 52,
+      "textures": 65,
+      "heapMB": 26.1,
+      "offscreen": 345
+    },
+    {
+      "i": 50,
+      "programs": 27,
+      "geometries": 52,
+      "textures": 65,
+      "heapMB": 20.3,
+      "offscreen": 432
+    },
+    {
+      "i": 60,
+      "programs": 27,
+      "geometries": 52,
+      "textures": 65,
+      "heapMB": 19.9,
+      "offscreen": 515
+    }
+  ],
+  "logs": [
+    {
+      "type": "warning",
+      "text": "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
+    }
+  ]
+}

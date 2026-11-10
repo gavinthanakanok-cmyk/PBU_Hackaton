@@ -1,0 +1,56 @@
+{
+  "labels0": {
+    "pressed": "true",
+    "visible": [
+      "ลำตัวและเกล็ด",
+      "ปาก",
+      "ตา",
+      "แผ่นปิดเหงือก",
+      "เส้นข้างลำตัว",
+      "ครีบหลัง",
+      "ครีบสะโพก",
+      "ครีบก้น",
+      "ครีบหาง"
+    ],
+    "total": 13
+  },
+  "labels1": {
+    "pressed": "true",
+    "visible": [
+      "ลำตัวและเกล็ด",
+      "ปาก",
+      "ตา",
+      "รูจมูก",
+      "แผ่นปิดเหงือก",
+      "เส้นข้างลำตัว",
+      "ครีบหลัง",
+      "ครีบสะโพก",
+      "ครีบก้น",
+      "ครีบหาง"
+    ],
+    "total": 13
+  },
+  "ok": true,
+  "ms": 35435,
+  "info": {
+    "meshes": 51,
+    "texturedLoaded": 23,
+    "anims": 0
+  },
+  "external": [],
+  "requests": [
+    "http://127.0.0.1:4294/animal-body-sim.html",
+    "http://127.0.0.1:4294/assets/index-37b-DtSo.css",
+    "http://127.0.0.1:4294/assets/index-CdEk3qHt.js",
+    "http://127.0.0.1:4294/models/tilapia.gltf.json",
+    "http://127.0.0.1:4294/assets/noto-sans-thai-latin-400-normal-BaWBrqFP.woff2",
+    "http://127.0.0.1:4294/assets/noto-sans-thai-thai-600-normal-Cs73sVjl.woff2",
+    "http://127.0.0.1:4294/assets/noto-sans-thai-thai-700-normal-Cm52XUnT.woff2",
+    "http://127.0.0.1:4294/assets/noto-sans-thai-latin-600-normal-CemcjnVR.woff2",
+    "http://127.0.0.1:4294/assets/noto-sans-thai-thai-400-normal-BEOmKAI1.woff2",
+    "http://127.0.0.1:4294/assets/noto-sans-thai-latin-700-normal-_dn-40wb.woff2"
+  ],
+  "logs": [
+    "warning: THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
+  ]
+}

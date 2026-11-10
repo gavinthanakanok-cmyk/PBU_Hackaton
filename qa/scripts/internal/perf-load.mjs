@@ -14,7 +14,7 @@ const INIT = () => {
       const orig = o.render.bind(o)
       o.render = (s, c) => {
         const r = orig(s, c)
-        if (window.__QA.modelFrameAt === null && s.getObjectByName && s.getObjectByName('fin_caudal')) window.__QA.modelFrameAt = performance.now()
+        if (window.__QA.modelFrameAt === null && s && s.isScene && s.getObjectByName && s.getObjectByName('fin_caudal')) window.__QA.modelFrameAt = performance.now()
         return r
       }
     }
@@ -23,9 +23,9 @@ const INIT = () => {
 }
 const b = await launch()
 const results = []
-for (const [label, url] of [['vite-preview (no gzip)', 'http://127.0.0.1:4192/'], ['static+gzip', 'http://127.0.0.1:4193/']]) {
+for (const [label, url] of [['vite-preview (no gzip)', process.env.QA_PREVIEW || 'http://127.0.0.1:4192/'], ['static+gzip', process.env.QA_GZ || 'http://127.0.0.1:4193/']]) {
   for (const net of ['fast4g', 'slow4g']) {
-    for (let run = 0; run < (net === 'fast4g' ? 3 : 1); run++) {
+    for (let run = 0; run < (net === 'fast4g' ? 3 : 2); run++) {
       const ctx = await b.newContext({ ...DEVICES.m390 })
       await ctx.addInitScript(INIT)
       const page = await ctx.newPage()
@@ -43,7 +43,7 @@ for (const [label, url] of [['vite-preview (no gzip)', 'http://127.0.0.1:4192/']
       const m = await page.evaluate(() => {
         const nav = performance.getEntriesByType('navigation')[0]
         const fcp = performance.getEntriesByName('first-contentful-paint')[0]
-        const res = performance.getEntriesByType('resource').filter((r) => /\.glb|\.js$/.test(r.name)).map((r) => ({ n: r.name.split('/').pop(), start: Math.round(r.startTime), end: Math.round(r.responseEnd), method: r.initiatorType }))
+        const res = performance.getEntriesByType('resource').filter((r) => /\.glb|\.gltf|\.js$/.test(r.name)).map((r) => ({ n: r.name.split('/').pop(), start: Math.round(r.startTime), end: Math.round(r.responseEnd), method: r.initiatorType }))
         return { modelFrame: Math.round(window.__QA.modelFrameAt), fcp: fcp ? Math.round(fcp.startTime) : null, domContentLoaded: Math.round(nav.domContentLoadedEventEnd), res }
       })
       const transferred = Object.entries(bytes).map(([id, n]) => [urls[id], n]).filter(([u]) => u && /glb|\.js|woff2|css/.test(u))
@@ -54,6 +54,6 @@ for (const [label, url] of [['vite-preview (no gzip)', 'http://127.0.0.1:4192/']
     }
   }
 }
-save('perf-internal.json', results)
+save(process.env.QA_OUT || 'perf-internal.json', results)
 console.log(JSON.stringify(results.filter((r) => r.run === 0).map((r) => ({ label: r.label, net: r.net, res: r.res, transferred: r.transferred })), null, 1))
 await b.close()

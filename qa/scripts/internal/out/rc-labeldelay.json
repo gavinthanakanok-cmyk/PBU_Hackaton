@@ -1,0 +1,50 @@
+[
+  {
+    "dev": "desktop",
+    "cpu": 1,
+    "run": 0,
+    "first": 13738,
+    "label": 16328,
+    "gap": 2591
+  },
+  {
+    "dev": "desktop",
+    "cpu": 1,
+    "run": 1,
+    "first": 2604,
+    "label": 4980,
+    "gap": 2376
+  },
+  {
+    "dev": "m390",
+    "cpu": 1,
+    "run": 0,
+    "first": 2053,
+    "label": 0,
+    "gap": -2053
+  },
+  {
+    "dev": "m390",
+    "cpu": 1,
+    "run": 1,
+    "first": 1323,
+    "label": 0,
+    "gap": -1323
+  },
+  {
+    "dev": "m390",
+    "cpu": 4,
+    "run": 0,
+    "first": 6392,
+    "label": 0,
+    "gap": -6392
+  },
+  {
+    "dev": "m390",
+    "cpu": 4,
+    "run": 1,
+    "first": 5177,
+    "label": 0,
+    "gap": -5177
+  }
+]
