@@ -25,12 +25,18 @@ export default function GltfModel({ url, activeAnimation, speed, paused, pose, o
     const name = activeAnimation ?? poseAction
     const next = name ? actions[name] : null
     if (poseAction && !next) console.warn(`[model] pose action "${poseAction}" is not in the model`)
+    // Fade out every other action that still has weight, including a paused (posed) one:
+    // isRunning() is false for paused actions, which left the gill pose stuck (QA I-1).
     for (const [n, action] of Object.entries(actions)) {
-      if (action && n !== name && action.isRunning()) action.fadeOut(FADE)
+      if (action && n !== name && action.isScheduled() && action.getEffectiveWeight() > 0) {
+        action.paused = false
+        action.timeScale = 0
+        action.fadeOut(FADE)
+      }
     }
     // Fading every action to weight 0 lets the mixer blend back to the rest pose.
     if (!next) return
-    next.reset().setLoop(LoopRepeat, Infinity).fadeIn(FADE).play()
+    next.reset().setEffectiveTimeScale(1).setLoop(LoopRepeat, Infinity).fadeIn(FADE).play()
     if (poseAction) {
       // Hold one frame (e.g. breathe with the opercula widest) while the weight still fades in.
       next.time = Math.min(poseTime, next.getClip().duration)

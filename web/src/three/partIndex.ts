@@ -1,4 +1,4 @@
-import { Box3, Color, Vector3, type Material, type Mesh, type Object3D } from 'three'
+import { Box3, Color, Mesh, MeshBasicMaterial, SphereGeometry, Vector3, type Material, type Object3D } from 'three'
 import type { PartContent } from '../content/types'
 import type { HighlightKind } from './types'
 
@@ -12,10 +12,16 @@ export function expectedObjectNames(part: PartContent): string[] {
   return part.paired ? [`${part.id}_l`, `${part.id}_r`] : [part.id]
 }
 
+/**
+ * Where a label sits: one vertex of the part's largest mesh (the one nearest
+ * the bounds centre). Read through getVertexPosition each frame, so it
+ * follows skinning during animation.
+ */
 export interface PartAnchor {
-  object: Object3D
-  /** Centre of the object's bounds, in the object's local space. */
-  localCenter: Vector3
+  mesh: Mesh
+  vertex: number
+  /** The vertex that sticks out of the body hull most (for "is this part visible from outside?"). */
+  probe?: number
 }
 
 export interface PartIndex {
@@ -24,11 +30,24 @@ export interface PartIndex {
   /** Part id -> every mesh under those objects (for highlighting). */
   meshes: Map<string, Mesh[]>
   anchors: Map<string, PartAnchor[]>
+  /** Part id -> invisible enlarged pick spheres for very small parts. */
+  proxies: Map<string, Mesh[]>
   /** uuid of named part object -> part id. */
   byObject: Map<string, string>
+  /** Bounds of the model at load (world space). */
+  bounds: Box3
 }
 
 const isMesh = (o: Object3D): o is Mesh => (o as Mesh).isMesh === true
+
+/** Parts whose largest side is smaller than this get an invisible pick sphere (easier to tap). */
+const SMALL_PART = 0.026
+const PROXY_RADIUS = 0.017
+const proxyGeometry = new SphereGeometry(PROXY_RADIUS, 10, 8)
+const proxyMaterial = new MeshBasicMaterial({ visible: false })
+
+const v = new Vector3()
+const c = new Vector3()
 
 /**
  * Walk the model and map named objects to content part ids.
@@ -37,11 +56,11 @@ const isMesh = (o: Object3D): o is Mesh => (o as Mesh).isMesh === true
  */
 export function buildPartIndex(root: Object3D, parts: PartContent[]): PartIndex {
   const ids = new Set(parts.map((p) => p.id))
-  const index: PartIndex = { objects: new Map(), meshes: new Map(), anchors: new Map(), byObject: new Map() }
+  const index: PartIndex = { objects: new Map(), meshes: new Map(), anchors: new Map(), proxies: new Map(), byObject: new Map(), bounds: new Box3() }
   root.updateWorldMatrix(true, true)
 
   root.traverse((o) => {
-    if ((o as { isBone?: boolean }).isBone || !o.name) return
+    if ((o as { isBone?: boolean }).isBone || !o.name || o.userData.__pickProxy) return
     const id = ids.has(o.name) ? o.name : ids.has(basePartId(o.name)) ? basePartId(o.name) : null
     if (!id) return
     // Skip objects nested inside an already-mapped object of the same part.
@@ -55,23 +74,64 @@ export function buildPartIndex(root: Object3D, parts: PartContent[]): PartIndex 
     index.objects.get(id)!.push(o)
 
     const meshes: Mesh[] = index.meshes.get(id) ?? []
-    o.traverse((c) => {
-      if (!isMesh(c)) return
-      if (!c.userData.__ownMaterial) {
-        c.material = Array.isArray(c.material) ? c.material.map((m) => m.clone()) : c.material.clone()
-        c.userData.__ownMaterial = true
+    let biggest: Mesh | null = null
+    o.traverse((m) => {
+      if (!isMesh(m) || m.userData.__pickProxy) return
+      if (!m.userData.__ownMaterial) {
+        m.material = Array.isArray(m.material) ? m.material.map((x) => x.clone()) : m.material.clone()
+        m.userData.__ownMaterial = true
       }
-      meshes.push(c)
+      meshes.push(m)
+      if (!biggest || m.geometry.attributes.position.count > biggest.geometry.attributes.position.count) biggest = m
     })
     index.meshes.set(id, meshes)
 
     const box = new Box3().setFromObject(o)
-    const center = box.isEmpty() ? o.getWorldPosition(new Vector3()) : box.getCenter(new Vector3())
-    const anchors = index.anchors.get(id) ?? []
-    anchors.push({ object: o, localCenter: o.worldToLocal(center) })
-    index.anchors.set(id, anchors)
+    index.bounds.union(box)
+    const anchorMesh = biggest as Mesh | null
+    if (anchorMesh) {
+      // Vertex nearest the centre of the object's bounds (bind pose, world space).
+      box.getCenter(c)
+      const n = anchorMesh.geometry.attributes.position.count
+      let best = 0
+      let bestD = Infinity
+      for (let i = 0; i < n; i++) {
+        anchorMesh.getVertexPosition(i, v)
+        anchorMesh.localToWorld(v)
+        const d = v.distanceToSquared(c)
+        if (d < bestD) {
+          bestD = d
+          best = i
+        }
+      }
+      const anchors = index.anchors.get(id) ?? []
+      anchors.push({ mesh: anchorMesh, vertex: best })
+      index.anchors.set(id, anchors)
+
+      const size = box.getSize(v)
+      if (Math.max(size.x, size.y, size.z) < SMALL_PART) {
+        // Reuse the sphere if this (cached) scene was indexed before.
+        let proxy = anchorMesh.children.find((ch) => ch.userData.__pickProxy) as Mesh | undefined
+        if (!proxy) {
+          proxy = new Mesh(proxyGeometry, proxyMaterial)
+          proxy.userData.__pickProxy = true
+          box.getCenter(c)
+          proxy.position.copy(anchorMesh.worldToLocal(c))
+          anchorMesh.add(proxy)
+        }
+        const list = index.proxies.get(id) ?? []
+        list.push(proxy)
+        index.proxies.set(id, list)
+      }
+    }
   })
   return index
+}
+
+/** World position of an anchor right now (follows skinning). */
+export function anchorWorld(a: PartAnchor, target: Vector3): Vector3 {
+  a.mesh.getVertexPosition(a.vertex, target)
+  return a.mesh.localToWorld(target)
 }
 
 /** From a raycast hit, walk up to the nearest object that is a part. */
@@ -98,13 +158,21 @@ export function reportMismatches(
   for (const objs of index.objects.values()) for (const o of objs) found.add(o.name)
 
   const missing: string[] = []
-  for (const p of parts) for (const name of expectedObjectNames(p)) if (!found.has(name)) missing.push(`${name} (part id "${p.id}")`)
+  const missingLayers = new Map<string, number>()
+  for (const p of parts)
+    for (const name of expectedObjectNames(p))
+      if (!found.has(name)) {
+        missing.push(`${name} (part id "${p.id}", layer ${p.layer})`)
+        missingLayers.set(p.layer, (missingLayers.get(p.layer) ?? 0) + 1)
+      }
   if (missing.length)
-    console.warn(`[${label}] ${missing.length} part object(s) missing from the model:\n  - ${missing.join('\n  - ')}`)
+    console.warn(
+      `[${label}] ${missing.length} part object(s) missing from the model (by layer: ${[...missingLayers].map(([l, n]) => `${l} ${n}`).join(', ')}):\n  - ${missing.join('\n  - ')}`,
+    )
 
   const unmapped = new Set<string>()
   root.traverse((o) => {
-    if (!isMesh(o)) return
+    if (!isMesh(o) || o.userData.__pickProxy) return
     let p: Object3D | null = o
     while (p && !index.byObject.has(p.uuid)) p = p.parent
     if (!p) unmapped.add(o.name || '(unnamed mesh)')
@@ -117,10 +185,15 @@ export function reportMismatches(
     console.warn(`[${label}] animation(s) in content but not in the model: ${missingAnims.join(', ')}. Model has: ${modelAnimationNames.join(', ') || '(none)'}`)
 }
 
-const HIGHLIGHT: Record<HighlightKind, { color: Color; intensity: number }> = {
-  selected: { color: new Color('#ff9a1f'), intensity: 0.75 },
-  hover: { color: new Color('#3cc6f0'), intensity: 0.45 },
-  related: { color: new Color('#ffd23f'), intensity: 0.55 },
+/**
+ * Highlights glow in the part's own colour, nudged toward the highlight hue,
+ * so a red gill stays red when selected (QA I-3).
+ */
+const HIGHLIGHT: Record<HighlightKind, { color: Color; mix: number; intensity: number }> = {
+  selected: { color: new Color('#ffb02e'), mix: 0.4, intensity: 0.55 },
+  hover: { color: new Color('#3cc6f0'), mix: 0.45, intensity: 0.35 },
+  related: { color: new Color('#ffd23f'), mix: 0.5, intensity: 0.4 },
+  system: { color: new Color('#5fe0c0'), mix: 0.35, intensity: 0.2 },
 }
 
 type Emissive = Material & { emissive?: Color; emissiveIntensity?: number; color?: Color }
@@ -138,8 +211,12 @@ export function applyHighlights(index: PartIndex, states: Map<string, HighlightK
             m.userData.__origIntensity = m.emissiveIntensity ?? 1
           }
           if (kind) {
-            m.emissive.copy(HIGHLIGHT[kind].color)
-            m.emissiveIntensity = HIGHLIGHT[kind].intensity
+            const h = HIGHLIGHT[kind]
+            // Textured materials have a white base colour: use the hue itself, more softly.
+            const textured = !!(m as { map?: unknown }).map
+            if (m.color && !textured) m.emissive.copy(m.color).lerp(h.color, h.mix)
+            else m.emissive.copy(h.color)
+            m.emissiveIntensity = textured ? h.intensity * 0.75 : h.intensity
           } else {
             m.emissive.copy(m.userData.__origEmissive as Color)
             m.emissiveIntensity = m.userData.__origIntensity as number
@@ -148,7 +225,7 @@ export function applyHighlights(index: PartIndex, states: Map<string, HighlightK
           // Unlit materials: tint the base colour instead.
           if (!m.userData.__origColor) m.userData.__origColor = m.color.clone()
           m.color.copy(m.userData.__origColor as Color)
-          if (kind) m.color.lerp(HIGHLIGHT[kind].color, 0.5)
+          if (kind) m.color.lerp(HIGHLIGHT[kind].color, 0.35)
         }
       }
     }

@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import type { LessonContent, Level } from '../content/types'
 import { th } from '../i18n/th'
 import type { ModelKind } from '../three/types'
@@ -12,6 +13,7 @@ export function animatePanel({
   onSelectPart,
   onOpenPart,
   modelKind,
+  playback,
 }: {
   content: LessonContent
   level: Level
@@ -22,6 +24,8 @@ export function animatePanel({
   onSelectPart: (id: string) => void
   onOpenPart: (id: string) => void
   modelKind: ModelKind | null
+  /** Phones: play / speed controls shown in the sheet header so they never cover the fish (QA I-4). */
+  playback?: ReactNode
 }) {
   const anim = content.animations.find((a) => a.id === active) ?? null
   const part = selected ? content.parts.find((p) => p.id === selected) : null
@@ -32,6 +36,7 @@ export function animatePanel({
       <div className="ph">
         <p className="ph__eyebrow">{anim ? anim.name_en : th.animate.choose}</p>
         <h2 className="ph__title">{anim ? anim.name_th : th.animate.choose}</h2>
+        {playback}
       </div>
     ),
     body: (

@@ -8,10 +8,10 @@
 
 | layer | ชื่อไทย | ชิ้นส่วน |
 |---|---|---|
-| `skin` | ผิวหนังและครีบ | `body`, `mouth`, `nostril`, `operculum`, `lateral_line`, `vent`, ครีบทั้ง 5 แบบ |
+| `skin` | ผิวหนังและครีบ | `body`, `mouth`, `eye`, `nostril`, `operculum`, `gill`, `lateral_line`, `vent`, ครีบทั้ง 5 แบบ |
 | `muscle` | กล้ามเนื้อ | ดูตารางข้อ 2 |
 | `skeleton` | กระดูก | ดูตารางข้อ 2 |
-| `organ` | อวัยวะ | ดูตารางข้อ 2 รวมถึง `eye` และ `gill` ที่ย้ายมาจากชั้นภายนอก |
+| `organ` | อวัยวะ | ดูตารางข้อ 2 |
 
 | system id | ชื่อไทยเบื้องต้น |
 |---|---|
@@ -59,7 +59,7 @@ biology-content เลือกชื่อไทยตาม สสวท. แ�
 | `urinary_bladder` | `urinary_bladder` | organ | excretory | กระเพาะปัสสาวะ |
 | `gonad` | `gonad_l`, `gonad_r` | organ | reproductive | ต่อมเพศ |
 
-ชิ้นส่วนภายนอกเดิมใช้ layer และ systems ดังนี้: `body` skin/integumentary, `mouth` skin/digestive, `nostril` skin/nervous, `operculum` skin/respiratory, `lateral_line` skin/nervous, `vent` skin/digestive+excretory+reproductive, ครีบทุกครีบ skin/movement, `eye` organ/nervous, `gill` organ/respiratory
+ชิ้นส่วนภายนอกเดิมใช้ layer และ systems ดังนี้: `body` skin/integumentary, `mouth` skin/digestive, `nostril` skin/nervous, `operculum` skin/respiratory, `lateral_line` skin/nervous, `vent` skin/digestive+excretory+reproductive, ครีบทุกครีบ skin/movement, `eye` skin/nervous, `gill` skin/respiratory (อยู่ชั้นผิวเพื่อให้หน้าแรกมีตา และเห็นเหงือกตอนหายใจ แก้เมื่อ 2026-11-10)
 
 ถ้า biology-content เห็นว่าควรเพิ่ม ตัด หรือแยกชิ้นส่วน ให้เสนอในรายงานก่อน ห้ามเปลี่ยนรหัสเอง
 

@@ -8,7 +8,11 @@
     "name_en": "Nile tilapia",
     "scientific": "Oreochromis niloticus"
   },
-  "system": { "id": "external", "name_th": "ลักษณะภายนอก", "name_en": "External features" },
+  "system": {
+    "id": "external",
+    "name_th": "ลักษณะภายนอก",
+    "name_en": "External features"
+  },
   "intro": {
     "lower": "ปลานิลเป็นปลาน้ำจืดที่คนไทยรู้จักดี และเป็นสัตว์มีกระดูกสันหลังกลุ่มปลา (fish) ลำตัวของปลานิลปกคลุมด้วยเกล็ด หายใจด้วยเหงือก (gill) และมีครีบ (fin) ช่วยในการว่ายน้ำและทรงตัว ทั้งครีบคู่ (ครีบอกและครีบสะโพก) และครีบเดี่ยว (ครีบหลัง ครีบก้น และครีบหาง) ลองแตะแต่ละส่วนบนโมเดล แล้วเปรียบเทียบกับร่างกายของเราที่เรียนในชั้น ม.2 เช่น เหงือกกับปอด หรือครีบอกกับแขน ปลานิลถูกนำเข้ามาในประเทศไทยเมื่อ พ.ศ. 2508 และในหลวงรัชกาลที่ 9 พระราชทานชื่อว่า “ปลานิล”",
     "upper": "ปลานิล (Oreochromis niloticus) อยู่ในวงศ์ปลาหมอสี (Cichlidae) มีถิ่นกำเนิดในแอฟริกา เช่น ลุ่มแม่น้ำไนล์ ลักษณะภายนอกของปลานิลสะท้อนการปรับตัวต่อชีวิตในน้ำหลายด้าน ได้แก่ รูปร่างที่ลดแรงต้านของน้ำ ปั๊มน้ำผ่านเหงือกที่ใช้ช่องปากร่วมกับแผ่นปิดเหงือก อวัยวะรับความรู้สึกอย่างเส้นข้างลำตัว และครีบที่แบ่งหน้าที่สร้างแรงขับ ทรงตัว และบังคับทิศทาง ขณะศึกษา ให้แยกให้ออกว่าลักษณะใดพบในปลากระดูกแข็งทั่วไป ลักษณะใดเป็นของวงศ์ปลาหมอสี เช่น รูจมูกข้างละ 1 รูและเส้นข้างลำตัวที่ขาดเป็น 2 ช่วง และลักษณะใดเฉพาะปลานิล เช่น ลายแถบแนวตั้งที่สม่ำเสมอบนครีบหาง"
@@ -20,7 +24,9 @@
       "name_en": "Body and scales",
       "paired": false,
       "layer": "skin",
-      "systems": ["integumentary"],
+      "systems": [
+        "integumentary"
+      ],
       "lower": {
         "summary": "ลำตัวของปลานิลแบนข้าง เพรียวลม และปกคลุมด้วยเกล็ดที่ซ้อนเหลื่อมกันเหมือนกระเบื้องมุงหลังคา",
         "function": "รูปร่างเพรียวช่วยให้น้ำไหลผ่านลำตัวได้ง่าย ปลาจึงว่ายน้ำได้โดยไม่ต้องออกแรงมาก เกล็ดและเมือกที่เคลือบผิวช่วยป้องกันการบาดเจ็บและเชื้อโรค คล้ายผิวหนังของเราที่เป็นด่านแรกในการป้องกันร่างกาย กล้ามเนื้อลำตัวทั้งสองข้างยังหดตัวสลับกันเพื่อให้ลำตัวโค้งไปมาขณะว่ายน้ำ"
@@ -33,10 +39,22 @@
       "animation": "swim",
       "fun_fact": "ปลานิลตัวผู้ในช่วงผสมพันธุ์จะเปลี่ยนสีเป็นชมพูอมฟ้า และบริเวณคอและท้องอาจเป็นสีเข้ม ส่วนตัวเมียมักเป็นสีน้ำตาลอมเงิน",
       "sources": [
-        { "title": "FishBase: Oreochromis niloticus (Nile tilapia) species summary", "url": "https://www.fishbase.se/summary/Oreochromis-niloticus.html" },
-        { "title": "FAO Cultured Aquatic Species Information Programme: Oreochromis niloticus", "url": "https://www.fao.org/fishery/docs/CDrom/aquaculture/I1129m/file/en/en_niletilapia.htm" },
-        { "title": "Fishes of Texas: Oreochromis niloticus (coloration and diagnostic characters)", "url": "https://fishesoftexas.org/taxa/oreochromis-niloticus" },
-        { "title": "ทรูปลูกปัญญา: การเคลื่อนที่ของปลา (กล้ามเนื้อสองข้างกระดูกสันหลังและครีบ)", "url": "https://www.trueplookpanya.com/learning/detail/35286" }
+        {
+          "title": "FishBase: Oreochromis niloticus (Nile tilapia) species summary",
+          "url": "https://www.fishbase.se/summary/Oreochromis-niloticus.html"
+        },
+        {
+          "title": "FAO Cultured Aquatic Species Information Programme: Oreochromis niloticus",
+          "url": "https://www.fao.org/fishery/docs/CDrom/aquaculture/I1129m/file/en/en_niletilapia.htm"
+        },
+        {
+          "title": "Fishes of Texas: Oreochromis niloticus (coloration and diagnostic characters)",
+          "url": "https://fishesoftexas.org/taxa/oreochromis-niloticus"
+        },
+        {
+          "title": "ทรูปลูกปัญญา: การเคลื่อนที่ของปลา (กล้ามเนื้อสองข้างกระดูกสันหลังและครีบ)",
+          "url": "https://www.trueplookpanya.com/learning/detail/35286"
+        }
       ]
     },
     {
@@ -45,7 +63,9 @@
       "name_en": "Mouth",
       "paired": false,
       "layer": "skin",
-      "systems": ["digestive"],
+      "systems": [
+        "digestive"
+      ],
       "lower": {
         "summary": "ปากของปลานิลอยู่ที่ปลายสุดด้านหน้าของหัว (terminal mouth) และมีริมฝีปากหนา",
         "function": "ปากใช้กินอาหาร ปลานิลกินได้ทั้งพืชและสัตว์ (omnivore) เช่น สาหร่าย แพลงก์ตอนพืช และสัตว์เล็ก ๆ ปากยังใช้รับน้ำเข้าไปผ่านเหงือกเพื่อหายใจ ต่างจากคนที่ใช้ปากและจมูกสูดอากาศเข้าปอด"
@@ -58,9 +78,18 @@
       "animation": "breathe",
       "fun_fact": "นอกจากฟันในปาก ปลานิลยังมีฟันในคอหอย (pharyngeal teeth) ที่แข็งแรง ไว้บดอาหารก่อนกลืน",
       "sources": [
-        { "title": "FAO Cultured Aquatic Species Information Programme: Oreochromis niloticus", "url": "https://www.fao.org/fishery/docs/CDrom/aquaculture/I1129m/file/en/en_niletilapia.htm" },
-        { "title": "FishBase: Morphology summary of Oreochromis niloticus", "url": "https://nrm-fishbaselinux01.nrm.se/physiology/Oreochromis_niloticus" },
-        { "title": "Animal Diversity Web: Cichlidae (mouthbrooding)", "url": "https://animaldiversity.org/accounts/Cichlidae/" }
+        {
+          "title": "FAO Cultured Aquatic Species Information Programme: Oreochromis niloticus",
+          "url": "https://www.fao.org/fishery/docs/CDrom/aquaculture/I1129m/file/en/en_niletilapia.htm"
+        },
+        {
+          "title": "FishBase: Morphology summary of Oreochromis niloticus",
+          "url": "https://nrm-fishbaselinux01.nrm.se/physiology/Oreochromis_niloticus"
+        },
+        {
+          "title": "Animal Diversity Web: Cichlidae (mouthbrooding)",
+          "url": "https://animaldiversity.org/accounts/Cichlidae/"
+        }
       ]
     },
     {
@@ -68,8 +97,10 @@
       "name_th": "ตา",
       "name_en": "Eye",
       "paired": true,
-      "layer": "organ",
-      "systems": ["nervous"],
+      "layer": "skin",
+      "systems": [
+        "nervous"
+      ],
       "lower": {
         "summary": "ปลานิลมีตา 1 คู่อยู่ด้านข้างของหัว ค่อนไปทางด้านบน",
         "function": "ตาใช้มองหาอาหาร ระวังศัตรู และกะทิศทางขณะว่ายน้ำ เพราะตาอยู่ด้านข้าง ปลาจึงมองเห็นได้กว้างทั้งซ้ายและขวา ปลาไม่มีหนังตา จึงกะพริบตาหรือหลับตาไม่ได้ ต่างจากตาของเราที่มีหนังตาคอยปิดและน้ำตาช่วยให้ตาชุ่มชื้น ส่วนตาปลาอยู่ในน้ำตลอดเวลาจึงไม่แห้ง"
@@ -82,8 +113,14 @@
       "animation": null,
       "fun_fact": "ปลาไม่มีหนังตา เวลาพักผ่อนปลาจึงลืมตาอยู่ตลอด",
       "sources": [
-        { "title": "Khorramshahi O., Schartau M., Kröger R. (2008) A complex system of ligaments and a muscle keep the crystalline lens in place in the eyes of bony fishes (teleosts). Vision Research 48: 1503–1508", "url": "https://doi.org/10.1016/j.visres.2008.03.017" },
-        { "title": "FishBase: Morphology summary of Oreochromis niloticus", "url": "https://nrm-fishbaselinux01.nrm.se/physiology/Oreochromis_niloticus" }
+        {
+          "title": "Khorramshahi O., Schartau M., Kröger R. (2008) A complex system of ligaments and a muscle keep the crystalline lens in place in the eyes of bony fishes (teleosts). Vision Research 48: 1503–1508",
+          "url": "https://doi.org/10.1016/j.visres.2008.03.017"
+        },
+        {
+          "title": "FishBase: Morphology summary of Oreochromis niloticus",
+          "url": "https://nrm-fishbaselinux01.nrm.se/physiology/Oreochromis_niloticus"
+        }
       ]
     },
     {
@@ -92,7 +129,9 @@
       "name_en": "Nostril",
       "paired": true,
       "layer": "skin",
-      "systems": ["nervous"],
+      "systems": [
+        "nervous"
+      ],
       "lower": {
         "summary": "รูจมูกของปลานิลเป็นรูเล็ก ๆ ข้างละ 1 รู อยู่ระหว่างปากกับตา",
         "function": "รูจมูกใช้ดมกลิ่นในน้ำ ช่วยให้ปลาหาอาหารและรับรู้สารเคมีจากปลาตัวอื่น รูจมูกของปลาเป็นถุงตันที่ไม่ต่อกับปากหรือเหงือก ปลาจึงไม่ได้ใช้จมูกหายใจ ต่างจากจมูกของเราที่เป็นทางผ่านของอากาศเข้าสู่ปอด"
@@ -105,8 +144,14 @@
       "animation": null,
       "fun_fact": "ปลาส่วนใหญ่มีรูจมูกข้างละ 2 รู คือรูน้ำเข้าและรูน้ำออก แต่ปลานิลและปลาหมอสีมีข้างละรูเดียว",
       "sources": [
-        { "title": "Animal Diversity Web: Cichlidae (single nostril opening, interrupted lateral line)", "url": "https://animaldiversity.org/accounts/Cichlidae/" },
-        { "title": "Cox J.P.L. (2008) Hydrodynamic aspects of fish olfaction. Journal of the Royal Society Interface 5: 575–593", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2408354/" }
+        {
+          "title": "Animal Diversity Web: Cichlidae (single nostril opening, interrupted lateral line)",
+          "url": "https://animaldiversity.org/accounts/Cichlidae/"
+        },
+        {
+          "title": "Cox J.P.L. (2008) Hydrodynamic aspects of fish olfaction. Journal of the Royal Society Interface 5: 575–593",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2408354/"
+        }
       ]
     },
     {
@@ -115,7 +160,9 @@
       "name_en": "Operculum (gill cover)",
       "paired": true,
       "layer": "skin",
-      "systems": ["respiratory"],
+      "systems": [
+        "respiratory"
+      ],
       "lower": {
         "summary": "แผ่นปิดเหงือกเป็นแผ่นแข็งที่ปิดเหงือกไว้ทั้งสองข้างของหัว",
         "function": "แผ่นปิดเหงือกช่วยป้องกันเหงือกที่บอบบาง และเปิดปิดเป็นจังหวะเพื่อให้น้ำไหลผ่านเหงือกตลอดเวลา เหงือกทำหน้าที่แลกเปลี่ยนแก๊ส โดยรับแก๊สออกซิเจนที่ละลายในน้ำเข้าสู่เลือดและปล่อยแก๊สคาร์บอนไดออกไซด์ออกไป เหมือนปอดของเราที่แลกเปลี่ยนแก๊สกับอากาศ"
@@ -128,9 +175,18 @@
       "animation": "breathe",
       "fun_fact": "ปลานิลทนต่อน้ำที่มีออกซิเจนต่ำและแอมโมเนียสูงได้ดี จึงเป็นปลาที่นิยมเลี้ยงทั่วโลก",
       "sources": [
-        { "title": "OpenStax Biology 2e, 39.1 Systems of Gas Exchange", "url": "https://openstax.org/books/biology-2e/pages/39-1-systems-of-gas-exchange" },
-        { "title": "Life: The Science of Biology 11e, Fish gills use countercurrent flow to maximize gas exchange", "url": "https://digfir-published.macmillanusa.com/life11e/life11e_ch48_14.html" },
-        { "title": "Kosai P. et al. (2014) Morphometric characters of Nile tilapia (Oreochromis niloticus) in Thailand. Walailak J. Sci. & Tech. 11(10): 857–863", "url": "https://wjst.wu.ac.th/index.php/wjst/article/view/909" }
+        {
+          "title": "OpenStax Biology 2e, 39.1 Systems of Gas Exchange",
+          "url": "https://openstax.org/books/biology-2e/pages/39-1-systems-of-gas-exchange"
+        },
+        {
+          "title": "Life: The Science of Biology 11e, Fish gills use countercurrent flow to maximize gas exchange",
+          "url": "https://digfir-published.macmillanusa.com/life11e/life11e_ch48_14.html"
+        },
+        {
+          "title": "Kosai P. et al. (2014) Morphometric characters of Nile tilapia (Oreochromis niloticus) in Thailand. Walailak J. Sci. & Tech. 11(10): 857–863",
+          "url": "https://wjst.wu.ac.th/index.php/wjst/article/view/909"
+        }
       ]
     },
     {
@@ -138,8 +194,10 @@
       "name_th": "เหงือก",
       "name_en": "Gills",
       "paired": true,
-      "layer": "organ",
-      "systems": ["respiratory"],
+      "layer": "skin",
+      "systems": [
+        "respiratory"
+      ],
       "lower": {
         "summary": "เหงือกเป็นอวัยวะหายใจของปลา อยู่ใต้แผ่นปิดเหงือกทั้งสองข้าง และเป็นซี่สีแดงเรียงกันคล้ายซี่หวี",
         "function": "เหงือกรับแก๊สออกซิเจนที่ละลายในน้ำเข้าสู่เลือด และปล่อยแก๊สคาร์บอนไดออกไซด์ออกสู่น้ำ ซึ่งเป็นหน้าที่เดียวกับปอดของเรา แต่ปอดแลกเปลี่ยนแก๊สกับอากาศ ขณะที่เหงือกแลกเปลี่ยนแก๊สกับน้ำ เหงือกมีสีแดงเพราะมีหลอดเลือดฝอยอยู่มาก เหมือนที่ปอดของเรามีหลอดเลือดฝอยล้อมรอบถุงลม"
@@ -152,11 +210,26 @@
       "animation": "breathe",
       "fun_fact": "เมื่อปลาขึ้นมาอยู่บนบก ซี่เหงือกจะยุบติดกันจนพื้นที่ผิวแลกเปลี่ยนแก๊สลดลงมาก ปลาจึงขาดออกซิเจน ทั้งที่อากาศมีออกซิเจนมากกว่าน้ำ",
       "sources": [
-        { "title": "OpenStax Biology 2e, 39.1 Systems of Gas Exchange", "url": "https://openstax.org/books/biology-2e/pages/39-1-systems-of-gas-exchange" },
-        { "title": "Life: The Science of Biology 11e, Fish gills use countercurrent flow to maximize gas exchange", "url": "https://digfir-published.macmillanusa.com/life11e/life11e_ch48_14.html" },
-        { "title": "FAO Cultured Aquatic Species Information Programme: Oreochromis niloticus (27–33 gill rakers on first arch)", "url": "https://www.fao.org/fishery/docs/CDrom/aquaculture/I1129m/file/en/en_niletilapia.htm" },
-        { "title": "Brainerd E.L., Owerkowicz T. (2006) Functional morphology and evolution of aspiration breathing in tetrapods. Respiratory Physiology & Neurobiology 154: 73–88", "url": "https://doi.org/10.1016/j.resp.2006.06.003" },
-        { "title": "Gargaglioni L.H., Milsom W.K. (2007) Control of breathing in anuran amphibians. Comparative Biochemistry and Physiology Part A", "url": "https://doi.org/10.1016/j.cbpa.2006.06.040" }
+        {
+          "title": "OpenStax Biology 2e, 39.1 Systems of Gas Exchange",
+          "url": "https://openstax.org/books/biology-2e/pages/39-1-systems-of-gas-exchange"
+        },
+        {
+          "title": "Life: The Science of Biology 11e, Fish gills use countercurrent flow to maximize gas exchange",
+          "url": "https://digfir-published.macmillanusa.com/life11e/life11e_ch48_14.html"
+        },
+        {
+          "title": "FAO Cultured Aquatic Species Information Programme: Oreochromis niloticus (27–33 gill rakers on first arch)",
+          "url": "https://www.fao.org/fishery/docs/CDrom/aquaculture/I1129m/file/en/en_niletilapia.htm"
+        },
+        {
+          "title": "Brainerd E.L., Owerkowicz T. (2006) Functional morphology and evolution of aspiration breathing in tetrapods. Respiratory Physiology & Neurobiology 154: 73–88",
+          "url": "https://doi.org/10.1016/j.resp.2006.06.003"
+        },
+        {
+          "title": "Gargaglioni L.H., Milsom W.K. (2007) Control of breathing in anuran amphibians. Comparative Biochemistry and Physiology Part A",
+          "url": "https://doi.org/10.1016/j.cbpa.2006.06.040"
+        }
       ]
     },
     {
@@ -165,7 +238,9 @@
       "name_en": "Lateral line",
       "paired": true,
       "layer": "skin",
-      "systems": ["nervous"],
+      "systems": [
+        "nervous"
+      ],
       "lower": {
         "summary": "เส้นข้างลำตัวเป็นแนวเกล็ดที่มีรูเล็ก ๆ เรียงเป็นเส้นอยู่ด้านข้างลำตัว ในปลานิลเส้นนี้ขาดเป็น 2 ช่วง คือช่วงบนและช่วงล่าง",
         "function": "เส้นข้างลำตัวเป็นอวัยวะรับความรู้สึกที่รับรู้การเคลื่อนไหวและแรงสั่นสะเทือนของน้ำรอบตัว เช่น เมื่อมีศัตรูหรือเหยื่อเคลื่อนที่อยู่ใกล้ ๆ และช่วยให้ปลาว่ายเป็นฝูงโดยไม่ชนกัน เปรียบได้กับผิวหนังของเราที่รู้สึกได้เมื่อมีลมพัดมาโดน"
@@ -178,10 +253,22 @@
       "animation": null,
       "fun_fact": "เส้นข้างลำตัวช่วยให้ปลารับรู้สิ่งรอบตัวได้แม้ในน้ำขุ่นหรือในที่มืดที่ตามองไม่เห็น",
       "sources": [
-        { "title": "Chagnaud B.P. et al. (2017) Sensing external and self-motion with hair cells: a comparison of the lateral line and vestibular systems. Brain, Behavior and Evolution 90: 98–116", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5653922/" },
-        { "title": "Plazi treatment: Oreochromis niloticus (Linnaeus, 1758), meristic counts", "url": "https://publication.plazi.org/GgServer/html/038941033826FF88FC3BFDAA2E3A0029" },
-        { "title": "Animal Diversity Web: Cichlidae (single nostril opening, interrupted lateral line)", "url": "https://animaldiversity.org/accounts/Cichlidae/" },
-        { "title": "FAO Cultured Aquatic Species Information Programme: Oreochromis niloticus", "url": "https://www.fao.org/fishery/docs/CDrom/aquaculture/I1129m/file/en/en_niletilapia.htm" }
+        {
+          "title": "Chagnaud B.P. et al. (2017) Sensing external and self-motion with hair cells: a comparison of the lateral line and vestibular systems. Brain, Behavior and Evolution 90: 98–116",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5653922/"
+        },
+        {
+          "title": "Plazi treatment: Oreochromis niloticus (Linnaeus, 1758), meristic counts",
+          "url": "https://publication.plazi.org/GgServer/html/038941033826FF88FC3BFDAA2E3A0029"
+        },
+        {
+          "title": "Animal Diversity Web: Cichlidae (single nostril opening, interrupted lateral line)",
+          "url": "https://animaldiversity.org/accounts/Cichlidae/"
+        },
+        {
+          "title": "FAO Cultured Aquatic Species Information Programme: Oreochromis niloticus",
+          "url": "https://www.fao.org/fishery/docs/CDrom/aquaculture/I1129m/file/en/en_niletilapia.htm"
+        }
       ]
     },
     {
@@ -190,7 +277,9 @@
       "name_en": "Dorsal fin",
       "paired": false,
       "layer": "skin",
-      "systems": ["movement"],
+      "systems": [
+        "movement"
+      ],
       "lower": {
         "summary": "ครีบหลังเป็นครีบเดี่ยวที่ยาวไปตามแนวหลัง ส่วนหน้าเป็นก้านครีบแข็งปลายแหลม ส่วนหลังเป็นก้านครีบอ่อน",
         "function": "ครีบหลังช่วยทรงตัวไม่ให้ลำตัวพลิกหรือส่ายไปมาขณะว่ายน้ำ คล้ายครีบใต้ท้องเรือใบที่ช่วยไม่ให้เรือล่ม ก้านครีบแข็งที่แหลมยังช่วยป้องกันตัว ทำให้ผู้ล่ากลืนปลาได้ยาก"
@@ -203,9 +292,18 @@
       "animation": "swim",
       "fun_fact": "ในช่วงวางไข่ ขอบครีบหลังและครีบหางของปลานิลจะมีสีแดงเรื่อขึ้น",
       "sources": [
-        { "title": "FishBase: Oreochromis niloticus (Nile tilapia) species summary", "url": "https://www.fishbase.se/summary/Oreochromis-niloticus.html" },
-        { "title": "FAO Cultured Aquatic Species Information Programme: Oreochromis niloticus", "url": "https://www.fao.org/fishery/docs/CDrom/aquaculture/I1129m/file/en/en_niletilapia.htm" },
-        { "title": "Standen E.M., Lauder G.V. (2005) Dorsal and anal fin function in bluegill sunfish Lepomis macrochirus: three-dimensional kinematics during propulsion and maneuvering. Journal of Experimental Biology 208: 2753–2763", "url": "https://doi.org/10.1242/jeb.01706" }
+        {
+          "title": "FishBase: Oreochromis niloticus (Nile tilapia) species summary",
+          "url": "https://www.fishbase.se/summary/Oreochromis-niloticus.html"
+        },
+        {
+          "title": "FAO Cultured Aquatic Species Information Programme: Oreochromis niloticus",
+          "url": "https://www.fao.org/fishery/docs/CDrom/aquaculture/I1129m/file/en/en_niletilapia.htm"
+        },
+        {
+          "title": "Standen E.M., Lauder G.V. (2005) Dorsal and anal fin function in bluegill sunfish Lepomis macrochirus: three-dimensional kinematics during propulsion and maneuvering. Journal of Experimental Biology 208: 2753–2763",
+          "url": "https://doi.org/10.1242/jeb.01706"
+        }
       ]
     },
     {
@@ -214,7 +312,9 @@
       "name_en": "Pectoral fin",
       "paired": true,
       "layer": "skin",
-      "systems": ["movement"],
+      "systems": [
+        "movement"
+      ],
       "lower": {
         "summary": "ครีบอกเป็นครีบคู่ อยู่ด้านข้างลำตัวถัดจากแผ่นปิดเหงือก ข้างละ 1 ครีบ",
         "function": "ครีบอกช่วยพยุงตัว เลี้ยว หยุด และถอยหลัง และยังพัดเบา ๆ ให้ปลาลอยนิ่งอยู่กับที่ได้ ตำแหน่งของครีบอกเทียบได้กับแขนของคน"
@@ -227,10 +327,22 @@
       "animation": "hover",
       "fun_fact": "ครีบอกของปลานิลเกือบใสไม่มีสี ต่างจากครีบอื่นที่เป็นสีเทา",
       "sources": [
-        { "title": "Plazi treatment: Oreochromis niloticus (Linnaeus, 1758), meristic counts", "url": "https://publication.plazi.org/GgServer/html/038941033826FF88FC3BFDAA2E3A0029" },
-        { "title": "Kosai P. et al. (2014) Morphometric characters of Nile tilapia (Oreochromis niloticus) in Thailand. Walailak J. Sci. & Tech. 11(10): 857–863", "url": "https://wjst.wu.ac.th/index.php/wjst/article/view/909" },
-        { "title": "Florida Museum of Natural History: How fish swim", "url": "https://www.floridamuseum.ufl.edu/discover-fish/fish/how-fish-swim/" },
-        { "title": "Fishes of Texas: Oreochromis niloticus (coloration and diagnostic characters)", "url": "https://fishesoftexas.org/taxa/oreochromis-niloticus" }
+        {
+          "title": "Plazi treatment: Oreochromis niloticus (Linnaeus, 1758), meristic counts",
+          "url": "https://publication.plazi.org/GgServer/html/038941033826FF88FC3BFDAA2E3A0029"
+        },
+        {
+          "title": "Kosai P. et al. (2014) Morphometric characters of Nile tilapia (Oreochromis niloticus) in Thailand. Walailak J. Sci. & Tech. 11(10): 857–863",
+          "url": "https://wjst.wu.ac.th/index.php/wjst/article/view/909"
+        },
+        {
+          "title": "Florida Museum of Natural History: How fish swim",
+          "url": "https://www.floridamuseum.ufl.edu/discover-fish/fish/how-fish-swim/"
+        },
+        {
+          "title": "Fishes of Texas: Oreochromis niloticus (coloration and diagnostic characters)",
+          "url": "https://fishesoftexas.org/taxa/oreochromis-niloticus"
+        }
       ]
     },
     {
@@ -239,7 +351,9 @@
       "name_en": "Pelvic fin",
       "paired": true,
       "layer": "skin",
-      "systems": ["movement"],
+      "systems": [
+        "movement"
+      ],
       "lower": {
         "summary": "ครีบสะโพก (บางตำราเรียกครีบท้อง) เป็นครีบคู่เล็ก ๆ อยู่ใต้อกของปลา ใกล้กับครีบอก",
         "function": "ครีบสะโพกช่วยพยุงตัวและทรงตัวไม่ให้ปลาพลิกคว่ำ และทำงานร่วมกับครีบอกในการหยุดและเคลื่อนที่ขึ้นลง ตำแหน่งของครีบสะโพกเทียบได้กับขาของคน"
@@ -252,11 +366,26 @@
       "animation": "hover",
       "fun_fact": "ปลานิลตัวผู้ที่โตเต็มวัยในช่วงผสมพันธุ์อาจมีครีบสะโพกเป็นสีเข้มเกือบดำ",
       "sources": [
-        { "title": "FishBase: Morphology summary of Oreochromis niloticus", "url": "https://nrm-fishbaselinux01.nrm.se/physiology/Oreochromis_niloticus" },
-        { "title": "FishBase: Oreochromis niloticus (Nile tilapia) species summary", "url": "https://www.fishbase.se/summary/Oreochromis-niloticus.html" },
-        { "title": "Plazi treatment: Oreochromis niloticus (Linnaeus, 1758), meristic counts", "url": "https://publication.plazi.org/GgServer/html/038941033826FF88FC3BFDAA2E3A0029" },
-        { "title": "Florida Museum of Natural History: How fish swim", "url": "https://www.floridamuseum.ufl.edu/discover-fish/fish/how-fish-swim/" },
-        { "title": "ทรูปลูกปัญญา: การเคลื่อนที่ของปลา (ครีบคู่ ครีบอกและครีบสะโพก)", "url": "https://www.trueplookpanya.com/learning/detail/35286" }
+        {
+          "title": "FishBase: Morphology summary of Oreochromis niloticus",
+          "url": "https://nrm-fishbaselinux01.nrm.se/physiology/Oreochromis_niloticus"
+        },
+        {
+          "title": "FishBase: Oreochromis niloticus (Nile tilapia) species summary",
+          "url": "https://www.fishbase.se/summary/Oreochromis-niloticus.html"
+        },
+        {
+          "title": "Plazi treatment: Oreochromis niloticus (Linnaeus, 1758), meristic counts",
+          "url": "https://publication.plazi.org/GgServer/html/038941033826FF88FC3BFDAA2E3A0029"
+        },
+        {
+          "title": "Florida Museum of Natural History: How fish swim",
+          "url": "https://www.floridamuseum.ufl.edu/discover-fish/fish/how-fish-swim/"
+        },
+        {
+          "title": "ทรูปลูกปัญญา: การเคลื่อนที่ของปลา (ครีบคู่ ครีบอกและครีบสะโพก)",
+          "url": "https://www.trueplookpanya.com/learning/detail/35286"
+        }
       ]
     },
     {
@@ -265,7 +394,9 @@
       "name_en": "Anal fin",
       "paired": false,
       "layer": "skin",
-      "systems": ["movement"],
+      "systems": [
+        "movement"
+      ],
       "lower": {
         "summary": "ครีบก้นเป็นครีบเดี่ยวอยู่ใต้ลำตัวค่อนไปทางหาง ถัดจากทวารหนักและช่องเปิดเพศ",
         "function": "ครีบก้นช่วยทรงตัวคู่กับครีบหลัง ไม่ให้ตัวปลาพลิกหรือส่ายไปมาขณะว่ายน้ำ"
@@ -278,9 +409,18 @@
       "animation": "swim",
       "fun_fact": null,
       "sources": [
-        { "title": "FishBase: Oreochromis niloticus (Nile tilapia) species summary", "url": "https://www.fishbase.se/summary/Oreochromis-niloticus.html" },
-        { "title": "Standen E.M., Lauder G.V. (2005) Dorsal and anal fin function in bluegill sunfish Lepomis macrochirus: three-dimensional kinematics during propulsion and maneuvering. Journal of Experimental Biology 208: 2753–2763", "url": "https://doi.org/10.1242/jeb.01706" },
-        { "title": "Fishes of Texas: Oreochromis niloticus (coloration and diagnostic characters)", "url": "https://fishesoftexas.org/taxa/oreochromis-niloticus" }
+        {
+          "title": "FishBase: Oreochromis niloticus (Nile tilapia) species summary",
+          "url": "https://www.fishbase.se/summary/Oreochromis-niloticus.html"
+        },
+        {
+          "title": "Standen E.M., Lauder G.V. (2005) Dorsal and anal fin function in bluegill sunfish Lepomis macrochirus: three-dimensional kinematics during propulsion and maneuvering. Journal of Experimental Biology 208: 2753–2763",
+          "url": "https://doi.org/10.1242/jeb.01706"
+        },
+        {
+          "title": "Fishes of Texas: Oreochromis niloticus (coloration and diagnostic characters)",
+          "url": "https://fishesoftexas.org/taxa/oreochromis-niloticus"
+        }
       ]
     },
     {
@@ -289,7 +429,9 @@
       "name_en": "Caudal fin",
       "paired": false,
       "layer": "skin",
-      "systems": ["movement"],
+      "systems": [
+        "movement"
+      ],
       "lower": {
         "summary": "ครีบหางอยู่ปลายสุดของลำตัว ขอบปลายตรง และมีลายแถบสีเข้มพาดเป็นแนวตั้งอย่างสม่ำเสมอ",
         "function": "ครีบหางเป็นครีบหลักที่ผลักให้ปลาพุ่งไปข้างหน้า โดยโบกไปทางซ้ายและขวาพร้อมกับลำตัว และยังช่วยบังคับทิศทางเหมือนหางเสือเรือ ลายแถบบนครีบหางเป็นจุดสังเกตสำคัญที่ช่วยให้จำได้ว่าเป็นปลานิล"
@@ -302,10 +444,22 @@
       "animation": "swim",
       "fun_fact": "ปลานิลวัยอ่อนมีลายบนครีบหางเป็นแถบกว้างเรียงโค้ง และเมื่อโตขึ้นลายจะเป็นเส้นตั้งที่สม่ำเสมอ",
       "sources": [
-        { "title": "FishBase: Oreochromis niloticus (Nile tilapia) species summary", "url": "https://www.fishbase.se/summary/Oreochromis-niloticus.html" },
-        { "title": "FishBase: Morphology summary of Oreochromis niloticus", "url": "https://nrm-fishbaselinux01.nrm.se/physiology/Oreochromis_niloticus" },
-        { "title": "FAO Cultured Aquatic Species Information Programme: Oreochromis niloticus", "url": "https://www.fao.org/fishery/docs/CDrom/aquaculture/I1129m/file/en/en_niletilapia.htm" },
-        { "title": "Florida Museum of Natural History: How fish swim", "url": "https://www.floridamuseum.ufl.edu/discover-fish/fish/how-fish-swim/" }
+        {
+          "title": "FishBase: Oreochromis niloticus (Nile tilapia) species summary",
+          "url": "https://www.fishbase.se/summary/Oreochromis-niloticus.html"
+        },
+        {
+          "title": "FishBase: Morphology summary of Oreochromis niloticus",
+          "url": "https://nrm-fishbaselinux01.nrm.se/physiology/Oreochromis_niloticus"
+        },
+        {
+          "title": "FAO Cultured Aquatic Species Information Programme: Oreochromis niloticus",
+          "url": "https://www.fao.org/fishery/docs/CDrom/aquaculture/I1129m/file/en/en_niletilapia.htm"
+        },
+        {
+          "title": "Florida Museum of Natural History: How fish swim",
+          "url": "https://www.floridamuseum.ufl.edu/discover-fish/fish/how-fish-swim/"
+        }
       ]
     },
     {
@@ -314,7 +468,11 @@
       "name_en": "Vent (anus and urogenital opening)",
       "paired": false,
       "layer": "skin",
-      "systems": ["digestive", "excretory", "reproductive"],
+      "systems": [
+        "digestive",
+        "excretory",
+        "reproductive"
+      ],
       "lower": {
         "summary": "ช่องเปิดเล็ก ๆ ใต้ท้องตรงหน้าครีบก้น ประกอบด้วยทวารหนักและช่องเปิดของอวัยวะสืบพันธุ์และทางขับปัสสาวะ",
         "function": "ทวารหนักเป็นทางขับกากอาหารออกจากร่างกาย เหมือนทวารหนักของคนที่เรียนในเรื่องระบบย่อยอาหาร ส่วนช่องเปิดเพศใช้ปล่อยไข่หรืออสุจิ และใช้ขับปัสสาวะ"
@@ -327,8 +485,14 @@
       "animation": null,
       "fun_fact": "การดูช่องเปิดใต้ท้องเป็นวิธีที่ผู้เลี้ยงใช้แยกเพศปลานิล แต่ในปลาตัวเล็กมากจะดูได้ยาก",
       "sources": [
-        { "title": "Setthawong P. et al. (2024) Ultrasonography for non-invasive sex identification and reproductive assessment in Nile tilapia (Oreochromis niloticus). Frontiers in Veterinary Science 11", "url": "https://www.frontiersin.org/journals/veterinary-science/articles/10.3389/fvets.2024.1467158/full" },
-        { "title": "OpenStax Biology 2e, 41.4 Nitrogenous Wastes", "url": "https://openstax.org/books/biology-2e/pages/41-4-nitrogenous-wastes" }
+        {
+          "title": "Setthawong P. et al. (2024) Ultrasonography for non-invasive sex identification and reproductive assessment in Nile tilapia (Oreochromis niloticus). Frontiers in Veterinary Science 11",
+          "url": "https://www.frontiersin.org/journals/veterinary-science/articles/10.3389/fvets.2024.1467158/full"
+        },
+        {
+          "title": "OpenStax Biology 2e, 41.4 Nitrogenous Wastes",
+          "url": "https://openstax.org/books/biology-2e/pages/41-4-nitrogenous-wastes"
+        }
       ]
     }
   ],
@@ -339,7 +503,12 @@
       "name_en": "Swimming",
       "lower": "กล้ามเนื้อสองข้างของลำตัวหดตัวสลับกัน ทำให้ลำตัวโค้งเป็นคลื่นรูปตัว S จากหัวไปหาง ครีบหางโบกไปทางซ้ายและขวาเพื่อผลักน้ำไปข้างหลัง ปลาจึงพุ่งไปข้างหน้า ครีบหลังและครีบก้นตั้งขึ้นช่วยทรงตัว ส่วนครีบอกแนบลำตัวเพื่อลดแรงต้านของน้ำ",
       "upper": "กล้ามเนื้อลำตัว (myomere) สองข้างกระดูกสันหลังหดตัวสลับกันเป็นลำดับจากหัวไปหาง เกิดคลื่นที่เคลื่อนไปทางหางและมีแอมพลิจูดมากขึ้นเรื่อย ๆ จนมากที่สุดที่ครีบหาง ลำตัวและครีบหางผลักน้ำไปด้านหลัง แรงปฏิกิริยาจึงดันปลาไปข้างหน้า แบบนี้เรียกว่าการว่ายน้ำด้วยลำตัวและครีบหาง (body–caudal fin locomotion) ครีบหลังและครีบก้นอยู่เหนือและใต้จุดศูนย์กลางมวล จึงสร้างแรงบิดที่หักล้างกันและช่วยไม่ให้ลำตัวหมุน (roll) เปรียบเทียบกับวาฬและโลมาที่โบกหางขึ้นลงแทนการโบกซ้ายขวา",
-      "parts": ["body", "fin_caudal", "fin_dorsal", "fin_anal"]
+      "parts": [
+        "body",
+        "fin_caudal",
+        "fin_dorsal",
+        "fin_anal"
+      ]
     },
     {
       "id": "breathe",
@@ -347,7 +516,11 @@
       "name_en": "Breathing",
       "lower": "จังหวะแรก ปากเปิดรับน้ำเข้าและแผ่นปิดเหงือกปิด จังหวะที่สอง ปากปิดและแผ่นปิดเหงือกเปิด น้ำจึงถูกดันผ่านเหงือกแล้วออกทางช่องเหงือก ระหว่างนั้นเหงือกรับแก๊สออกซิเจนจากน้ำเข้าสู่เลือดและปล่อยแก๊สคาร์บอนไดออกไซด์ออกมา ต่างจากเราที่หายใจเข้าและออกทางจมูกหรือปากทางเดิม ส่วนน้ำไหลผ่านเหงือกปลาทางเดียว",
       "upper": "ปลากระดูกแข็งใช้ปั๊มสองตัวต่อกัน คือช่องปาก (buccal pump) และช่องเหงือกใต้แผ่นปิดเหงือก (opercular pump) จังหวะดูด ช่องปากขยายจนความดันต่ำกว่าน้ำภายนอก น้ำจึงไหลเข้าปาก และแผ่นปิดเหงือกปิดกันน้ำไหลย้อน จังหวะดัน ปากปิด ช่องปากหดตัวจนความดันสูงกว่าช่องเหงือก น้ำถูกดันผ่านเหงือกออกทางแผ่นปิดเหงือกที่เปิด น้ำจึงไหลผ่านเหงือกทางเดียวเกือบต่อเนื่อง ส่วนในแผ่นเหงือกย่อย เลือดไหลสวนทางกับน้ำ (countercurrent exchange) ทำให้ดึงออกซิเจนจากน้ำได้มาก ต่างจากปอดที่อากาศเข้าและออกทางเดิม",
-      "parts": ["mouth", "operculum", "gill"]
+      "parts": [
+        "mouth",
+        "operculum",
+        "gill"
+      ]
     },
     {
       "id": "hover",
@@ -355,29 +528,92 @@
       "name_en": "Hovering",
       "lower": "ลำตัวอยู่นิ่ง ครีบอกพัดสลับกันเบา ๆ เพื่อให้ปลาลอยอยู่กับที่ และครีบสะโพกกางออกช่วยทรงตัว ถ้าครีบอกข้างหนึ่งพัดแรงกว่าอีกข้าง ปลาจะเลี้ยวไปอีกด้าน ปลาจึงใช้ครีบอกเลี้ยว หยุด และถอยหลังได้",
       "upper": "กระเพาะลม (swim bladder) ภายในลำตัวทำให้ความหนาแน่นของปลาใกล้เคียงน้ำ ปลาจึงไม่ต้องว่ายตลอดเวลาเพื่อไม่ให้จม แรงเล็ก ๆ จากครีบคู่ก็เพียงพอสำหรับคุมตำแหน่ง ครีบอกที่ตั้งเกือบตั้งฉากกับลำตัวพัดสลับเพื่อชดเชยการเลื่อนไหล และใช้เป็นเบรกหรือพายเลี้ยว ครีบสะโพกช่วยคุมการเชิดหัวขึ้นหรือก้มหัวลง (pitch) วิธีนี้เหมาะกับปลาที่ว่ายช้าและหากินในที่ซับซ้อนอย่างปลานิล",
-      "parts": ["fin_pectoral", "fin_pelvic"]
+      "parts": [
+        "fin_pectoral",
+        "fin_pelvic"
+      ]
     }
   ],
   "sources": [
-    { "title": "FishBase: Oreochromis niloticus (Nile tilapia) species summary", "url": "https://www.fishbase.se/summary/Oreochromis-niloticus.html" },
-    { "title": "FishBase: Morphology summary of Oreochromis niloticus", "url": "https://nrm-fishbaselinux01.nrm.se/physiology/Oreochromis_niloticus" },
-    { "title": "FAO Cultured Aquatic Species Information Programme: Oreochromis niloticus", "url": "https://www.fao.org/fishery/docs/CDrom/aquaculture/I1129m/file/en/en_niletilapia.htm" },
-    { "title": "Kosai P. et al. (2014) Morphometric characters of Nile tilapia (Oreochromis niloticus) in Thailand. Walailak J. Sci. & Tech. 11(10): 857–863", "url": "https://wjst.wu.ac.th/index.php/wjst/article/view/909" },
-    { "title": "Plazi treatment: Oreochromis niloticus (Linnaeus, 1758), meristic counts", "url": "https://publication.plazi.org/GgServer/html/038941033826FF88FC3BFDAA2E3A0029" },
-    { "title": "Fishes of Texas: Oreochromis niloticus (coloration and diagnostic characters)", "url": "https://fishesoftexas.org/taxa/oreochromis-niloticus" },
-    { "title": "Animal Diversity Web: Cichlidae", "url": "https://animaldiversity.org/accounts/Cichlidae/" },
-    { "title": "Cox J.P.L. (2008) Hydrodynamic aspects of fish olfaction. Journal of the Royal Society Interface 5: 575–593", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2408354/" },
-    { "title": "Chagnaud B.P. et al. (2017) Sensing external and self-motion with hair cells. Brain, Behavior and Evolution 90: 98–116", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5653922/" },
-    { "title": "Standen E.M., Lauder G.V. (2005) Dorsal and anal fin function in bluegill sunfish. Journal of Experimental Biology 208: 2753–2763", "url": "https://doi.org/10.1242/jeb.01706" },
-    { "title": "Khorramshahi O. et al. (2008) A complex system of ligaments and a muscle keep the crystalline lens in place in the eyes of bony fishes (teleosts). Vision Research 48: 1503–1508", "url": "https://doi.org/10.1016/j.visres.2008.03.017" },
-    { "title": "Setthawong P. et al. (2024) Ultrasonography for non-invasive sex identification and reproductive assessment in Nile tilapia. Frontiers in Veterinary Science 11", "url": "https://www.frontiersin.org/journals/veterinary-science/articles/10.3389/fvets.2024.1467158/full" },
-    { "title": "Florida Museum of Natural History: How fish swim", "url": "https://www.floridamuseum.ufl.edu/discover-fish/fish/how-fish-swim/" },
-    { "title": "OpenStax Biology 2e, 39.1 Systems of Gas Exchange", "url": "https://openstax.org/books/biology-2e/pages/39-1-systems-of-gas-exchange" },
-    { "title": "OpenStax Biology 2e, 41.4 Nitrogenous Wastes", "url": "https://openstax.org/books/biology-2e/pages/41-4-nitrogenous-wastes" },
-    { "title": "Life: The Science of Biology 11e, Fish gills use countercurrent flow to maximize gas exchange", "url": "https://digfir-published.macmillanusa.com/life11e/life11e_ch48_14.html" },
-    { "title": "Brainerd E.L., Owerkowicz T. (2006) Functional morphology and evolution of aspiration breathing in tetrapods. Respiratory Physiology & Neurobiology 154: 73–88", "url": "https://doi.org/10.1016/j.resp.2006.06.003" },
-    { "title": "Gargaglioni L.H., Milsom W.K. (2007) Control of breathing in anuran amphibians. Comparative Biochemistry and Physiology Part A", "url": "https://doi.org/10.1016/j.cbpa.2006.06.040" },
-    { "title": "กรมประมง: ประวัติปลานิลในประเทศไทย (นำเข้า พ.ศ. 2508 และพระราชทานชื่อปลานิล)", "url": "https://www4.fisheries.go.th/local/file_document/20161216135305_file.pdf" },
-    { "title": "ทรูปลูกปัญญา: การเคลื่อนที่ของปลา", "url": "https://www.trueplookpanya.com/learning/detail/35286" }
+    {
+      "title": "FishBase: Oreochromis niloticus (Nile tilapia) species summary",
+      "url": "https://www.fishbase.se/summary/Oreochromis-niloticus.html"
+    },
+    {
+      "title": "FishBase: Morphology summary of Oreochromis niloticus",
+      "url": "https://nrm-fishbaselinux01.nrm.se/physiology/Oreochromis_niloticus"
+    },
+    {
+      "title": "FAO Cultured Aquatic Species Information Programme: Oreochromis niloticus",
+      "url": "https://www.fao.org/fishery/docs/CDrom/aquaculture/I1129m/file/en/en_niletilapia.htm"
+    },
+    {
+      "title": "Kosai P. et al. (2014) Morphometric characters of Nile tilapia (Oreochromis niloticus) in Thailand. Walailak J. Sci. & Tech. 11(10): 857–863",
+      "url": "https://wjst.wu.ac.th/index.php/wjst/article/view/909"
+    },
+    {
+      "title": "Plazi treatment: Oreochromis niloticus (Linnaeus, 1758), meristic counts",
+      "url": "https://publication.plazi.org/GgServer/html/038941033826FF88FC3BFDAA2E3A0029"
+    },
+    {
+      "title": "Fishes of Texas: Oreochromis niloticus (coloration and diagnostic characters)",
+      "url": "https://fishesoftexas.org/taxa/oreochromis-niloticus"
+    },
+    {
+      "title": "Animal Diversity Web: Cichlidae",
+      "url": "https://animaldiversity.org/accounts/Cichlidae/"
+    },
+    {
+      "title": "Cox J.P.L. (2008) Hydrodynamic aspects of fish olfaction. Journal of the Royal Society Interface 5: 575–593",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2408354/"
+    },
+    {
+      "title": "Chagnaud B.P. et al. (2017) Sensing external and self-motion with hair cells. Brain, Behavior and Evolution 90: 98–116",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5653922/"
+    },
+    {
+      "title": "Standen E.M., Lauder G.V. (2005) Dorsal and anal fin function in bluegill sunfish. Journal of Experimental Biology 208: 2753–2763",
+      "url": "https://doi.org/10.1242/jeb.01706"
+    },
+    {
+      "title": "Khorramshahi O. et al. (2008) A complex system of ligaments and a muscle keep the crystalline lens in place in the eyes of bony fishes (teleosts). Vision Research 48: 1503–1508",
+      "url": "https://doi.org/10.1016/j.visres.2008.03.017"
+    },
+    {
+      "title": "Setthawong P. et al. (2024) Ultrasonography for non-invasive sex identification and reproductive assessment in Nile tilapia. Frontiers in Veterinary Science 11",
+      "url": "https://www.frontiersin.org/journals/veterinary-science/articles/10.3389/fvets.2024.1467158/full"
+    },
+    {
+      "title": "Florida Museum of Natural History: How fish swim",
+      "url": "https://www.floridamuseum.ufl.edu/discover-fish/fish/how-fish-swim/"
+    },
+    {
+      "title": "OpenStax Biology 2e, 39.1 Systems of Gas Exchange",
+      "url": "https://openstax.org/books/biology-2e/pages/39-1-systems-of-gas-exchange"
+    },
+    {
+      "title": "OpenStax Biology 2e, 41.4 Nitrogenous Wastes",
+      "url": "https://openstax.org/books/biology-2e/pages/41-4-nitrogenous-wastes"
+    },
+    {
+      "title": "Life: The Science of Biology 11e, Fish gills use countercurrent flow to maximize gas exchange",
+      "url": "https://digfir-published.macmillanusa.com/life11e/life11e_ch48_14.html"
+    },
+    {
+      "title": "Brainerd E.L., Owerkowicz T. (2006) Functional morphology and evolution of aspiration breathing in tetrapods. Respiratory Physiology & Neurobiology 154: 73–88",
+      "url": "https://doi.org/10.1016/j.resp.2006.06.003"
+    },
+    {
+      "title": "Gargaglioni L.H., Milsom W.K. (2007) Control of breathing in anuran amphibians. Comparative Biochemistry and Physiology Part A",
+      "url": "https://doi.org/10.1016/j.cbpa.2006.06.040"
+    },
+    {
+      "title": "กรมประมง: ประวัติปลานิลในประเทศไทย (นำเข้า พ.ศ. 2508 และพระราชทานชื่อปลานิล)",
+      "url": "https://www4.fisheries.go.th/local/file_document/20161216135305_file.pdf"
+    },
+    {
+      "title": "ทรูปลูกปัญญา: การเคลื่อนที่ของปลา",
+      "url": "https://www.trueplookpanya.com/learning/detail/35286"
+    }
   ]
 }

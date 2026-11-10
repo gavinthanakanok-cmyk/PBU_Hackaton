@@ -1,0 +1,690 @@
+{
+  "_comment": "DEV FIXTURE ONLY. Placeholder text, not reviewed biology content. The real file is content/tilapia/internal.json (owned by biology-content). Ids, layers and systems follow specs/tilapia-internal.md sections 1-2.",
+  "animal": {
+    "id": "tilapia",
+    "group_id": "fish",
+    "group_th": "ปลา",
+    "group_en": "Fish",
+    "name_th": "ปลานิล",
+    "name_en": "Nile tilapia",
+    "scientific": "Oreochromis niloticus"
+  },
+  "system": {
+    "id": "internal",
+    "name_th": "โครงสร้างภายใน",
+    "name_en": "Internal anatomy"
+  },
+  "intro": {
+    "lower": "[ตัวอย่าง] ข้อความแนะนำโครงสร้างภายใน ระดับ ม.ต้น",
+    "upper": "[ตัวอย่าง] ข้อความแนะนำโครงสร้างภายใน ระดับ ม.ปลาย"
+  },
+  "parts": [
+    {
+      "id": "skull",
+      "name_th": "กะโหลกและขากรรไกร",
+      "name_en": "Skull and jaws",
+      "paired": false,
+      "layer": "skeleton",
+      "systems": [
+        "skeletal"
+      ],
+      "lower": {
+        "summary": "[ตัวอย่าง] สรุปสั้นของกะโหลกและขากรรไกร (ม.ต้น)",
+        "function": "[ตัวอย่าง] หน้าที่ของกะโหลกและขากรรไกร สำหรับ ม.ต้น ข้อความนี้เป็นตัวยึดตำแหน่ง"
+      },
+      "upper": {
+        "summary": "[ตัวอย่าง] สรุปของกะโหลกและขากรรไกร (ม.ปลาย)",
+        "function": "[ตัวอย่าง] หน้าที่ของกะโหลกและขากรรไกร สำหรับ ม.ปลาย",
+        "detail": "[ตัวอย่าง] กลไกหรือการปรับตัวของกะโหลกและขากรรไกร"
+      },
+      "animation": null,
+      "fun_fact": null,
+      "sources": []
+    },
+    {
+      "id": "vertebral_column",
+      "name_th": "กระดูกสันหลัง",
+      "name_en": "Vertebral column",
+      "paired": false,
+      "layer": "skeleton",
+      "systems": [
+        "skeletal"
+      ],
+      "lower": {
+        "summary": "[ตัวอย่าง] สรุปสั้นของกระดูกสันหลัง (ม.ต้น)",
+        "function": "[ตัวอย่าง] หน้าที่ของกระดูกสันหลัง สำหรับ ม.ต้น ข้อความนี้เป็นตัวยึดตำแหน่ง"
+      },
+      "upper": {
+        "summary": "[ตัวอย่าง] สรุปของกระดูกสันหลัง (ม.ปลาย)",
+        "function": "[ตัวอย่าง] หน้าที่ของกระดูกสันหลัง สำหรับ ม.ปลาย",
+        "detail": "[ตัวอย่าง] กลไกหรือการปรับตัวของกระดูกสันหลัง"
+      },
+      "animation": null,
+      "fun_fact": null,
+      "sources": []
+    },
+    {
+      "id": "ribs",
+      "name_th": "ซี่โครง",
+      "name_en": "Ribs",
+      "paired": true,
+      "layer": "skeleton",
+      "systems": [
+        "skeletal"
+      ],
+      "lower": {
+        "summary": "[ตัวอย่าง] สรุปสั้นของซี่โครง (ม.ต้น)",
+        "function": "[ตัวอย่าง] หน้าที่ของซี่โครง สำหรับ ม.ต้น ข้อความนี้เป็นตัวยึดตำแหน่ง"
+      },
+      "upper": {
+        "summary": "[ตัวอย่าง] สรุปของซี่โครง (ม.ปลาย)",
+        "function": "[ตัวอย่าง] หน้าที่ของซี่โครง สำหรับ ม.ปลาย",
+        "detail": "[ตัวอย่าง] กลไกหรือการปรับตัวของซี่โครง"
+      },
+      "animation": null,
+      "fun_fact": null,
+      "sources": []
+    },
+    {
+      "id": "fin_rays",
+      "name_th": "ก้านครีบ",
+      "name_en": "Fin rays",
+      "paired": false,
+      "layer": "skeleton",
+      "systems": [
+        "skeletal",
+        "movement"
+      ],
+      "lower": {
+        "summary": "[ตัวอย่าง] สรุปสั้นของก้านครีบ (ม.ต้น)",
+        "function": "[ตัวอย่าง] หน้าที่ของก้านครีบ สำหรับ ม.ต้น ข้อความนี้เป็นตัวยึดตำแหน่ง"
+      },
+      "upper": {
+        "summary": "[ตัวอย่าง] สรุปของก้านครีบ (ม.ปลาย)",
+        "function": "[ตัวอย่าง] หน้าที่ของก้านครีบ สำหรับ ม.ปลาย",
+        "detail": "[ตัวอย่าง] กลไกหรือการปรับตัวของก้านครีบ"
+      },
+      "animation": null,
+      "fun_fact": null,
+      "sources": []
+    },
+    {
+      "id": "fin_supports",
+      "name_th": "กระดูกค้ำครีบ",
+      "name_en": "Fin supports (pterygiophores)",
+      "paired": false,
+      "layer": "skeleton",
+      "systems": [
+        "skeletal",
+        "movement"
+      ],
+      "lower": {
+        "summary": "[ตัวอย่าง] สรุปสั้นของกระดูกค้ำครีบ (ม.ต้น)",
+        "function": "[ตัวอย่าง] หน้าที่ของกระดูกค้ำครีบ สำหรับ ม.ต้น ข้อความนี้เป็นตัวยึดตำแหน่ง"
+      },
+      "upper": {
+        "summary": "[ตัวอย่าง] สรุปของกระดูกค้ำครีบ (ม.ปลาย)",
+        "function": "[ตัวอย่าง] หน้าที่ของกระดูกค้ำครีบ สำหรับ ม.ปลาย",
+        "detail": "[ตัวอย่าง] กลไกหรือการปรับตัวของกระดูกค้ำครีบ"
+      },
+      "animation": null,
+      "fun_fact": null,
+      "sources": []
+    },
+    {
+      "id": "pectoral_girdle",
+      "name_th": "กระดูกฐานครีบอก",
+      "name_en": "Pectoral girdle",
+      "paired": true,
+      "layer": "skeleton",
+      "systems": [
+        "skeletal",
+        "movement"
+      ],
+      "lower": {
+        "summary": "[ตัวอย่าง] สรุปสั้นของกระดูกฐานครีบอก (ม.ต้น)",
+        "function": "[ตัวอย่าง] หน้าที่ของกระดูกฐานครีบอก สำหรับ ม.ต้น ข้อความนี้เป็นตัวยึดตำแหน่ง"
+      },
+      "upper": {
+        "summary": "[ตัวอย่าง] สรุปของกระดูกฐานครีบอก (ม.ปลาย)",
+        "function": "[ตัวอย่าง] หน้าที่ของกระดูกฐานครีบอก สำหรับ ม.ปลาย",
+        "detail": "[ตัวอย่าง] กลไกหรือการปรับตัวของกระดูกฐานครีบอก"
+      },
+      "animation": null,
+      "fun_fact": null,
+      "sources": []
+    },
+    {
+      "id": "pelvic_girdle",
+      "name_th": "กระดูกเชิงกราน",
+      "name_en": "Pelvic girdle",
+      "paired": false,
+      "layer": "skeleton",
+      "systems": [
+        "skeletal",
+        "movement"
+      ],
+      "lower": {
+        "summary": "[ตัวอย่าง] สรุปสั้นของกระดูกเชิงกราน (ม.ต้น)",
+        "function": "[ตัวอย่าง] หน้าที่ของกระดูกเชิงกราน สำหรับ ม.ต้น ข้อความนี้เป็นตัวยึดตำแหน่ง"
+      },
+      "upper": {
+        "summary": "[ตัวอย่าง] สรุปของกระดูกเชิงกราน (ม.ปลาย)",
+        "function": "[ตัวอย่าง] หน้าที่ของกระดูกเชิงกราน สำหรับ ม.ปลาย",
+        "detail": "[ตัวอย่าง] กลไกหรือการปรับตัวของกระดูกเชิงกราน"
+      },
+      "animation": null,
+      "fun_fact": null,
+      "sources": []
+    },
+    {
+      "id": "myomeres",
+      "name_th": "กล้ามเนื้อลำตัว",
+      "name_en": "Myomeres",
+      "paired": true,
+      "layer": "muscle",
+      "systems": [
+        "muscular",
+        "movement"
+      ],
+      "lower": {
+        "summary": "[ตัวอย่าง] สรุปสั้นของกล้ามเนื้อลำตัว (ม.ต้น)",
+        "function": "[ตัวอย่าง] หน้าที่ของกล้ามเนื้อลำตัว สำหรับ ม.ต้น ข้อความนี้เป็นตัวยึดตำแหน่ง"
+      },
+      "upper": {
+        "summary": "[ตัวอย่าง] สรุปของกล้ามเนื้อลำตัว (ม.ปลาย)",
+        "function": "[ตัวอย่าง] หน้าที่ของกล้ามเนื้อลำตัว สำหรับ ม.ปลาย",
+        "detail": "[ตัวอย่าง] กลไกหรือการปรับตัวของกล้ามเนื้อลำตัว"
+      },
+      "animation": null,
+      "fun_fact": null,
+      "sources": []
+    },
+    {
+      "id": "red_muscle",
+      "name_th": "กล้ามเนื้อสีแดง",
+      "name_en": "Red muscle",
+      "paired": true,
+      "layer": "muscle",
+      "systems": [
+        "muscular",
+        "movement"
+      ],
+      "lower": {
+        "summary": "[ตัวอย่าง] สรุปสั้นของกล้ามเนื้อสีแดง (ม.ต้น)",
+        "function": "[ตัวอย่าง] หน้าที่ของกล้ามเนื้อสีแดง สำหรับ ม.ต้น ข้อความนี้เป็นตัวยึดตำแหน่ง"
+      },
+      "upper": {
+        "summary": "[ตัวอย่าง] สรุปของกล้ามเนื้อสีแดง (ม.ปลาย)",
+        "function": "[ตัวอย่าง] หน้าที่ของกล้ามเนื้อสีแดง สำหรับ ม.ปลาย",
+        "detail": "[ตัวอย่าง] กลไกหรือการปรับตัวของกล้ามเนื้อสีแดง"
+      },
+      "animation": null,
+      "fun_fact": null,
+      "sources": []
+    },
+    {
+      "id": "brain",
+      "name_th": "สมอง",
+      "name_en": "Brain",
+      "paired": false,
+      "layer": "organ",
+      "systems": [
+        "nervous"
+      ],
+      "lower": {
+        "summary": "[ตัวอย่าง] สรุปสั้นของสมอง (ม.ต้น)",
+        "function": "[ตัวอย่าง] หน้าที่ของสมอง สำหรับ ม.ต้น ข้อความนี้เป็นตัวยึดตำแหน่ง"
+      },
+      "upper": {
+        "summary": "[ตัวอย่าง] สรุปของสมอง (ม.ปลาย)",
+        "function": "[ตัวอย่าง] หน้าที่ของสมอง สำหรับ ม.ปลาย",
+        "detail": "[ตัวอย่าง] กลไกหรือการปรับตัวของสมอง"
+      },
+      "animation": null,
+      "fun_fact": null,
+      "sources": []
+    },
+    {
+      "id": "spinal_cord",
+      "name_th": "ไขสันหลัง",
+      "name_en": "Spinal cord",
+      "paired": false,
+      "layer": "organ",
+      "systems": [
+        "nervous"
+      ],
+      "lower": {
+        "summary": "[ตัวอย่าง] สรุปสั้นของไขสันหลัง (ม.ต้น)",
+        "function": "[ตัวอย่าง] หน้าที่ของไขสันหลัง สำหรับ ม.ต้น ข้อความนี้เป็นตัวยึดตำแหน่ง"
+      },
+      "upper": {
+        "summary": "[ตัวอย่าง] สรุปของไขสันหลัง (ม.ปลาย)",
+        "function": "[ตัวอย่าง] หน้าที่ของไขสันหลัง สำหรับ ม.ปลาย",
+        "detail": "[ตัวอย่าง] กลไกหรือการปรับตัวของไขสันหลัง"
+      },
+      "animation": null,
+      "fun_fact": null,
+      "sources": []
+    },
+    {
+      "id": "sinus_venosus",
+      "name_th": "ไซนัสวีโนซัส",
+      "name_en": "Sinus venosus",
+      "paired": false,
+      "layer": "organ",
+      "systems": [
+        "circulatory"
+      ],
+      "lower": {
+        "summary": "[ตัวอย่าง] สรุปสั้นของไซนัสวีโนซัส (ม.ต้น)",
+        "function": "[ตัวอย่าง] หน้าที่ของไซนัสวีโนซัส สำหรับ ม.ต้น ข้อความนี้เป็นตัวยึดตำแหน่ง"
+      },
+      "upper": {
+        "summary": "[ตัวอย่าง] สรุปของไซนัสวีโนซัส (ม.ปลาย)",
+        "function": "[ตัวอย่าง] หน้าที่ของไซนัสวีโนซัส สำหรับ ม.ปลาย",
+        "detail": "[ตัวอย่าง] กลไกหรือการปรับตัวของไซนัสวีโนซัส"
+      },
+      "animation": null,
+      "fun_fact": null,
+      "sources": []
+    },
+    {
+      "id": "atrium",
+      "name_th": "เอเทรียม",
+      "name_en": "Atrium",
+      "paired": false,
+      "layer": "organ",
+      "systems": [
+        "circulatory"
+      ],
+      "lower": {
+        "summary": "[ตัวอย่าง] สรุปสั้นของเอเทรียม (ม.ต้น)",
+        "function": "[ตัวอย่าง] หน้าที่ของเอเทรียม สำหรับ ม.ต้น ข้อความนี้เป็นตัวยึดตำแหน่ง"
+      },
+      "upper": {
+        "summary": "[ตัวอย่าง] สรุปของเอเทรียม (ม.ปลาย)",
+        "function": "[ตัวอย่าง] หน้าที่ของเอเทรียม สำหรับ ม.ปลาย",
+        "detail": "[ตัวอย่าง] กลไกหรือการปรับตัวของเอเทรียม"
+      },
+      "animation": null,
+      "fun_fact": null,
+      "sources": []
+    },
+    {
+      "id": "ventricle",
+      "name_th": "เวนตริเคิล",
+      "name_en": "Ventricle",
+      "paired": false,
+      "layer": "organ",
+      "systems": [
+        "circulatory"
+      ],
+      "lower": {
+        "summary": "[ตัวอย่าง] สรุปสั้นของเวนตริเคิล (ม.ต้น)",
+        "function": "[ตัวอย่าง] หน้าที่ของเวนตริเคิล สำหรับ ม.ต้น ข้อความนี้เป็นตัวยึดตำแหน่ง"
+      },
+      "upper": {
+        "summary": "[ตัวอย่าง] สรุปของเวนตริเคิล (ม.ปลาย)",
+        "function": "[ตัวอย่าง] หน้าที่ของเวนตริเคิล สำหรับ ม.ปลาย",
+        "detail": "[ตัวอย่าง] กลไกหรือการปรับตัวของเวนตริเคิล"
+      },
+      "animation": null,
+      "fun_fact": null,
+      "sources": []
+    },
+    {
+      "id": "bulbus_arteriosus",
+      "name_th": "บัลบัสอาร์เทอริโอซัส",
+      "name_en": "Bulbus arteriosus",
+      "paired": false,
+      "layer": "organ",
+      "systems": [
+        "circulatory"
+      ],
+      "lower": {
+        "summary": "[ตัวอย่าง] สรุปสั้นของบัลบัสอาร์เทอริโอซัส (ม.ต้น)",
+        "function": "[ตัวอย่าง] หน้าที่ของบัลบัสอาร์เทอริโอซัส สำหรับ ม.ต้น ข้อความนี้เป็นตัวยึดตำแหน่ง"
+      },
+      "upper": {
+        "summary": "[ตัวอย่าง] สรุปของบัลบัสอาร์เทอริโอซัส (ม.ปลาย)",
+        "function": "[ตัวอย่าง] หน้าที่ของบัลบัสอาร์เทอริโอซัส สำหรับ ม.ปลาย",
+        "detail": "[ตัวอย่าง] กลไกหรือการปรับตัวของบัลบัสอาร์เทอริโอซัส"
+      },
+      "animation": null,
+      "fun_fact": null,
+      "sources": []
+    },
+    {
+      "id": "esophagus",
+      "name_th": "หลอดอาหาร",
+      "name_en": "Esophagus",
+      "paired": false,
+      "layer": "organ",
+      "systems": [
+        "digestive"
+      ],
+      "lower": {
+        "summary": "[ตัวอย่าง] สรุปสั้นของหลอดอาหาร (ม.ต้น)",
+        "function": "[ตัวอย่าง] หน้าที่ของหลอดอาหาร สำหรับ ม.ต้น ข้อความนี้เป็นตัวยึดตำแหน่ง"
+      },
+      "upper": {
+        "summary": "[ตัวอย่าง] สรุปของหลอดอาหาร (ม.ปลาย)",
+        "function": "[ตัวอย่าง] หน้าที่ของหลอดอาหาร สำหรับ ม.ปลาย",
+        "detail": "[ตัวอย่าง] กลไกหรือการปรับตัวของหลอดอาหาร"
+      },
+      "animation": null,
+      "fun_fact": null,
+      "sources": []
+    },
+    {
+      "id": "stomach",
+      "name_th": "กระเพาะอาหาร",
+      "name_en": "Stomach",
+      "paired": false,
+      "layer": "organ",
+      "systems": [
+        "digestive"
+      ],
+      "lower": {
+        "summary": "[ตัวอย่าง] สรุปสั้นของกระเพาะอาหาร (ม.ต้น)",
+        "function": "[ตัวอย่าง] หน้าที่ของกระเพาะอาหาร สำหรับ ม.ต้น ข้อความนี้เป็นตัวยึดตำแหน่ง"
+      },
+      "upper": {
+        "summary": "[ตัวอย่าง] สรุปของกระเพาะอาหาร (ม.ปลาย)",
+        "function": "[ตัวอย่าง] หน้าที่ของกระเพาะอาหาร สำหรับ ม.ปลาย",
+        "detail": "[ตัวอย่าง] กลไกหรือการปรับตัวของกระเพาะอาหาร"
+      },
+      "animation": null,
+      "fun_fact": null,
+      "sources": []
+    },
+    {
+      "id": "intestine",
+      "name_th": "ลำไส้",
+      "name_en": "Intestine",
+      "paired": false,
+      "layer": "organ",
+      "systems": [
+        "digestive"
+      ],
+      "lower": {
+        "summary": "[ตัวอย่าง] สรุปสั้นของลำไส้ (ม.ต้น)",
+        "function": "[ตัวอย่าง] หน้าที่ของลำไส้ สำหรับ ม.ต้น ข้อความนี้เป็นตัวยึดตำแหน่ง"
+      },
+      "upper": {
+        "summary": "[ตัวอย่าง] สรุปของลำไส้ (ม.ปลาย)",
+        "function": "[ตัวอย่าง] หน้าที่ของลำไส้ สำหรับ ม.ปลาย",
+        "detail": "[ตัวอย่าง] กลไกหรือการปรับตัวของลำไส้"
+      },
+      "animation": null,
+      "fun_fact": null,
+      "sources": []
+    },
+    {
+      "id": "liver",
+      "name_th": "ตับ",
+      "name_en": "Liver",
+      "paired": false,
+      "layer": "organ",
+      "systems": [
+        "digestive"
+      ],
+      "lower": {
+        "summary": "[ตัวอย่าง] สรุปสั้นของตับ (ม.ต้น)",
+        "function": "[ตัวอย่าง] หน้าที่ของตับ สำหรับ ม.ต้น ข้อความนี้เป็นตัวยึดตำแหน่ง"
+      },
+      "upper": {
+        "summary": "[ตัวอย่าง] สรุปของตับ (ม.ปลาย)",
+        "function": "[ตัวอย่าง] หน้าที่ของตับ สำหรับ ม.ปลาย",
+        "detail": "[ตัวอย่าง] กลไกหรือการปรับตัวของตับ"
+      },
+      "animation": null,
+      "fun_fact": null,
+      "sources": []
+    },
+    {
+      "id": "gallbladder",
+      "name_th": "ถุงน้ำดี",
+      "name_en": "Gallbladder",
+      "paired": false,
+      "layer": "organ",
+      "systems": [
+        "digestive"
+      ],
+      "lower": {
+        "summary": "[ตัวอย่าง] สรุปสั้นของถุงน้ำดี (ม.ต้น)",
+        "function": "[ตัวอย่าง] หน้าที่ของถุงน้ำดี สำหรับ ม.ต้น ข้อความนี้เป็นตัวยึดตำแหน่ง"
+      },
+      "upper": {
+        "summary": "[ตัวอย่าง] สรุปของถุงน้ำดี (ม.ปลาย)",
+        "function": "[ตัวอย่าง] หน้าที่ของถุงน้ำดี สำหรับ ม.ปลาย",
+        "detail": "[ตัวอย่าง] กลไกหรือการปรับตัวของถุงน้ำดี"
+      },
+      "animation": null,
+      "fun_fact": null,
+      "sources": []
+    },
+    {
+      "id": "spleen",
+      "name_th": "ม้าม",
+      "name_en": "Spleen",
+      "paired": false,
+      "layer": "organ",
+      "systems": [
+        "circulatory"
+      ],
+      "lower": {
+        "summary": "[ตัวอย่าง] สรุปสั้นของม้าม (ม.ต้น)",
+        "function": "[ตัวอย่าง] หน้าที่ของม้าม สำหรับ ม.ต้น ข้อความนี้เป็นตัวยึดตำแหน่ง"
+      },
+      "upper": {
+        "summary": "[ตัวอย่าง] สรุปของม้าม (ม.ปลาย)",
+        "function": "[ตัวอย่าง] หน้าที่ของม้าม สำหรับ ม.ปลาย",
+        "detail": "[ตัวอย่าง] กลไกหรือการปรับตัวของม้าม"
+      },
+      "animation": null,
+      "fun_fact": null,
+      "sources": []
+    },
+    {
+      "id": "swim_bladder",
+      "name_th": "กระเพาะลม",
+      "name_en": "Swim bladder",
+      "paired": false,
+      "layer": "organ",
+      "systems": [
+        "buoyancy"
+      ],
+      "lower": {
+        "summary": "[ตัวอย่าง] สรุปสั้นของกระเพาะลม (ม.ต้น)",
+        "function": "[ตัวอย่าง] หน้าที่ของกระเพาะลม สำหรับ ม.ต้น ข้อความนี้เป็นตัวยึดตำแหน่ง"
+      },
+      "upper": {
+        "summary": "[ตัวอย่าง] สรุปของกระเพาะลม (ม.ปลาย)",
+        "function": "[ตัวอย่าง] หน้าที่ของกระเพาะลม สำหรับ ม.ปลาย",
+        "detail": "[ตัวอย่าง] กลไกหรือการปรับตัวของกระเพาะลม"
+      },
+      "animation": null,
+      "fun_fact": null,
+      "sources": []
+    },
+    {
+      "id": "kidney",
+      "name_th": "ไต",
+      "name_en": "Kidney",
+      "paired": false,
+      "layer": "organ",
+      "systems": [
+        "excretory"
+      ],
+      "lower": {
+        "summary": "[ตัวอย่าง] สรุปสั้นของไต (ม.ต้น)",
+        "function": "[ตัวอย่าง] หน้าที่ของไต สำหรับ ม.ต้น ข้อความนี้เป็นตัวยึดตำแหน่ง"
+      },
+      "upper": {
+        "summary": "[ตัวอย่าง] สรุปของไต (ม.ปลาย)",
+        "function": "[ตัวอย่าง] หน้าที่ของไต สำหรับ ม.ปลาย",
+        "detail": "[ตัวอย่าง] กลไกหรือการปรับตัวของไต"
+      },
+      "animation": null,
+      "fun_fact": null,
+      "sources": []
+    },
+    {
+      "id": "urinary_bladder",
+      "name_th": "กระเพาะปัสสาวะ",
+      "name_en": "Urinary bladder",
+      "paired": false,
+      "layer": "organ",
+      "systems": [
+        "excretory"
+      ],
+      "lower": {
+        "summary": "[ตัวอย่าง] สรุปสั้นของกระเพาะปัสสาวะ (ม.ต้น)",
+        "function": "[ตัวอย่าง] หน้าที่ของกระเพาะปัสสาวะ สำหรับ ม.ต้น ข้อความนี้เป็นตัวยึดตำแหน่ง"
+      },
+      "upper": {
+        "summary": "[ตัวอย่าง] สรุปของกระเพาะปัสสาวะ (ม.ปลาย)",
+        "function": "[ตัวอย่าง] หน้าที่ของกระเพาะปัสสาวะ สำหรับ ม.ปลาย",
+        "detail": "[ตัวอย่าง] กลไกหรือการปรับตัวของกระเพาะปัสสาวะ"
+      },
+      "animation": null,
+      "fun_fact": null,
+      "sources": []
+    },
+    {
+      "id": "gonad",
+      "name_th": "ต่อมเพศ",
+      "name_en": "Gonads",
+      "paired": true,
+      "layer": "organ",
+      "systems": [
+        "reproductive"
+      ],
+      "lower": {
+        "summary": "[ตัวอย่าง] สรุปสั้นของต่อมเพศ (ม.ต้น)",
+        "function": "[ตัวอย่าง] หน้าที่ของต่อมเพศ สำหรับ ม.ต้น ข้อความนี้เป็นตัวยึดตำแหน่ง"
+      },
+      "upper": {
+        "summary": "[ตัวอย่าง] สรุปของต่อมเพศ (ม.ปลาย)",
+        "function": "[ตัวอย่าง] หน้าที่ของต่อมเพศ สำหรับ ม.ปลาย",
+        "detail": "[ตัวอย่าง] กลไกหรือการปรับตัวของต่อมเพศ"
+      },
+      "animation": null,
+      "fun_fact": null,
+      "sources": []
+    }
+  ],
+  "animations": [],
+  "layers": [
+    {
+      "id": "skin",
+      "name_th": "ผิวหนังและครีบ",
+      "name_en": "Skin and fins",
+      "lower": "[ตัวอย่าง] คำอธิบายผิวหนังและครีบ ระดับ ม.ต้น",
+      "upper": "[ตัวอย่าง] คำอธิบายผิวหนังและครีบ ระดับ ม.ปลาย"
+    },
+    {
+      "id": "muscle",
+      "name_th": "กล้ามเนื้อ",
+      "name_en": "Muscles",
+      "lower": "[ตัวอย่าง] คำอธิบายกล้ามเนื้อ ระดับ ม.ต้น",
+      "upper": "[ตัวอย่าง] คำอธิบายกล้ามเนื้อ ระดับ ม.ปลาย"
+    },
+    {
+      "id": "skeleton",
+      "name_th": "กระดูก",
+      "name_en": "Skeleton",
+      "lower": "[ตัวอย่าง] คำอธิบายกระดูก ระดับ ม.ต้น",
+      "upper": "[ตัวอย่าง] คำอธิบายกระดูก ระดับ ม.ปลาย"
+    },
+    {
+      "id": "organ",
+      "name_th": "อวัยวะ",
+      "name_en": "Organs",
+      "lower": "[ตัวอย่าง] คำอธิบายอวัยวะ ระดับ ม.ต้น",
+      "upper": "[ตัวอย่าง] คำอธิบายอวัยวะ ระดับ ม.ปลาย"
+    }
+  ],
+  "systems_info": [
+    {
+      "id": "integumentary",
+      "name_th": "ระบบผิวหนัง",
+      "name_en": "Integumentary system",
+      "lower": "[ตัวอย่าง] คำอธิบายระบบผิวหนัง ระดับ ม.ต้น",
+      "upper": "[ตัวอย่าง] คำอธิบายระบบผิวหนัง ระดับ ม.ปลาย"
+    },
+    {
+      "id": "movement",
+      "name_th": "การเคลื่อนที่",
+      "name_en": "Movement",
+      "lower": "[ตัวอย่าง] คำอธิบายการเคลื่อนที่ ระดับ ม.ต้น",
+      "upper": "[ตัวอย่าง] คำอธิบายการเคลื่อนที่ ระดับ ม.ปลาย"
+    },
+    {
+      "id": "skeletal",
+      "name_th": "ระบบโครงกระดูก",
+      "name_en": "Skeletal system",
+      "lower": "[ตัวอย่าง] คำอธิบายระบบโครงกระดูก ระดับ ม.ต้น",
+      "upper": "[ตัวอย่าง] คำอธิบายระบบโครงกระดูก ระดับ ม.ปลาย"
+    },
+    {
+      "id": "muscular",
+      "name_th": "ระบบกล้ามเนื้อ",
+      "name_en": "Muscular system",
+      "lower": "[ตัวอย่าง] คำอธิบายระบบกล้ามเนื้อ ระดับ ม.ต้น",
+      "upper": "[ตัวอย่าง] คำอธิบายระบบกล้ามเนื้อ ระดับ ม.ปลาย"
+    },
+    {
+      "id": "nervous",
+      "name_th": "ระบบประสาทและอวัยวะรับความรู้สึก",
+      "name_en": "Nervous system and senses",
+      "lower": "[ตัวอย่าง] คำอธิบายระบบประสาทและอวัยวะรับความรู้สึก ระดับ ม.ต้น",
+      "upper": "[ตัวอย่าง] คำอธิบายระบบประสาทและอวัยวะรับความรู้สึก ระดับ ม.ปลาย"
+    },
+    {
+      "id": "circulatory",
+      "name_th": "ระบบหมุนเวียนเลือด",
+      "name_en": "Circulatory system",
+      "lower": "[ตัวอย่าง] คำอธิบายระบบหมุนเวียนเลือด ระดับ ม.ต้น",
+      "upper": "[ตัวอย่าง] คำอธิบายระบบหมุนเวียนเลือด ระดับ ม.ปลาย"
+    },
+    {
+      "id": "respiratory",
+      "name_th": "ระบบหายใจ",
+      "name_en": "Respiratory system",
+      "lower": "[ตัวอย่าง] คำอธิบายระบบหายใจ ระดับ ม.ต้น",
+      "upper": "[ตัวอย่าง] คำอธิบายระบบหายใจ ระดับ ม.ปลาย"
+    },
+    {
+      "id": "digestive",
+      "name_th": "ระบบย่อยอาหาร",
+      "name_en": "Digestive system",
+      "lower": "[ตัวอย่าง] คำอธิบายระบบย่อยอาหาร ระดับ ม.ต้น",
+      "upper": "[ตัวอย่าง] คำอธิบายระบบย่อยอาหาร ระดับ ม.ปลาย"
+    },
+    {
+      "id": "excretory",
+      "name_th": "ระบบขับถ่าย",
+      "name_en": "Excretory system",
+      "lower": "[ตัวอย่าง] คำอธิบายระบบขับถ่าย ระดับ ม.ต้น",
+      "upper": "[ตัวอย่าง] คำอธิบายระบบขับถ่าย ระดับ ม.ปลาย"
+    },
+    {
+      "id": "reproductive",
+      "name_th": "ระบบสืบพันธุ์",
+      "name_en": "Reproductive system",
+      "lower": "[ตัวอย่าง] คำอธิบายระบบสืบพันธุ์ ระดับ ม.ต้น",
+      "upper": "[ตัวอย่าง] คำอธิบายระบบสืบพันธุ์ ระดับ ม.ปลาย"
+    },
+    {
+      "id": "buoyancy",
+      "name_th": "การลอยตัว",
+      "name_en": "Buoyancy",
+      "lower": "[ตัวอย่าง] คำอธิบายการลอยตัว ระดับ ม.ต้น",
+      "upper": "[ตัวอย่าง] คำอธิบายการลอยตัว ระดับ ม.ปลาย"
+    }
+  ],
+  "sources": []
+}

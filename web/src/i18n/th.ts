@@ -6,6 +6,8 @@
 export const th = {
   appTitle: 'จำลองระบบร่างกายสัตว์',
   appTitleEn: 'Animal Body Systems',
+  /** Joins the names of merged content files, e.g. "ลักษณะภายนอก และโครงสร้างภายใน". */
+  joinNames: (names: string[]) => names.join(' และ'),
 
   menu: {
     open: 'เปิดเมนูเลือกสัตว์และระบบ',
@@ -31,7 +33,33 @@ export const th = {
 
   modes: {
     label: 'โหมด',
-    explore: { th: 'สำรวจ', en: 'Explore' },
+    view: {
+    open: 'ชั้นและมุมมอง',
+    openEn: 'Layers & view',
+    close: 'ปิดแผงชั้นและมุมมอง',
+    layers: 'ชั้น',
+    layersEn: 'Layers',
+    tabLayers: 'ชั้น',
+    tabCut: 'ผ่าซีก',
+    tabSystem: 'ระบบ',
+    layerNotInModel: 'ยังไม่มีในโมเดล',
+    layerNoContent: 'ยังไม่มีข้อมูล',
+    skinOpacity: 'ความทึบของผิว',
+    zoomFade: 'ผิวจางเมื่อซูมเข้า',
+    zoomFadeHint: 'ทำงานเมื่อเปิดชั้นภายในอย่างน้อย 1 ชั้น',
+    cutaway: 'มุมมองผ่าซีก',
+    cut: {
+      none: { th: 'ไม่ผ่า', en: 'Whole' },
+      window: { th: 'เปิดผนังลำตัวด้านใกล้ผู้ดู', en: 'Open near body wall' },
+      half: { th: 'ผ่าครึ่งตามแนวกลางตัว', en: 'Midline half' },
+    },
+    cutHint: 'ด้านที่ถูกเปิดจะหันเข้าหาผู้ดูเสมอเมื่อหมุนโมเดล',
+    system: 'ตัวกรองตามระบบ',
+    systemEn: 'System filter',
+    allSystems: 'ทุกระบบ (ไม่กรอง)',
+  },
+
+  explore: { th: 'สำรวจ', en: 'Explore' },
     animate: { th: 'การทำงาน', en: 'In action' },
   },
 
@@ -43,12 +71,39 @@ export const th = {
     resetView: 'มุมมองเริ่มต้น',
     placeholderModel: 'โมเดลตัวอย่าง (placeholder)',
     placeholderContent: 'เนื้อหาตัวอย่าง (dev fixture)',
+    loadFailed: 'โหลดโมเดลไม่สำเร็จ ลองรีเฟรชหน้า',
     gestureHint: 'ลากเพื่อหมุน · บีบหรือเลื่อนล้อเพื่อซูม',
   },
 
   sheet: {
     expand: 'ขยายแผงข้อมูล',
     collapse: 'ย่อแผงข้อมูล',
+  },
+
+  view: {
+    open: 'ชั้นและมุมมอง',
+    openEn: 'Layers & view',
+    close: 'ปิดแผงชั้นและมุมมอง',
+    layers: 'ชั้น',
+    layersEn: 'Layers',
+    tabLayers: 'ชั้น',
+    tabCut: 'ผ่าซีก',
+    tabSystem: 'ระบบ',
+    layerNotInModel: 'ยังไม่มีในโมเดล',
+    layerNoContent: 'ยังไม่มีข้อมูล',
+    skinOpacity: 'ความทึบของผิว',
+    zoomFade: 'ผิวจางเมื่อซูมเข้า',
+    zoomFadeHint: 'ทำงานเมื่อเปิดชั้นภายในอย่างน้อย 1 ชั้น',
+    cutaway: 'มุมมองผ่าซีก',
+    cut: {
+      none: { th: 'ไม่ผ่า', en: 'Whole' },
+      window: { th: 'เปิดผนังลำตัวด้านใกล้ผู้ดู', en: 'Open near body wall' },
+      half: { th: 'ผ่าครึ่งตามแนวกลางตัว', en: 'Midline half' },
+    },
+    cutHint: 'ด้านที่ถูกเปิดจะหันเข้าหาผู้ดูเสมอเมื่อหมุนโมเดล',
+    system: 'ตัวกรองตามระบบ',
+    systemEn: 'System filter',
+    allSystems: 'ทุกระบบ (ไม่กรอง)',
   },
 
   explore: {
@@ -63,6 +118,15 @@ export const th = {
     showAnimation: 'ดูการทำงาน',
     prev: 'ก่อนหน้า',
     next: 'ถัดไป',
+    layer: 'ชั้น',
+    systemsOfPart: 'ระบบที่เกี่ยวข้อง',
+    systemEyebrow: 'ตัวกรองระบบ',
+    partsInSystem: 'ชิ้นส่วนในระบบนี้',
+    clearSystem: 'ล้างตัวกรองระบบ',
+    hiddenLayersNote: 'ชั้นที่ปิดอยู่ไม่แสดงในรายชื่อ เปิดได้ที่ปุ่ม “ชั้นและมุมมอง”',
+    hiddenMembers: (n: number) => `มีอีก ${n} ชิ้นในชั้นที่ปิดอยู่`,
+    showHidden: 'เปิดชั้นเหล่านั้น',
+    noVisibleParts: 'ไม่มีชิ้นส่วนในชั้นที่เปิดอยู่',
   },
 
   animate: {

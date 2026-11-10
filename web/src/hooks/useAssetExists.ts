@@ -22,7 +22,17 @@ function check(url: string): Promise<boolean> {
     .catch(() => false)
 }
 
+/**
+ * Dev only: production builds trust the URL and start loading at once (no
+ * extra round trip; the placeholder fallback is a dev concern, QA I-6).
+ */
 export function useAssetExists(url: string): AssetStatus {
+  if (!import.meta.env.DEV) return 'yes'
+  // eslint-disable-next-line react-hooks/rules-of-hooks -- the branch above is a build-time constant
+  return useAssetExistsDev(url)
+}
+
+function useAssetExistsDev(url: string): AssetStatus {
   const [state, setState] = useState<{ url: string; status: AssetStatus }>({ url, status: 'checking' })
   useEffect(() => {
     let alive = true

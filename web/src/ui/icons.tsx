@@ -56,3 +56,9 @@ export const IconChevronRight = () => (
     <path d="M9 5l7 7-7 7" />
   </svg>
 )
+export const IconLayers = () => (
+  <svg {...base}>
+    <path d="M12 3l9 5-9 5-9-5 9-5z" />
+    <path d="M3 13l9 5 9-5" />
+  </svg>
+)

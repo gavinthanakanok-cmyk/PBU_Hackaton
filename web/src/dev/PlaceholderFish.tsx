@@ -12,11 +12,14 @@
  * swim / breathe / hover. The real model plays its own actions instead.
  * gill_l / gill_r sit under the opercula: visible while breathe opens them,
  * or when a frozen pose (e.g. breathe at its most-open time) is requested.
+ * Internal parts (specs/tilapia-internal.md section 2) come from
+ * PlaceholderInternal. Loaded only on the dev server (lazy import in registry.ts).
  */
 import { useFrame } from '@react-three/fiber'
 import { useEffect, useMemo, useRef } from 'react'
 import { CatmullRomCurve3, DoubleSide, MathUtils, Shape, ShapeGeometry, TubeGeometry, Vector3, type Group } from 'three'
 import type { ModelComponentProps } from '../three/types'
+import PlaceholderInternal from './PlaceholderInternal'
 
 const PLACEHOLDER_ANIMATIONS = ['swim', 'breathe', 'hover']
 
@@ -285,6 +288,7 @@ export default function PlaceholderFish({ activeAnimation, speed, paused, pose, 
 
       <Side side={1} refs={sides.current} geo={geo} />
       <Side side={-1} refs={sides.current} geo={geo} />
+      <PlaceholderInternal />
     </group>
   )
 }

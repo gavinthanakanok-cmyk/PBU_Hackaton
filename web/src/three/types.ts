@@ -20,4 +20,4 @@ export interface ModelPose {
 
 export type ModelKind = 'glb' | 'placeholder'
 
-export type HighlightKind = 'selected' | 'hover' | 'related'
+export type HighlightKind = 'selected' | 'hover' | 'related' | 'system'
