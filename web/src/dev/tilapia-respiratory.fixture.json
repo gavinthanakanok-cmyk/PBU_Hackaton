@@ -1,0 +1,233 @@
+{
+  "_comment": "DEV FIXTURE ONLY. Placeholder text, not reviewed biology content. The real file is content/tilapia/systems/respiratory.json (owned by biology-content). Schema and ids follow specs/tilapia-systems-circ-resp.md sections 1, 2 and 4.",
+  "system": {
+    "id": "respiratory",
+    "name_th": "ระบบหายใจ",
+    "name_en": "Respiratory system"
+  },
+  "overview": {
+    "lower": "[ตัวอย่าง] ภาพรวมระบบหายใจ ม.ต้น",
+    "upper": "[ตัวอย่าง] ภาพรวมระบบหายใจ ม.ปลาย"
+  },
+  "parts": [
+    {
+      "id": "buccal_cavity",
+      "name_th": "ช่องปาก",
+      "name_en": "Buccal cavity",
+      "paired": false,
+      "layer": "organ",
+      "systems": [
+        "respiratory",
+        "digestive"
+      ],
+      "lower": {
+        "summary": "[ตัวอย่าง] สรุปสั้นของช่องปาก (ม.ต้น)",
+        "function": "[ตัวอย่าง] หน้าที่ของช่องปาก (ม.ต้น)"
+      },
+      "upper": {
+        "summary": "[ตัวอย่าง] สรุปของช่องปาก (ม.ปลาย)",
+        "function": "[ตัวอย่าง] หน้าที่ของช่องปาก (ม.ปลาย)",
+        "detail": "[ตัวอย่าง] กลไกของช่องปาก (ม.ปลาย)"
+      },
+      "animation": null,
+      "fun_fact": null,
+      "sources": []
+    },
+    {
+      "id": "opercular_cavity",
+      "name_th": "ช่องเหงือก",
+      "name_en": "Opercular cavity",
+      "paired": true,
+      "layer": "organ",
+      "systems": [
+        "respiratory"
+      ],
+      "lower": {
+        "summary": "[ตัวอย่าง] สรุปสั้นของช่องเหงือก (ม.ต้น)",
+        "function": "[ตัวอย่าง] หน้าที่ของช่องเหงือก (ม.ต้น)"
+      },
+      "upper": {
+        "summary": "[ตัวอย่าง] สรุปของช่องเหงือก (ม.ปลาย)",
+        "function": "[ตัวอย่าง] หน้าที่ของช่องเหงือก (ม.ปลาย)",
+        "detail": "[ตัวอย่าง] กลไกของช่องเหงือก (ม.ปลาย)"
+      },
+      "animation": null,
+      "fun_fact": null,
+      "sources": []
+    },
+    {
+      "id": "gill_arches",
+      "name_th": "โครงเหงือก",
+      "name_en": "Gill arches",
+      "paired": true,
+      "layer": "skeleton",
+      "systems": [
+        "respiratory",
+        "skeletal"
+      ],
+      "lower": {
+        "summary": "[ตัวอย่าง] สรุปสั้นของโครงเหงือก (ม.ต้น)",
+        "function": "[ตัวอย่าง] หน้าที่ของโครงเหงือก (ม.ต้น)"
+      },
+      "upper": {
+        "summary": "[ตัวอย่าง] สรุปของโครงเหงือก (ม.ปลาย)",
+        "function": "[ตัวอย่าง] หน้าที่ของโครงเหงือก (ม.ปลาย)",
+        "detail": "[ตัวอย่าง] กลไกของโครงเหงือก (ม.ปลาย)"
+      },
+      "animation": null,
+      "fun_fact": null,
+      "sources": []
+    }
+  ],
+  "flows": [
+    {
+      "id": "water",
+      "kind": "water",
+      "paths": [
+        "water_l",
+        "water_r"
+      ],
+      "o2_start": 1,
+      "o2_end": 0.3,
+      "speed": 1,
+      "label_th": "[ตัวอย่าง] น้ำไหลผ่านเหงือก",
+      "label_en": "Water over the gills"
+    },
+    {
+      "id": "gill_blood_in",
+      "kind": "blood",
+      "paths": [
+        "blood_to_gills_l",
+        "blood_to_gills_r"
+      ],
+      "o2_start": 0.2,
+      "o2_end": 0.45,
+      "speed": 1,
+      "label_th": "[ตัวอย่าง] เลือดออกซิเจนต่ำเข้าเหงือก",
+      "label_en": "Blood into the gills"
+    },
+    {
+      "id": "gill_blood_out",
+      "kind": "blood",
+      "paths": [
+        "blood_from_gills_l",
+        "blood_from_gills_r"
+      ],
+      "o2_start": 0.95,
+      "o2_end": 0.95,
+      "speed": 1,
+      "label_th": "[ตัวอย่าง] เลือดออกซิเจนสูงออกจากเหงือก",
+      "label_en": "Blood out of the gills"
+    }
+  ],
+  "steps": [
+    {
+      "id": "r1",
+      "title_th": "[ตัวอย่าง] ปากเปิด น้ำไหลเข้า",
+      "title_en": "Mouth opens",
+      "lower": "[ตัวอย่าง] คำอธิบายขั้น “ปากเปิด น้ำไหลเข้า” ระดับ ม.ต้น ข้อความนี้เป็นตัวยึดตำแหน่ง รอเนื้อหาจริงจาก biology-content",
+      "upper": "[ตัวอย่าง] คำอธิบายขั้น “ปากเปิด น้ำไหลเข้า” ระดับ ม.ปลาย อธิบายกลไกและความดัน ข้อความนี้เป็นตัวยึดตำแหน่ง รอเนื้อหาจริงจาก biology-content",
+      "highlight": [
+        "mouth",
+        "buccal_cavity"
+      ],
+      "flows": [
+        "water"
+      ],
+      "animations": [
+        "breathe"
+      ],
+      "camera": "head",
+      "inset": null
+    },
+    {
+      "id": "r2",
+      "title_th": "[ตัวอย่าง] ปากปิด แผ่นปิดเหงือกเปิด",
+      "title_en": "Operculum opens",
+      "lower": "[ตัวอย่าง] คำอธิบายขั้น “ปากปิด แผ่นปิดเหงือกเปิด” ระดับ ม.ต้น ข้อความนี้เป็นตัวยึดตำแหน่ง รอเนื้อหาจริงจาก biology-content",
+      "upper": "[ตัวอย่าง] คำอธิบายขั้น “ปากปิด แผ่นปิดเหงือกเปิด” ระดับ ม.ปลาย อธิบายกลไกและความดัน ข้อความนี้เป็นตัวยึดตำแหน่ง รอเนื้อหาจริงจาก biology-content",
+      "highlight": [
+        "operculum",
+        "opercular_cavity"
+      ],
+      "flows": [
+        "water"
+      ],
+      "animations": [
+        "breathe"
+      ],
+      "camera": "side",
+      "inset": null
+    },
+    {
+      "id": "r3",
+      "title_th": "[ตัวอย่าง] น้ำผ่านซี่เหงือก",
+      "title_en": "Water over the gills",
+      "lower": "[ตัวอย่าง] คำอธิบายขั้น “น้ำผ่านซี่เหงือก” ระดับ ม.ต้น ข้อความนี้เป็นตัวยึดตำแหน่ง รอเนื้อหาจริงจาก biology-content",
+      "upper": "[ตัวอย่าง] คำอธิบายขั้น “น้ำผ่านซี่เหงือก” ระดับ ม.ปลาย อธิบายกลไกและความดัน ข้อความนี้เป็นตัวยึดตำแหน่ง รอเนื้อหาจริงจาก biology-content",
+      "highlight": [
+        "gill",
+        "gill_arches"
+      ],
+      "flows": [
+        "water",
+        "gill_blood_in",
+        "gill_blood_out"
+      ],
+      "animations": [
+        "breathe",
+        "heartbeat"
+      ],
+      "camera": "gills",
+      "inset": "countercurrent"
+    },
+    {
+      "id": "r4",
+      "title_th": "[ตัวอย่าง] ออกซิเจนเข้าสู่เลือด",
+      "title_en": "Oxygen into the blood",
+      "lower": "[ตัวอย่าง] คำอธิบายขั้น “ออกซิเจนเข้าสู่เลือด” ระดับ ม.ต้น ข้อความนี้เป็นตัวยึดตำแหน่ง รอเนื้อหาจริงจาก biology-content",
+      "upper": "[ตัวอย่าง] คำอธิบายขั้น “ออกซิเจนเข้าสู่เลือด” ระดับ ม.ปลาย อธิบายกลไกและความดัน ข้อความนี้เป็นตัวยึดตำแหน่ง รอเนื้อหาจริงจาก biology-content",
+      "highlight": [
+        "gill",
+        "afferent_branchial",
+        "efferent_branchial"
+      ],
+      "flows": [
+        "gill_blood_in",
+        "gill_blood_out"
+      ],
+      "animations": [
+        "breathe",
+        "heartbeat"
+      ],
+      "camera": "gills",
+      "inset": "countercurrent"
+    },
+    {
+      "id": "r5",
+      "title_th": "[ตัวอย่าง] สรุปการหายใจ",
+      "title_en": "Summary",
+      "lower": "[ตัวอย่าง] คำอธิบายขั้น “สรุปการหายใจ” ระดับ ม.ต้น ข้อความนี้เป็นตัวยึดตำแหน่ง รอเนื้อหาจริงจาก biology-content",
+      "upper": "[ตัวอย่าง] คำอธิบายขั้น “สรุปการหายใจ” ระดับ ม.ปลาย อธิบายกลไกและความดัน ข้อความนี้เป็นตัวยึดตำแหน่ง รอเนื้อหาจริงจาก biology-content",
+      "highlight": [
+        "mouth",
+        "operculum",
+        "gill"
+      ],
+      "flows": [
+        "water",
+        "gill_blood_out"
+      ],
+      "animations": [
+        "breathe",
+        "heartbeat"
+      ],
+      "camera": "side",
+      "inset": null
+    }
+  ],
+  "comparison": {
+    "upper": "[ตัวอย่าง] เปรียบเทียบการหายใจด้วยเหงือกกับปอดของสัตว์กลุ่มอื่น"
+  },
+  "sources": []
+}

@@ -35,28 +35,11 @@ function infoList(raw: unknown, key: string, warnings: string[]): Info[] | undef
   return out
 }
 
-/**
- * Light runtime check of one content JSON file against the schema in
- * specs/tilapia-external.md section 4 and specs/tilapia-internal.md section 4.
- * JSON imports are untyped, so this is the only place that guards against
- * schema drift. Keys not in the schema (e.g. a leftover "quiz" array) are
- * ignored. Cross-file checks (expected part ids, animation references) are
- * done after merging, see merge.ts.
- */
-export function validateContent(raw: unknown): ValidationResult {
-  const errors: string[] = []
-  const warnings: string[] = []
-  if (!isObj(raw)) return { content: null, errors: ['root is not an object'], warnings }
-
-  for (const key of ['animal', 'system', 'intro'] as const) {
-    if (!isObj(raw[key])) errors.push(`missing object "${key}"`)
-  }
-  if (!Array.isArray(raw.parts) || raw.parts.length === 0) errors.push('"parts" must be a non-empty array')
-  if (errors.length) return { content: null, errors, warnings }
-
+/** Check a "parts" array (shared by lesson files and system simulation files). */
+export function validateParts(list: unknown[], errors: string[], warnings: string[]): RawPartContent[] {
   const partIds = new Set<string>()
   const parts: RawPartContent[] = []
-  ;(raw.parts as unknown[]).forEach((p, i) => {
+  list.forEach((p, i) => {
     if (!isObj(p) || !isStr(p.id)) {
       errors.push(`parts[${i}] has no string "id"`)
       return
@@ -82,6 +65,29 @@ export function validateContent(raw: unknown): ValidationResult {
     }
     parts.push(part)
   })
+  return parts
+}
+
+/**
+ * Light runtime check of one content JSON file against the schema in
+ * specs/tilapia-external.md section 4 and specs/tilapia-internal.md section 4.
+ * JSON imports are untyped, so this is the only place that guards against
+ * schema drift. Keys not in the schema (e.g. a leftover "quiz" array) are
+ * ignored. Cross-file checks (expected part ids, animation references) are
+ * done after merging, see merge.ts.
+ */
+export function validateContent(raw: unknown): ValidationResult {
+  const errors: string[] = []
+  const warnings: string[] = []
+  if (!isObj(raw)) return { content: null, errors: ['root is not an object'], warnings }
+
+  for (const key of ['animal', 'system', 'intro'] as const) {
+    if (!isObj(raw[key])) errors.push(`missing object "${key}"`)
+  }
+  if (!Array.isArray(raw.parts) || raw.parts.length === 0) errors.push('"parts" must be a non-empty array')
+  if (errors.length) return { content: null, errors, warnings }
+
+  const parts = validateParts(raw.parts as unknown[], errors, warnings)
   if (errors.length) return { content: null, errors, warnings }
 
   const animations = Array.isArray(raw.animations) ? (raw.animations as unknown[]) : []

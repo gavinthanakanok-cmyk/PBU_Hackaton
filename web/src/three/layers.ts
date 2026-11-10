@@ -40,6 +40,10 @@ export const LAYER_RENDER_ORDER: Record<LayerId, number> = { organ: 0, skeleton:
 const WALL_LAYERS: ReadonlySet<LayerId> = new Set<LayerId>(['skin', 'muscle'])
 /** Opacity of parts outside the chosen system. */
 export const SYSTEM_DIM = 0.2
+/** Opacity of skin parts a simulation step points at (gill, operculum, mouth): visible, yet see-through. */
+const LIFTED_SKIN = 0.7
+/** Opacity of context parts (see ViewParams.contextIds); at SEE_THROUGH so they can still be tapped. */
+const CONTEXT_OPACITY = 0.5
 /** Below this opacity factor a part no longer blocks clicks, labels or the view. */
 export const SEE_THROUGH = 0.5
 /** Cut plane sits this far toward the camera from the midline, so flat midline fins are not sliced edge-on. */
@@ -68,6 +72,10 @@ export interface ViewParams {
   /** Parts of the chosen system, or null for no filter. */
   systemMembers: ReadonlySet<string> | null
   cut: CutMode
+  /** Skin-layer parts kept at least LIFTED_SKIN opaque despite the skin slider (e.g. the gill in a simulation step). */
+  liftIds?: ReadonlySet<string> | null
+  /** Parts outside the system that a step points at (e.g. muscles that receive blood): half see-through, not dimmed. */
+  contextIds?: ReadonlySet<string> | null
 }
 
 interface MatRt {
@@ -393,8 +401,11 @@ export class LayerRuntime {
       pr.visible = visible
       for (const o of pr.objects) o.visible = visible
     }
-    let factor = pr.layer === 'skin' ? p.skinOpacity * this.zoomFactor : 1
-    if (p.systemMembers && !p.systemMembers.has(pr.id)) factor = Math.min(factor, SYSTEM_DIM)
+    const skin = pr.layer === 'skin'
+    let factor = skin ? p.skinOpacity * this.zoomFactor : 1
+    if (p.contextIds?.has(pr.id)) factor = skin ? Math.max(factor, CONTEXT_OPACITY) : CONTEXT_OPACITY
+    else if (p.systemMembers && !p.systemMembers.has(pr.id)) factor = Math.min(factor, SYSTEM_DIM)
+    if (skin && p.liftIds?.has(pr.id)) factor = Math.max(factor, LIFTED_SKIN)
     pr.factor = factor
     const clipped = p.cut === 'half' || (p.cut === 'window' && WALL_LAYERS.has(pr.layer))
     pr.clipped = clipped

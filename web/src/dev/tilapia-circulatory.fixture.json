@@ -1,0 +1,391 @@
+{
+  "_comment": "DEV FIXTURE ONLY. Placeholder text, not reviewed biology content. The real file is content/tilapia/systems/circulatory.json (owned by biology-content). Schema and ids follow specs/tilapia-systems-circ-resp.md sections 1, 2 and 4.",
+  "system": {
+    "id": "circulatory",
+    "name_th": "ระบบหมุนเวียนเลือด",
+    "name_en": "Circulatory system"
+  },
+  "overview": {
+    "lower": "[ตัวอย่าง] ภาพรวมระบบหมุนเวียนเลือด ม.ต้น",
+    "upper": "[ตัวอย่าง] ภาพรวมระบบหมุนเวียนเลือด ม.ปลาย"
+  },
+  "parts": [
+    {
+      "id": "ventral_aorta",
+      "name_th": "หลอดเลือดแดงใหญ่ด้านท้อง",
+      "name_en": "Ventral aorta",
+      "paired": false,
+      "layer": "organ",
+      "systems": [
+        "circulatory"
+      ],
+      "lower": {
+        "summary": "[ตัวอย่าง] สรุปสั้นของหลอดเลือดแดงใหญ่ด้านท้อง (ม.ต้น)",
+        "function": "[ตัวอย่าง] หน้าที่ของหลอดเลือดแดงใหญ่ด้านท้อง (ม.ต้น)"
+      },
+      "upper": {
+        "summary": "[ตัวอย่าง] สรุปของหลอดเลือดแดงใหญ่ด้านท้อง (ม.ปลาย)",
+        "function": "[ตัวอย่าง] หน้าที่ของหลอดเลือดแดงใหญ่ด้านท้อง (ม.ปลาย)",
+        "detail": "[ตัวอย่าง] กลไกของหลอดเลือดแดงใหญ่ด้านท้อง (ม.ปลาย)"
+      },
+      "animation": null,
+      "fun_fact": null,
+      "sources": []
+    },
+    {
+      "id": "afferent_branchial",
+      "name_th": "หลอดเลือดนำเลือดเข้าเหงือก",
+      "name_en": "Afferent branchial arteries",
+      "paired": true,
+      "layer": "organ",
+      "systems": [
+        "circulatory",
+        "respiratory"
+      ],
+      "lower": {
+        "summary": "[ตัวอย่าง] สรุปสั้นของหลอดเลือดนำเลือดเข้าเหงือก (ม.ต้น)",
+        "function": "[ตัวอย่าง] หน้าที่ของหลอดเลือดนำเลือดเข้าเหงือก (ม.ต้น)"
+      },
+      "upper": {
+        "summary": "[ตัวอย่าง] สรุปของหลอดเลือดนำเลือดเข้าเหงือก (ม.ปลาย)",
+        "function": "[ตัวอย่าง] หน้าที่ของหลอดเลือดนำเลือดเข้าเหงือก (ม.ปลาย)",
+        "detail": "[ตัวอย่าง] กลไกของหลอดเลือดนำเลือดเข้าเหงือก (ม.ปลาย)"
+      },
+      "animation": null,
+      "fun_fact": null,
+      "sources": []
+    },
+    {
+      "id": "efferent_branchial",
+      "name_th": "หลอดเลือดนำเลือดออกจากเหงือก",
+      "name_en": "Efferent branchial arteries",
+      "paired": true,
+      "layer": "organ",
+      "systems": [
+        "circulatory",
+        "respiratory"
+      ],
+      "lower": {
+        "summary": "[ตัวอย่าง] สรุปสั้นของหลอดเลือดนำเลือดออกจากเหงือก (ม.ต้น)",
+        "function": "[ตัวอย่าง] หน้าที่ของหลอดเลือดนำเลือดออกจากเหงือก (ม.ต้น)"
+      },
+      "upper": {
+        "summary": "[ตัวอย่าง] สรุปของหลอดเลือดนำเลือดออกจากเหงือก (ม.ปลาย)",
+        "function": "[ตัวอย่าง] หน้าที่ของหลอดเลือดนำเลือดออกจากเหงือก (ม.ปลาย)",
+        "detail": "[ตัวอย่าง] กลไกของหลอดเลือดนำเลือดออกจากเหงือก (ม.ปลาย)"
+      },
+      "animation": null,
+      "fun_fact": null,
+      "sources": []
+    },
+    {
+      "id": "dorsal_aorta",
+      "name_th": "หลอดเลือดแดงใหญ่ด้านหลัง",
+      "name_en": "Dorsal aorta",
+      "paired": false,
+      "layer": "organ",
+      "systems": [
+        "circulatory"
+      ],
+      "lower": {
+        "summary": "[ตัวอย่าง] สรุปสั้นของหลอดเลือดแดงใหญ่ด้านหลัง (ม.ต้น)",
+        "function": "[ตัวอย่าง] หน้าที่ของหลอดเลือดแดงใหญ่ด้านหลัง (ม.ต้น)"
+      },
+      "upper": {
+        "summary": "[ตัวอย่าง] สรุปของหลอดเลือดแดงใหญ่ด้านหลัง (ม.ปลาย)",
+        "function": "[ตัวอย่าง] หน้าที่ของหลอดเลือดแดงใหญ่ด้านหลัง (ม.ปลาย)",
+        "detail": "[ตัวอย่าง] กลไกของหลอดเลือดแดงใหญ่ด้านหลัง (ม.ปลาย)"
+      },
+      "animation": null,
+      "fun_fact": null,
+      "sources": []
+    },
+    {
+      "id": "cardinal_veins",
+      "name_th": "หลอดเลือดดำคาร์ดินัล",
+      "name_en": "Cardinal veins",
+      "paired": false,
+      "layer": "organ",
+      "systems": [
+        "circulatory"
+      ],
+      "lower": {
+        "summary": "[ตัวอย่าง] สรุปสั้นของหลอดเลือดดำคาร์ดินัล (ม.ต้น)",
+        "function": "[ตัวอย่าง] หน้าที่ของหลอดเลือดดำคาร์ดินัล (ม.ต้น)"
+      },
+      "upper": {
+        "summary": "[ตัวอย่าง] สรุปของหลอดเลือดดำคาร์ดินัล (ม.ปลาย)",
+        "function": "[ตัวอย่าง] หน้าที่ของหลอดเลือดดำคาร์ดินัล (ม.ปลาย)",
+        "detail": "[ตัวอย่าง] กลไกของหลอดเลือดดำคาร์ดินัล (ม.ปลาย)"
+      },
+      "animation": null,
+      "fun_fact": null,
+      "sources": []
+    },
+    {
+      "id": "hepatic_portal_vein",
+      "name_th": "หลอดเลือดดำพอร์ทัลตับ",
+      "name_en": "Hepatic portal vein",
+      "paired": false,
+      "layer": "organ",
+      "systems": [
+        "circulatory",
+        "digestive"
+      ],
+      "lower": {
+        "summary": "[ตัวอย่าง] สรุปสั้นของหลอดเลือดดำพอร์ทัลตับ (ม.ต้น)",
+        "function": "[ตัวอย่าง] หน้าที่ของหลอดเลือดดำพอร์ทัลตับ (ม.ต้น)"
+      },
+      "upper": {
+        "summary": "[ตัวอย่าง] สรุปของหลอดเลือดดำพอร์ทัลตับ (ม.ปลาย)",
+        "function": "[ตัวอย่าง] หน้าที่ของหลอดเลือดดำพอร์ทัลตับ (ม.ปลาย)",
+        "detail": "[ตัวอย่าง] กลไกของหลอดเลือดดำพอร์ทัลตับ (ม.ปลาย)"
+      },
+      "animation": null,
+      "fun_fact": null,
+      "sources": []
+    },
+    {
+      "id": "hepatic_vein",
+      "name_th": "หลอดเลือดดำตับ",
+      "name_en": "Hepatic vein",
+      "paired": false,
+      "layer": "organ",
+      "systems": [
+        "circulatory"
+      ],
+      "lower": {
+        "summary": "[ตัวอย่าง] สรุปสั้นของหลอดเลือดดำตับ (ม.ต้น)",
+        "function": "[ตัวอย่าง] หน้าที่ของหลอดเลือดดำตับ (ม.ต้น)"
+      },
+      "upper": {
+        "summary": "[ตัวอย่าง] สรุปของหลอดเลือดดำตับ (ม.ปลาย)",
+        "function": "[ตัวอย่าง] หน้าที่ของหลอดเลือดดำตับ (ม.ปลาย)",
+        "detail": "[ตัวอย่าง] กลไกของหลอดเลือดดำตับ (ม.ปลาย)"
+      },
+      "animation": null,
+      "fun_fact": null,
+      "sources": []
+    }
+  ],
+  "flows": [
+    {
+      "id": "heart_blood",
+      "kind": "blood",
+      "paths": [
+        "blood_heart"
+      ],
+      "o2_start": 0.2,
+      "o2_end": 0.2,
+      "speed": 0.8,
+      "label_th": "[ตัวอย่าง] เลือดผ่านหัวใจ",
+      "label_en": "Blood through the heart"
+    },
+    {
+      "id": "to_gills",
+      "kind": "blood",
+      "paths": [
+        "blood_to_gills_l",
+        "blood_to_gills_r"
+      ],
+      "o2_start": 0.2,
+      "o2_end": 0.45,
+      "speed": 1,
+      "label_th": "[ตัวอย่าง] เลือดไปเหงือก",
+      "label_en": "Blood to the gills"
+    },
+    {
+      "id": "from_gills",
+      "kind": "blood",
+      "paths": [
+        "blood_from_gills_l",
+        "blood_from_gills_r"
+      ],
+      "o2_start": 0.95,
+      "o2_end": 0.95,
+      "speed": 1,
+      "label_th": "[ตัวอย่าง] เลือดออกจากเหงือก",
+      "label_en": "Blood leaving the gills"
+    },
+    {
+      "id": "to_head",
+      "kind": "blood",
+      "paths": [
+        "blood_head"
+      ],
+      "o2_start": 0.95,
+      "o2_end": 0.2,
+      "speed": 1,
+      "label_th": "[ตัวอย่าง] เลือดไปหัว",
+      "label_en": "Blood to the head"
+    },
+    {
+      "id": "to_trunk",
+      "kind": "blood",
+      "paths": [
+        "blood_trunk"
+      ],
+      "o2_start": 0.95,
+      "o2_end": 0.2,
+      "speed": 1.2,
+      "label_th": "[ตัวอย่าง] เลือดไปลำตัว",
+      "label_en": "Blood to the trunk"
+    },
+    {
+      "id": "to_gut",
+      "kind": "blood",
+      "paths": [
+        "blood_gut"
+      ],
+      "o2_start": 0.9,
+      "o2_end": 0.2,
+      "speed": 1,
+      "label_th": "[ตัวอย่าง] เลือดไปทางเดินอาหาร",
+      "label_en": "Blood to the gut"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title_th": "[ตัวอย่าง] ภาพรวมการไหลเวียน",
+      "title_en": "Overview",
+      "lower": "[ตัวอย่าง] คำอธิบายขั้น “ภาพรวมการไหลเวียน” ระดับ ม.ต้น ข้อความนี้เป็นตัวยึดตำแหน่ง รอเนื้อหาจริงจาก biology-content",
+      "upper": "[ตัวอย่าง] คำอธิบายขั้น “ภาพรวมการไหลเวียน” ระดับ ม.ปลาย อธิบายกลไกและความดัน ข้อความนี้เป็นตัวยึดตำแหน่ง รอเนื้อหาจริงจาก biology-content",
+      "highlight": [
+        "sinus_venosus",
+        "atrium",
+        "ventricle",
+        "bulbus_arteriosus",
+        "gill"
+      ],
+      "flows": [
+        "heart_blood",
+        "to_gills",
+        "from_gills",
+        "to_head",
+        "to_trunk",
+        "to_gut"
+      ],
+      "animations": [
+        "swim",
+        "heartbeat"
+      ],
+      "camera": "side",
+      "inset": null
+    },
+    {
+      "id": "s2",
+      "title_th": "[ตัวอย่าง] หัวใจสี่ส่วน",
+      "title_en": "The heart",
+      "lower": "[ตัวอย่าง] คำอธิบายขั้น “หัวใจสี่ส่วน” ระดับ ม.ต้น ข้อความนี้เป็นตัวยึดตำแหน่ง รอเนื้อหาจริงจาก biology-content",
+      "upper": "[ตัวอย่าง] คำอธิบายขั้น “หัวใจสี่ส่วน” ระดับ ม.ปลาย อธิบายกลไกและความดัน ข้อความนี้เป็นตัวยึดตำแหน่ง รอเนื้อหาจริงจาก biology-content",
+      "highlight": [
+        "sinus_venosus",
+        "atrium",
+        "ventricle",
+        "bulbus_arteriosus"
+      ],
+      "flows": [
+        "heart_blood"
+      ],
+      "animations": [
+        "heartbeat"
+      ],
+      "camera": "ventral",
+      "inset": null
+    },
+    {
+      "id": "s3",
+      "title_th": "[ตัวอย่าง] เลือดไปเหงือก",
+      "title_en": "To the gills",
+      "lower": "[ตัวอย่าง] คำอธิบายขั้น “เลือดไปเหงือก” ระดับ ม.ต้น ข้อความนี้เป็นตัวยึดตำแหน่ง รอเนื้อหาจริงจาก biology-content",
+      "upper": "[ตัวอย่าง] คำอธิบายขั้น “เลือดไปเหงือก” ระดับ ม.ปลาย อธิบายกลไกและความดัน ข้อความนี้เป็นตัวยึดตำแหน่ง รอเนื้อหาจริงจาก biology-content",
+      "highlight": [
+        "ventral_aorta",
+        "afferent_branchial",
+        "gill"
+      ],
+      "flows": [
+        "heart_blood",
+        "to_gills"
+      ],
+      "animations": [
+        "heartbeat"
+      ],
+      "camera": "gills",
+      "inset": null
+    },
+    {
+      "id": "s4",
+      "title_th": "[ตัวอย่าง] แลกเปลี่ยนแก๊สที่เหงือก",
+      "title_en": "Gas exchange",
+      "lower": "[ตัวอย่าง] คำอธิบายขั้น “แลกเปลี่ยนแก๊สที่เหงือก” ระดับ ม.ต้น ข้อความนี้เป็นตัวยึดตำแหน่ง รอเนื้อหาจริงจาก biology-content",
+      "upper": "[ตัวอย่าง] คำอธิบายขั้น “แลกเปลี่ยนแก๊สที่เหงือก” ระดับ ม.ปลาย อธิบายกลไกและความดัน ข้อความนี้เป็นตัวยึดตำแหน่ง รอเนื้อหาจริงจาก biology-content",
+      "highlight": [
+        "gill",
+        "efferent_branchial"
+      ],
+      "flows": [
+        "to_gills",
+        "from_gills"
+      ],
+      "animations": [
+        "breathe",
+        "heartbeat"
+      ],
+      "camera": "gills",
+      "inset": "countercurrent"
+    },
+    {
+      "id": "s5",
+      "title_th": "[ตัวอย่าง] เลือดไปเลี้ยงร่างกาย",
+      "title_en": "To the body",
+      "lower": "[ตัวอย่าง] คำอธิบายขั้น “เลือดไปเลี้ยงร่างกาย” ระดับ ม.ต้น ข้อความนี้เป็นตัวยึดตำแหน่ง รอเนื้อหาจริงจาก biology-content",
+      "upper": "[ตัวอย่าง] คำอธิบายขั้น “เลือดไปเลี้ยงร่างกาย” ระดับ ม.ปลาย อธิบายกลไกและความดัน ข้อความนี้เป็นตัวยึดตำแหน่ง รอเนื้อหาจริงจาก biology-content",
+      "highlight": [
+        "dorsal_aorta"
+      ],
+      "flows": [
+        "from_gills",
+        "to_head",
+        "to_trunk",
+        "to_gut"
+      ],
+      "animations": [
+        "swim",
+        "heartbeat"
+      ],
+      "camera": "side",
+      "inset": null
+    },
+    {
+      "id": "s6",
+      "title_th": "[ตัวอย่าง] เลือดกลับหัวใจ",
+      "title_en": "Back to the heart",
+      "lower": "[ตัวอย่าง] คำอธิบายขั้น “เลือดกลับหัวใจ” ระดับ ม.ต้น ข้อความนี้เป็นตัวยึดตำแหน่ง รอเนื้อหาจริงจาก biology-content",
+      "upper": "[ตัวอย่าง] คำอธิบายขั้น “เลือดกลับหัวใจ” ระดับ ม.ปลาย อธิบายกลไกและความดัน ข้อความนี้เป็นตัวยึดตำแหน่ง รอเนื้อหาจริงจาก biology-content",
+      "highlight": [
+        "cardinal_veins",
+        "hepatic_portal_vein",
+        "hepatic_vein",
+        "sinus_venosus",
+        "liver"
+      ],
+      "flows": [
+        "to_head",
+        "to_trunk",
+        "to_gut",
+        "heart_blood"
+      ],
+      "animations": [
+        "heartbeat"
+      ],
+      "camera": "top",
+      "inset": null
+    }
+  ],
+  "comparison": {
+    "upper": "[ตัวอย่าง] เปรียบเทียบหัวใจ 2 ห้องของปลากับหัวใจ 3 และ 4 ห้องของสัตว์กลุ่มอื่น"
+  },
+  "sources": []
+}

@@ -12,6 +12,8 @@ export interface LabelItem {
   layer: LayerId
   anchors: PartAnchor[]
   emphasis: boolean
+  /** Highlighted (e.g. the current step's parts): placed before the rest and never pushed back as "covered". */
+  boost?: boolean
 }
 
 export type LabelElements = RefObject<Map<string, HTMLElement>>
@@ -79,8 +81,8 @@ interface Seen {
  * throttled ID render (VisibilityPass) tells which of a few vertices spread
  * over the part own a pixel, and the label follows the first visible one. The
  * selected part keeps its label even when hidden, drawn as "inside".
- * Labels are placed in priority order (selected, parts in exposed layers,
- * then parts in covered layers), never over another label's text or dot nor
+ * Labels are placed in priority order (selected, highlighted, parts in
+ * exposed layers by size, then parts in covered layers), never over another label's text or dot nor
  * over the stage toolbars; a label nudged up gets a leader line to its dot.
  */
 export function LabelProjector({
@@ -138,7 +140,9 @@ export function LabelProjector({
           const snapItems = items
           const pos = snap.slice(0, n * 2)
           pass.run(gl, camera, size.width, size.height).then((buf) => {
-            if (!buf || snapItems !== s.items) return
+            // Results are matched to the items they were projected for, so a pass that finishes
+            // after the list changed still counts (the first pass after load is not thrown away, QA N-18a).
+            if (!buf) return
             let q = 0
             for (const item of snapItems) {
               const prev = seen.current.get(item.id)
@@ -191,7 +195,7 @@ export function LabelProjector({
     for (let round = 0; round < 2; round++)
       for (let k = 0; k < items.length; k++) {
         const item = items[k]
-        const covered = !item.emphasis && !!runtime && item.layer !== 'skin' && runtime.isCovered(item.layer)
+        const covered = !item.emphasis && !item.boost && !!runtime && item.layer !== 'skin' && runtime.isCovered(item.layer)
         if ((round === 1) !== covered) continue
         const el = els.get(item.id)
         if (!el) continue

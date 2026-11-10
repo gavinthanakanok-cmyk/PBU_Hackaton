@@ -1,4 +1,11 @@
-import type { Object3D } from 'three'
+import type { AnimationClip, Object3D } from 'three'
+
+/** Read-only view of the model's actions, for code that must follow them (e.g. water timing). */
+export interface AnimationClock {
+  /** Current time in the clip (seconds) when the action is playing with weight, else null. */
+  time(name: string): number | null
+  clip(name: string): AnimationClip | null
+}
 
 /** Shared props for any model component (real glTF or a dev placeholder). */
 export interface ModelComponentProps {
@@ -8,6 +15,13 @@ export interface ModelComponentProps {
   paused: boolean
   /** When no animation is playing: hold this action frozen at this time (e.g. opercula open to show the gills). */
   pose: ModelPose | null
+  /**
+   * Actions played on top of activeAnimation at full weight (they key their own
+   * bones only, e.g. heartbeat). Names the model does not have are ignored.
+   */
+  extraAnimations?: readonly string[]
+  /** Receives a clock for reading action times (real glTF only). */
+  onClock?: (clock: AnimationClock | null) => void
   /** Called once the scene graph exists, with the names of playable actions. */
   onReady: (root: Object3D, animationNames: string[]) => void
 }

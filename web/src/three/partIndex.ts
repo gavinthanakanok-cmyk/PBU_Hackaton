@@ -99,14 +99,19 @@ export function buildPartIndex(root: Object3D, parts: PartContent[]): PartIndex 
     else index.boxes.set(id, box.clone())
     const anchorMesh = biggest as Mesh | null
     if (anchorMesh) {
-      // Vertex nearest the centre of the object's bounds (bind pose, world space).
+      // Vertex nearest the centre of the object's bounds (bind pose, world space), measured across
+      // the box's two longest sides only: on a hollow shell like the body this lands mid-flank,
+      // not on the snout tip (QA N-16).
       box.getCenter(c)
+      const ext = box.getSize(v)
+      const thin = ext.x <= ext.y && ext.x <= ext.z ? 'x' : ext.y <= ext.z ? 'y' : 'z'
       const n = anchorMesh.geometry.attributes.position.count
       let best = 0
       let bestD = Infinity
       for (let i = 0; i < n; i++) {
         anchorMesh.getVertexPosition(i, v)
         anchorMesh.localToWorld(v)
+        v[thin] = c[thin]
         const d = v.distanceToSquared(c)
         if (d < bestD) {
           bestD = d

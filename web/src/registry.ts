@@ -9,6 +9,10 @@ import { lazy, type ComponentType, type LazyExoticComponent } from 'react'
 import { TILAPIA_FALLBACK, type ContentFallback } from './content/fallback'
 import tilapiaExternalFixture from './dev/tilapia-external.fixture.json'
 import tilapiaInternalFixture from './dev/tilapia-internal.fixture.json'
+import { TILAPIA_FALLBACK_PATHS } from './dev/tilapia-paths.fallback'
+import tilapiaCirculatoryFixture from './dev/tilapia-circulatory.fixture.json'
+import tilapiaRespiratoryFixture from './dev/tilapia-respiratory.fixture.json'
+import type { SimulationDef } from './systems/types'
 import type { ModelComponentProps, ModelPose } from './three/types'
 
 /** The five animal groups shown in the menu, in display order. */
@@ -50,6 +54,8 @@ export interface LessonDef {
    * or is invalid. Dev server only (dropped from production builds).
    */
   devFixtures?: Record<string, unknown>
+  /** System simulation mode ("ระบบร่างกาย"): systems, camera presets, heart and breathing setup. */
+  simulation?: SimulationDef
   /**
    * DEV ONLY. Rendered when the model file is not there yet, or with
    * ?model=placeholder in the URL. Not part of production builds.
@@ -128,6 +134,54 @@ export const LESSONS: LessonDef[] = [
     // glTF Z = Blender -Y: *_l objects sit at -Z, *_r at +Z (checked in tilapia.glb).
     lateral: { axis: [0, 0, 1], midline: 0 },
     revealPoses: { gill: { action: 'breathe', time: TILAPIA_BREATHE_OPERCULUM_OPEN_TIME } },
+    simulation: {
+      systems: [
+        { id: 'circulatory', contentPath: 'tilapia/systems/circulatory' },
+        { id: 'respiratory', contentPath: 'tilapia/systems/respiratory' },
+      ],
+      devFixtures: import.meta.env.DEV
+        ? { 'tilapia/systems/circulatory': tilapiaCirculatoryFixture, 'tilapia/systems/respiratory': tilapiaRespiratoryFixture }
+        : undefined,
+      // specs/tilapia-systems-circ-resp.md section 1
+      expectedPartIds: [
+        'ventral_aorta',
+        'afferent_branchial',
+        'efferent_branchial',
+        'dorsal_aorta',
+        'cardinal_veins',
+        'hepatic_portal_vein',
+        'hepatic_vein',
+        'buccal_cavity',
+        'opercular_cavity',
+        'gill_arches',
+      ],
+      // World space of tilapia.glb: head +X (snout at 0.5), up +Y, left side -Z. Heart near (0.28, -0.09, 0), gills near (0.27, 0, +-0.045).
+      cameraPresets: {
+        side: { from: [0.32, 0.22, -1], target: [0, 0, 0], zoom: 1 },
+        ventral: { from: [0.25, -1, -0.45], target: [0.25, -0.07, 0], zoom: 0.5 },
+        head: { from: [0.55, 0.18, -1], target: [0.3, -0.01, 0], zoom: 0.55 },
+        gills: { from: [0.15, 0.08, -1], target: [0.27, -0.02, -0.02], zoom: 0.42 },
+        top: { from: [0.06, 1, -0.22], target: [0.02, 0, 0], zoom: 0.95 },
+      },
+      overlayAnimations: ['heartbeat'],
+      // Order from specs/tilapia-anatomy-reference.md I-5 and C-4: 1.0 s loop (60 beats per minute).
+      heart: {
+        action: 'heartbeat',
+        period: 1,
+        // Timing and size from specs/tilapia-anatomy-reference.md C-4 (sinus venosus a little exaggerated).
+        chambers: [
+          { id: 'sinus_venosus', start: 0.0, peak: 0.08, end: 0.2, scale: 0.9 },
+          { id: 'atrium', start: 0.06, peak: 0.2, end: 0.4, scale: 0.74 },
+          { id: 'ventricle', start: 0.28, peak: 0.47, end: 0.7, scale: 0.82 },
+          { id: 'bulbus_arteriosus', start: 0.3, peak: 0.48, end: 1.0, scale: 1.16 },
+        ],
+      },
+      breathe: { action: 'breathe', mouthBones: ['b_jaw'], operculumBones: ['b_operc_l', 'b_operc_r'] },
+      // water_l in reference C-3: the gill slit (NN 12) is at 0.69 of the length, the opercular cavity (NN 14) at 0.77.
+      waterZones: { gills: 0.69, cavity: 0.77 },
+      anchorExclude: { meshes: /^fin_/, bones: ['b_pect_l', 'b_pect_r', 'b_pelv_l', 'b_pelv_r'] },
+      fallbackPaths: TILAPIA_FALLBACK_PATHS,
+    },
     devFixtures: import.meta.env.DEV ? { 'tilapia/external': tilapiaExternalFixture, 'tilapia/internal': tilapiaInternalFixture } : undefined,
     DevPlaceholder: import.meta.env.DEV ? lazy(() => import('./dev/PlaceholderFish')) : undefined,
   },

@@ -10,7 +10,9 @@ import GltfModel from './GltfModel'
 import { LAYER_RENDER_ORDER, LayerRuntime, SEE_THROUGH, restPointOfHit, type ViewParams } from './layers'
 import { applyHighlights, buildPartIndex, reportMismatches, resolvePart, type PartIndex } from './partIndex'
 import { LabelLayer, LabelProjector, type LabelItem } from './PartLabels'
-import type { HighlightKind, ModelComponentProps, ModelKind, ModelPose } from './types'
+import { recordRestPose } from '../systems/paths'
+import type { CameraPreset } from '../systems/types'
+import type { AnimationClock, HighlightKind, ModelComponentProps, ModelKind, ModelPose } from './types'
 import { VisibilityPass } from './visibility'
 
 export interface ModelInfo {
@@ -20,10 +22,27 @@ export interface ModelInfo {
   partIds: string[]
 }
 
+/** What scene add-ons (e.g. the system simulation) get once the model is ready. */
+export interface SceneContext {
+  root: Object3D
+  index: PartIndex
+  runtime: LayerRuntime
+  clock: AnimationClock | null
+  animationNames: string[]
+}
+
+/** A camera move request; a new `key` replays the same preset. */
+export interface CameraRequest {
+  preset: CameraPreset
+  key: number
+}
+
 export interface StageProps {
   lesson: LessonDef
   content: LessonContent
   activeAnimation: string | null
+  /** Actions played on top of activeAnimation (e.g. heartbeat). */
+  extraAnimations?: readonly string[]
   speed: number
   paused: boolean
   pose: ModelPose | null
@@ -42,6 +61,10 @@ export interface StageProps {
   resetSignal: number
   /** Pixels on the right / bottom covered by an overlay panel; the model is framed in the free area. */
   inset?: { right: number; bottom: number }
+  /** Smoothly move the camera to this view (the learner can orbit away afterwards). */
+  cameraRequest?: CameraRequest | null
+  /** Extra objects inside the 3D scene, built from the loaded model. */
+  sceneExtras?: (ctx: SceneContext) => ReactNode
   children?: ReactNode
 }
 
@@ -54,11 +77,81 @@ const DPR_MAX = typeof window !== 'undefined' && window.matchMedia('(max-width: 
 const NO_INSET = { right: 0, bottom: 0 }
 
 /** Keeps the whole model in view for the current aspect ratio, in the area not covered by overlay panels. */
-function CameraRig({ lesson, resetSignal, fitRef, inset }: { lesson: LessonDef; resetSignal: number; fitRef: RefObject<number>; inset: { right: number; bottom: number } }) {
+const TWEEN_SECONDS = 1.2
+const tw = { fromPos: new Vector3(), fromTarget: new Vector3(), toTarget: new Vector3(), fromDir: new Vector3(), toDir: new Vector3(), dir: new Vector3() }
+
+function CameraRig({
+  lesson,
+  resetSignal,
+  fitRef,
+  inset,
+  request,
+}: {
+  lesson: LessonDef
+  resetSignal: number
+  fitRef: RefObject<number>
+  inset: { right: number; bottom: number }
+  request: CameraRequest | null
+}) {
   const camera = useThree((s) => s.camera) as PerspectiveCamera
   const size = useThree((s) => s.size)
-  const controls = useThree((s) => s.controls) as unknown as { target: Vector3; update: () => void } | null
+  const controls = useThree((s) => s.controls) as unknown as
+    | ({ target: Vector3; update: () => void } & { addEventListener: (t: string, f: () => void) => void; removeEventListener: (t: string, f: () => void) => void })
+    | null
   const last = useRef({ aspect: 0, reset: -1 })
+  /** Running preset move, and whether the learner has taken over since the last request. */
+  const tween = useRef({ t: 1, fromDist: 1, toDist: 1, userMoved: true })
+
+  const startTween = useCallback(
+    (preset: CameraPreset, instant: boolean) => {
+      const target = controls?.target ?? new Vector3()
+      const s = tween.current
+      tw.fromPos.copy(camera.position)
+      tw.fromTarget.copy(target)
+      tw.toTarget.set(...preset.target)
+      tw.fromDir.subVectors(camera.position, target)
+      s.fromDist = tw.fromDir.length()
+      tw.fromDir.normalize()
+      tw.toDir.set(...preset.from).normalize()
+      s.toDist = Math.max(MIN_DISTANCE, fitRef.current * preset.zoom)
+      s.t = instant ? 1 : 0
+      s.userMoved = false
+      if (instant) {
+        camera.position.copy(tw.toTarget).addScaledVector(tw.toDir, s.toDist)
+        target.copy(tw.toTarget)
+        controls?.update()
+      }
+    },
+    [camera, controls, fitRef],
+  )
+
+  useEffect(() => {
+    if (request) startTween(request.preset, window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  }, [request, startTween])
+
+  // The learner rotating or zooming cancels a running move.
+  useEffect(() => {
+    if (!controls) return
+    const onStart = () => {
+      tween.current.t = 1
+      tween.current.userMoved = true
+    }
+    controls.addEventListener('start', onStart)
+    return () => controls.removeEventListener('start', onStart)
+  }, [controls])
+
+  useFrame((_, delta) => {
+    const s = tween.current
+    if (s.t >= 1 || !controls) return
+    s.t = Math.min(1, s.t + delta / TWEEN_SECONDS)
+    const e = s.t * s.t * (3 - 2 * s.t)
+    controls.target.lerpVectors(tw.fromTarget, tw.toTarget, e)
+    tw.dir.copy(tw.fromDir).lerp(tw.toDir, e)
+    if (tw.dir.lengthSq() < 1e-6) tw.dir.copy(tw.toDir)
+    tw.dir.normalize()
+    camera.position.copy(controls.target).addScaledVector(tw.dir, s.fromDist + (s.toDist - s.fromDist) * e)
+    controls.update()
+  })
   const inR = Math.min(inset.right, size.width * 0.45)
   const inB = Math.min(inset.bottom, size.height * 0.5)
 
@@ -80,6 +173,7 @@ function CameraRig({ lesson, resetSignal, fitRef, inset }: { lesson: LessonDef; 
     const resized = Math.abs(aspect - last.current.aspect) / Math.max(aspect, 0.01) > 0.08
     if (!reset && !resized) return
     last.current = { aspect, reset: resetSignal }
+    const keepPreset = !reset && request && !tween.current.userMoved
     const t = Math.tan(MathUtils.degToRad(camera.fov / 2))
     const { halfWidth, halfHeight, from } = lesson.view
     // Visible half-size at distance d over the free area: d*t*freeH/fullH tall, d*t*freeW/fullH wide.
@@ -93,7 +187,11 @@ function CameraRig({ lesson, resetSignal, fitRef, inset }: { lesson: LessonDef; 
       controls.target.set(0, 0, 0)
       controls.update()
     }
-  }, [camera, controls, size.width, size.height, resetSignal, lesson, fitRef, inR, inB])
+    // A step's preset view survives a resize (e.g. the phone sheet opening) if the learner has not moved.
+    if (keepPreset) startTween(request.preset, true)
+    else tween.current.t = 1
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `request` is read, not a trigger
+  }, [camera, controls, size.width, size.height, resetSignal, lesson, fitRef, inR, inB, startTween])
   return null
 }
 
@@ -197,7 +295,8 @@ const isShown = (o: Object3D | null) => {
 
 export default function Stage(props: StageProps) {
   const { lesson, content, highlights, labelIds, emphasisId, hoverEnabled, onHoverPart, onPartTap, onModelInfo, view } = props
-  const [model, setModel] = useState<{ index: PartIndex; runtime: LayerRuntime; pass: VisibilityPass } | null>(null)
+  const [model, setModel] = useState<{ index: PartIndex; runtime: LayerRuntime; pass: VisibilityPass; root: Object3D; animationNames: string[] } | null>(null)
+  const [clock, setClock] = useState<AnimationClock | null>(null)
   const [modelKey, setModelKey] = useState(0)
   const [failed, setFailed] = useState(false)
   const [focusIdx, setFocusIdx] = useState<number | null>(null)
@@ -214,11 +313,12 @@ export default function Stage(props: StageProps) {
 
   const handleReady = useCallback(
     (root: Object3D, animationNames: string[], kind: ModelKind) => {
+      recordRestPose(root)
       const idx = buildPartIndex(root, content.parts)
       const label = `${lesson.key} ${kind === 'glb' ? lesson.modelUrl : 'dev placeholder'}`
       reportMismatches(label, root, idx, content.parts, content.animations.map((a) => a.id), animationNames)
       const rt = new LayerRuntime(idx, content.parts, lesson.lateral)
-      setModel({ index: idx, runtime: rt, pass: new VisibilityPass(root, idx, rt) })
+      setModel({ index: idx, runtime: rt, pass: new VisibilityPass(root, idx, rt), root, animationNames })
       setModelKey((k) => k + 1)
       onModelInfo({ kind, animationNames, partIds: content.parts.map((p) => p.id).filter((id) => idx.objects.has(id)) })
     },
@@ -247,17 +347,27 @@ export default function Stage(props: StageProps) {
     [index, content, view],
   )
 
+  // Only a change of the highlighted set (not hover) rebuilds the label list.
+  const boostKey = [...highlights].filter(([, k]) => k === 'related' || k === 'selected').map(([id]) => id).sort().join('|')
+  const boostIds = useMemo(() => new Set(boostKey ? boostKey.split('|') : []), [boostKey])
   const labelItems: LabelItem[] = useMemo(() => {
     if (!index) return []
-    const order = new Map(content.parts.map((p, i) => [p.id, i]))
+    // QA N-16: when there are more labels than fit, the selected and highlighted parts win,
+    // then (within a layer, inner layers first) the bigger parts (rest-pose box volume).
+    const size = new Map<string, number>()
+    for (const [id, b] of index.boxes) size.set(id, (b.max.x - b.min.x) * (b.max.y - b.min.y) * (b.max.z - b.min.z))
+    const boosted = (id: string) => boostIds.has(id)
     return content.parts
       .filter((p) => labelIds.has(p.id) && index.anchors.has(p.id) && view.visible[p.layer])
-      .map((p) => ({ id: p.id, text: p.name_th, layer: p.layer, anchors: index.anchors.get(p.id)!, emphasis: p.id === emphasisId }))
+      .map((p) => ({ id: p.id, text: p.name_th, layer: p.layer, anchors: index.anchors.get(p.id)!, emphasis: p.id === emphasisId, boost: boosted(p.id) }))
       .sort(
         (a, b) =>
-          Number(b.emphasis) - Number(a.emphasis) || LAYER_RENDER_ORDER[a.layer] - LAYER_RENDER_ORDER[b.layer] || order.get(a.id)! - order.get(b.id)!,
+          Number(b.emphasis) - Number(a.emphasis) ||
+          Number(b.boost) - Number(a.boost) ||
+          LAYER_RENDER_ORDER[a.layer] - LAYER_RENDER_ORDER[b.layer] ||
+          (size.get(b.id) ?? 0) - (size.get(a.id) ?? 0),
       )
-  }, [index, content, labelIds, emphasisId, view.visible])
+  }, [index, content, labelIds, emphasisId, view.visible, boostIds])
 
   /** First hit that is shown, solid enough, and not cut away: clicks pass through hidden or faded layers. */
   const restHit = useMemo(() => new Vector3(), [])
@@ -380,13 +490,15 @@ export default function Stage(props: StageProps) {
         <directionalLight position={[1.2, 2.2, -1.6]} intensity={1.8} />
         <directionalLight position={[-1.5, 0.6, 1.8]} intensity={0.7} />
         <OrbitControls makeDefault enablePan={false} enableDamping minDistance={MIN_DISTANCE} maxDistance={5} />
-        <CameraRig lesson={lesson} resetSignal={props.resetSignal} fitRef={fitRef} inset={props.inset ?? NO_INSET} />
+        <CameraRig lesson={lesson} resetSignal={props.resetSignal} fitRef={fitRef} inset={props.inset ?? NO_INSET} request={props.cameraRequest ?? null} />
         <ViewDriver runtime={runtime} zoomFade={props.zoomFade} fitRef={fitRef} bounds={index?.bounds ?? null} />
         <group onPointerMove={onPointerMove} onPointerOut={onPointerOut} onClick={onClick}>
           <LessonModel
             key={lesson.key}
             lesson={lesson}
             activeAnimation={props.activeAnimation}
+            extraAnimations={props.extraAnimations}
+            onClock={setClock}
             speed={props.speed}
             paused={props.paused}
             pose={props.pose}
@@ -395,6 +507,7 @@ export default function Stage(props: StageProps) {
           />
         </group>
         {shadows}
+        {model && props.sceneExtras?.({ root: model.root, index: model.index, runtime: model.runtime, clock, animationNames: model.animationNames })}
         <LabelProjector items={labelItems} elements={labelEls} runtime={runtime} pass={pass} />
       </Canvas>
       <LabelLayer items={labelItems} elements={labelEls} />
