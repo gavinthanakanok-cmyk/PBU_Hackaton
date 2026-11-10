@@ -307,7 +307,7 @@ Bone colour: ivory `#EDE3CC`, shaded joints `#D6C9AA`. Fin rays and spines sligh
 - **Simplification:** one merged mesh. Centra as 8-sided cylinders; spines as thin flattened blades about 0.002 thick. Leave small gaps (about 0.0015) between centra so the column visibly reads as segmented and bends with the armature.
 
 ### `ribs` (`ribs_l`, `ribs_r`)
-- **Pleural ribs, 12–13 pairs** (FishBase osteology for *O. mossambicus*; not published for *O. niloticus*). **Model 12 pairs, on precaudal vertebrae 3–14** (est.). Vertebrae 1–2 and 15 have no ribs.
+- **Pleural ribs, about 12–13 pairs** (FishBase osteology for the congener *O. mossambicus*; no rib count found for *O. niloticus*, so this is a genus-level estimate). **Model 12 pairs, on precaudal vertebrae 3–14** (est.). Vertebrae 1–2 and 15 have no ribs.
 - Each rib starts at the tip of a parapophysis and runs **down and back** (about 25–35° behind vertical) in the side wall of the body cavity, **just outside the cavity** (lateral = cavity half-width + 0.002 to 0.004). Ribs lie in the body wall, outside the peritoneum. They must not enter the cavity or touch organs.
 - Lengths (est.): rib 1 (vertebra 3) 0.055 → ribs 4–8 longest, 0.10–0.11 → last rib 0.06. The longest ribs end at about **y −0.06 to −0.08**, roughly halfway down the cavity wall. They do not reach the belly midline, and there is no breastbone (fish have no sternum).
 - Shape: thin curved rods, diameter 0.0025, tapering to a point, following the curve of the cavity wall.
@@ -423,7 +423,7 @@ Real cichlid skulls have well over 100 bones. For teaching, build only these blo
 - Colour pinkish `#D6A9A0`.
 
 ### `stomach`
-- **U-shaped pouch** (Palladino et al. 2023) with a descending limb, a blind lower bend (fundus) and an ascending limb leading to the pylorus. The tilapia stomach can become very acidic (pH ≈ 2 or lower during feeding; Moriarty 1973), which breaks the cell walls of algae and bacteria.
+- **U-shaped pouch** (Palladino et al. 2023) with a descending limb, a blind lower bend (fundus) and an ascending limb leading to the pylorus. The tilapia stomach becomes very acidic after feeding: in juvenile *O. niloticus* stomach pH was about 4 at 3 h after a meal and below 2 from 6 h onward (Moffatt et al. 2022). The acid breaks the cell walls of algae and bacteria (Moriarty 1973, known to me only through citing sources).
 - **Position (est.):** upper front of the cavity, mostly **left of the midline** (Y 0 to +0.040), just under the front half of the swim bladder.
   - Descending limb: from the oesophagus at (0.270, −0.005) back and down to the fundus.
   - **Fundus (blind sac):** the rounded bottom-rear of the U at about **(0.375, −0.050)**, diameter 0.030.
@@ -433,9 +433,9 @@ Real cichlid skulls have well over 100 bones. For teaching, build only these blo
 - Colour pale creamy pink `#D8B6A6`.
 
 ### `intestine`
-- **Length: very long.** Published ratios for *O. niloticus* vary with population, diet and age: about **3 × fish length** in pond fish (Abdel-Tawwab and El-Marakby), rising from 0.9 × to about 4 × body length during juvenile development, and **about 8 × SL** in a wild Nigerian river population (FUDMA J. Sci. 2025). Aquaculture texts often say "at least 6 × total length". Gut length is heritable (Charo-Karisa et al. 2007). **Model: 5 × SL ≈ 4.2 TL** (est.; inside the reported range, and it fits the cavity).
+- **Length: very long.** Published ratios for *O. niloticus* vary with population, diet and age: **2.9–3.4 × total length** in pond fish (Abdel-Tawwab and El-Marakby), rising from 0.9 × to about 4 × body length during juvenile development, and **about 8 × SL** in a wild Nigerian river population (FUDMA J. Sci. 2025). Aquaculture texts often say "at least 6 × total length". Gut length is heritable (Charo-Karisa et al. 2007). **Model: 5 × SL ≈ 4.2 TL** (est.; inside the reported range, and it fits the cavity).
 - **Diameter:** 0.008–0.009 (est.); the last part (rectum) 0.011.
-- **Real loop pattern** (Smith et al. 2000, 14 adult *O. niloticus*): five regions in sequence: **hepatic loop → proximal major coil → gastric loop → distal major coil → terminal segment**. The two major coils form **a cone-shaped mass, each successive loop nested inside the previous one**; each coil has an inward-going (centripetal) and an outward-going (centrifugal) half. The authors call it one of the most complex patterns described in fishes.
+- **Real loop pattern** (Smith et al. 2000, adult *O. niloticus*; abstract only): five regions in sequence: **hepatic loop → proximal major coil → gastric loop → distal major coil → terminal segment**. The two major coils form **a cone-shaped mass, each successive loop nested inside the previous one**; each coil has an inward-going (centripetal) and an outward-going (centrifugal) half. The authors call the nesting novel and "among the more intricate" gut patterns described.
 - **Simplified layout to build** (est.; the topology follows Smith et al., the coordinates are mine):
 
   | Segment | Path | Approx. length (TL) |
@@ -551,12 +551,13 @@ No geometry changes. `eye` stays as built. `gill` stays as built, with one check
 
 1. FishBase: *Oreochromis niloticus* species summary (vertebrae 30–32). https://www.fishbase.se/summary/Oreochromis-niloticus.html
 2. FishBase: Morphology summary, *Oreochromis mossambicus* (15 precaudal, 15–16 caudal vertebrae, 12–13 pairs of pleural ribs). https://www.fishbase.se/physiology/Oreochromis_mossambicus
-3. Smith B.J., Smith S.A., Tengjaroenkul B., Lawrence T.A. (2000) Gross morphology and topography of the adult intestinal tract of the tilapian fish, *Oreochromis niloticus* L. *Cells Tissues Organs* 166: 294–303. Abstract: https://www.vin.com/doc/?id=3981881
+3. Smith B.J., Smith S.A., Tengjaroenkul B., Lawrence T.A. (2000) Gross morphology and topography of the adult intestinal tract of the tilapian fish, *Oreochromis niloticus* L. *Cells Tissues Organs* 166(3): 294–303. https://doi.org/10.1159/000016743 (only the abstract was read: https://www.vin.com/doc/?id=3981881)
 4. Palladino A. et al. (2023) A morphological and ultrastructural study of the anterior digestive tract of adult Nile tilapia *Oreochromis niloticus*. *Animals* 13(3): 420. https://pmc.ncbi.nlm.nih.gov/articles/PMC9913172/
 5. Charo-Karisa H. et al. (2007) Phenotypic and genetic parameters for body measurements, reproductive traits and gut length of Nile tilapia selected for growth in low-input earthen ponds. *Aquaculture* 273: 15–23. https://digitalarchive.worldfishcenter.org/handle/20.500.12348/1734
-6. Abdel-Tawwab M., El-Marakby H.I. Nile tilapia in fertilized earthen ponds: natural food and gut length / fish length ratio. ISTA 6 proceedings. https://cales.arizona.edu/azaqua/ista/ista6/ista6web/pdf/500.pdf
-7. FUDMA Journal of Sciences (2025): feeding habits and gut length of *O. niloticus* in a Nigerian river (gut ≈ 8.2 × SL). https://doi.org/10.33003/fjs-2025-0907-3800
-8. Moriarty D.J.W. (1973) The physiology of digestion of blue-green algae in the cichlid fish *Tilapia nilotica*. *J. Zool.* 171: 25–39. https://doi.org/10.1111/j.1469-7998.1973.tb07514.x
+6. Abdel-Tawwab M., El-Marakby H.I. Length-weight relationship, natural food and feeding selectivity of Nile tilapia, *Oreochromis niloticus* L. in fertilized earthen ponds. ISTA 6 proceedings (L ratio = gut length / total length, 2.9–3.4). The original URL https://cales.arizona.edu/azaqua/ista/ista6/ista6web/pdf/500.pdf now returns 404; archived copy: https://web.archive.org/web/20240612224652/https://ag.arizona.edu/azaqua/ista/ista6/ista6web/pdf/500.pdf
+7. Onimisi M.M. (2025) Food and feeding habit of *Oreochromis niloticus* (Linnaeus, 1758) from River Okura at Ofejiji, Kogi State, Nigeria. *FUDMA J. Sci.* 9(7): 283–287 (gut ≈ 8.2 × SL). https://doi.org/10.33003/fjs-2025-0907-3800
+8. Moriarty D.J.W. (1973) The physiology of digestion of blue-green algae in the cichlid fish *Tilapia nilotica*. *J. Zool.* 171(1): 25–39. https://doi.org/10.1111/j.1469-7998.1973.tb07514.x (paywalled; not read directly, cited for acid lysis of algae)
+8a. Moffatt K., Rossi M., Park E., Svendsen J.C., Wilson J.M. (2022) Inhibition of gastric acid secretion with omeprazole affects fish specific dynamic action and growth rate: implications for the development of phenotypic stomach loss. *Front. Physiol.* 13: 966447 (measured stomach pH in juvenile Nile tilapia). https://doi.org/10.3389/fphys.2022.966447
 9. A gross, histological and cytological study of the liver of *Talapia nilotica* (1973, University of Houston). https://uh-ir.tdl.org/items/fff435fa-eee4-4150-adbc-37dec8fd16ef
 10. Pieperhoff S., Bennett W., Farrell A.P. (2009) The intercellular organization of the two muscular systems in the adult salmonid heart, the compact and the spongy myocardium (tilapia used for comparison: no compact myocardium). *J. Anat.* 215: 536–547. https://pmc.ncbi.nlm.nih.gov/articles/PMC2780571/
 11. Histological studies on some immune organs of *Oreochromis niloticus* (head kidney, trunk kidney, spleen). https://journals.ekb.eg/article_115900.html

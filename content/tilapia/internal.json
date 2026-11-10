@@ -143,7 +143,7 @@
       "fun_fact": "ฟันในคอหอยของปลานิลแข็งแรงพอจะบดเมล็ดพืชและเศษพืชได้ ทั้งที่ฟันในปากเป็นซี่เล็ก ๆ",
       "sources": [
         { "title": "FAO Cultured Aquatic Species Information Programme: Oreochromis niloticus", "url": "https://www.fao.org/fishery/docs/CDrom/aquaculture/I1129m/file/en/en_niletilapia.htm" },
-        { "title": "Liem K.F. (1973) Evolutionary strategies and morphological innovations: cichlid pharyngeal jaws. Systematic Zoology 22: 425–441", "url": "https://doi.org/10.2307/2412950" },
+        { "title": "Liem K.F. (1973) Evolutionary strategies and morphological innovations: cichlid pharyngeal jaws. Systematic Zoology 22(4): 425–441", "url": "https://doi.org/10.2307/2412950" },
         { "title": "Helfman G.S., Collette B.B., Facey D.E., Bowen B.W. (2009) The Diversity of Fishes, 2nd ed. Wiley-Blackwell", "url": "https://www.wiley.com/en-us/The+Diversity+of+Fishes%3A+Biology%2C+Evolution%2C+and+Ecology%2C+2nd+Edition-p-9781405124942" }
       ]
     },
@@ -183,14 +183,14 @@
         "function": "ซี่โครงช่วยค้ำผนังลำตัวและป้องกันอวัยวะในช่องท้อง เช่น ตับ ลำไส้ และกระเพาะลม ซี่โครงของปลาไม่ได้มาเชื่อมกันที่หน้าอกเหมือนซี่โครงของคน และปลาไม่ได้ใช้ซี่โครงช่วยหายใจ"
       },
       "upper": {
-        "summary": "ปลานิลมีซี่โครงช่องท้อง (pleural rib) ราว 12–13 คู่ ยึดกับกระดูกสันหลังช่วงท้อง และฝังอยู่ในผนังช่องท้อง",
+        "summary": "ปลาในสกุลเดียวกับปลานิล (Oreochromis) มีซี่โครงช่องท้อง (pleural rib) ประมาณ 12–13 คู่ ยึดกับกระดูกสันหลังช่วงท้อง และฝังอยู่ในผนังช่องท้อง ตัวเลขนี้มาจากปลาหมอเทศ (O. mossambicus) เพราะยังไม่พบจำนวนซี่โครงที่ตีพิมพ์สำหรับปลานิลโดยตรง",
         "function": "ซี่โครงช่องท้องช่วยให้ผนังช่องท้องคงรูป ไม่ให้อวัยวะภายในถูกบีบเมื่อกล้ามเนื้อลำตัวหดตัวแรงขณะว่ายน้ำ เพราะน้ำช่วยพยุงตัว ซี่โครงปลาจึงไม่ต้องแข็งแรงเท่าสัตว์บก",
         "detail": "ปลาไม่มีกระดูกอก (sternum) ปลายซี่โครงจึงอิสระ ในสัตว์เลื้อยคลาน นก และสัตว์เลี้ยงลูกด้วยนม ซี่โครงกับกระดูกอกประกอบเป็นทรวงอก และกล้ามเนื้อระหว่างซี่โครงช่วยขยายทรวงอกเพื่อดูดอากาศเข้าปอด (aspiration breathing) ปลากระดูกแข็งยังมีก้างเล็ก ๆ ในกล้ามเนื้อ (intermuscular bones) ที่ไม่ใช่ซี่โครงแท้ ซึ่งคือก้างที่เราพบเวลากินปลา"
       },
       "animation": null,
       "fun_fact": null,
       "sources": [
-        { "title": "FishBase: Morphology summary of Oreochromis mossambicus (12–13 pairs of pleural ribs)", "url": "https://www.fishbase.se/physiology/Oreochromis_mossambicus" },
+        { "title": "FishBase: Morphology summary of Oreochromis mossambicus, a congener of Nile tilapia (12–13 pairs of pleural ribs; no rib count is published for O. niloticus)", "url": "https://www.fishbase.se/physiology/Oreochromis_mossambicus" },
         { "title": "Brainerd E.L., Owerkowicz T. (2006) Functional morphology and evolution of aspiration breathing in tetrapods. Respiratory Physiology & Neurobiology 154: 73–88", "url": "https://doi.org/10.1016/j.resp.2006.06.003" },
         { "title": "Helfman G.S. et al. (2009) The Diversity of Fishes, 2nd ed. Wiley-Blackwell", "url": "https://www.wiley.com/en-us/The+Diversity+of+Fishes%3A+Biology%2C+Evolution%2C+and+Ecology%2C+2nd+Edition-p-9781405124942" }
       ]
@@ -215,7 +215,7 @@
       "fun_fact": "ก้านครีบแข็งของปลานิลแหลมพอจะตำมือได้ ควรจับปลาจากด้านหน้าและลูบครีบหลังให้แนบลำตัว",
       "sources": [
         { "title": "FishBase: Oreochromis niloticus (Nile tilapia) species summary (fin spine and ray counts)", "url": "https://www.fishbase.se/summary/Oreochromis-niloticus.html" },
-        { "title": "Alben S., Madden P.G.A., Lauder G.V. (2007) The mechanics of active fin-shape control in ray-finned fishes. Journal of the Royal Society Interface 4: 243–256", "url": "https://doi.org/10.1098/rsif.2006.0181" },
+        { "title": "Alben S., Madden P.G.A., Lauder G.V. (2007) The mechanics of active fin-shape control in ray-finned fishes. Journal of the Royal Society Interface 4(13): 243–256", "url": "https://doi.org/10.1098/rsif.2006.0181" },
         { "title": "Shubin N.H., Daeschler E.B., Jenkins F.A. (2006) The pectoral fin of Tiktaalik roseae and the origin of the tetrapod limb. Nature 440: 764–771", "url": "https://doi.org/10.1038/nature04637" }
       ]
     },
@@ -514,7 +514,7 @@
         "function": "กระเพาะอาหารเก็บอาหารไว้ชั่วคราวและหลั่งน้ำย่อยที่เป็นกรดเพื่อเริ่มย่อยอาหาร เหมือนกระเพาะอาหารของคน กรดในกระเพาะยังช่วยทำลายเซลล์สาหร่ายที่ปลานิลกินเข้าไป"
       },
       "upper": {
-        "summary": "กระเพาะอาหาร (stomach) ของปลานิลเป็นถุงรูปตัว U มีช่วงขาลง ช่วงก้นถุงที่ตัน และช่วงขาขึ้นที่ต่อกับลำไส้ผ่านหูรูด และหลั่งกรดได้มากจนค่า pH ลดลงถึงประมาณ 2 หรือต่ำกว่าระหว่างกินอาหาร",
+        "summary": "กระเพาะอาหาร (stomach) ของปลานิลเป็นถุงรูปตัว U มีช่วงขาลง ช่วงก้นถุงที่ตัน และช่วงขาขึ้นที่ต่อกับลำไส้ผ่านหูรูด และหลั่งกรดได้มากหลังกินอาหาร ในการทดลองกับลูกปลานิล ค่า pH ในกระเพาะลดลงจากราว 4 ที่ 3 ชั่วโมงหลังกินอาหาร จนต่ำกว่า 2 ตั้งแต่ชั่วโมงที่ 6",
         "function": "สาหร่ายสีเขียวแกมน้ำเงินและแบคทีเรียมีผนังเซลล์ที่ย่อยยาก ปลานิลใช้กรดเข้มข้นในกระเพาะทำลายผนังเซลล์ (lysis) เพื่อให้เอนไซม์เข้าถึงสารอาหารภายในเซลล์ได้ ร่วมกับการบดด้วยฟันในคอหอย งานวิจัยยังพบว่าความเครียด เช่น การจับปลาขึ้นมา ทำให้กระเพาะหยุดหลั่งกรดได้",
         "detail": "สัตว์เลี้ยงลูกด้วยนมกินพืชอย่างวัวย่อยผนังเซลล์พืชด้วยจุลินทรีย์ในกระเพาะหมัก (rumen) และเคี้ยวเอื้อง ส่วนปลานิลใช้กรดและการบดแทน วิธีนี้ได้ผลดีกับสาหร่ายและแพลงก์ตอน แต่ย่อยเซลลูโลสของพืชบกได้น้อย ปลาบางชนิด เช่น ปลาตะเพียน ไม่มีกระเพาะอาหารแท้ แต่ปลานิลมีกระเพาะที่ชัดเจน"
       },
@@ -522,7 +522,8 @@
       "fun_fact": "ปลานิลไม่ได้บดอาหารในกระเพาะ การบดเกิดที่ฟันในคอหอยก่อนอาหารจะลงถึงกระเพาะ",
       "sources": [
         { "title": "Palladino A. et al. (2023) A morphological and ultrastructural study of the anterior digestive tract of adult Nile tilapia Oreochromis niloticus. Animals 13(3): 420", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9913172/" },
-        { "title": "Moriarty D.J.W. (1973) The physiology of digestion of blue-green algae in the cichlid fish, Tilapia nilotica. Journal of Zoology 171: 25–39", "url": "https://doi.org/10.1111/j.1469-7998.1973.tb07514.x" },
+        { "title": "Moffatt K., Rossi M., Park E., Svendsen J.C., Wilson J.M. (2022) Inhibition of gastric acid secretion with omeprazole affects fish specific dynamic action and growth rate: implications for the development of phenotypic stomach loss. Frontiers in Physiology 13: 966447 (measured stomach pH in juvenile Nile tilapia after feeding)", "url": "https://doi.org/10.3389/fphys.2022.966447" },
+        { "title": "Moriarty D.J.W. (1973) The physiology of digestion of blue-green algae in the cichlid fish, Tilapia nilotica. Journal of Zoology 171(1): 25–39 (original study of acid lysis of algae and stress-inhibited acid secretion; full text not accessed, content checked through the citing sources)", "url": "https://doi.org/10.1111/j.1469-7998.1973.tb07514.x" },
         { "title": "IRD review of tilapia nutrition and digestion (gastric pH and stress, citing Moriarty 1973)", "url": "https://horizon.documentation.ird.fr/exl-doc/pleins_textes/pleins_textes_5/pt5/travaux_d/26394.pdf" },
         { "title": "Helfman G.S. et al. (2009) The Diversity of Fishes, 2nd ed. Wiley-Blackwell", "url": "https://www.wiley.com/en-us/The+Diversity+of+Fishes%3A+Biology%2C+Evolution%2C+and+Ecology%2C+2nd+Edition-p-9781405124942" }
       ]
@@ -546,10 +547,10 @@
       "animation": null,
       "fun_fact": "ถ้าคลี่ลำไส้ของปลานิลยาว 20 เซนติเมตรออกมาเป็นเส้นตรง อาจยาวเกิน 1 เมตร",
       "sources": [
-        { "title": "Smith B.J., Smith S.A., Tengjaroenkul B., Lawrence T.A. (2000) Gross morphology and topography of the adult intestinal tract of the tilapian fish, Oreochromis niloticus L. Cells Tissues Organs 166: 294–303", "url": "https://www.vin.com/doc/?id=3981881" },
+        { "title": "Smith B.J., Smith S.A., Tengjaroenkul B., Lawrence T.A. (2000) Gross morphology and topography of the adult intestinal tract of the tilapian fish, Oreochromis niloticus L. Cells Tissues Organs 166(3): 294–303", "url": "https://doi.org/10.1159/000016743" },
         { "title": "Charo-Karisa H. et al. (2007) Phenotypic and genetic parameters for body measurements, reproductive traits and gut length of Nile tilapia selected for growth in low-input earthen ponds. Aquaculture 273: 15–23", "url": "https://digitalarchive.worldfishcenter.org/handle/20.500.12348/1734" },
-        { "title": "Abdel-Tawwab M., El-Marakby H.I. Nile tilapia in fertilized earthen ponds: natural food and gut length/fish length ratio. ISTA 6 proceedings", "url": "https://cales.arizona.edu/azaqua/ista/ista6/ista6web/pdf/500.pdf" },
-        { "title": "FUDMA Journal of Sciences (2025): food habits and gut length of Oreochromis niloticus (gut about 8.2 times standard length)", "url": "https://doi.org/10.33003/fjs-2025-0907-3800" },
+        { "title": "Abdel-Tawwab M., El-Marakby H.I. Length-weight relationship, natural food and feeding selectivity of Nile tilapia, Oreochromis niloticus L. in fertilized earthen ponds. Proceedings of the 6th International Symposium on Tilapia in Aquaculture (ISTA 6) (gut length 2.9–3.4 × total length)", "url": "https://web.archive.org/web/20240612224652/https://ag.arizona.edu/azaqua/ista/ista6/ista6web/pdf/500.pdf" },
+        { "title": "Onimisi M.M. (2025) Food and feeding habit of Oreochromis niloticus (Linnaeus, 1758) from River Okura at Ofejiji, Kogi State, Nigeria. FUDMA Journal of Sciences 9(7): 283–287 (gut about 8.2 times standard length)", "url": "https://doi.org/10.33003/fjs-2025-0907-3800" },
         { "title": "Karachle P.K., Stergiou K.I. (2010) Intestine morphometrics of fishes: a compilation and analysis of bibliographic data. Acta Ichthyologica et Piscatoria 40(1): 45–54", "url": "https://agris.fao.org/search/en/records/64725362e17b74d2224fd621" }
       ]
     },
@@ -753,12 +754,13 @@
     { "title": "FishBase: Morphology summary of Oreochromis mossambicus", "url": "https://www.fishbase.se/physiology/Oreochromis_mossambicus" },
     { "title": "FishBase: Morphology summary of Oreochromis niloticus", "url": "https://nrm-fishbaselinux01.nrm.se/physiology/Oreochromis_niloticus" },
     { "title": "FAO Cultured Aquatic Species Information Programme: Oreochromis niloticus", "url": "https://www.fao.org/fishery/docs/CDrom/aquaculture/I1129m/file/en/en_niletilapia.htm" },
-    { "title": "Smith B.J. et al. (2000) Gross morphology and topography of the adult intestinal tract of the tilapian fish, Oreochromis niloticus L. Cells Tissues Organs 166: 294–303", "url": "https://www.vin.com/doc/?id=3981881" },
+    { "title": "Smith B.J. et al. (2000) Gross morphology and topography of the adult intestinal tract of the tilapian fish, Oreochromis niloticus L. Cells Tissues Organs 166(3): 294–303", "url": "https://doi.org/10.1159/000016743" },
     { "title": "Palladino A. et al. (2023) A morphological and ultrastructural study of the anterior digestive tract of adult Nile tilapia Oreochromis niloticus. Animals 13(3): 420", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9913172/" },
-    { "title": "Moriarty D.J.W. (1973) The physiology of digestion of blue-green algae in the cichlid fish, Tilapia nilotica. Journal of Zoology 171: 25–39", "url": "https://doi.org/10.1111/j.1469-7998.1973.tb07514.x" },
+    { "title": "Moriarty D.J.W. (1973) The physiology of digestion of blue-green algae in the cichlid fish, Tilapia nilotica. Journal of Zoology 171(1): 25–39", "url": "https://doi.org/10.1111/j.1469-7998.1973.tb07514.x" },
+    { "title": "Moffatt K. et al. (2022) Inhibition of gastric acid secretion with omeprazole affects fish specific dynamic action and growth rate. Frontiers in Physiology 13: 966447", "url": "https://doi.org/10.3389/fphys.2022.966447" },
     { "title": "Charo-Karisa H. et al. (2007) Phenotypic and genetic parameters for body measurements, reproductive traits and gut length of Nile tilapia. Aquaculture 273: 15–23", "url": "https://digitalarchive.worldfishcenter.org/handle/20.500.12348/1734" },
-    { "title": "Abdel-Tawwab M., El-Marakby H.I. Nile tilapia in fertilized earthen ponds (gut length/fish length). ISTA 6 proceedings", "url": "https://cales.arizona.edu/azaqua/ista/ista6/ista6web/pdf/500.pdf" },
-    { "title": "FUDMA Journal of Sciences (2025): food habits and gut length of Oreochromis niloticus", "url": "https://doi.org/10.33003/fjs-2025-0907-3800" },
+    { "title": "Abdel-Tawwab M., El-Marakby H.I. Length-weight relationship, natural food and feeding selectivity of Nile tilapia, Oreochromis niloticus L. in fertilized earthen ponds. ISTA 6 proceedings", "url": "https://web.archive.org/web/20240612224652/https://ag.arizona.edu/azaqua/ista/ista6/ista6web/pdf/500.pdf" },
+    { "title": "Onimisi M.M. (2025) Food and feeding habit of Oreochromis niloticus (Linnaeus, 1758) from River Okura at Ofejiji, Kogi State, Nigeria. FUDMA Journal of Sciences 9(7): 283–287", "url": "https://doi.org/10.33003/fjs-2025-0907-3800" },
     { "title": "Karachle P.K., Stergiou K.I. (2010) Intestine morphometrics of fishes: a compilation and analysis of bibliographic data. Acta Ichthyologica et Piscatoria 40(1): 45–54", "url": "https://agris.fao.org/search/en/records/64725362e17b74d2224fd621" },
     { "title": "A gross, histological and cytological study of the liver of Talapia nilotica (1973, University of Houston)", "url": "https://uh-ir.tdl.org/items/fff435fa-eee4-4150-adbc-37dec8fd16ef" },
     { "title": "Pieperhoff S., Bennett W., Farrell A.P. (2009) The intercellular organization of the two muscular systems in the adult salmonid heart. Journal of Anatomy 215: 536–547", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2780571/" },
@@ -768,8 +770,8 @@
     { "title": "Butler J.M. et al. (2017) Swim bladder morphology changes with female reproductive state in the mouth-brooding African cichlid Astatotilapia burtoni. Journal of Experimental Biology 220: 4463–4475", "url": "https://doi.org/10.1242/jeb.163832" },
     { "title": "Cass A.N., Servetnick M.D., McCune A.R. (2013) Expression of a lung developmental cassette in the adult and developing zebrafish swimbladder. Evolution & Development 15: 119–132", "url": "https://doi.org/10.1111/ede.12022" },
     { "title": "Korn H., Faber D.S. (2005) The Mauthner cell half a century later. Neuron 47: 13–28", "url": "https://doi.org/10.1016/j.neuron.2005.05.019" },
-    { "title": "Liem K.F. (1973) Evolutionary strategies and morphological innovations: cichlid pharyngeal jaws. Systematic Zoology 22: 425–441", "url": "https://doi.org/10.2307/2412950" },
-    { "title": "Alben S., Madden P.G.A., Lauder G.V. (2007) The mechanics of active fin-shape control in ray-finned fishes. Journal of the Royal Society Interface 4: 243–256", "url": "https://doi.org/10.1098/rsif.2006.0181" },
+    { "title": "Liem K.F. (1973) Evolutionary strategies and morphological innovations: cichlid pharyngeal jaws. Systematic Zoology 22(4): 425–441", "url": "https://doi.org/10.2307/2412950" },
+    { "title": "Alben S., Madden P.G.A., Lauder G.V. (2007) The mechanics of active fin-shape control in ray-finned fishes. Journal of the Royal Society Interface 4(13): 243–256", "url": "https://doi.org/10.1098/rsif.2006.0181" },
     { "title": "Shubin N.H., Daeschler E.B., Jenkins F.A. (2006) The pectoral fin of Tiktaalik roseae and the origin of the tetrapod limb. Nature 440: 764–771", "url": "https://doi.org/10.1038/nature04637" },
     { "title": "Brainerd E.L., Owerkowicz T. (2006) Functional morphology and evolution of aspiration breathing in tetrapods. Respiratory Physiology & Neurobiology 154: 73–88", "url": "https://doi.org/10.1016/j.resp.2006.06.003" },
     { "title": "Teleost myotendinous system: segmented W-shaped myomeres and myosepta (2022). PMC9119618", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9119618/" },
