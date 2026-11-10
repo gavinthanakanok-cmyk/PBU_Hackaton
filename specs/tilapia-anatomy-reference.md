@@ -238,3 +238,330 @@ Approximate hex values, chosen from FishBase / Fishes of Texas descriptions and 
 7. Fishes of Texas: *Oreochromis niloticus* (coloration, diagnostic characters). https://fishesoftexas.org/taxa/oreochromis-niloticus
 8. Animal Diversity Web: Cichlidae (single nostril opening, interrupted lateral line, mouthbrooding). https://animaldiversity.org/accounts/Cichlidae/
 9. Setthawong P. et al. (2024) Ultrasonography for non-invasive sex identification and reproductive assessment in Nile tilapia. *Frontiers in Veterinary Science* 11. https://www.frontiersin.org/journals/veterinary-science/articles/10.3389/fvets.2024.1467158/full
+
+---
+---
+
+# Internal anatomy (ส่วนภายใน, for `specs/tilapia-internal.md`)
+
+Author: biology-content. Status: v1 (2026-11-10). Part ids and object names are exactly those in `specs/tilapia-internal.md` section 2. This section adds no new ids (proposals are in section I-14).
+
+## I-0. Conventions and tolerances
+
+- Same conventions as section 0: **x** = fraction of TL from the snout tip, **y** = vertical offset from the snout-to-caudal-base axis (+ up), **w** = local skin half-width from the lofting table in section 2. Blender: `X = 0.5 − x`, `Z = y`, `Y = ±(lateral)`, left side = +Y.
+- **Lateral extent** is given either as an absolute half-width or as **f·w** (a fraction of the local skin half-width at that x). "Midline" = Y 0.
+- Interpolate w and the outline linearly between the stations of section 2. Useful interpolated skin values: x 0.24 → y_low −0.140, w 0.064; x 0.55 → y_up +0.150, y_low −0.143, w 0.058; x 0.58 → y_up +0.139, y_low −0.138, w 0.055.
+- **Tolerance:** internal positions are mostly **(est.)**, built from teleost textbooks, tilapia dissection photographs and the published descriptions cited. Unless stated otherwise, positions are ±0.015 TL and sizes ±20 %. Counts from FishBase are exact ranges. The rule that beats every number: **each organ stays inside its neighbours' boundaries as listed**. If two numbers conflict in the model, shrink the organ; never let it pass through a neighbour or the skin.
+- **Allowed overlaps** (normal anatomy, do not "fix"): skeleton embedded in muscle (neural and haemal spines, pterygiophores, ribs and girdles inside `myomeres`); `spinal_cord` inside the neural arches of `vertebral_column`; `brain` inside `skull`; `fin_rays` inserting on `fin_supports`. **Not allowed:** any organ-layer part intersecting another organ-layer part, any part breaking through the `body` skin, organs intersecting bone or muscle.
+- **Skin offset:** keep every internal part at least **0.003** inside the `body` surface (scales and dermis).
+
+## I-1. Body cavity (coelom): outline and organ order
+
+The body cavity is not a part id, but every abdominal organ must sit inside it. It is the space model-3d should subtract from `myomeres`.
+
+**Boundaries**
+- **Front:** the transverse septum (a sheet behind the heart) lying on the inner face of the pectoral girdle. Front wall at **x ≈ 0.250**, slanting slightly forward at the bottom (x 0.252 at the top, 0.245 at the floor). The gills and heart are in front of it, outside the cavity.
+- **Roof:** the underside of the trunk kidney, which lies directly under the vertebral column. The swim bladder touches the roof.
+- **Floor and sides:** the hypaxial muscle of the belly wall, about 0.012–0.016 thick.
+- **Back:** a wall that slopes down and back, formed by the haemal spines of the first caudal vertebrae and the long first anal pterygiophore. Top of the back wall at **(0.555, +0.017)**, bottom at **(0.585, −0.120)**, ending just in front of the vent (anus at x 0.575, section 6).
+
+| x | Roof y (= bottom of kidney) | Floor y | Cavity half-width (at its widest level) | Note |
+|---|---|---|---|---|
+| 0.250 | +0.036 | −0.118 | 0.040 (0.62 w) | Front wall, behind the heart |
+| 0.300 | +0.034 | −0.132 | 0.049 (0.71 w) | Floor raised slightly over the pelvic girdle |
+| 0.375 | +0.029 | −0.138 | 0.052 (0.74 w) | Deepest and widest |
+| 0.450 | +0.024 | −0.137 | 0.050 (0.75 w) | |
+| 0.525 | +0.017 | −0.130 | 0.044 (0.72 w) | |
+| 0.555 | +0.015 | −0.126 | 0.038 | Top of the back wall |
+| 0.585 | — | −0.120 | 0.025 | Bottom of the back wall, just in front of the vent |
+
+All **(est.)**, ±0.012. The widest level of the cavity is about 40 % of its depth up from the floor. The cross-section is an egg shape, narrower at the top where it meets the kidney, like the outer body.
+
+**Peritoneum colour (optional):** tilapia are widely described in aquaculture and processing as having a dark, melanin-pigmented lining of the body cavity ("black belly lining" trimmed from fillets). I found no peer-reviewed source, so treat this as **(est., unverified)**. If used, paint the cavity-facing surface of `myomeres` dark grey-black `#2A2626`. It makes the pale organs stand out in the cut-away views.
+
+**Order of organs, top to bottom (cross-section at x ≈ 0.40)**
+1. Dorsal skin, epaxial `myomeres`, dorsal `fin_supports`
+2. `vertebral_column` (neural arch with `spinal_cord` above the centrum), at y ≈ +0.050
+3. `kidney`, a flat dark strip right under the centra, y +0.040 → +0.029, outside the peritoneum (retroperitoneal)
+4. `swim_bladder`, filling the upper third of the cavity, y +0.028 → −0.024
+5. `gonad_l` / `gonad_r`, hanging along the lower left and right sides of the swim bladder (posterior half only)
+6. Gut mass: `stomach` (front, upper left), `intestine` coils (middle and lower), `spleen` (beside the stomach)
+7. `liver` (front and lower, wrapping the front of the gut)
+8. Belly wall `myomeres`, ventral skin
+
+**Order front to back (main bulk of each organ)**
+Heart group (outside the cavity, in front of the septum, x 0.178–0.248) → `liver` (x 0.25–0.40) → `stomach` (x 0.27–0.40) with `gallbladder` (x ≈ 0.31) and `spleen` (x ≈ 0.39) → `intestine` coils (x 0.30–0.55) → `gonad` (x 0.40–0.565) → `urinary_bladder` (x 0.545–0.575) → vent (x 0.575–0.59). The `swim_bladder` (x 0.275–0.555) and `kidney` (x 0.205–0.555) run above all of these.
+
+## I-2. Skeleton (layer `skeleton`)
+
+Bone colour: ivory `#EDE3CC`, shaded joints `#D6C9AA`. Fin rays and spines slightly translucent `#E4D8BC`. Cartilage (only at joint ends, optional) bluish-white `#DDE3E0`.
+
+### `vertebral_column`
+- **Count: 30–32 vertebrae** in *O. niloticus* (FishBase). **Model 31.** FishBase gives no precaudal/caudal split for *O. niloticus*. For the very close *O. mossambicus* it gives 15 precaudal + 15–16 caudal, so **model 15 precaudal (abdominal) + 16 caudal** (est. for this species). The last caudal vertebra is the urostyle, fused with the caudal skeleton (see `fin_supports`).
+- **Course (centre line of the centra):** (0.220, +0.060) → (0.300, +0.056) → (0.375, +0.052) → (0.450, +0.046) → (0.525, +0.040) → (0.600, +0.032) → (0.700, +0.018) → (0.790, +0.008) → (0.840, +0.003). Smooth, almost straight, sloping slightly down toward the tail, on the median plane (Y 0). At max depth the column sits about 38 % of the body depth below the back (est., from cichlid radiographs).
+- **Spacing:** precaudal centra x 0.220–0.543 (15 × 0.0215); caudal centra x 0.543–0.840 (16 × 0.0186). The first vertebra butts against the back of the skull (occipital condyle) at x 0.220.
+- **Centrum:** an hourglass cylinder (amphicoelous, concave at both ends), length = spacing, diameter **0.020** in the trunk tapering to **0.012** at x 0.80 (est.).
+- **Neural arch and spine** (every vertebra): the arch rises from the top of the centrum and encloses the spinal cord. The spine points up and back about 30–35° from vertical. Tips: about y +0.125 at x 0.30–0.45 (stopping about 0.01 below the dorsal pterygiophores), shortening to y +0.055 near x 0.80. The first 2–3 neural spines are short and broad and lean against the skull's supraoccipital crest.
+- **Parapophyses** (precaudal vertebrae 3–15): short sideways-and-downward processes at the bottom of each centrum that carry the ribs. Length 0.006–0.012, longer toward the rear.
+- **Haemal arch and spine** (caudal vertebrae only, from vertebra 16): the arch encloses the caudal artery and vein. The spine points down and back. The first 2 haemal spines are long and support the back wall of the body cavity and the first anal pterygiophore (tips to about y −0.08). Further back they shorten to tips at y −0.055 near x 0.80.
+- **Simplification:** one merged mesh. Centra as 8-sided cylinders; spines as thin flattened blades about 0.002 thick. Leave small gaps (about 0.0015) between centra so the column visibly reads as segmented and bends with the armature.
+
+### `ribs` (`ribs_l`, `ribs_r`)
+- **Pleural ribs, 12–13 pairs** (FishBase osteology for *O. mossambicus*; not published for *O. niloticus*). **Model 12 pairs, on precaudal vertebrae 3–14** (est.). Vertebrae 1–2 and 15 have no ribs.
+- Each rib starts at the tip of a parapophysis and runs **down and back** (about 25–35° behind vertical) in the side wall of the body cavity, **just outside the cavity** (lateral = cavity half-width + 0.002 to 0.004). Ribs lie in the body wall, outside the peritoneum. They must not enter the cavity or touch organs.
+- Lengths (est.): rib 1 (vertebra 3) 0.055 → ribs 4–8 longest, 0.10–0.11 → last rib 0.06. The longest ribs end at about **y −0.06 to −0.08**, roughly halfway down the cavity wall. They do not reach the belly midline, and there is no breastbone (fish have no sternum).
+- Shape: thin curved rods, diameter 0.0025, tapering to a point, following the curve of the cavity wall.
+- Fine epipleural intermuscular bones exist but are **not** modeled.
+
+### `skull` (simplified)
+Real cichlid skulls have well over 100 bones. For teaching, build only these blocks, merged into one object. **The lower jaw must be a separate vertex group weighted 100 % to the existing jaw bone** so it opens with `mouth` in `breathe`.
+
+1. **Neurocranium (braincase):** a hollow box from x 0.035 (ethmoid, behind the upper lip) to x **0.220** (occipital condyle, meeting vertebra 1 at (0.220, +0.060)). Roof just under the dorsal head skin (about 0.004 inside). Floor (parasphenoid) a thin bar at y ≈ +0.035, running forward through eye level under the brain. **Orbits:** two large round sockets centred on the eyes (0.095, +0.043), diameter 0.060, separated by a thin interorbital septum on the midline. **Supraoccipital crest:** a tall thin median blade on the top-back of the skull, rising from x 0.14 to its peak at about **(0.235, +0.140)**, just under the nape skin, ending in front of the first dorsal pterygiophore (x 0.255). **Cranial cavity** (holds `brain`): x 0.120–0.215, y +0.038 to +0.090, inner half-width 0.015.
+2. **Upper jaw:** premaxilla + maxilla, a curved bar along the upper lip, x 0.000–0.057, with a short ascending process up the snout. Protrusible (optional forward slide of 0.005 when the mouth opens).
+3. **Lower jaw:** left and right dentaries meeting at the chin, x 0.000–0.048, with the jaw hinge (articular–quadrate joint) at about **(0.060, −0.035)**. Weighted to the jaw bone.
+4. **Suspensorium (cheek bones), each side:** a flat plate from the jaw hinge (0.060, −0.035) up and back to the hyomandibula joint with the braincase at (0.140, +0.040), and back to the preopercle. The **preopercle** is a curved bar along the front edge of the existing `operculum` part, from (0.14, +0.02) to (0.17, −0.09). Keep it 0.002 medial to `operculum`.
+5. **Pharyngeal jaws (optional, recommended for the upper-level content):** the cichlid lower pharyngeal jaw is a single **triangular plate** (left and right halves fused) on the floor of the throat behind the gills, at x 0.180–0.215, y −0.045 to −0.030, half-width 0.012, apex pointing forward, with fine teeth on top. The paired upper pharyngeal plates sit just above it under the braincase (y ≈ −0.005). This toothed "second jaw" is a family Cichlidae feature.
+6. **Do not include** in `skull`: the opercular bones (they are the existing `operculum` part), the gill arches (existing `gill` part), the cleithrum and pectoral fin skeleton (`pectoral_girdle`).
+- Detail level: about 3,000–5,000 triangles. Simple smooth shapes are better than noisy accuracy.
+
+### `pectoral_girdle` (`pectoral_girdle_l`, `pectoral_girdle_r`)
+- **Cleithrum** (main bone): a curved blade forming the back wall of the gill chamber, running just in front of and medial to the operculum's rear edge. Path (each side): top joint with the skull through the post-temporal and supracleithrum at **(0.215, +0.095)** → (0.255, +0.070) → (0.272, +0.020) → (0.276, −0.030) → (0.265, −0.085) → (0.245, −0.115) → lower tip **(0.232, −0.127)**, where the left and right cleithra meet under the heart. Blade width 0.010–0.015, thickness 0.003. Lateral position about 0.78–0.85 w (inside the operculum, outside and behind the gills).
+- **Fin base skeleton:** a small plate (scapula + coracoid) on the inner side of the cleithrum at the pectoral fin base, with **4 short rod-like radials** (standard for teleosts) fanning out to the fin ray bases at x 0.280–0.288, y −0.020 to −0.070.
+- **Neighbours:** the gill filaments of the 4th arch must stay in front of the cleithrum; if they touch, shorten the filaments rather than move the cleithrum. The heart lies in front of and between the lower parts of the two cleithra. The `liver` lies behind them.
+
+### `pelvic_girdle`
+- Two flat triangular plates (basipterygia) lying side by side in the belly wall, joined at the midline. x **0.250–0.300**, between y −0.146 (just inside the belly skin) and −0.134, half-width 0.012. The pointed front tips reach the cleithral symphysis at (0.235, −0.128) (in perch-like fishes the pelvic girdle is tied to the pectoral girdle). The pelvic fin articulates at the rear end, x 0.293. Single object.
+- Must stay below the body cavity floor (the cavity floor is raised to −0.132 at x 0.30 for this reason).
+
+### `fin_supports`
+- **Dorsal pterygiophores:** one per dorsal element, **29 (XVII + 12)**, one under each spine or ray base from x 0.275 to 0.700. Each is a thin blade running from the fin base down and slightly forward between the neural spines. Lengths (est.): 0.045 at the front, **0.060–0.065** at x 0.33–0.45, 0.035 at the rear. They stop at least 0.008 above the neural spine tips.
+- **Anal pterygiophores: 13 (III + 10)**, x 0.607–0.720. The **first is long and stout**: it runs from the anal fin origin (0.607, −0.138) up and forward to touch the first haemal spine near (0.565, −0.040) and forms the lower part of the back wall of the body cavity. The others are 0.03–0.04 long.
+- **Caudal skeleton** (counts as fin support): at x 0.820–0.850, the fan-shaped hypural plates (5 hypurals, in cichlids usually fused into an upper and a lower plate), the parhypural below and 2–3 thin epurals above, all fanning back from the urostyle. Height at the rear edge about 0.11, ending at the caudal fin base (x 0.850), where `fin_rays` start.
+- Pectoral and pelvic fins have no pterygiophores; their supports are the girdles.
+
+### `fin_rays`
+- Mirror the **external fins exactly** (positions, counts and shapes in section 4): dorsal XVII + 12, anal III + 10, pelvic I + 5 each, pectoral 15 each (14–16), caudal about 16 principal rays plus short procurrent rays above and below.
+- Each ray is a thin tapering rod at the fin membrane's mid-thickness. Spines: unsegmented, sharp, thicker at the base (0.003). Soft rays: thinner (0.0015), split into 2 branches near the tip (optional).
+- Skin them to the same bones as the fins they sit in, so they move with `swim` and `hover`.
+- Ray bases sit on the matching pterygiophores, hypurals or girdle radials.
+
+## I-3. Muscle (layer `muscle`)
+
+### `myomeres` (`myomeres_l`, `myomeres_r`)
+- **What to build:** each side is the trunk-and-tail muscle mass, a thick shell from the skin inward to the median plane, minus the body cavity. Inner surfaces: the median plane above the column and in the tail (left and right halves meet there), the body cavity walls in the trunk, and the skull at the front.
+- **Extent:** x **0.215 → 0.845**. At the front, the epaxial (upper) muscle continues forward over the top of the skull to x 0.17 under the nape skin (it inserts on the skull and lifts it during suction feeding). The hypaxial (lower) muscle starts behind the pectoral girdle (x 0.27). The region in front of x 0.27 below the column is the gill chamber and pericardium and must stay free of `myomeres`.
+- **Belly wall thickness** around the cavity: 0.012–0.016. Above the column and in the tail, the muscle fills the whole space from skin to midline (except the skeleton embedded in it).
+- **Segments:** **one myomere per vertebra, about 31 per side** (myomeres and vertebrae develop from the same body segments). Spacing ≈ 0.020 (trunk) to 0.019 (tail).
+- **W shape:** in side view each myoseptum (the thin white connective sheet between two myomeres) is a **W lying on its side, opening toward the tail**. Seen from the left, top to bottom along one septum:
+  1. Dorsal end at the back's midline, pointing **forward**
+  2. **Dorsal posterior cone** about halfway between the back and the horizontal septum, pointing **backward**
+  3. **Main anterior cone** at the horizontal septum (the level of the vertebral column), pointing **forward**; the most forward point of the septum
+  4. **Ventral posterior cone** about halfway between the septum and the belly, pointing **backward**
+  5. Ventral end at the belly midline, pointing **forward** again
+- **W amplitude** (x offset between the forward main cone and the backward dorsal and ventral cones) **≈ 0.030 in the trunk, increasing to 0.040 near the tail** (est.; the cones lengthen toward the tail). Ends 1 and 5 lie about 0.008 behind the main cone.
+- **How to show it:** model each side as one solid and draw the 31 W-shaped septa as **shallow grooves or a texture line**, colour `#F6EFE7`, 0.002 wide. Splitting each side into 31 W-shaped slices with 0.001 gaps looks better but costs triangles; do it only if the budget allows.
+- **Horizontal septum:** a sheet at the level of the vertebral column dividing epaxial (upper) from hypaxial (lower) muscle. Show it as a faint horizontal groove at y = column y.
+- **Colour:** raw tilapia flesh is white with a pink tinge: `#EAC9BE`. Cut faces (seen in cut-away views) slightly lighter `#F0D6CC`.
+- **Must not intersect:** the body cavity and all organs, the gill chamber, `red_muscle` (see below). Skeleton inside is allowed.
+
+### `red_muscle` (`red_muscle_l`, `red_muscle_r`)
+- Slow, oxygen-using red muscle forms a thin **wedge-shaped strip just under the skin along the horizontal septum**, outside the white muscle, on each side (general teleost anatomy; the red muscle lies lateral to the white and increases toward the tail).
+- **Course:** follows the horizontal septum, i.e. the level of the vertebral column: (0.240, +0.060) → (0.375, +0.052) → (0.525, +0.040) → (0.700, +0.018) → (0.840, +0.003).
+- **Relation to the lateral line:** in the tail (x 0.57–0.85) the strip lies right under the **lower lateral line**. On the trunk it lies **below the upper lateral line** (which runs at y ≈ +0.10 to +0.11). So "along the lateral line" is true for the tail half; on the trunk it follows the mid-side of the body, not the upper line.
+- **Size (est.):** dorsoventral height 0.020 at x 0.25, **0.030–0.035** at x 0.40–0.70, 0.020 at x 0.83. Thickness (depth into the body) 0.002 at the front, **0.004–0.006** at x 0.55–0.80, thinning at the caudal base. Cross-section: a wedge with its thick edge outward and its point aimed at the vertebral column. Tilapia are not fast long-distance swimmers, so the strip is thin (in tuna it is far thicker and buried deep).
+- **Colour:** dark red `#8B1E2B` (cut surface `#9E2A35`).
+- **Build:** a thin sheet 0.0015–0.002 below the skin, with `myomeres` recessed under it so they don't overlap. It may share the W-shaped segment lines (optional).
+
+## I-4. Nervous system (layer `organ`, system `nervous`)
+
+### `brain`
+- Inside the cranial cavity of `skull`, **behind and above the eyes**. x **0.125–0.210**, y **+0.040 to +0.088**, on the midline. Total length ≈ 0.085 (est.). The fish brain is small and does not fill the cranial cavity: leave a 0.002–0.005 gap to the braincase (fluid and fat in life).
+- **Simplified lobes, front to back (paired except the cerebellum and medulla):**
+
+  | Region | x | y range | Half-width | Shape |
+  |---|---|---|---|---|
+  | Olfactory bulbs | 0.125–0.133 | +0.050 to +0.060 | 0.004 each, side by side | Small knobs at the front of the forebrain (sessile in cichlids). Optional thin olfactory nerves forward to the nasal sac at (0.050, +0.045) |
+  | Cerebrum (telencephalon) | 0.131–0.152 | +0.046 to +0.068 | 0.008 | Two small ovals |
+  | **Optic lobes (optic tectum)** | 0.146–0.182 | +0.050 to +0.083 | **0.013** | **Largest part**: two rounded domes. Vision is a major sense |
+  | Cerebellum | 0.172–0.192 | +0.066 to +0.088 | 0.007 | Single rounded lobe on top, overlapping the back of the optic lobes |
+  | Medulla oblongata | 0.178–0.210 | +0.055 to +0.076 | 0.007 → 0.004 | Tapers back into the spinal cord |
+  | Hypothalamus + pituitary | 0.150–0.172 | +0.040 to +0.050 | 0.006 | Under the optic lobes, above the skull floor |
+
+- **Optic nerves (optional):** two short cords from the back of each eye to the underside of the optic lobes, crossing at about (0.128, +0.040).
+- **Colour:** pinkish cream `#E9D2C4`, optic lobes slightly greyer `#DCC6BA`.
+- **Must not intersect:** the eyes (eye back edge at x 0.122; the brain is narrow, so there is also lateral clearance) and the skull walls.
+
+### `spinal_cord`
+- A round cord from the end of the medulla (0.210, +0.072) back to the last vertebra (0.840). It runs **inside the neural arches**, directly above the centra: centre y = column centre-line y **+0.016** in the trunk, +0.011 at x 0.80. Diameter **0.005** at the front, 0.003 at the back (est.).
+- It passes through the neural arches without touching the centra (gap ≥ 0.001). Colour off-white `#F1E6DA`.
+
+## I-5. Heart (layer `organ`, system `circulatory`)
+
+**Location:** in the pericardial cavity **under the back of the gills, in the throat**, in front of the transverse septum, between the lower parts of the two cleithra and below the oesophagus. This is much further forward than in a mammal: right behind and below the gills, so blood pumped from the heart goes straight to the gills.
+
+**Size:** the teleost heart is small; in sluggish fishes like tilapia the ventricle is roughly 0.1 % of body mass (est.). The whole heart fits in a box about **0.070 × 0.062 × 0.035** (length × height × width) (est.).
+
+**Four chambers in series (an S-shaped tube), in the order blood passes through them:**
+
+| Order | Part id | Position (x; y; lateral) | Shape and size (est.) | Colour |
+|---|---|---|---|---|
+| 1 | `sinus_venosus` | Back and top of the heart, against the transverse septum: x 0.236–0.248; y −0.060 to −0.085; across the midline, half-width 0.016 | Thin-walled sac flattened front-to-back, 0.012 × 0.025 × 0.032. The veins (left and right ducts of Cuvier, hepatic veins from behind) enter it | dark purplish red `#5A2A3C` |
+| 2 | `atrium` | Above and in front of the ventricle, on the left of the midline: x 0.205–0.240; y −0.062 to −0.092; Y 0 to +0.016 | Large thin-walled irregular sac draped over the top-left of the ventricle; 0.035 × 0.030 × 0.028 | dark red with a purple tinge, slightly translucent `#7A2236` |
+| 3 | `ventricle` | Lowest part, in the middle: x 0.200–0.238; y −0.088 to −0.122; midline, half-width 0.013 | Thick muscular chamber, a rounded pyramid or sac with its apex down and back (shape in *O. niloticus* not published; see I-14). 0.038 × 0.032 × 0.026 | dense dark red `#8E2430` |
+| 4 | `bulbus_arteriosus` | In front of the ventricle, angled forward and up: x 0.178–0.205; y −0.080 to −0.102; midline, half-width 0.008 | Pear-shaped, wide at the ventricle end, narrowing forward into the ventral aorta; 0.027 × 0.018 × 0.016 | **pale pinkish white** (elastic fibrous wall, not muscle) `#E6C5C0` |
+
+- **Ventral aorta (not a part id):** a thin vessel continuing forward from the bulbus under the gill arches to about x 0.13, giving off 4 pairs of afferent branchial arteries into the gill arches. Optional; diameter 0.004, colour `#B9474D`; if built, include it in the `bulbus_arteriosus` object.
+- **Blood flow order:** body veins → `sinus_venosus` → `atrium` → `ventricle` → `bulbus_arteriosus` → ventral aorta → gills (gas exchange) → dorsal aorta → body → veins. The heart carries **only deoxygenated blood**. **Single circulation:** blood passes through the heart once per circuit.
+- **Neighbours:** above, the oesophagus and pharynx floor (keep a 0.005 gap; oesophagus bottom at y −0.010). In front, the lower ends of the gill arches and the lower pharyngeal jaw (x < 0.18). Behind, the transverse septum and then `liver` (x ≥ 0.250). Sides and below, the cleithra and throat muscles; skin at y −0.135 to −0.140. The four chambers touch but must not intersect: model them as separate closed meshes with touching contact faces.
+- **Animation:** none required. If the web team adds a heartbeat later, the order is sinus venosus → atrium → ventricle (bulbus expands passively), about 1 beat per second at 25 °C (est.).
+
+## I-6. Digestive organs (layer `organ`, system `digestive`)
+
+### `esophagus`
+- **A short, wide, muscular tube** (Palladino et al. 2023: "short and dilatable", same diameter along its length). From the back of the pharynx, behind the pharyngeal jaws, at x **0.210** to the stomach entrance at x **0.270**. Centre y ≈ −0.002, on the midline. Diameter **0.016**. Slight downward slope at the back.
+- Neighbours: above, the head kidney and the front tip of the swim bladder; below, the heart (gap ≥ 0.005); at its sides, the inner ends of the upper gill arches. It passes through the transverse septum into the body cavity.
+- Colour pinkish `#D6A9A0`.
+
+### `stomach`
+- **U-shaped pouch** (Palladino et al. 2023) with a descending limb, a blind lower bend (fundus) and an ascending limb leading to the pylorus. The tilapia stomach can become very acidic (pH ≈ 2 or lower during feeding; Moriarty 1973), which breaks the cell walls of algae and bacteria.
+- **Position (est.):** upper front of the cavity, mostly **left of the midline** (Y 0 to +0.040), just under the front half of the swim bladder.
+  - Descending limb: from the oesophagus at (0.270, −0.005) back and down to the fundus.
+  - **Fundus (blind sac):** the rounded bottom-rear of the U at about **(0.375, −0.050)**, diameter 0.030.
+  - Ascending limb: returns forward and up, ending at the pylorus at about **(0.300, −0.015)**, Y +0.010, where the intestine starts.
+  - Overall box: x 0.270–0.395, y +0.005 to −0.068, width up to 0.032. Limb tube diameter 0.018–0.022 (empty) to 0.030 (full).
+- Neighbours: above, the swim bladder (gap 0.002); in front and below, the liver (it covers the stomach's lower front); left, the body wall; right, the intestine (hepatic loop) and the gallbladder; behind on the left, the spleen.
+- Colour pale creamy pink `#D8B6A6`.
+
+### `intestine`
+- **Length: very long.** Published ratios for *O. niloticus* vary with population, diet and age: about **3 × fish length** in pond fish (Abdel-Tawwab and El-Marakby), rising from 0.9 × to about 4 × body length during juvenile development, and **about 8 × SL** in a wild Nigerian river population (FUDMA J. Sci. 2025). Aquaculture texts often say "at least 6 × total length". Gut length is heritable (Charo-Karisa et al. 2007). **Model: 5 × SL ≈ 4.2 TL** (est.; inside the reported range, and it fits the cavity).
+- **Diameter:** 0.008–0.009 (est.); the last part (rectum) 0.011.
+- **Real loop pattern** (Smith et al. 2000, 14 adult *O. niloticus*): five regions in sequence: **hepatic loop → proximal major coil → gastric loop → distal major coil → terminal segment**. The two major coils form **a cone-shaped mass, each successive loop nested inside the previous one**; each coil has an inward-going (centripetal) and an outward-going (centrifugal) half. The authors call it one of the most complex patterns described in fishes.
+- **Simplified layout to build** (est.; the topology follows Smith et al., the coordinates are mine):
+
+  | Segment | Path | Approx. length (TL) |
+  |---|---|---|
+  | 1. Hepatic loop | From the pylorus (0.300, −0.015, Y +0.010) forward along the **right side** over the liver's upper surface to (0.260, −0.030, Y −0.025), then down and back along the right side to (0.330, −0.060, Y −0.030) | 0.20 |
+  | 2. Proximal major coil | A **conical spiral with its axis across the body (along Y)**, centred in side view at **(0.440, −0.085)**, on the **left** half (Y +0.005 to +0.040). Outer turn radius 0.045, spiralling inward over **3 turns** to radius 0.012 (centripetal), then back outward over 3 turns (centrifugal) in a layer 0.010 nearer the midline, each outward turn lying between two inward turns | 1.55 |
+  | 3. Gastric loop | From the coil forward along the cavity floor under the stomach to (0.320, −0.110), up around the stomach's fundus and back to (0.420, −0.045) | 0.35 |
+  | 4. Distal major coil | Second conical spiral **on the right half** (Y −0.005 to −0.040), same side-view centre (0.445, −0.085), 3 turns in + 3 turns out, slightly smaller (outer radius 0.042) | 1.45 |
+  | 5. Terminal segment (rectum) | From the coil at about (0.500, −0.095) straight back along the floor near the midline to the anus at **(0.575, −0.135)** | 0.10 |
+  | Slack in the joins | | 0.25 |
+  | **Total** | | **≈ 4.2** |
+
+  - Seen from the left (the "open body wall" view), the left spiral appears as concentric rings, which reads clearly as "a long coiled gut".
+  - Must not intersect: liver, stomach, spleen, gonads, urinary bladder, cavity walls, or **itself** (keep 0.001 between loops). If the coils don't fit, reduce the number of turns; don't take the diameter below 0.007.
+  - Low-poly: 8-sided tube, one ring per 0.008 of length: about 525 rings × 16 ≈ 8,400 triangles.
+- Colour: pale tan `#D9C2A8`; optional greenish-brown content showing through `#9C9468` (plant food).
+
+### `liver`
+- **A large, soft organ in the front lower part of the cavity**, directly behind the transverse septum. In tilapia, exocrine pancreatic tissue is spread inside the liver around the portal veins, so it is often called a **hepatopancreas** (gross and histological study of the *Tilapia nilotica* liver, 1973).
+- **Shape (est.):** a thick wedge, its front surface concave against the septum, wrapped under and around the front of the stomach and the hepatic loop. A larger **left lobe** extends back along the lower left side to x ≈ 0.40; a smaller right lobe reaches x ≈ 0.34 and holds the gallbladder.
+- **Bounds:** x **0.250–0.400**, y **−0.010 to −0.128**, half-width up to 0.045 (full cavity width at the front, narrowing to a lobe 0.015 thick at the back). Volume about 1.5–2.5 % of body volume (typical hepatosomatic index of farmed tilapia, est.).
+- Neighbours: in front, the septum and (through it) the heart; above, the stomach and the front of the swim bladder; behind, the intestine coils and spleen; below, the cavity floor (gap 0.002).
+- Colour: reddish-brown `#8A4B3A`. Well-fed farmed tilapia often have a paler tan liver `#B4825A`; use reddish-brown by default.
+
+### `gallbladder`
+- A small, round to pear-shaped, thin-walled sac of green bile, **tucked into the upper surface of the liver's right lobe**, at about **(0.310, −0.045)**, Y −0.022. Diameter **0.014–0.018** (est.). The bile duct (not modeled) runs to the start of the intestine near the pylorus.
+- Hollow out the liver around it so they touch without intersecting.
+- Colour: translucent dark green `#3E7A3A` (can look blue-green `#2F6A57`).
+
+## I-7. Spleen (layer `organ`, system `circulatory`)
+
+- A small, compact, **dark red-black** organ, an elongated oval **0.030 × 0.014 × 0.010** (est.), lying in the mesentery **on the left, just behind the stomach's fundus**, between the stomach and the proximal intestine coil, at about **(0.395, −0.040)**, Y +0.030, long axis along the body.
+- **System confirmed as `circulatory`:** in fish, as in other vertebrates, the spleen stores and filters red blood cells and removes old ones. It is also a major lymphoid (immune) organ; our list has no immune system, so `circulatory` is the best fit.
+- Colour `#4E1525`.
+
+## I-8. Swim bladder (layer `organ`, system `buoyancy`)
+
+- **Closed swim bladder (physoclistous)** in adults, as in most spiny-rayed fishes: no duct to the gut. Gas is added from the blood by a **gas gland with a rete mirabile** (inner lower front wall) and removed through the **oval** (a vascular patch on the upper rear wall). Some cichlid swim bladders have an internal partial division (Butler et al. 2017, in the mouthbrooding cichlid *Astatotilapia burtoni*). This is not confirmed for *O. niloticus*: **model one smooth sac**, with an optional slight waist at x ≈ 0.40.
+- **Position:** fills the **upper part of the body cavity** directly under the kidney, **x 0.275–0.555**; roof y from +0.034 (front) through +0.029 (x 0.375) to +0.016 (rear), following the cavity roof. Lowest point **y ≈ −0.024 at x 0.38**. Half-width up to **0.042** (0.80 of the cavity half-width). Shape: a long, smooth, slightly flattened sausage, blunt in front and tapering to a rounded point behind that reaches the top of the cavity's back wall.
+- **Volume check:** freshwater teleosts need a swim bladder of roughly 7 % of body volume for neutral buoyancy (marine fish about 5 %, because seawater is denser). These dimensions give about 5–6 % of the model body volume, which is close enough.
+- Neighbours: above, the kidney (contact); below, the stomach, intestine, gonads and spleen; sides, the cavity walls and ribs.
+- Colour: shiny silvery-white `#E4E7E6`, slight sheen (metallic ≈ 0.3, roughness ≈ 0.3). Thin-walled.
+
+## I-9. Kidney (layer `organ`, system `excretory`)
+
+- **Lies dorsal to the swim bladder, directly under the vertebral column, outside the peritoneum.** Long, flat and dark red. Described in tilapia as **Y-shaped**: two front lobes (head kidney) joining into one trunk kidney strip.
+- **Head kidney:** two rounded lobes, left and right, above the oesophagus at the back of the gill region, **x 0.205–0.250**, y +0.010 to +0.045, each half-width 0.008, centred at Y ±0.010. It is mostly blood-forming and immune tissue (plus interrenal tissue, the fish equivalent of the adrenal cortex), with few urine-forming tubules.
+- **Trunk kidney:** one median strip from x 0.250 back to **0.555**, tight under the centra: top at the bottom of the centra (y +0.045 at x 0.30, +0.030 at x 0.525), thickness 0.010 (front) → 0.008 (rear), half-width 0.012 → 0.008. This is the main excretory part, made of nephrons.
+- **Urinary ducts** (optional, same object): a pair of thin ducts (0.002) from the back of the trunk kidney down the rear cavity wall to `urinary_bladder`.
+- Must not intersect: centra (gap ≥ 0.001); contact with the swim bladder is fine.
+- Colour: dark red-brown `#6B2424`.
+
+## I-10. Urinary bladder (layer `organ`, system `excretory`)
+
+- A small, thin-walled, teardrop sac at the **back of the cavity**, on the midline against the back wall, **behind and above the rectum and behind the gonad duct**. x **0.545–0.575**, y **−0.045 to −0.092**, half-width 0.008 (about 0.020 × 0.045 × 0.016 when moderately full).
+- Its narrow lower end leads to the urinary pore: in females the rearmost of the 3 openings, in males joined with the sperm duct at the urogenital papilla (section 6).
+- In teleosts this bladder is an enlargement of the urinary ducts, not the same structure as the mammal bladder.
+- Colour: translucent pale straw `#EADFB8`, about 60 % opacity if the material allows.
+
+## I-11. Gonads (`gonad_l`, `gonad_r`, layer `organ`, system `reproductive`)
+
+- **Paired, elongated, side by side**, hanging from the lower sides of the swim bladder in the **posterior half of the cavity**. x **0.400–0.565**, centre y ≈ −0.035, at Y ±0.018. At the back they converge into a short common duct that runs down the back wall, in front of the urinary bladder and behind the rectum, to the genital pore at **(0.590, −0.138)**.
+- **Default build: maturing ovary** (more visible for teaching). Each is a tapered cylinder, diameter **0.018** at its widest (x 0.48), tapering at both ends, slightly flattened against the swim bladder. Colour orange-yellow `#E3A23A`, with a bump texture of round eggs (each about 0.008 across in a 25 cm fish; tilapia eggs are large and yolky) `#F0BE5C`.
+- **Alternative (male):** testes are thinner (diameter 0.008), smooth and creamy white `#EFE8DA`, same position. If the web later offers a sex toggle, swap the material and scale the cross-section by 0.45.
+- Ripe ovaries can be much larger and push the intestine down. Don't model the ripe state.
+- Must not intersect: intestine coils, urinary bladder, kidney ducts; contact with the swim bladder is fine.
+
+## I-12. Eye and gill (moved to layer `organ`)
+
+No geometry changes. `eye` stays as built. `gill` stays as built, with one check: keep the gill chamber (from x 0.18 to the cleithrum, below the head kidney and above the heart) free of `myomeres`, and keep the oesophagus on the midline between the left and right gill sets.
+
+## I-13. Summary table for the modeler
+
+| Part | x range | y range | Lateral | Colour |
+|---|---|---|---|---|
+| `skull` | 0.000–0.235 | −0.050 to +0.140 | ≤ 0.9 w | `#EDE3CC` |
+| `vertebral_column` | 0.220–0.840 (+ spines) | centra +0.060 → +0.003 | midline | `#EDE3CC` |
+| `ribs` | 0.255–0.520 | +0.050 → −0.080 | cavity wall + 0.003 | `#EDE3CC` |
+| `fin_rays` | as the external fins | | | `#E4D8BC` |
+| `fin_supports` | dorsal 0.275–0.70, anal 0.565–0.72, caudal 0.82–0.85 | | midline | `#EDE3CC` |
+| `pectoral_girdle` | 0.215–0.288 | +0.095 → −0.127 | 0.78–0.85 w | `#EDE3CC` |
+| `pelvic_girdle` | 0.235–0.300 | −0.146 to −0.128 | ±0.012 | `#EDE3CC` |
+| `myomeres` | 0.170 (dorsal) / 0.27 (ventral) – 0.845 | skin to cavity or midline | full | `#EAC9BE`, septa `#F6EFE7` |
+| `red_muscle` | 0.240–0.840 | strip 0.020–0.035 tall at column level | just under the skin | `#8B1E2B` |
+| `brain` | 0.125–0.210 | +0.040 to +0.088 | ±0.013 | `#E9D2C4` |
+| `spinal_cord` | 0.210–0.840 | column y + 0.016 | ø 0.005 → 0.003 | `#F1E6DA` |
+| `sinus_venosus` | 0.236–0.248 | −0.060 to −0.085 | ±0.016 | `#5A2A3C` |
+| `atrium` | 0.205–0.240 | −0.062 to −0.092 | Y 0 to +0.016 | `#7A2236` |
+| `ventricle` | 0.200–0.238 | −0.088 to −0.122 | ±0.013 | `#8E2430` |
+| `bulbus_arteriosus` | 0.178–0.205 | −0.080 to −0.102 | ±0.008 | `#E6C5C0` |
+| `esophagus` | 0.210–0.270 | −0.010 to +0.006 | ø 0.016 | `#D6A9A0` |
+| `stomach` | 0.270–0.395 | +0.005 to −0.068 | Y 0 to +0.040 | `#D8B6A6` |
+| `intestine` | 0.255–0.575 | −0.015 to −0.135 | both sides | `#D9C2A8` |
+| `liver` | 0.250–0.400 | −0.010 to −0.128 | ≤ 0.045 | `#8A4B3A` |
+| `gallbladder` | 0.302–0.318 | −0.037 to −0.053 | Y ≈ −0.022 | `#3E7A3A` |
+| `spleen` | 0.380–0.410 | −0.033 to −0.047 | Y ≈ +0.030 | `#4E1525` |
+| `swim_bladder` | 0.275–0.555 | +0.034 to −0.024 | ±0.042 | `#E4E7E6` |
+| `kidney` | 0.205–0.555 | under the centra, +0.045 to +0.022 | ±0.012 (head lobes Y ±0.010) | `#6B2424` |
+| `urinary_bladder` | 0.545–0.575 | −0.045 to −0.092 | ±0.008 | `#EADFB8` |
+| `gonad` | 0.400–0.565 (+ duct to 0.590) | −0.026 to −0.044 | Y ±0.018 | ovary `#E3A23A` / testis `#EFE8DA` |
+
+## I-14. Uncertainties and proposals
+
+1. **Vertebral split** 15 + 16 and **12 rib pairs** are taken from *O. mossambicus* (FishBase osteology); only the total 30–32 is published for *O. niloticus*. Low visual risk.
+2. **Intestine length** varies widely between studies (≈ 3 × to ≈ 8 × body length). 5 × SL is a modeling compromise. The coil coordinates are my simplification of Smith et al. (2000); I could read only their abstract, which gives the region order and the nested cone shape, not coordinates.
+3. **Ventricle shape** of *O. niloticus* is not described in the sources I found. Tilapia ventricles have only spongy myocardium (Pieperhoff et al. 2009). I chose a rounded pyramid or sac.
+4. **Organ positions** (heart, liver lobes, the stomach being on the left, spleen, gallbladder, urinary bladder) come from general teleost anatomy and tilapia dissection photographs, all (est.).
+5. **Swim bladder compartments** in *O. niloticus* are unconfirmed; one smooth sac is the safe choice.
+6. **Dark peritoneum** is widely reported informally for tilapia, but I found no peer-reviewed source; it is optional.
+7. **Proposals (not applied):** (a) a `peritoneum` (body cavity lining) part, so the web can show the cavity as a dark shell in the "open body wall" view; (b) `ventral_aorta` / `dorsal_aorta`, to make the single-circulation story visible; (c) an `immune` system id, which fits the spleen and head kidney better; (d) a separate `pharyngeal_jaw` part (now inside `skull`) to highlight a key cichlid feature.
+
+## Internal anatomy sources
+
+1. FishBase: *Oreochromis niloticus* species summary (vertebrae 30–32). https://www.fishbase.se/summary/Oreochromis-niloticus.html
+2. FishBase: Morphology summary, *Oreochromis mossambicus* (15 precaudal, 15–16 caudal vertebrae, 12–13 pairs of pleural ribs). https://www.fishbase.se/physiology/Oreochromis_mossambicus
+3. Smith B.J., Smith S.A., Tengjaroenkul B., Lawrence T.A. (2000) Gross morphology and topography of the adult intestinal tract of the tilapian fish, *Oreochromis niloticus* L. *Cells Tissues Organs* 166: 294–303. Abstract: https://www.vin.com/doc/?id=3981881
+4. Palladino A. et al. (2023) A morphological and ultrastructural study of the anterior digestive tract of adult Nile tilapia *Oreochromis niloticus*. *Animals* 13(3): 420. https://pmc.ncbi.nlm.nih.gov/articles/PMC9913172/
+5. Charo-Karisa H. et al. (2007) Phenotypic and genetic parameters for body measurements, reproductive traits and gut length of Nile tilapia selected for growth in low-input earthen ponds. *Aquaculture* 273: 15–23. https://digitalarchive.worldfishcenter.org/handle/20.500.12348/1734
+6. Abdel-Tawwab M., El-Marakby H.I. Nile tilapia in fertilized earthen ponds: natural food and gut length / fish length ratio. ISTA 6 proceedings. https://cales.arizona.edu/azaqua/ista/ista6/ista6web/pdf/500.pdf
+7. FUDMA Journal of Sciences (2025): feeding habits and gut length of *O. niloticus* in a Nigerian river (gut ≈ 8.2 × SL). https://doi.org/10.33003/fjs-2025-0907-3800
+8. Moriarty D.J.W. (1973) The physiology of digestion of blue-green algae in the cichlid fish *Tilapia nilotica*. *J. Zool.* 171: 25–39. https://doi.org/10.1111/j.1469-7998.1973.tb07514.x
+9. A gross, histological and cytological study of the liver of *Talapia nilotica* (1973, University of Houston). https://uh-ir.tdl.org/items/fff435fa-eee4-4150-adbc-37dec8fd16ef
+10. Pieperhoff S., Bennett W., Farrell A.P. (2009) The intercellular organization of the two muscular systems in the adult salmonid heart, the compact and the spongy myocardium (tilapia used for comparison: no compact myocardium). *J. Anat.* 215: 536–547. https://pmc.ncbi.nlm.nih.gov/articles/PMC2780571/
+11. Histological studies on some immune organs of *Oreochromis niloticus* (head kidney, trunk kidney, spleen). https://journals.ekb.eg/article_115900.html
+12. Butler J.M., Whitlow S.M., Roberts D.A., Maruska K.P. (2017) Swim bladder morphology changes with female reproductive state in the mouth-brooding African cichlid *Astatotilapia burtoni*. *J. Exp. Biol.* 220: 4463–4475. https://doi.org/10.1242/jeb.163832
+13. Myomere structure (W-shaped myosepta, horizontal septum, lateral red muscle in teleosts): https://pmc.ncbi.nlm.nih.gov/articles/PMC9119618/ and https://en.wikipedia.org/wiki/Myomere
+14. OpenStax Biology 2e, 40.1 Overview of the Circulatory System (single circulation, 2-chambered fish heart). https://openstax.org/books/biology-2e/pages/40-1-overview-of-the-circulatory-system
+15. Setthawong P. et al. (2024) Ultrasonography for non-invasive sex identification and reproductive assessment in Nile tilapia (vent openings, gonad position). https://www.frontiersin.org/journals/veterinary-science/articles/10.3389/fvets.2024.1467158/full
+16. Textbooks used for general teleost anatomy: Helfman G.S., Collette B.B., Facey D.E., Bowen B.W. (2009) *The Diversity of Fishes*, 2nd ed., Wiley-Blackwell; Evans D.H., Claiborne J.B. (eds.) (2006) *The Physiology of Fishes*, 3rd ed., CRC Press.
