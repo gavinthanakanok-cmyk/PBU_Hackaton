@@ -81,9 +81,9 @@
     }
   ],
   "flows": [
-    { "id": "water_ventilation", "kind": "water", "paths": ["water_l", "water_r"], "o2_start": 1.0, "o2_end": 0.15, "speed": 1.0, "label_th": "น้ำเข้าปาก ผ่านเหงือก ออกทางช่องเหงือก", "label_en": "Water in through the mouth, across the gills, out under the operculum" },
-    { "id": "blood_into_gills", "kind": "blood", "paths": ["blood_to_gills_l", "blood_to_gills_r"], "o2_start": 0.35, "o2_end": 0.35, "speed": 1.0, "label_th": "เลือดออกซิเจนต่ำเข้าเหงือก", "label_en": "O2-poor blood into the gills" },
-    { "id": "blood_out_of_gills", "kind": "blood", "paths": ["blood_from_gills_l", "blood_from_gills_r"], "o2_start": 0.95, "o2_end": 0.95, "speed": 0.8, "label_th": "เลือดออกซิเจนสูงออกจากเหงือก", "label_en": "O2-rich blood out of the gills" }
+    { "id": "water_ventilation", "kind": "water", "paths": ["water_l", "water_r"], "o2_start": 1.0, "o2_end": 0.15, "o2_profile": [[0, 1.0], [0.69, 1.0], [0.77, 0.15], [1, 0.15]], "speed": 1.0, "label_th": "น้ำเข้าปาก ผ่านเหงือก ออกทางช่องเหงือก", "label_en": "Water in through the mouth, across the gills, out under the operculum" },
+    { "id": "blood_into_gills", "kind": "blood", "paths": ["blood_to_gills_l", "blood_to_gills_r"], "o2_start": 0.35, "o2_end": 0.35, "o2_profile": [[0, 0.35], [0.89, 0.35], [1, 0.65]], "speed": 1.0, "label_th": "เลือดออกซิเจนต่ำเข้าเหงือก", "label_en": "O2-poor blood into the gills" },
+    { "id": "blood_out_of_gills", "kind": "blood", "paths": ["blood_from_gills_l", "blood_from_gills_r"], "o2_start": 0.95, "o2_end": 0.95, "o2_profile": [[0, 0.65], [0.06, 0.95], [1, 0.95]], "speed": 0.8, "label_th": "เลือดออกซิเจนสูงออกจากเหงือก", "label_en": "O2-rich blood out of the gills" }
   ],
   "steps": [
     {
