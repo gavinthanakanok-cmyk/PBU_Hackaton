@@ -42,6 +42,13 @@ export interface PartIndex {
   bounds: Box3
   /** Part id -> its bounds at load (rest pose, world space). */
   boxes: Map<string, Box3>
+  /**
+   * Part id -> enclosed volume of its meshes at load (world units cubed). Unlike the
+   * box volume this stays small for long thin parts such as vessels (label priority, QA S-6).
+   */
+  volumes: Map<string, number>
+  /** Parts drawn see-through by the model itself (e.g. the buccal and opercular cavities). */
+  translucent: Set<string>
 }
 
 const isMesh = (o: Object3D): o is Mesh => (o as Mesh).isMesh === true
@@ -62,7 +69,7 @@ const c = new Vector3()
  */
 export function buildPartIndex(root: Object3D, parts: PartContent[]): PartIndex {
   const ids = new Set(parts.map((p) => p.id))
-  const index: PartIndex = { objects: new Map(), meshes: new Map(), anchors: new Map(), proxies: new Map(), byObject: new Map(), bounds: new Box3(), boxes: new Map() }
+  const index: PartIndex = { objects: new Map(), meshes: new Map(), anchors: new Map(), proxies: new Map(), byObject: new Map(), bounds: new Box3(), boxes: new Map(), volumes: new Map(), translucent: new Set() }
   root.updateWorldMatrix(true, true)
 
   root.traverse((o) => {
@@ -88,6 +95,11 @@ export function buildPartIndex(root: Object3D, parts: PartContent[]): PartIndex 
         m.userData.__ownMaterial = true
       }
       meshes.push(m)
+      index.volumes.set(id, (index.volumes.get(id) ?? 0) + meshVolume(m))
+      const mats = Array.isArray(m.material) ? m.material : [m.material]
+      // Read once, before the layer runtime fades anything (a cached scene can be indexed again).
+      for (const x of mats) x.userData.__seeThrough ??= x.transparent && x.opacity < 0.95
+      if (mats.some((x) => x.userData.__seeThrough)) index.translucent.add(id)
       if (!biggest || m.geometry.attributes.position.count > biggest.geometry.attributes.position.count) biggest = m
     })
     index.meshes.set(id, meshes)
@@ -140,6 +152,35 @@ export function buildPartIndex(root: Object3D, parts: PartContent[]): PartIndex 
     }
   })
   return index
+}
+
+const va = new Vector3()
+const vb = new Vector3()
+const vc = new Vector3()
+/** Enclosed volume of a mesh in its rest pose (world space), by the divergence theorem; open meshes give an estimate. */
+function meshVolume(mesh: Mesh): number {
+  const g = mesh.geometry
+  const n = g.attributes.position.count
+  const pos = new Float32Array(n * 3)
+  for (let i = 0; i < n; i++) {
+    mesh.localToWorld(mesh.getVertexPosition(i, v))
+    pos[i * 3] = v.x
+    pos[i * 3 + 1] = v.y
+    pos[i * 3 + 2] = v.z
+  }
+  const idx = g.index
+  const tris = idx ? idx.count / 3 : n / 3
+  let vol = 0
+  for (let t = 0; t < tris; t++) {
+    const a = idx ? idx.getX(t * 3) : t * 3
+    const b = idx ? idx.getX(t * 3 + 1) : t * 3 + 1
+    const cc = idx ? idx.getX(t * 3 + 2) : t * 3 + 2
+    va.fromArray(pos, a * 3)
+    vb.fromArray(pos, b * 3)
+    vc.fromArray(pos, cc * 3)
+    vol += va.dot(vb.cross(vc))
+  }
+  return Math.abs(vol) / 6
 }
 
 const CANDIDATES = 8
@@ -241,6 +282,13 @@ const HIGHLIGHT: Record<HighlightKind, { color: Color; mix: number; intensity: n
   system: { color: new Color('#5fe0c0'), mix: 0.35, intensity: 0.2 },
 }
 
+/**
+ * Untextured parts glow mostly in their own colour too (QA S-5): vessels keep
+ * their bright red / dark purple-red, so the oxygen colours stay readable.
+ * The kind still shows through brightness (intensity) and a slight tint.
+ */
+const OWN_HUE = 0.35
+
 type Emissive = Material & { emissive?: Color; emissiveIntensity?: number; color?: Color; map?: Texture | null; emissiveMap?: Texture | null }
 
 /** Apply emissive tints. Parts not in `states` go back to their original look. */
@@ -266,7 +314,7 @@ export function applyHighlights(index: PartIndex, states: Map<string, HighlightK
               }
               if (m.emissiveMap === m.map) m.emissive.copy(WHITE).lerp(h.color, h.mix * 0.35)
               else m.emissive.copy(h.color)
-            } else if (m.color) m.emissive.copy(m.color).lerp(h.color, h.mix)
+            } else if (m.color) m.emissive.copy(m.color).lerp(h.color, h.mix * OWN_HUE)
             else m.emissive.copy(h.color)
             m.emissiveIntensity = textured ? h.intensity * 0.8 : h.intensity
           } else {

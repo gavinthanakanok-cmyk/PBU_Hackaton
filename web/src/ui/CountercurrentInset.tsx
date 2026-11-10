@@ -23,14 +23,15 @@ function profile(counter: boolean) {
   for (let i = 0; i <= N; i++) {
     const x = i / N
     if (counter) {
-      // Constant gap along the whole length: blood leaves (at x = 0) close to the incoming water.
-      water.push(1 - 0.78 * x)
-      blood.push(0.9 - 0.78 * x)
+      // A gap all along the lamella: water gives up about 85 % of its oxygen and blood
+      // leaves (at x = 0) at about 85 %, close to the incoming water (content: more than 80 %).
+      water.push(1 - 0.85 * x)
+      blood.push(0.85 - 0.75 * x)
     } else {
-      // Same direction: the two meet halfway and exchange stops.
-      const k = 1 - Math.exp(-4 * x)
-      water.push(1 - 0.45 * k)
-      blood.push(0.1 + 0.45 * k)
+      // Same direction: the two meet at about 50 % and exchange stops (content: about 50 % at most).
+      const k = 1 - Math.exp(-5 * x)
+      water.push(1 - 0.5 * k)
+      blood.push(0.1 + 0.4 * k)
     }
   }
   return { water, blood }
@@ -60,7 +61,7 @@ export default function CountercurrentInset({ allowCompare, className = '' }: { 
           ))}
         </div>
       )}
-      <svg viewBox={`0 -4 ${W} 200`} className={isCounter ? 'cc-svg is-counter' : 'cc-svg is-concurrent'} role="img" aria-label={isCounter ? th.systems.inset.countercurrent : th.systems.inset.concurrent}>
+      <svg viewBox={`0 -10 ${W} 212`} className={isCounter ? 'cc-svg is-counter' : 'cc-svg is-concurrent'} role="img" aria-label={isCounter ? th.systems.inset.countercurrent : th.systems.inset.concurrent}>
         <defs>
           <linearGradient id={`${gid}-blood`} x1={isCounter ? '1' : '0'} x2={isCounter ? '0' : '1'} y1="0" y2="0">
             <stop offset="0" stopColor={BLOOD_DEOXY} />
@@ -95,10 +96,10 @@ export default function CountercurrentInset({ allowCompare, className = '' }: { 
         {/* graph */}
         <line x1={GX} y1={GY} x2={GX} y2={GY + GH} className="cc-axis" />
         <line x1={GX} y1={GY + GH} x2={GX + GW} y2={GY + GH} className="cc-axis" />
-        <text x={GX - 8} y={GY + GH / 2} textAnchor="middle" className="cc-txt cc-txt--small" transform={`rotate(-90 ${GX - 8} ${GY + GH / 2})`}>
+        <text x={GX - 10} y={GY + GH / 2} textAnchor="middle" className="cc-txt cc-txt--small" transform={`rotate(-90 ${GX - 10} ${GY + GH / 2})`}>
           {th.systems.inset.o2}
         </text>
-        <text x={GX + GW} y={GY + GH + 14} textAnchor="end" className="cc-txt cc-txt--small">
+        <text x={GX + GW} y={GY + GH + 16} textAnchor="end" className="cc-txt cc-txt--small">
           {th.systems.inset.along}
         </text>
         <polyline points={line(p.water)} className="cc-line" stroke="#3aa6d0" />

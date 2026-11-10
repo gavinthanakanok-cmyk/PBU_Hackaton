@@ -1,7 +1,8 @@
 /**
- * Per-lesson configuration of the system simulation mode ("ระบบร่างกาย").
+ * Per-lesson configuration of the system simulations, switched on with the
+ * "แสดงระบบ" checkboxes (specs/tilapia-systems-circ-resp.md section 5).
  * A new body system needs only a content file (content/<animal>/systems/<id>.json),
- * an entry in `systems`, and (until the model has them) stand-in paths.
+ * an entry in `systems`, and its flow paths in the model (path_<id>_<NN> empties).
  */
 import type { CameraPresetId } from '../content/systemTypes'
 
@@ -26,9 +27,21 @@ export interface HeartChamber {
   scale: number
 }
 
+export interface SimSystemDef {
+  /** System id (systems_info). */
+  id: string
+  /** content/<contentPath>.json in the systems schema. */
+  contentPath: string
+  /**
+   * Actions that run whenever the system is checked, besides what the current
+   * step asks for: overlays (e.g. heartbeat) or the base action it needs (e.g. breathe).
+   */
+  actions?: readonly string[]
+}
+
 export interface SimulationDef {
-  /** Systems that have a simulation, in menu order. Other systems in systems_info show "coming soon". */
-  systems: { id: string; contentPath: string }[]
+  /** Systems that have a simulation. Other systems in systems_info only highlight their parts when checked. */
+  systems: SimSystemDef[]
   /** DEV ONLY: per content path, used when the real file is missing or invalid (dev server only). */
   devFixtures?: Record<string, unknown>
   /** Part ids from the systems spec (console warnings only). */
@@ -57,8 +70,9 @@ export interface SimulationDef {
   /** Meshes (by object name) and bones never used to carry stand-in waypoints (e.g. fins that flap). */
   anchorExclude?: { meshes?: RegExp; bones?: readonly string[] }
   /**
-   * TEMPORARY stand-in waypoints (rest-pose world space), used per path id only
-   * while the model has no path_<id>_<NN> empties. See src/dev/.
+   * Fallback stand-in waypoints (rest-pose world space), used per path id only
+   * when the model has no path_<id>_<NN> empties (the current tilapia.glb has
+   * them all, so these stay unused). See src/dev/.
    */
   fallbackPaths?: Record<string, Vec3[]>
 }

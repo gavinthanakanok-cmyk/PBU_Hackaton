@@ -10,6 +10,15 @@ export interface LayerAvailability {
   reason: 'noContent' | 'notInModel' | null
 }
 
+/** One row of the "แสดงระบบ" list. */
+export interface SystemOption {
+  info: SystemInfoEntry
+  /** Has a simulation (flows, actions, steps). */
+  simulated: boolean
+  /** At least one of its parts can be shown. */
+  available: boolean
+}
+
 export interface ViewPanelProps {
   layers: LayerInfo[]
   availability: Record<LayerId, LayerAvailability>
@@ -23,9 +32,11 @@ export interface ViewPanelProps {
   internalOn: boolean
   cut: CutMode
   onCut: (c: CutMode) => void
-  systems: SystemInfoEntry[]
-  system: string | null
-  onSystem: (id: string | null) => void
+  /** Every system of the animal, in content order. */
+  systems: SystemOption[]
+  checked: ReadonlySet<string>
+  onToggleSystem: (id: string) => void
+  onClearSystems: () => void
   mobile: boolean
   onClose: () => void
   /** Reports the panel's height (px) so the 3D view can frame the model above it. */
@@ -38,7 +49,7 @@ export const SKIN_MIN = 0.06
 
 /**
  * "ชั้นและมุมมอง" panel over the 3D stage: layer toggles, skin opacity,
- * zoom fade, cutaway and the system filter. On phones the three groups are
+ * zoom fade, cutaway and the "แสดงระบบ" checkboxes. On phones the three groups are
  * tabs so the panel stays short; on wide screens they are stacked.
  */
 export default function ViewPanel(p: ViewPanelProps) {
@@ -148,20 +159,43 @@ export default function ViewPanel(p: ViewPanelProps) {
   )
 
   const systemSection = (
-    <section className="vp__section">
-      <label className="vp__select">
-        <span className="vp__title">
-          {th.view.system} <span className="vp__en">{th.view.systemEn}</span>
-        </span>
-        <select value={p.system ?? ''} onChange={(e) => p.onSystem(e.target.value || null)}>
-          <option value="">{th.view.allSystems}</option>
-          {p.systems.map((s) => (
-            <option key={s.id} value={s.id}>
-              {s.name_th} ({s.name_en})
-            </option>
-          ))}
-        </select>
-      </label>
+    <section className="vp__section" aria-labelledby="vp-systems">
+      <div className="vp__title-row">
+        <h3 className="vp__title" id="vp-systems">
+          {th.view.systems} <span className="vp__en">{th.view.systemsEn}</span>
+        </h3>
+        {p.checked.size > 0 && (
+          <button type="button" className="vp__clear" onClick={p.onClearSystems}>
+            {th.view.clearSystems}
+          </button>
+        )}
+      </div>
+      <ul className="vp__systems" aria-labelledby="vp-systems">
+        {p.systems.map(({ info, simulated, available }) => {
+          const on = p.checked.has(info.id)
+          return (
+            <li key={info.id}>
+              <label className={`sys-check${on ? ' is-on' : ''}${available ? '' : ' is-disabled'}`}>
+                <input type="checkbox" checked={on} disabled={!available} onChange={() => p.onToggleSystem(info.id)} />
+                <span className="sys-check__box" aria-hidden="true" />
+                <span className="sys-check__text">
+                  <span className="sys-check__th">
+                    {info.name_th}
+                    {simulated && (
+                      <span className="sys-check__sim" title={th.view.simBadgeLabel}>
+                        <span aria-hidden="true">{th.view.simBadge}</span>
+                        <span className="visually-hidden">{th.view.simBadgeLabel}</span>
+                      </span>
+                    )}
+                  </span>
+                  <span className="sys-check__en">{available ? info.name_en : th.view.systemNotInModel}</span>
+                </span>
+              </label>
+            </li>
+          )
+        })}
+      </ul>
+      {p.systems.some((x) => x.simulated) && <p className="vp__hint">{th.view.simHint}</p>}
     </section>
   )
 
@@ -170,7 +204,7 @@ export default function ViewPanel(p: ViewPanelProps) {
       <div className="vp__head">
         {p.mobile ? (
           <div className="vp__tabs" role="tablist" aria-label={th.view.open}>
-            {(['layers', 'cut', 'system'] as const).map((t) => (
+            {(['layers', 'system', 'cut'] as const).map((t) => (
               <button
                 key={t}
                 type="button"
@@ -180,7 +214,7 @@ export default function ViewPanel(p: ViewPanelProps) {
                 onClick={() => setTab(t)}
               >
                 {t === 'layers' ? th.view.tabLayers : t === 'cut' ? th.view.tabCut : th.view.tabSystem}
-                {t === 'system' && p.system && <span className="vp__dot" aria-hidden="true" />}
+                {t === 'system' && p.checked.size > 0 && <span className="vp__count">{p.checked.size}</span>}
                 {t === 'cut' && p.cut !== 'none' && <span className="vp__dot" aria-hidden="true" />}
               </button>
             ))}
@@ -196,8 +230,8 @@ export default function ViewPanel(p: ViewPanelProps) {
       </div>
       <div className="vp__body">
         {show('layers') && layersSection}
-        {show('cut') && cutSection}
         {show('system') && systemSection}
+        {show('cut') && cutSection}
       </div>
     </div>
   )

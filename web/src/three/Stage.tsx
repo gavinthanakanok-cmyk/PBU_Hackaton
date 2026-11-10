@@ -354,9 +354,11 @@ export default function Stage(props: StageProps) {
     if (!index) return []
     // QA N-16: when there are more labels than fit, the selected and highlighted parts win,
     // then (within a layer, inner layers first) the bigger parts (rest-pose box volume).
+    // Size = enclosed mesh volume, so thin vessels rank low; see-through volumes (cavities) rank last (QA S-6).
     const size = new Map<string, number>()
-    for (const [id, b] of index.boxes) size.set(id, (b.max.x - b.min.x) * (b.max.y - b.min.y) * (b.max.z - b.min.z))
+    for (const [id, b] of index.boxes) size.set(id, index.volumes.get(id) || (b.max.x - b.min.x) * (b.max.y - b.min.y) * (b.max.z - b.min.z))
     const boosted = (id: string) => boostIds.has(id)
+    const minor = (id: string) => index.translucent.has(id)
     return content.parts
       .filter((p) => labelIds.has(p.id) && index.anchors.has(p.id) && view.visible[p.layer])
       .map((p) => ({ id: p.id, text: p.name_th, layer: p.layer, anchors: index.anchors.get(p.id)!, emphasis: p.id === emphasisId, boost: boosted(p.id) }))
@@ -364,6 +366,7 @@ export default function Stage(props: StageProps) {
         (a, b) =>
           Number(b.emphasis) - Number(a.emphasis) ||
           Number(b.boost) - Number(a.boost) ||
+          Number(minor(a.id)) - Number(minor(b.id)) ||
           LAYER_RENDER_ORDER[a.layer] - LAYER_RENDER_ORDER[b.layer] ||
           (size.get(b.id) ?? 0) - (size.get(a.id) ?? 0),
       )

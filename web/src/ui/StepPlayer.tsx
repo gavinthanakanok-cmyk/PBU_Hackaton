@@ -12,6 +12,7 @@ export default function StepPlayer({
   speed,
   onSpeed,
   compact,
+  noSpeed = false,
 }: {
   player: StepPlayerState
   steps: StepDef[]
@@ -19,6 +20,8 @@ export default function StepPlayer({
   onSpeed: (s: number) => void
   /** Phones: speed is one button that cycles. */
   compact: boolean
+  /** Leave the speed out (another control on screen already sets it). */
+  noSpeed?: boolean
 }) {
   const { index, count, autoPlay, paused } = player
   const running = autoPlay && !paused
@@ -40,7 +43,7 @@ export default function StepPlayer({
         <button type="button" className="sp-btn" onClick={player.next} disabled={index >= count - 1} aria-label={th.systems.next} title={th.systems.next}>
           <IconChevronRight />
         </button>
-        {compact ? (
+        {noSpeed ? null : compact ? (
           <button
             type="button"
             className="sp-btn sp-btn--speed"

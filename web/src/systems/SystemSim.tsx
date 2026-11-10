@@ -1,5 +1,5 @@
 /**
- * The 3D side of the system simulation mode, mounted inside the Canvas:
+ * The 3D side of the system simulations, mounted inside the Canvas while a simulated system is checked:
  * flow paths (from the model or stand-ins), the particles, the breathing pump
  * timing, and the heartbeat (the model's action, or a code pulse of the
  * chambers while the model has none).
@@ -7,10 +7,10 @@
 import { useFrame } from '@react-three/fiber'
 import { useEffect, useMemo, useRef } from 'react'
 import type { Object3D } from 'three'
-import type { FlowDef } from '../content/systemTypes'
 import type { PartIndex } from '../three/partIndex'
 import type { AnimationClock } from '../three/types'
 import { BreathCurve } from './breath'
+import type { FlowDraw } from './combine'
 import FlowParticles, { type FlowTiming } from './FlowParticles'
 import { bump, HeartPulse } from './heart'
 import { PathRig } from './paths'
@@ -22,9 +22,9 @@ export interface SystemSimProps {
   def: SimulationDef
   /** Every path id any system's flows use (resolved once per model). */
   pathIds: readonly string[]
-  /** Flows of the current step. */
-  flows: FlowDef[]
-  /** The step asks for the heartbeat. */
+  /** Flows of every shown system (see combineFlows). */
+  flows: FlowDraw[]
+  /** A shown system or the current step asks for the heartbeat. */
   heartOn: boolean
   /** Actions the model has. */
   modelAnimations: readonly string[]

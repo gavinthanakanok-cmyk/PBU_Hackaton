@@ -54,7 +54,7 @@ export interface LessonDef {
    * or is invalid. Dev server only (dropped from production builds).
    */
   devFixtures?: Record<string, unknown>
-  /** System simulation mode ("ระบบร่างกาย"): systems, camera presets, heart and breathing setup. */
+  /** System simulations (the "แสดงระบบ" checkboxes): simulated systems, camera presets, heart and breathing setup. */
   simulation?: SimulationDef
   /**
    * DEV ONLY. Rendered when the model file is not there yet, or with
@@ -136,8 +136,9 @@ export const LESSONS: LessonDef[] = [
     revealPoses: { gill: { action: 'breathe', time: TILAPIA_BREATHE_OPERCULUM_OPEN_TIME } },
     simulation: {
       systems: [
-        { id: 'circulatory', contentPath: 'tilapia/systems/circulatory' },
-        { id: 'respiratory', contentPath: 'tilapia/systems/respiratory' },
+        // Spec section 5: blood particles and the heartbeat / water particles and breathing.
+        { id: 'circulatory', contentPath: 'tilapia/systems/circulatory', actions: ['heartbeat'] },
+        { id: 'respiratory', contentPath: 'tilapia/systems/respiratory', actions: ['breathe'] },
       ],
       devFixtures: import.meta.env.DEV
         ? { 'tilapia/systems/circulatory': tilapiaCirculatoryFixture, 'tilapia/systems/respiratory': tilapiaRespiratoryFixture }
@@ -180,7 +181,8 @@ export const LESSONS: LessonDef[] = [
       // water_l in reference C-3: the gill slit (NN 12) is at 0.69 of the length, the opercular cavity (NN 14) at 0.77.
       waterZones: { gills: 0.69, cavity: 0.77 },
       anchorExclude: { meshes: /^fin_/, bones: ['b_pect_l', 'b_pect_r', 'b_pelv_l', 'b_pelv_r'] },
-      fallbackPaths: TILAPIA_FALLBACK_PATHS,
+      // tilapia.glb has every path_<id>_<NN>; the stand-ins are a dev-only fallback (dropped from production builds).
+      fallbackPaths: import.meta.env.DEV ? TILAPIA_FALLBACK_PATHS : undefined,
     },
     devFixtures: import.meta.env.DEV ? { 'tilapia/external': tilapiaExternalFixture, 'tilapia/internal': tilapiaInternalFixture } : undefined,
     DevPlaceholder: import.meta.env.DEV ? lazy(() => import('./dev/PlaceholderFish')) : undefined,

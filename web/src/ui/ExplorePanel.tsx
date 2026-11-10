@@ -101,16 +101,17 @@ export function PartDetail({
   animationName,
   onShowAnimation,
   systems,
-  activeSystem,
-  onSystem,
+  checked,
+  onToggleSystem,
 }: {
   part: PartContent
   level: Level
   animationName: string | null
   onShowAnimation: (() => void) | null
   systems: SystemInfoEntry[]
-  activeSystem: string | null
-  onSystem: (id: string | null) => void
+  /** Systems shown with the "แสดงระบบ" checkboxes; the chips toggle them. */
+  checked: ReadonlySet<string>
+  onToggleSystem: (id: string) => void
 }) {
   const text = part[level]
   const partSystems = part.systems.map((id) => systems.find((s) => s.id === id)).filter((s): s is SystemInfoEntry => !!s)
@@ -148,9 +149,9 @@ export function PartDetail({
               <button
                 key={s.id}
                 type="button"
-                className={s.id === activeSystem ? 'chip chip--system is-on' : 'chip chip--system'}
-                aria-pressed={s.id === activeSystem}
-                onClick={() => onSystem(s.id === activeSystem ? null : s.id)}
+                className={checked.has(s.id) ? 'chip chip--system is-on' : 'chip chip--system'}
+                aria-pressed={checked.has(s.id)}
+                onClick={() => onToggleSystem(s.id)}
               >
                 {s.name_th}
                 <span className="en">{s.name_en}</span>
@@ -176,35 +177,25 @@ export interface ExploreArgs {
   visible: Record<LayerId, boolean>
   /** Systems that have parts in the model. */
   systems: SystemInfoEntry[]
-  system: string | null
-  onSystem: (id: string | null) => void
-  /** Switch on these layers (e.g. those holding the chosen system's hidden parts). */
-  onShowLayers: (layers: LayerId[]) => void
+  /** Checked systems: the part list and prev / next stay within their parts. */
+  checked: ReadonlySet<string>
+  /** Union of the checked systems' parts, or null when none is checked. */
+  members: ReadonlySet<string> | null
+  onToggleSystem: (id: string) => void
 }
 
+/** Explore mode: the part list (no system checked) or one part's detail. */
 export function explorePanel(a: ExploreArgs) {
-  const { content, level, selected, onSelect, visible, system } = a
-  const sys = system ? (content.systems_info.find((s) => s.id === system) ?? null) : null
-  const inSystem = (p: PartContent) => !sys || p.systems.includes(sys.id)
-  const inModel = (p: PartContent) => !a.modelPartIds || a.modelPartIds.has(p.id)
+  const { content, level, selected, onSelect, visible, members } = a
+  const inShown = (p: PartContent) => !members || members.has(p.id)
   // Navigation order: visible layers outer to inner, then content order.
-  const navParts = content.layers.flatMap((l) => (visible[l.id] ? content.parts.filter((p) => p.layer === l.id && inSystem(p)) : []))
+  const navParts = content.layers.flatMap((l) => (visible[l.id] ? content.parts.filter((p) => p.layer === l.id && inShown(p)) : []))
   const part = selected ? (content.parts.find((p) => p.id === selected) ?? null) : null
 
   if (!part) {
-    const hidden = sys ? content.parts.filter((p) => inSystem(p) && inModel(p) && !visible[p.layer]) : []
-    const hiddenLayers = [...new Set(hidden.map((p) => p.layer))]
     const hasHiddenLayers = content.layers.some((l) => !visible[l.id])
     return {
-      header: sys ? (
-        <div className="ph">
-          <p className="ph__eyebrow">
-            {th.explore.systemEyebrow} · {sys.name_en}
-          </p>
-          <h2 className="ph__title">{sys.name_th}</h2>
-          <p className="ph__hint">{th.explore.hintShort}</p>
-        </div>
-      ) : (
+      header: (
         <div className="ph">
           <p className="ph__eyebrow">
             {content.animal.name_en} · <i>{content.animal.scientific}</i>
@@ -217,47 +208,15 @@ export function explorePanel(a: ExploreArgs) {
       ),
       body: (
         <>
-          {sys ? (
-            <>
-              {sys[level] && (
-                <p className="intro" lang="th">
-                  {sys[level]}
-                </p>
-              )}
-              <button type="button" className="btn btn--small" onClick={() => a.onSystem(null)}>
-                {th.explore.clearSystem}
-              </button>
-              <h3 className="section-title">{th.explore.partsInSystem}</h3>
-            </>
-          ) : (
-            <>
-              {content.intro[level].map((t, i) => (
-                <p key={i} className="intro" lang="th">
-                  {t}
-                </p>
-              ))}
-              <h3 className="section-title">{th.explore.partList}</h3>
-            </>
-          )}
-          <LayeredPartList
-            content={content}
-            parts={content.parts.filter(inSystem)}
-            visible={visible}
-            level={level}
-            onSelect={onSelect}
-            modelPartIds={a.modelPartIds}
-          />
-          {hidden.length > 0 ? (
-            <div className="note note--action">
-              <span>{th.explore.hiddenMembers(hidden.length)}</span>
-              <button type="button" className="btn btn--small" onClick={() => a.onShowLayers(hiddenLayers)}>
-                {th.explore.showHidden}
-              </button>
-            </div>
-          ) : (
-            hasHiddenLayers && <p className="note">{th.explore.hiddenLayersNote}</p>
-          )}
-          {!sys && <SourceList sources={content.sources} />}
+          {content.intro[level].map((t, i) => (
+            <p key={i} className="intro" lang="th">
+              {t}
+            </p>
+          ))}
+          <h3 className="section-title">{th.explore.partList}</h3>
+          <LayeredPartList content={content} parts={content.parts} visible={visible} level={level} onSelect={onSelect} modelPartIds={a.modelPartIds} />
+          {hasHiddenLayers && <p className="note">{th.explore.hiddenLayersNote}</p>}
+          <SourceList sources={content.sources} />
         </>
       ),
     }
@@ -291,8 +250,8 @@ export function explorePanel(a: ExploreArgs) {
           animationName={anim ? anim.name_th : null}
           onShowAnimation={canPlay ? () => a.onShowAnimation(anim!.id) : null}
           systems={a.systems}
-          activeSystem={system}
-          onSystem={a.onSystem}
+          checked={a.checked}
+          onToggleSystem={a.onToggleSystem}
         />
         <nav className="detail-nav" aria-label={th.explore.partList}>
           {list.length > 1 && (

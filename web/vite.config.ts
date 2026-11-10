@@ -41,5 +41,14 @@ export default defineConfig(({ mode }) => ({
   },
   build: {
     chunkSizeWarningLimit: 1500,
+    rolldownOptions: {
+      output: {
+        // three.js is shared by the main bundle and the lazy simulation chunks; give it its own,
+        // clearly named chunk instead of one named after whichever module pulled it in (QA S-8).
+        codeSplitting: {
+          groups: [{ name: 'three-vendor', test: /[\\/]node_modules[\\/]three[\\/]/ }],
+        },
+      },
+    },
   },
 }))

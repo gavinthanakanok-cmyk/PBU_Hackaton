@@ -14,6 +14,9 @@ export function animatePanel({
   onOpenPart,
   modelKind,
   playback,
+  systemsHeader,
+  systemsBody,
+  compactHeader = false,
 }: {
   content: LessonContent
   level: Level
@@ -26,6 +29,11 @@ export function animatePanel({
   modelKind: ModelKind | null
   /** Phones: play / speed controls shown in the sheet header so they never cover the fish (QA I-4). */
   playback?: ReactNode
+  /** Checked simulated systems: their step player (header) and step text (body), shown with the animation. */
+  systemsHeader?: ReactNode
+  systemsBody?: ReactNode
+  /** Phones with a system shown: drop the animation title from the peek (the list in the body shows it). */
+  compactHeader?: boolean
 }) {
   const anim = content.animations.find((a) => a.id === active) ?? null
   const part = selected ? content.parts.find((p) => p.id === selected) : null
@@ -34,9 +42,16 @@ export function animatePanel({
   return {
     header: (
       <div className="ph">
-        <p className="ph__eyebrow">{anim ? anim.name_en : th.animate.choose}</p>
-        <h2 className="ph__title">{anim ? anim.name_th : th.animate.choose}</h2>
+        {compactHeader ? (
+          <h2 className="visually-hidden">{anim ? anim.name_th : th.animate.choose}</h2>
+        ) : (
+          <>
+            <p className="ph__eyebrow">{anim ? anim.name_en : th.animate.choose}</p>
+            <h2 className="ph__title">{anim ? anim.name_th : th.animate.choose}</h2>
+          </>
+        )}
         {playback}
+        {systemsHeader && <div className="ph__systems">{systemsHeader}</div>}
       </div>
     ),
     body: (
@@ -90,6 +105,8 @@ export function animatePanel({
             )}
           </>
         )}
+
+        {systemsBody && <section className="animate-systems">{systemsBody}</section>}
 
         {part && (
           <section className="mini-card">

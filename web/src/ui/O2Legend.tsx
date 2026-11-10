@@ -1,5 +1,5 @@
 import { th } from '../i18n/th'
-import { BLOOD_DEOXY, BLOOD_OXY, WATER } from '../systems/colors'
+import { BLOOD_DEOXY, BLOOD_OXY, WATER, WATER_DEPLETED } from '../systems/colors'
 
 /** Colour key for the flow particles: blood low to high oxygen, and water. */
 export default function O2Legend({ water }: { water: boolean }) {
@@ -15,6 +15,8 @@ export default function O2Legend({ water }: { water: boolean }) {
         <span className="o2-legend__water">
           <span className="o2-legend__dot" style={{ background: WATER }} aria-hidden="true" />
           {th.systems.legend.water}
+          <span className="o2-legend__dot" style={{ background: WATER_DEPLETED }} aria-hidden="true" />
+          {th.systems.legend.waterUsed}
         </span>
       )}
     </div>

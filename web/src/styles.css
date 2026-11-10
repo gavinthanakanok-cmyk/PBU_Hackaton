@@ -516,7 +516,8 @@ a {
   display: inline-flex;
   flex-direction: column;
   align-items: flex-start;
-  min-height: 40px;
+  justify-content: center;
+  min-height: 44px;
   padding: 5px 12px;
   border: 1px solid var(--line);
   border-radius: 12px;
@@ -1424,24 +1425,6 @@ a {
   border-style: dashed;
 }
 
-.vp__select {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.vp__select select {
-  width: 100%;
-  min-height: 44px;
-  padding: 6px 10px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--surface);
-  font: inherit;
-  font-size: 0.9rem;
-  color: var(--ink);
-}
-
 .vp__tabs {
   flex: 1;
   display: flex;
@@ -1488,7 +1471,8 @@ a {
     right: 8px;
     bottom: 8px;
     width: auto;
-    max-height: calc(100% - 70px);
+    /* Spec section 5: the 3D area is never more than half covered. */
+    max-height: min(calc(100% - 70px), 50%);
   }
   .vp__head {
     padding: 4px 4px 4px 6px;
@@ -1581,7 +1565,7 @@ a {
   gap: 6px 10px;
 }
 
-/* ---------- system simulation mode ---------- */
+/* ---------- system simulations (step player, flows, inset) ---------- */
 .sys-picker {
   flex: none;
   display: flex;
@@ -1599,10 +1583,6 @@ a {
   cursor: not-allowed;
   color: var(--ink-3);
   background: var(--surface-2);
-}
-.sys-picker .badge--soon {
-  font-size: 0.68rem;
-  margin-top: 2px;
 }
 
 .step-player {
@@ -1785,6 +1765,7 @@ a {
 }
 .o2-legend__water {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 6px;
 }
@@ -1794,7 +1775,7 @@ a {
   border-radius: 50%;
   border: 1px solid #4aa8cc;
 }
-.mode-systems .gesture-hint {
+.has-sim .gesture-hint {
   display: none;
 }
 
@@ -1808,7 +1789,7 @@ a {
 .cc-inset--stage {
   position: absolute;
   left: 12px;
-  bottom: 104px;
+  bottom: 116px;
   z-index: 9;
   width: 260px;
   box-shadow: var(--shadow);
@@ -1828,7 +1809,7 @@ a {
   margin: 6px 0;
 }
 .cc-inset__toggle .chip {
-  min-height: 36px;
+  min-height: 44px;
   padding: 3px 10px;
   font-size: 0.82rem;
 }
@@ -1841,8 +1822,9 @@ a {
   width: 100%;
   height: auto;
 }
+/* 13.5 user units: at least 12 px on screen at the inset's smallest width (QA S-9). */
 .cc-txt {
-  font-size: 10px;
+  font-size: 13.5px;
   fill: var(--ink-2);
   font-weight: 600;
 }
@@ -1850,7 +1832,8 @@ a {
   fill: #fff;
 }
 .cc-txt--small {
-  font-size: 8.5px;
+  font-size: 13.5px;
+  font-weight: 500;
 }
 .cc-txt--water {
   fill: #2a86ad;
@@ -1907,7 +1890,7 @@ a {
 
 @media (max-width: 899px) {
   /* The step player lives in the sheet's peek; the open sheet stays under half the screen. */
-  .layout.mode-systems {
+  .layout.has-sim {
     --sheet-h: min(46dvh, 420px);
   }
   .ph--systems .ph__eyebrow {
@@ -1927,4 +1910,209 @@ a {
     padding: 5px 8px;
     font-size: 0.68rem;
   }
+}
+
+/* ---------- "แสดงระบบ" checkboxes (spec section 5) ---------- */
+.vp__title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.vp__clear {
+  min-height: 44px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--accent-strong);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.vp__clear:hover {
+  background: var(--accent-soft);
+}
+.vp__count {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 99px;
+  background: var(--warm);
+  color: #fff;
+  font-size: 0.7rem;
+  line-height: 18px;
+}
+.vp__systems {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.vp__systems li {
+  display: flex;
+}
+.sys-check {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  line-height: 1.25;
+  cursor: pointer;
+}
+.sys-check input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.sys-check__box {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border: 2px solid #8aa9b5;
+  border-radius: 6px;
+  background: #fff;
+}
+.sys-check.is-on {
+  border-color: #1f8f73;
+  background: #e6f7f1;
+}
+.sys-check.is-on .sys-check__box {
+  border-color: #1f8f73;
+  background: #1f8f73 no-repeat center / 14px
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3L13 4.5' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+.sys-check input:focus-visible + .sys-check__box {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.sys-check.is-disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+  background: var(--surface-2);
+}
+.sys-check__text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.sys-check__th {
+  font-weight: 600;
+  font-size: 0.84rem;
+  overflow-wrap: anywhere;
+}
+.sys-check__en {
+  font-size: 0.7rem;
+  color: var(--ink-3);
+}
+.sys-check__sim,
+.badge--sim {
+  display: inline-block;
+  margin-left: 4px;
+  vertical-align: 1px;
+  padding: 0 6px;
+  border-radius: 99px;
+  background: #fff1d6;
+  border: 1px solid #e9b44c;
+  color: #8a5a00;
+  font-size: 0.66rem;
+  font-weight: 700;
+  line-height: 1.6;
+}
+.badge--sim {
+  margin-left: 6px;
+}
+
+/* Info panel while systems are shown. */
+.sys-picker {
+  align-items: center;
+}
+.sys-picker__label {
+  flex: none;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.ph__systems {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--line);
+}
+.ph__subtitle {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.animate-systems {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.shown-systems {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.shown-systems__item p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+.shown-systems__name {
+  font-weight: 700;
+}
+.shown-systems__name .en {
+  font-weight: 400;
+  color: var(--ink-3);
+  font-size: 0.78rem;
+}
+
+@media (max-width: 899px) {
+  .vp__systems {
+    gap: 4px;
+  }
+  .sys-check {
+    min-height: 44px;
+    padding: 4px 6px;
+    gap: 6px;
+  }
+  .sys-check__th {
+    font-size: 0.78rem;
+  }
+  .sys-check__en {
+    display: none;
+  }
+  .sys-check__box {
+    width: 18px;
+    height: 18px;
+  }
+  .ph__systems {
+    margin-top: 4px;
+    padding-top: 4px;
+  }
+  .ph--systems .ph__subtitle {
+    font-size: 0.95rem;
+  }
+}
+
+/* The play icon must not shrink when the label is long (desktop step player). */
+.sp-btn svg {
+  flex: none;
 }

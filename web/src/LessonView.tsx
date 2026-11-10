@@ -1,47 +1,44 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { LoadedContent } from './content/load'
-import { LAYER_IDS, type LayerId, type Level } from './content/types'
+import type { StepDef } from './content/systemTypes'
+import { LAYER_IDS, type LayerId, type Level, type PartContent } from './content/types'
 import { MOBILE_QUERY, HOVER_QUERY, useMediaQuery } from './hooks/useMediaQuery'
 import { th } from './i18n/th'
 import type { LessonDef } from './registry'
+import { combineActions, combineFlows, pickBaseAction } from './systems/combine'
 import { useStepPlayer } from './systems/useStepPlayer'
 import type { CutMode, ViewParams } from './three/layers'
 import Stage, { type CameraRequest, type ModelInfo, type SceneContext } from './three/Stage'
 import type { HighlightKind } from './three/types'
 import { animatePanel } from './ui/AnimatePanel'
 import O2Legend from './ui/O2Legend'
-import { systemsPanel } from './ui/SystemsPanel'
+import { SystemOverview, systemsPanel, SystemStepBody, SystemStepHeader, type SystemsArgs } from './ui/SystemsPanel'
 import { explorePanel } from './ui/ExplorePanel'
 import Segmented from './ui/Segmented'
 import Sheet from './ui/Sheet'
 import StageOverlay, { Playback } from './ui/StageOverlay'
-import ViewPanel, { type LayerAvailability } from './ui/ViewPanel'
+import ViewPanel, { type LayerAvailability, type SystemOption } from './ui/ViewPanel'
 
-type Mode = 'explore' | 'animate' | 'systems'
+type Mode = 'explore' | 'animate'
 
-// System-mode 3D code and the inset load on demand (QA N-17: smaller first bundle).
+// Simulation 3D code and the inset load on demand (QA N-17: smaller first bundle).
 const SystemSim = lazy(() => import('./systems/SystemSim'))
 const CountercurrentInset = lazy(() => import('./ui/CountercurrentInset'))
 
-/** Skin opacity while a system simulation is on (spec section 5: about 25 %). */
+/** Skin opacity once the first system is checked (spec section 5: about 25 %). */
 const SIM_SKIN_OPACITY = 0.25
 const NO_IDS: readonly string[] = []
-
-/** View settings the simulation mode changes on entry and puts back on exit. */
-interface ViewSnapshot {
-  layersOn: Record<LayerId, boolean>
-  skinOpacity: number
-  zoomFadeOn: boolean
-  cut: CutMode
-  system: string | null
-  viewOpen: boolean
-}
+const NO_STEPS: StepDef[] = []
 
 /** Spec section 5: only skin and fins are on at first. */
 const DEFAULT_LAYERS: Record<LayerId, boolean> = { skin: true, muscle: false, skeleton: false, organ: false }
 const INTERNAL: LayerId[] = ['muscle', 'skeleton', 'organ']
 
-/** One animal: all its content files in a single view with layers, cutaways and a system filter. */
+/**
+ * One animal: all its content files in a single view with layers, cutaways
+ * and the "แสดงระบบ" checkboxes. Checked systems highlight their parts; those
+ * with a simulation also run their flows and actions, in both modes.
+ */
 export default function LessonView({ lesson, loaded, level }: { lesson: LessonDef; loaded: LoadedContent; level: Level }) {
   const { content } = loaded
   const mobile = useMediaQuery(MOBILE_QUERY)
@@ -63,18 +60,29 @@ export default function LessonView({ lesson, loaded, level }: { lesson: LessonDe
   const [skinOpacity, setSkinOpacity] = useState(1)
   const [zoomFadeOn, setZoomFadeOn] = useState(true)
   const [cut, setCut] = useState<CutMode>('none')
-  const [system, setSystemState] = useState<string | null>(null)
   const [viewOpen, setViewOpen] = useState(() => !window.matchMedia(MOBILE_QUERY).matches)
   const [panelH, setPanelH] = useState(0)
+
+  // ----- shown systems ("แสดงระบบ") -----
+  /** Checked system ids, in the order they were checked. */
+  const [checked, setChecked] = useState<string[]>([])
+  const checkedSet = useMemo(() => new Set(checked), [checked])
+  /** Skin value before the first check, put back after the last uncheck. */
+  const skinBefore = useRef<number | null>(null)
+  /** Layers switched on for the checked systems (not by the learner), switched off again when no longer needed. */
+  const autoLayers = useRef(new Set<LayerId>())
+  /** A step camera preset moved the view since the first check. */
+  const camMoved = useRef(false)
 
   // ----- system simulation -----
   const sim = lesson.simulation
   const sims = loaded.sims
-  const [simId, setSimId] = useState<string | null>(() => sims[0]?.system.id ?? null)
-  const activeSim = sims.find((x) => x.system.id === simId) ?? null
-  const player = useStepPlayer(activeSim?.steps ?? [], level, speed)
-  const step = mode === 'systems' ? player.step : null
-  const snapshot = useRef<ViewSnapshot | null>(null)
+  const checkedSims = useMemo(() => sims.filter((x) => checkedSet.has(x.system.id)), [sims, checkedSet])
+  const [readId, setReadId] = useState<string | null>(null)
+  const readSim = checkedSims.find((x) => x.system.id === readId) ?? checkedSims[0] ?? null
+  const player = useStepPlayer(readSim?.steps ?? NO_STEPS, level, speed)
+  const step = readSim ? player.step : null
+  const simOn = !!sim && checkedSims.length > 0
   const [camKey, setCamKey] = useState(0)
 
   const availableAnimations = useMemo(
@@ -118,66 +126,133 @@ export default function LessonView({ lesson, loaded, level }: { lesson: LessonDe
     setLayersOn((cur) => (ids.every((id) => cur[id]) ? cur : { ...cur, ...Object.fromEntries(ids.map((id) => [id, true])) }))
   }, [])
 
-  /** Systems with at least one part that can be shown. */
-  const systems = useMemo(
+  /** A part can be shown: its layer exists and (once loaded) the model has it. */
+  const showable = useCallback(
+    (p: PartContent) => availability[p.layer].available && (!modelPartIds || modelPartIds.has(p.id)),
+    [availability, modelPartIds],
+  )
+  /** One row per system of the animal (spec section 5); those with no showable part are disabled. */
+  const systemOptions: SystemOption[] = useMemo(
     () =>
-      content.systems_info.filter((s) =>
-        content.parts.some((p) => p.systems.includes(s.id) && availability[p.layer].available && (!modelPartIds || modelPartIds.has(p.id))),
-      ),
-    [content, availability, modelPartIds],
+      content.systems_info.map((info) => ({
+        info,
+        simulated: !!sim && sims.some((x) => x.system.id === info.id),
+        available: content.parts.some((p) => p.systems.includes(info.id) && showable(p)),
+      })),
+    [content, sim, sims, showable],
   )
-  const filterMembers = useMemo(() => (system ? new Set(content.parts.filter((p) => p.systems.includes(system)).map((p) => p.id)) : null), [content, system])
-  /** Simulation: the parts that belong to the system (others are ghosted, except what the step points at). */
-  const membersOf = useCallback(
-    (id: string | null) => (sims.some((x) => x.system.id === id) ? new Set(content.parts.filter((p) => p.systems.includes(id!)).map((p) => p.id)) : null),
-    [sims, content],
-  )
-  const simMembers = useMemo(() => membersOf(simId), [membersOf, simId])
-  const systemMembers = mode === 'systems' ? simMembers : filterMembers
+  const systems = useMemo(() => systemOptions.filter((o) => o.available).map((o) => o.info), [systemOptions])
+  const checkedInfo = useMemo(() => content.systems_info.filter((s) => checkedSet.has(s.id)), [content, checkedSet])
 
-  /** Choosing a system also switches on the layers that hold its parts. */
-  const setSystem = useCallback(
-    (id: string | null) => {
-      setSystemState(id)
-      if (id) showLayers([...new Set(content.parts.filter((p) => p.systems.includes(id) && availability[p.layer].available).map((p) => p.layer))])
-    },
-    [content, availability, showLayers],
+  /** Union of the checked systems' parts; the rest is ghosted. Null when nothing is checked. */
+  const members = useMemo(
+    () => (checkedSet.size ? new Set(content.parts.filter((p) => p.systems.some((id) => checkedSet.has(id))).map((p) => p.id)) : null),
+    [content, checkedSet],
   )
+
+  /** Layers that hold these parts (only layers that can be switched on). */
+  const layersOf = useCallback(
+    (ids: Iterable<string>) => {
+      const ls = new Set<LayerId>()
+      for (const id of ids) {
+        const p = partById.get(id)
+        if (p && showable(p)) ls.add(p.layer)
+      }
+      return ls
+    },
+    [partById, showable],
+  )
+  const systemParts = useCallback(
+    (ids: readonly string[]) => content.parts.filter((p) => p.systems.some((s) => ids.includes(s))).map((p) => p.id),
+    [content],
+  )
+
+  /** Switch on layers for the shown systems, remembering which ones were off. */
+  const autoShow = useCallback(
+    (ls: Iterable<LayerId>) => {
+      const off = [...ls].filter((id) => !layersOn[id])
+      if (!off.length) return
+      for (const id of off) autoLayers.current.add(id)
+      setLayersOn((cur) => ({ ...cur, ...Object.fromEntries(off.map((id) => [id, true])) }))
+    },
+    [layersOn],
+  )
+  /** Switch off the auto layers that the remaining systems (and the selected part) no longer need. */
+  const releaseLayers = (remaining: readonly string[]) => {
+    const keep = layersOf(systemParts(remaining))
+    const sel = selected ? partById.get(selected) : null
+    if (sel) keep.add(sel.layer)
+    const drop = [...autoLayers.current].filter((id) => !keep.has(id))
+    if (!drop.length) return
+    for (const id of drop) autoLayers.current.delete(id)
+    setLayersOn((cur) => ({ ...cur, ...Object.fromEntries(drop.map((id) => [id, false])) }))
+  }
+
+  /** Read this system's steps from the first one, and move the camera to its preset. */
+  const startReading = (id: string | null) => {
+    setReadId(id)
+    player.reset()
+    if (id) setCamKey((k) => k + 1)
+  }
+
+  /** Nothing checked any more: back to the normal view (skin value, layers and camera from before). */
+  const restoreView = () => {
+    releaseLayers([])
+    autoLayers.current.clear()
+    if (skinBefore.current !== null) setSkinOpacity(skinBefore.current)
+    skinBefore.current = null
+    if (camMoved.current) setResetSignal((n) => n + 1)
+    camMoved.current = false
+  }
+
+  const isSim = (id: string) => !!sim && sims.some((x) => x.system.id === id)
+
+  const toggleSystem = (id: string) => {
+    const on = !checkedSet.has(id)
+    const next = on ? [...checked, id] : checked.filter((x) => x !== id)
+    if (on) {
+      if (!checked.length) {
+        skinBefore.current = skinOpacity
+        autoLayers.current.clear()
+        setSkinOpacity(Math.min(skinOpacity, SIM_SKIN_OPACITY))
+      }
+      autoShow(layersOf(systemParts([id])))
+      if (isSim(id)) startReading(id)
+    } else {
+      if (readSim?.system.id === id) startReading([...next].reverse().find(isSim) ?? null)
+      if (next.length) releaseLayers(next)
+      else restoreView()
+    }
+    setChecked(next)
+  }
+
+  const clearSystems = () => {
+    if (!checked.length) return
+    setChecked([])
+    setReadId(null)
+    player.reset()
+    restoreView()
+  }
+
+  const chooseRead = (id: string) => {
+    if (id !== readSim?.system.id && checkedSims.some((x) => x.system.id === id)) startReading(id)
+  }
 
   const stepHighlight = step?.highlight ?? NO_IDS
   const liftIds = useMemo(() => (stepHighlight.length ? new Set(stepHighlight) : null), [stepHighlight])
   const contextIds = useMemo(() => {
-    const out = stepHighlight.filter((id) => !simMembers?.has(id))
+    const out = stepHighlight.filter((id) => !members?.has(id))
     return out.length ? new Set(out) : null
-  }, [stepHighlight, simMembers])
+  }, [stepHighlight, members])
   const view: ViewParams = useMemo(
-    () => ({ visible, skinOpacity, systemMembers, cut, liftIds, contextIds }),
-    [visible, skinOpacity, systemMembers, cut, liftIds, contextIds],
+    () => ({ visible, skinOpacity, systemMembers: members, cut, liftIds, contextIds }),
+    [visible, skinOpacity, members, cut, liftIds, contextIds],
   )
 
   // A step may point at parts in a layer that is off (e.g. muscles that receive blood): switch it on.
   useEffect(() => {
-    if (!stepHighlight.length) return
-    const ls = new Set<LayerId>()
-    for (const id of stepHighlight) {
-      const p = partById.get(id)
-      if (p && availability[p.layer].available && (!modelPartIds || modelPartIds.has(id))) ls.add(p.layer)
-    }
-    if (ls.size) showLayers([...ls])
-  }, [stepHighlight, partById, availability, modelPartIds, showLayers])
-
-  /** Layers that hold a simulated system's parts, plus the (ghosted) skin. */
-  const simLayers = useCallback(
-    (members: ReadonlySet<string> | null) => {
-      const on: Record<LayerId, boolean> = { skin: true, muscle: false, skeleton: false, organ: false }
-      for (const id of members ?? []) {
-        const p = partById.get(id)
-        if (p && availability[p.layer].available) on[p.layer] = true
-      }
-      return on
-    },
-    [partById, availability],
-  )
+    if (stepHighlight.length) autoShow(layersOf(stepHighlight))
+  }, [stepHighlight, layersOf, autoShow])
 
   /** Select a part; if its layer is off, switch the layer on so the part can be seen. */
   const pickPart = useCallback(
@@ -191,45 +266,8 @@ export default function LessonView({ lesson, loaded, level }: { lesson: LessonDe
 
   const firstAvailable = content.animations.find((a) => availableAnimations.has(a.id))?.id ?? null
 
-  /** Entering the simulation saves the view and sets it up; leaving restores it. */
-  const enterSystems = () => {
-    snapshot.current = { layersOn, skinOpacity, zoomFadeOn, cut, system, viewOpen }
-    // The layers panel would cover the fish; the step sets the layers anyway.
-    setViewOpen(false)
-    setLayersOn(simLayers(simMembers))
-    setSkinOpacity(SIM_SKIN_OPACITY)
-    setZoomFadeOn(false)
-    setCut('none')
-    setSystemState(null)
-    setSelected(null)
-    setSheetOpen(false)
-    setCamKey((k) => k + 1)
-  }
-  const leaveSystems = () => {
-    const s = snapshot.current
-    snapshot.current = null
-    if (!s) return
-    setLayersOn(s.layersOn)
-    setSkinOpacity(s.skinOpacity)
-    setZoomFadeOn(s.zoomFadeOn)
-    setCut(s.cut)
-    setSystemState(s.system)
-    setViewOpen(s.viewOpen)
-    setResetSignal((n) => n + 1)
-  }
-  const chooseSim = (id: string) => {
-    if (id === simId || !sims.some((x) => x.system.id === id)) return
-    setSimId(id)
-    player.reset()
-    setLayersOn(simLayers(membersOf(id)))
-    setSelected(null)
-    setCamKey((k) => k + 1)
-  }
-
   const changeMode = (m: Mode) => {
     if (m === mode) return
-    if (m === 'systems') enterSystems()
-    else if (mode === 'systems') leaveSystems()
     setMode(m)
     if (m === 'animate') {
       if (!activeAnim || !availableAnimations.has(activeAnim)) setActiveAnim(firstAvailable)
@@ -253,7 +291,6 @@ export default function LessonView({ lesson, loaded, level }: { lesson: LessonDe
   }
 
   const showAnimation = (animId: string) => {
-    if (mode === 'systems') leaveSystems()
     setActiveAnim(animId)
     setPaused(false)
     setMode('animate')
@@ -261,7 +298,6 @@ export default function LessonView({ lesson, loaded, level }: { lesson: LessonDe
   }
 
   const openPart = (id: string) => {
-    if (mode === 'systems') leaveSystems()
     pickPart(id)
     setMode('explore')
     setSheetOpen(true)
@@ -276,123 +312,144 @@ export default function LessonView({ lesson, loaded, level }: { lesson: LessonDe
     [mode, activeAnim, content],
   )
 
+  // Checked systems glow softly; the current step's parts glow strongly and are labelled first.
   const highlights = useMemo(() => {
     const m = new Map<string, HighlightKind>()
-    if (systemMembers) for (const id of systemMembers) m.set(id, 'system')
+    if (members) for (const id of members) m.set(id, 'system')
     for (const id of animParts) m.set(id, 'related')
     for (const id of stepHighlight) m.set(id, 'related')
     if (hover && hover !== selected) m.set(hover, 'hover')
     if (selected) m.set(selected, 'selected')
     return m
-  }, [systemMembers, animParts, stepHighlight, hover, selected])
+  }, [members, animParts, stepHighlight, hover, selected])
 
   const labelIds = useMemo(() => {
     const s = new Set<string>()
-    if (mode === 'systems') {
-      if (labelsOn) for (const id of stepHighlight) s.add(id)
-    } else if (labelsOn) {
-      for (const p of content.parts) if (visible[p.layer] && (!systemMembers || systemMembers.has(p.id))) s.add(p.id)
+    if (labelsOn) {
+      for (const p of content.parts) if (visible[p.layer] && (!members || members.has(p.id))) s.add(p.id)
+      for (const id of stepHighlight) s.add(id)
     } else {
       for (const id of animParts) s.add(id)
     }
     if (selected) s.add(selected)
     return s
-  }, [mode, labelsOn, stepHighlight, content, visible, systemMembers, animParts, selected])
+  }, [labelsOn, stepHighlight, content, visible, members, animParts, selected])
 
-  // ----- simulation: actions, camera, scene -----
+  // ----- simulation: flows, actions, camera, scene -----
   const modelAnims = modelInfo?.animationNames
   const overlay = sim?.overlayAnimations ?? NO_IDS
-  const stepFlows = useMemo(
-    () => (step && activeSim ? step.flows.map((id) => activeSim.flows.find((f) => f.id === id)).filter((f) => !!f) : []),
-    [step, activeSim],
-  )
-  const hasWater = stepFlows.some((f) => f.kind === 'water')
-  // Base action: the step's first non-overlay action the model has; water needs the breathing pump.
-  const simBase = step
-    ? (step.animations.find((a) => !overlay.includes(a) && (!modelAnims || modelAnims.includes(a))) ?? (hasWater ? (sim?.breathe?.action ?? 'breathe') : null))
-    : null
-  const simExtras = useMemo(() => (step ? step.animations.filter((a) => overlay.includes(a)) : NO_IDS), [step, overlay])
+  const flows = useMemo(() => (simOn ? combineFlows(checkedSims, readSim, step) : []), [simOn, checkedSims, readSim, step])
+  const hasWater = flows.some((f) => f.flow.kind === 'water')
+  const simActions = useMemo(() => (simOn ? combineActions(sim, checkedSims, step) : []), [simOn, sim, checkedSims, step])
+  const simExtras = useMemo(() => simActions.filter((a) => overlay.includes(a)), [simActions, overlay])
   const heartOn = !!sim?.heart && simExtras.includes(sim.heart.action)
+  const simBase = simOn ? pickBaseAction(sim, step, simActions, hasWater, modelAnims) : null
+  // In-action mode plays the chosen animation (e.g. swim) under the systems' overlays.
+  const chosenAnim = activeAnim && availableAnimations.has(activeAnim) ? activeAnim : null
+  const baseAction = mode === 'animate' ? (chosenAnim ?? simBase) : simBase
+  const motionPaused = (mode === 'animate' && paused) || (simOn && player.paused)
 
   useEffect(() => {
-    if (!step || !modelAnims) return
-    const missing = step.animations.filter((a) => !modelAnims.includes(a) && a !== sim?.heart?.action)
-    if (missing.length) console.warn(`[systems] step "${step.id}" asks for action(s) the model does not have: ${missing.join(', ')}`)
-  }, [step, modelAnims, sim])
+    if (!modelAnims || !simActions.length) return
+    const missing = simActions.filter((a) => !modelAnims.includes(a) && a !== sim?.heart?.action)
+    if (missing.length) console.warn(`[systems] action(s) asked for by the shown systems are not in the model: ${missing.join(', ')}`)
+  }, [simActions, modelAnims, sim])
 
-  const camPreset = step?.camera && sim ? sim.cameraPresets[step.camera] : null
-  const stepKey = `${simId}:${step?.id}:${camKey}`
-  // A new step (or re-entering) replays the move even when the preset is the same.
+  const camPreset = simOn && step?.camera && sim ? sim.cameraPresets[step.camera] : null
+  const stepKey = `${readSim?.system.id}:${step?.id}:${camKey}`
+  // A new step (or a newly read system) replays the move even when the preset is the same.
   const cameraRequest: CameraRequest | null = useMemo(() => (camPreset ? { preset: camPreset, key: camKey } : null), [camPreset, stepKey, camKey])
+  useEffect(() => {
+    if (cameraRequest) camMoved.current = true
+  }, [cameraRequest])
 
   const pathIds = useMemo(() => [...new Set(sims.flatMap((x) => x.flows.flatMap((f) => f.paths)))], [sims])
-  const simPaused = player.paused
   const sceneExtras = useCallback(
     (ctx: SceneContext) =>
-      mode === 'systems' && sim && activeSim ? (
+      simOn && sim ? (
         <Suspense fallback={null}>
           <SystemSim
-          root={ctx.root}
-          index={ctx.index}
-          def={sim}
-          pathIds={pathIds}
-          flows={stepFlows}
-          heartOn={heartOn}
-          modelAnimations={ctx.animationNames}
-          clock={ctx.clock}
-          speed={speed}
-          paused={simPaused}
+            root={ctx.root}
+            index={ctx.index}
+            def={sim}
+            pathIds={pathIds}
+            flows={flows}
+            heartOn={heartOn}
+            modelAnimations={ctx.animationNames}
+            clock={ctx.clock}
+            speed={speed}
+            paused={motionPaused}
           />
         </Suspense>
       ) : null,
-    [mode, sim, activeSim, pathIds, stepFlows, heartOn, speed, simPaused],
+    [simOn, sim, pathIds, flows, heartOn, speed, motionPaused],
   )
 
-  // A selected part that is normally covered (e.g. gill) is shown by freezing an action at a set frame.
-  const pose = mode === 'explore' && selected ? (lesson.revealPoses?.[selected] ?? null) : null
+  // A selected part that is normally covered (e.g. gill) is shown by freezing an action at a set frame (not while the fish moves).
+  const pose = mode === 'explore' && selected && !baseAction ? (lesson.revealPoses?.[selected] ?? null) : null
 
   const playback = {
-    paused,
+    paused: motionPaused,
     speed,
-    onPaused: setPaused,
+    onPaused: (p: boolean) => {
+      setPaused(p)
+      if (!p) player.resume()
+    },
     onSpeed: setSpeed,
-    disabled: !activeAnim || !availableAnimations.has(activeAnim),
+    disabled: !chosenAnim,
+  }
+  // "Play all" also releases an in-action pause, so one press starts everything.
+  const stepPlayer = {
+    ...player,
+    playAll: () => {
+      setPaused(false)
+      player.playAll()
+    },
   }
 
   // ----- panel content per mode -----
+  const sysArgs: SystemsArgs | null = checked.length
+    ? {
+        content,
+        level,
+        mobile,
+        checked: checkedInfo,
+        sims: checkedSims,
+        read: readSim,
+        onRead: chooseRead,
+        player: stepPlayer,
+        speed,
+        onSpeed: setSpeed,
+        partById,
+        modelPartIds,
+        selected,
+        onSelectPart: mode === 'explore' ? selectFromList : pickPart,
+        members: members ?? new Set<string>(),
+        visible,
+        onShowLayers: showLayers,
+        onClear: clearSystems,
+      }
+    : null
+  const reading = !!sysArgs && !!readSim && !!step
+
   const panel =
-    mode === 'systems'
-      ? systemsPanel({
-          sims,
-          systems: content.systems_info,
-          active: activeSim,
-          onChoose: chooseSim,
-          player,
-          speed,
-          onSpeed: setSpeed,
-          mobile,
-          level,
-          partById,
-          modelPartIds,
-          selected,
-          onSelectPart: setSelected,
-          onOpenPart: openPart,
-        })
-      : mode === 'explore'
-      ? explorePanel({
-          content,
-          level,
-          selected,
-          onSelect: selectFromList,
-          onShowAnimation: showAnimation,
-          availableAnimations,
-          modelPartIds,
-          visible,
-          systems,
-          system,
-          onSystem: setSystem,
-          onShowLayers: showLayers,
-        })
+    mode === 'explore'
+      ? !selected && sysArgs
+        ? systemsPanel(sysArgs)
+        : explorePanel({
+            content,
+            level,
+            selected,
+            onSelect: selectFromList,
+            onShowAnimation: showAnimation,
+            availableAnimations,
+            modelPartIds,
+            visible,
+            systems,
+            checked: checkedSet,
+            members,
+            onToggleSystem: toggleSystem,
+          })
       : animatePanel({
           content,
           level,
@@ -407,16 +464,26 @@ export default function LessonView({ lesson, loaded, level }: { lesson: LessonDe
           onOpenPart: openPart,
           modelKind: modelInfo?.kind ?? null,
           playback: mobile ? <Playback {...playback} className="playback playback--inline" /> : undefined,
+          // Phones: the animation's play / speed row also drives the systems, so the step player drops its speed.
+          systemsHeader: reading && sysArgs ? <SystemStepHeader {...sysArgs} sub noSpeed={mobile} /> : undefined,
+          compactHeader: mobile && reading,
+          systemsBody:
+            reading && sysArgs ? (
+              <>
+                <SystemStepBody {...sysArgs} />
+                <SystemOverview read={readSim} level={level} />
+              </>
+            ) : undefined,
         })
 
   // Frame the fish beside (desktop) or above (phone) the open view panel.
   const inset = useMemo(() => ({ right: viewOpen && !mobile ? 340 : 0, bottom: viewOpen && mobile ? panelH + 8 : 0 }), [viewOpen, mobile, panelH])
 
-  const bodyKey = `${mode}:${mode === 'explore' ? `${selected}:${system}` : mode === 'systems' ? `${simId}:${step?.id}` : activeAnim}`
+  const bodyKey = `${mode}:${selected}:${checked.join(',')}:${readSim?.system.id}:${step?.id}:${mode === 'animate' ? activeAnim : ''}`
   const layerCount = LAYER_IDS.filter((id) => visible[id]).length
 
   return (
-    <main className={`layout mode-${mode}${mobile && sheetOpen ? ' sheet-open' : ''}`}>
+    <main className={`layout mode-${mode}${simOn ? ' has-sim' : ''}${mobile && sheetOpen ? ' sheet-open' : ''}`}>
       <Segmented
         className="mode-tabs"
         label={th.modes.label}
@@ -425,17 +492,16 @@ export default function LessonView({ lesson, loaded, level }: { lesson: LessonDe
         options={[
           { value: 'explore', label: th.modes.explore.th, sub: th.modes.explore.en },
           { value: 'animate', label: th.modes.animate.th, sub: th.modes.animate.en },
-          ...(sim ? [{ value: 'systems' as const, label: th.modes.systems.th, sub: th.modes.systems.en }] : []),
         ]}
       />
       <Stage
         lesson={lesson}
         content={content}
-        activeAnimation={mode === 'animate' ? activeAnim : mode === 'systems' ? simBase : null}
-        extraAnimations={mode === 'systems' ? simExtras : undefined}
+        activeAnimation={baseAction}
+        extraAnimations={simOn ? simExtras : undefined}
         speed={speed}
-        paused={(mode === 'animate' && paused) || (mode === 'systems' && simPaused)}
-        cameraRequest={mode === 'systems' ? cameraRequest : null}
+        paused={motionPaused}
+        cameraRequest={cameraRequest}
         sceneExtras={sceneExtras}
         pose={pose}
         highlights={highlights}
@@ -461,8 +527,8 @@ export default function LessonView({ lesson, loaded, level }: { lesson: LessonDe
           onViewOpen={setViewOpen}
           viewSummary={`${layerCount}/${LAYER_IDS.length}`}
         />
-        {mode === 'systems' && stepFlows.length > 0 && <O2Legend water={hasWater} />}
-        {mode === 'systems' && !mobile && step?.inset === 'countercurrent' && (
+        {simOn && flows.length > 0 && <O2Legend water={hasWater} />}
+        {simOn && !mobile && step?.inset === 'countercurrent' && (
           <Suspense fallback={null}>
             <CountercurrentInset allowCompare={level === 'upper'} className="cc-inset--stage" />
           </Suspense>
@@ -472,7 +538,11 @@ export default function LessonView({ lesson, loaded, level }: { lesson: LessonDe
             layers={content.layers}
             availability={availability}
             visible={visible}
-            onToggleLayer={(id) => setLayersOn((cur) => ({ ...cur, [id]: !visible[id] }))}
+            onToggleLayer={(id) => {
+              // The learner takes this layer over: it is no longer switched back automatically.
+              autoLayers.current.delete(id)
+              setLayersOn((cur) => ({ ...cur, [id]: !visible[id] }))
+            }}
             skinOpacity={skinOpacity}
             onSkinOpacity={setSkinOpacity}
             zoomFade={zoomFadeOn}
@@ -480,9 +550,10 @@ export default function LessonView({ lesson, loaded, level }: { lesson: LessonDe
             internalOn={internalOn}
             cut={cut}
             onCut={setCut}
-            systems={mode === 'systems' ? systems.filter((x) => sims.some((m) => m.system.id === x.id)) : systems}
-            system={mode === 'systems' ? simId : system}
-            onSystem={mode === 'systems' ? (id) => void (id && chooseSim(id)) : setSystem}
+            systems={systemOptions}
+            checked={checkedSet}
+            onToggleSystem={toggleSystem}
+            onClearSystems={clearSystems}
             mobile={mobile}
             onClose={closeView}
             onHeight={setPanelH}

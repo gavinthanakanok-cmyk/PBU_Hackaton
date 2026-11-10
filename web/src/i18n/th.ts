@@ -35,7 +35,6 @@ export const th = {
     label: 'โหมด',
     explore: { th: 'สำรวจ', en: 'Explore' },
     animate: { th: 'การทำงาน', en: 'In action' },
-    systems: { th: 'ระบบร่างกาย', en: 'Body systems' },
   },
 
   stage: {
@@ -76,9 +75,13 @@ export const th = {
       half: { th: 'ผ่าครึ่งตามแนวกลางตัว', en: 'Midline half' },
     },
     cutHint: 'ด้านที่ถูกเปิดจะหันเข้าหาผู้ดูเสมอเมื่อหมุนโมเดล',
-    system: 'ตัวกรองตามระบบ',
-    systemEn: 'System filter',
-    allSystems: 'ทุกระบบ (ไม่กรอง)',
+    systems: 'แสดงระบบ',
+    systemsEn: 'Show systems',
+    clearSystems: 'ล้างทั้งหมด',
+    simBadge: 'จำลอง',
+    simBadgeLabel: 'มีการจำลองการทำงาน',
+    simHint: 'ระบบที่มีป้าย “จำลอง” แสดงการไหลและการเคลื่อนไหวด้วย ระบบอื่นแสดงเฉพาะชิ้นส่วนให้เด่นขึ้น',
+    systemNotInModel: 'ยังไม่มีในโมเดล',
   },
 
   explore: {
@@ -95,9 +98,7 @@ export const th = {
     next: 'ถัดไป',
     layer: 'ชั้น',
     systemsOfPart: 'ระบบที่เกี่ยวข้อง',
-    systemEyebrow: 'ตัวกรองระบบ',
-    partsInSystem: 'ชิ้นส่วนในระบบนี้',
-    clearSystem: 'ล้างตัวกรองระบบ',
+    partsInSystem: 'ชิ้นส่วนในระบบที่แสดง',
     hiddenLayersNote: 'ชั้นที่ปิดอยู่ไม่แสดงในรายชื่อ เปิดได้ที่ปุ่ม “ชั้นและมุมมอง”',
     hiddenMembers: (n: number) => `มีอีก ${n} ชิ้นในชั้นที่ปิดอยู่`,
     showHidden: 'เปิดชั้นเหล่านั้น',
@@ -118,10 +119,13 @@ export const th = {
   },
 
   systems: {
-    choose: 'เลือกระบบ',
-    chooseEn: 'Choose a system',
-    soon: 'เร็ว ๆ นี้',
-    none: 'ยังไม่มีระบบที่จำลองได้ในบทเรียนนี้',
+    /** Eyebrow of the info panel while systems are shown. */
+    showing: 'แสดงระบบ',
+    showingEn: 'Showing systems',
+    /** Which checked system's steps to read. */
+    readSteps: 'อ่านขั้นตอนของ',
+    shown: 'ระบบที่แสดง',
+    clearAll: 'เลิกแสดงทุกระบบ',
     step: (i: number, n: number) => `ขั้นที่ ${i} จาก ${n}`,
     steps: 'ขั้นตอน',
     goToStep: (i: number, title: string) => `ไปขั้นที่ ${i}: ${title}`,
@@ -137,14 +141,12 @@ export const th = {
     flows: 'การไหลในขั้นนี้',
     comparison: 'เปรียบเทียบกับสัตว์กลุ่มอื่น',
     notInModel: 'ยังไม่มีในโมเดล',
-    selectedPart: 'ชิ้นส่วนที่เลือก',
-    openInExplore: 'อ่านข้อมูลเต็ม',
-    standInPaths: 'เส้นทางการไหลจำลองชั่วคราว',
     legend: {
       title: 'สีของเลือด',
       low: 'ออกซิเจนต่ำ',
       high: 'ออกซิเจนสูง',
       water: 'น้ำ',
+      waterUsed: 'น้ำที่ผ่านเหงือกแล้ว',
     },
     inset: {
       title: 'ภาพขยายแผ่นเหงือก',

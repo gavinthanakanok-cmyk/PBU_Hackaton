@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * TEMPORARY STAND-IN FLOW PATHS (specs/tilapia-systems-circ-resp.md section 2)
+ * DEV-ONLY STAND-IN FLOW PATHS (specs/tilapia-systems-circ-resp.md section 2)
  * ============================================================================
  * Control points from specs/tilapia-anatomy-reference.md section C-3 (flow
  * order), converted to the model's rest-pose world space: glTF X = 0.5 - x,
@@ -10,8 +10,9 @@
  * Used per path id only while the model has no path_<id>_<NN> empties; every
  * use is reported with console.warn. At load each point is attached to the bone
  * that most influences the nearest skinned vertex, so it moves with swim and
- * breathe like the real empties will. Delete this file once model-3d ships the
- * paths. Bundled in production on purpose: the shipped model has no paths yet.
+ * breathe like the real empties do. tilapia.glb now has every path, so these
+ * are inactive; they stay as a dev-server fallback only (registry.ts passes
+ * them under import.meta.env.DEV, so production builds drop this file).
  */
 import type { Vec3 } from '../systems/types'
 

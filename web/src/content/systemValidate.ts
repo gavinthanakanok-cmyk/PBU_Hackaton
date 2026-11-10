@@ -45,12 +45,14 @@ export function validateSystemSim(raw: unknown): { sim: RawSystemSim | null; err
     if (f.kind !== 'water' && f.kind !== 'blood') warnings.push(`flow "${f.id}" kind "${String(f.kind)}" is not blood | water; using blood`)
     const paths = strList(f.paths)
     if (!paths.length) warnings.push(`flow "${f.id}" has no paths`)
+    const profile = parseProfile(f.o2_profile, f.id, warnings)
     flows.push({
       id: f.id,
       kind,
       paths,
       o2_start: clamp01(f.o2_start, kind === 'water' ? 1 : 0.5),
       o2_end: clamp01(f.o2_end, kind === 'water' ? 1 : 0.5),
+      ...(profile ? { o2_profile: profile } : {}),
       speed: typeof f.speed === 'number' && f.speed > 0 ? f.speed : 1,
       label_th: isStr(f.label_th) ? f.label_th : f.id,
       label_en: isStr(f.label_en) ? f.label_en : '',
@@ -104,4 +106,32 @@ export function validateSystemSim(raw: unknown): { sim: RawSystemSim | null; err
     errors,
     warnings,
   }
+}
+
+/**
+ * Optional "o2_profile": [[t, o2], ...] with t 0..1 along the path, ascending
+ * (spec section 4). Bad points are dropped with a warning; fewer than two good
+ * points means no profile (o2_start / o2_end are used).
+ */
+function parseProfile(raw: unknown, flowId: string, warnings: string[]): [number, number][] | null {
+  if (raw === undefined || raw === null) return null
+  if (!Array.isArray(raw)) {
+    warnings.push(`flow "${flowId}" o2_profile is not a list; ignored`)
+    return null
+  }
+  const out: [number, number][] = []
+  raw.forEach((pt, i) => {
+    const ok = Array.isArray(pt) && pt.length === 2 && pt.every((x) => typeof x === 'number' && Number.isFinite(x))
+    if (!ok) return void warnings.push(`flow "${flowId}" o2_profile[${i}] is not [t, o2]; dropped`)
+    const [t, o2] = pt as [number, number]
+    if (t < 0 || t > 1 || o2 < 0 || o2 > 1) warnings.push(`flow "${flowId}" o2_profile[${i}] outside 0..1; clamped`)
+    const tc = Math.min(1, Math.max(0, t))
+    if (out.length && tc < out[out.length - 1][0]) return void warnings.push(`flow "${flowId}" o2_profile[${i}] t is not ascending; dropped`)
+    out.push([tc, Math.min(1, Math.max(0, o2))])
+  })
+  if (out.length < 2) {
+    if (raw.length) warnings.push(`flow "${flowId}" o2_profile needs at least 2 points; using o2_start / o2_end`)
+    return null
+  }
+  return out
 }

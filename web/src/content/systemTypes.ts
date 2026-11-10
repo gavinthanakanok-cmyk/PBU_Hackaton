@@ -18,6 +18,12 @@ export interface FlowDef {
   /** Oxygen 0..1 at the start / end of each path (blood colour). */
   o2_start: number
   o2_end: number
+  /**
+   * Optional oxygen along the path: [t, o2] points, t 0..1 of the path's length,
+   * ascending, linear in between. Overrides o2_start / o2_end when present, so the
+   * colour can change only at the capillaries (spec section 4, QA S-3).
+   */
+  o2_profile?: [number, number][]
   /** Relative speed, 1 = normal. */
   speed: number
   label_th: string

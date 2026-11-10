@@ -1,14 +1,16 @@
 /**
- * Particles moving along flow paths: one InstancedMesh for blood (colour from
- * oxygen) and one for water (pale, translucent, gated by the breathing pump).
- * At most MAX_BLOOD + MAX_WATER = 600 instances. All per-particle state lives
- * in typed arrays sized once; the frame loop allocates nothing.
+ * Particles moving along flow paths: one InstancedMesh for blood and one for
+ * water (gated by the breathing pump), both coloured from oxygen. At most
+ * MAX_BLOOD + MAX_WATER = 600 instances, shared by every shown system. All
+ * per-particle state lives in typed arrays sized once; the frame loop
+ * allocates nothing.
  */
 import { useFrame } from '@react-three/fiber'
 import { useEffect, useMemo, useRef } from 'react'
 import { Color, IcosahedronGeometry, Matrix4, MeshBasicMaterial, Vector3, type InstancedMesh } from 'three'
 import type { FlowDef } from '../content/systemTypes'
-import { BLOOD_OXY, o2Color, WATER, WATER_OPACITY } from './colors'
+import { BLOOD_OXY, o2Color, waterColor, WATER, WATER_OPACITY } from './colors'
+import type { FlowDraw } from './combine'
 import type { PathRig, RigPath } from './paths'
 
 export const MAX_BLOOD = 450
@@ -17,12 +19,21 @@ export const MAX_WATER = 150
 const BLOOD_SPEED = 0.11
 const WATER_SPEED = 0.2
 /** Target spacing between particles along a path. */
-const BLOOD_SPACING = 0.0055
+const BLOOD_SPACING = 0.0045
 const WATER_SPACING = 0.007
-const BLOOD_RADIUS = 0.0034
-const WATER_RADIUS = 0.0042
-/** Particles sit within this distance of the path centre line (reads as a stream, not a string). */
-const SPREAD = 0.0032
+/**
+ * Particle radius and the farthest a particle sits from the path centre line,
+ * per kind (QA S-4). Vessels are 0.0011-0.0023 TL in radius, so a blood stream
+ * stays inside its vessel and the artery and vein streams in the tail stay
+ * apart; water fills the much wider buccal and opercular cavities.
+ */
+const BLOOD_RADIUS = 0.0016
+const BLOOD_SPREAD = 0.0008
+const WATER_RADIUS = 0.0034
+const WATER_SPREAD = 0.0026
+/** Dot size follows the camera distance within these factors (a few pixels wide, never wider than a vessel close up). */
+const ZOOM_MIN = 0.6
+const ZOOM_MAX = 1.35
 /** Water particles started per second at a fully open mouth, per path. */
 const WATER_EMIT = 26
 
@@ -40,6 +51,11 @@ interface Slot {
   first: number
   count: number
   emitAcc: number
+  /** Position along the whole flow: t = t0 + u * ts (sequential paths add up; _l/_r twins share a span). */
+  t0: number
+  ts: number
+  /** Oxygen profile as flat [t0, o2_0, t1, o2_1, ...], or null for o2_start -> o2_end. */
+  profile: Float32Array | null
 }
 
 const sphere = new IcosahedronGeometry(1, 1)
@@ -48,18 +64,70 @@ const p = new Vector3()
 const col = new Color()
 const noRaycast = () => {}
 
-function plan(rig: PathRig, flows: FlowDef[]) {
+/** Paths whose ids differ only by _l / _r run side by side (spec section 4). */
+const twinKey = (id: string) => id.replace(/_[lr]$/, '')
+
+/** Oxygen at fraction t of the whole flow (linear between profile points). */
+function o2At(s: Slot, t: number): number {
+  const pr = s.profile
+  if (!pr) return s.flow.o2_start + (s.flow.o2_end - s.flow.o2_start) * t
+  const n = pr.length
+  if (t <= pr[0]) return pr[1]
+  for (let i = 2; i < n; i += 2) {
+    if (t <= pr[i]) {
+      const ta = pr[i - 2]
+      const span = pr[i] - ta
+      return span > 1e-6 ? pr[i - 1] + ((pr[i + 1] - pr[i - 1]) * (t - ta)) / span : pr[i + 1]
+    }
+  }
+  return pr[n - 1]
+}
+
+/**
+ * Where each path sits in its flow: the flow's paths in order, twins (_l/_r)
+ * as one span measured along each twin separately; t runs over the summed
+ * length of the spans (spec section 4).
+ */
+function spans(rig: PathRig, flow: FlowDef): Map<string, { t0: number; ts: number }> {
+  const groups: { key: string; len: number; ids: string[] }[] = []
+  for (const id of flow.paths) {
+    const key = twinKey(id)
+    const len = rig.paths.get(id)?.curve.length ?? 0
+    const g = groups.find((x) => x.key === key)
+    if (g) {
+      g.ids.push(id)
+      g.len = Math.max(g.len, len)
+    } else groups.push({ key, len, ids: [id] })
+  }
+  const total = groups.reduce((a, g) => a + g.len, 0)
+  const out = new Map<string, { t0: number; ts: number }>()
+  let at = 0
+  for (const g of groups) {
+    const t0 = total > 1e-9 ? at / total : 0
+    const ts = total > 1e-9 ? g.len / total : 1 / groups.length
+    for (const id of g.ids) out.set(id, { t0, ts })
+    at += g.len
+  }
+  return out
+}
+
+function plan(rig: PathRig, draws: FlowDraw[]) {
   const blood: Slot[] = []
   const water: Slot[] = []
-  for (const f of flows)
-    for (const id of f.paths) {
+  for (const { flow: f, paths } of draws) {
+    const where = spans(rig, f)
+    const profile = f.o2_profile?.length ? Float32Array.from(f.o2_profile.flat()) : null
+    for (const id of paths) {
       const path = rig.paths.get(id)
       if (!path) continue
       const water_ = f.kind === 'water'
-      const s: Slot = { path, flow: f, water: water_, first: 0, count: 0, emitAcc: 0 }
+      const w = where.get(id) ?? { t0: 0, ts: 1 }
+      const s: Slot = { path, flow: f, water: water_, first: 0, count: 0, emitAcc: 0, t0: w.t0, ts: w.ts, profile }
       if (water_) water.push(s)
       else blood.push(s)
     }
+  }
+  // The budget is shared by every shown flow: when they want more, each gets the same fraction.
   const share = (slots: Slot[], max: number, spacing: number) => {
     const want = slots.map((s) => Math.max(6, Math.round(s.path.curve.length / spacing)))
     const total = want.reduce((a, b) => a + b, 0)
@@ -67,12 +135,31 @@ function plan(rig: PathRig, flows: FlowDef[]) {
     let at = 0
     slots.forEach((s, i) => {
       s.first = at
-      s.count = Math.max(1, Math.floor(want[i] * k))
+      s.count = Math.max(1, Math.min(max - at, Math.floor(want[i] * k)))
       at += s.count
     })
     return at
   }
   return { blood, water, nBlood: share(blood, MAX_BLOOD, BLOOD_SPACING), nWater: share(water, MAX_WATER, WATER_SPACING) }
+}
+
+/** Random offsets inside a ball of radius r (per instance, xyz). */
+function ballOffsets(n: number, r: number) {
+  const out = new Float32Array(n * 3)
+  for (let i = 0; i < n; i++) {
+    let x = 0
+    let y = 0
+    let z = 0
+    do {
+      x = Math.random() * 2 - 1
+      y = Math.random() * 2 - 1
+      z = Math.random() * 2 - 1
+    } while (x * x + y * y + z * z > 1)
+    out[i * 3] = x * r
+    out[i * 3 + 1] = y * r
+    out[i * 3 + 2] = z * r
+  }
+  return out
 }
 
 export default function FlowParticles({
@@ -84,7 +171,7 @@ export default function FlowParticles({
   zones,
 }: {
   rig: PathRig
-  flows: FlowDef[]
+  flows: FlowDraw[]
   /** Read every frame; owned by the caller. */
   timing: { current: FlowTiming }
   speed: number
@@ -94,9 +181,14 @@ export default function FlowParticles({
 }) {
   const bloodRef = useRef<InstancedMesh>(null)
   const waterRef = useRef<InstancedMesh>(null)
-  const bloodMat = useMemo(() => new MeshBasicMaterial({ color: '#ffffff', depthTest: false, depthWrite: false, toneMapped: false }), [])
+  // Both transparent (QA S-1): transparent objects draw after every opaque one and in renderOrder
+  // after the faded skin, gills and muscles (layer orders 0-3), so nothing see-through hides the blood.
+  const bloodMat = useMemo(
+    () => new MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 1, depthTest: false, depthWrite: false, toneMapped: false }),
+    [],
+  )
   const waterMat = useMemo(
-    () => new MeshBasicMaterial({ color: WATER, transparent: true, opacity: WATER_OPACITY, depthTest: false, depthWrite: false, toneMapped: false }),
+    () => new MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: WATER_OPACITY, depthTest: false, depthWrite: false, toneMapped: false }),
     [],
   )
   useEffect(
@@ -113,15 +205,15 @@ export default function FlowParticles({
       bu: new Float32Array(MAX_BLOOD),
       wu: new Float32Array(MAX_WATER),
       walive: new Uint8Array(MAX_WATER),
-      boff: Float32Array.from({ length: MAX_BLOOD * 3 }, () => (Math.random() * 2 - 1) * SPREAD),
-      woff: Float32Array.from({ length: MAX_WATER * 3 }, () => (Math.random() * 2 - 1) * SPREAD),
+      boff: ballOffsets(MAX_BLOOD, BLOOD_SPREAD),
+      woff: ballOffsets(MAX_WATER, WATER_SPREAD),
     }),
     [],
   )
 
   const layout = useMemo(() => plan(rig, flows), [rig, flows])
 
-  // New step: spread blood evenly along each path; start water part-way through the pump.
+  // New flows: spread blood evenly along each path; start water part-way through the pump.
   useEffect(() => {
     for (const s of layout.blood) for (let i = 0; i < s.count; i++) state.bu[s.first + i] = (i + Math.random() * 0.8) / s.count
     for (const s of layout.water)
@@ -131,12 +223,15 @@ export default function FlowParticles({
       }
     const b = bloodRef.current
     const w = waterRef.current
+    // instanceColor exists only after the first setColorAt.
     if (b) {
       b.count = layout.nBlood
-      // instanceColor exists only after the first setColorAt.
       for (let i = 0; i < layout.nBlood; i++) b.setColorAt(i, col.set(BLOOD_OXY))
     }
-    if (w) w.count = layout.nWater
+    if (w) {
+      w.count = layout.nWater
+      for (let i = 0; i < layout.nWater; i++) w.setColorAt(i, col.set(WATER))
+    }
   }, [layout, state])
 
   useFrame(({ camera }, delta) => {
@@ -145,7 +240,7 @@ export default function FlowParticles({
     for (const s of layout.blood) rig.refresh(s.path)
     for (const s of layout.water) rig.refresh(s.path)
     // Keep dots a few pixels wide at any zoom.
-    const zoom = Math.min(1.7, Math.max(0.65, camera.position.length() / 1.1))
+    const zoom = Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, camera.position.length() / 1.1))
 
     const b = bloodRef.current
     if (b && layout.nBlood) {
@@ -153,8 +248,6 @@ export default function FlowParticles({
       for (const s of layout.blood) {
         const c = s.path.curve
         const du = c.length > 1e-6 ? (BLOOD_SPEED * s.flow.speed * t.surge * dt) / c.length : 0
-        const o2a = s.flow.o2_start
-        const o2b = s.flow.o2_end
         for (let i = s.first; i < s.first + s.count; i++) {
           let u = state.bu[i] + du
           if (u >= 1) u -= 1
@@ -165,7 +258,7 @@ export default function FlowParticles({
           p.z += state.boff[i * 3 + 2]
           m.makeScale(r, r, r).setPosition(p)
           b.setMatrixAt(i, m)
-          b.setColorAt(i, o2Color(o2a + (o2b - o2a) * u, col))
+          b.setColorAt(i, o2Color(o2At(s, s.t0 + u * s.ts), col))
         }
       }
       b.instanceMatrix.needsUpdate = true
@@ -214,9 +307,11 @@ export default function FlowParticles({
           p.z += state.woff[i * 3 + 2]
           m.makeScale(r, r, r).setPosition(p)
           w.setMatrixAt(i, m)
+          w.setColorAt(i, waterColor(o2At(s, s.t0 + u * s.ts), col))
         }
       }
       w.instanceMatrix.needsUpdate = true
+      if (w.instanceColor) w.instanceColor.needsUpdate = true
     }
   })
 
