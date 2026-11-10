@@ -45,6 +45,12 @@ export interface LessonDef {
 const base = import.meta.env.BASE_URL
 
 /**
+ * Model file extension. Defaults to 'glb'. Hosts that cannot serve .glb (e.g. claude.ai
+ * artifacts) build with VITE_MODEL_EXT=gltf.json and an embedded-buffer .gltf renamed to match.
+ */
+const MODEL_EXT: string = import.meta.env.VITE_MODEL_EXT || 'glb'
+
+/**
  * Seconds into the tilapia 'breathe' action (2 s loop) where the opercula are
  * open widest, exposing the gills. 1.0 s is read from the current
  * tilapia.glb keyframes (b_operc_l/r peak ~14 deg from rest); replace with the
@@ -59,7 +65,7 @@ export const LESSONS: LessonDef[] = [
     animalId: 'tilapia',
     systemId: 'external',
     contentPath: 'tilapia/external',
-    modelUrl: `${base}models/tilapia.glb`,
+    modelUrl: `${base}models/tilapia.${MODEL_EXT}`,
     expectedPartIds: [
       'body',
       'mouth',
