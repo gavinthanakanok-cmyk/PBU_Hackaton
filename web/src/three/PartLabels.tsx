@@ -19,11 +19,13 @@ export interface LabelItem {
 export type LabelElements = RefObject<Map<string, HTMLElement>>
 
 /** Overlays drawn over the stage that labels must stay clear of (QA N-7). */
-const AVOID_SELECTOR = '.stage-tools, .playback, .dev-badges, .view-panel, .gesture-hint'
+const AVOID_SELECTOR = '.stage-tools, .playback, .dev-badges, .view-panel, .gesture-hint, .o2-legend'
 /** Visibility pass: regular refresh, and the soonest re-run after the view changed. */
 const PASS_INTERVAL = 400
 const PASS_MIN_GAP = 90
 const MAX_NUDGES = 2
+/** Highlighted labels (the step's parts) may climb further to find room (QA S-6). */
+const MAX_NUDGES_BOOST = 5
 const DOT = 10
 
 type Rect = { x: number; y: number; w: number; h: number }
@@ -202,15 +204,19 @@ export function LabelProjector({
         const dom = domOf(el)
         let show = !runtime || runtime.factorOf(item.id) >= SEE_THROUGH
         let occluded = false
+        let a: PartAnchor | undefined
+        let c = 0
         if (show) {
           const v = seen.current.get(item.id)
           if (usePass && (!s.have || !v?.visible)) {
-            if (item.emphasis) occluded = true
+            // The selected part and the step's parts keep their label when hidden (e.g. gills under the
+            // operculum, a see-through cavity), drawn as "inside" (QA S-6).
+            if (item.emphasis || item.boost) occluded = true
             else show = false
           }
           if (show) {
-            let a = item.anchors[0]
-            let c = a?.vertex ?? 0
+            a = item.anchors[0]
+            c = a?.vertex ?? 0
             if (usePass && v?.visible && item.anchors[v.anchor]) {
               a = item.anchors[v.anchor]
               c = a.candidates[v.cand] ?? a.vertex
@@ -233,41 +239,90 @@ export function LabelProjector({
             }
           }
         }
-        if (!show || (!item.emphasis && count >= maxLabels)) {
+        if (!show || (!item.emphasis && !item.boost && count >= maxLabels)) {
           el.style.visibility = 'hidden'
           continue
         }
-        const x = ((tmp.x + 1) / 2) * size.width
-        const y = ((1 - tmp.y) / 2) * size.height
+        let x = ((tmp.x + 1) / 2) * size.width
+        let y = ((1 - tmp.y) / 2) * size.height
         const w = dom.text ? dom.text.offsetWidth : 0
         const h = dom.text ? dom.text.offsetHeight : 0
         const dot = (dots[k] ??= { x: 0, y: 0, w: DOT, h: DOT })
-        dot.x = x - DOT / 2
-        dot.y = y - DOT / 2
         const rect = (rects[k] ??= { x: 0, y: 0, w: 0, h: 0 })
-        rect.x = Math.min(Math.max(x - w / 2, 2), size.width - w - 2)
-        rect.y = y - 7 - h
-        rect.w = w
-        rect.h = h
-        let off = 0
         // The leader runs from the top of the dot up to the text; it must not cross other labels' text.
         const lead = (leaders[k] ??= { x: 0, y: 0, w: 2, h: 0 })
-        lead.x = x - 1
-        const blocked = () => {
-          if (overlaps(rect, placedText) || overlaps(rect, placedDots)) return true
-          if (!off) return false
-          lead.y = rect.y + h
-          lead.h = y - DOT / 2 - lead.y
-          return overlaps(lead, placedText)
+        const nudges = item.boost || item.emphasis ? MAX_NUDGES_BOOST : MAX_NUDGES
+        /**
+         * Lays the label out for a dot at (px, py): straight above, then (step parts only) slid sideways so
+         * the dot sits under one end of the text, then nudged up with a leader, and last (step parts only)
+         * below the dot with a leader down. Returns how far the text moved up from its usual place
+         * (negative: down), or null when it does not fit.
+         */
+        const slide = item.boost || item.emphasis ? Math.max(0, w / 2 - 12) : 0
+        const shifts = slide ? [0, -slide, slide] : [0]
+        const home = (py: number) => py - 7 - h
+        const tryAt = (px: number, py: number): number | null => {
+          dot.x = px - DOT / 2
+          dot.y = py - DOT / 2
+          rect.w = w
+          rect.h = h
+          lead.x = px - 1
+          if (overlaps(dot, placedText)) return null
+          const free = (o: number) => {
+            if (overlaps(rect, placedText) || overlaps(rect, placedDots) || rect.y < 0 || rect.y + h > size.height) return false
+            if (!o) return true
+            if (o > 0) {
+              lead.y = rect.y + h
+              lead.h = py - DOT / 2 - lead.y
+            } else {
+              lead.y = py + DOT / 2
+              lead.h = rect.y - lead.y
+            }
+            return !overlaps(lead, placedText)
+          }
+          for (let o = 0; o <= nudges * (h + 4); o += h + 4) {
+            rect.y = home(py) - o
+            for (const dx of shifts) {
+              rect.x = Math.min(Math.max(px - w / 2 + dx, 2), size.width - w - 2)
+              if (free(o)) return o
+            }
+          }
+          if (!slide) return null
+          for (let o = 0; o <= nudges * (h + 4); o += h + 4) {
+            rect.y = py + DOT / 2 + 6 + o
+            for (const dx of shifts) {
+              rect.x = Math.min(Math.max(px - w / 2 + dx, 2), size.width - w - 2)
+              if (free(home(py) - rect.y)) return home(py) - rect.y
+            }
+          }
+          return null
         }
-        while (blocked() && off < MAX_NUDGES * (h + 4)) {
-          off += h + 4
-          rect.y -= h + 4
+        let off = tryAt(x, y)
+        // A step's part with no room at its first point: try its other spread vertices (QA S-6).
+        if (off === null && item.boost && !item.emphasis && a) {
+          search: for (const b of item.anchors)
+            for (const cand of b.candidates) {
+              if (b === a && cand === c) continue
+              anchorWorld(b, tmp, cand).project(camera)
+              if (tmp.z > 1 || tmp.z < -1) continue
+              const px = ((tmp.x + 1) / 2) * size.width
+              const py = ((1 - tmp.y) / 2) * size.height
+              const o = tryAt(px, py)
+              if (o === null) continue
+              x = px
+              y = py
+              off = o
+              // Only the first point is known to be in sight.
+              if (usePass) occluded = true
+              break search
+            }
         }
-        const clash = blocked() || overlaps(dot, placedText) || rect.y < 0
-        if (clash && !item.emphasis) {
-          el.style.visibility = 'hidden'
-          continue
+        if (off === null) {
+          if (!item.emphasis) {
+            el.style.visibility = 'hidden'
+            continue
+          }
+          off = home(y) - rect.y
         }
         placedText.push(rect)
         placedDots.push(dot)
@@ -280,7 +335,9 @@ export function LabelProjector({
         if (dom.off !== off) {
           dom.off = off
           if (dom.leader) {
-            dom.leader.style.height = off ? `${off + 3}px` : '0'
+            // Up: from the dot to the text above. Down (off < 0): from the dot to the text below.
+            dom.leader.style.height = off > 0 ? `${off + 3}px` : off < 0 ? `${Math.max(0, -off - h - 11)}px` : '0'
+            dom.leader.classList.toggle('part-label__leader--down', off < 0)
             dom.leader.hidden = !off
           }
         }

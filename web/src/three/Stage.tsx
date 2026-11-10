@@ -12,7 +12,7 @@ import { applyHighlights, buildPartIndex, reportMismatches, resolvePart, type Pa
 import { LabelLayer, LabelProjector, type LabelItem } from './PartLabels'
 import { recordRestPose } from '../systems/paths'
 import type { CameraPreset } from '../systems/types'
-import type { AnimationClock, HighlightKind, ModelComponentProps, ModelKind, ModelPose } from './types'
+import type { AnimationClock, HighlightKind, LayeredAction, ModelComponentProps, ModelKind, ModelPose } from './types'
 import { VisibilityPass } from './visibility'
 
 export interface ModelInfo {
@@ -43,6 +43,8 @@ export interface StageProps {
   activeAnimation: string | null
   /** Actions played on top of activeAnimation (e.g. heartbeat). */
   extraAnimations?: readonly string[]
+  /** One action played on some bones only, over activeAnimation (see ModelComponentProps). */
+  layered?: LayeredAction | null
   speed: number
   paused: boolean
   pose: ModelPose | null
@@ -501,6 +503,7 @@ export default function Stage(props: StageProps) {
             lesson={lesson}
             activeAnimation={props.activeAnimation}
             extraAnimations={props.extraAnimations}
+            layered={props.layered}
             onClock={setClock}
             speed={props.speed}
             paused={props.paused}

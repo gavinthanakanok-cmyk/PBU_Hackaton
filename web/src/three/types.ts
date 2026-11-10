@@ -20,10 +20,21 @@ export interface ModelComponentProps {
    * bones only, e.g. heartbeat). Names the model does not have are ignored.
    */
   extraAnimations?: readonly string[]
+  /**
+   * Play one action only on some bones, layered over activeAnimation (e.g. breathe on
+   * the jaw and opercula while swimming). While activeAnimation is another action, it
+   * plays with those bones' tracks removed and this action plays with only them.
+   */
+  layered?: LayeredAction | null
   /** Receives a clock for reading action times (real glTF only). */
   onClock?: (clock: AnimationClock | null) => void
   /** Called once the scene graph exists, with the names of playable actions. */
   onReady: (root: Object3D, animationNames: string[]) => void
+}
+
+export interface LayeredAction {
+  action: string
+  bones: readonly string[]
 }
 
 /** An action frozen at one moment, in seconds from the start of the clip. */

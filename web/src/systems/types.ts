@@ -59,7 +59,16 @@ export interface SimulationDef {
    * Breathing pump: water flows in while the mouth bones open and out while the
    * operculum bones open. Their opening curves are sampled from the action at load.
    */
-  breathe?: { action: string; mouthBones: string[]; operculumBones: string[] }
+  breathe?: {
+    action: string
+    mouthBones: string[]
+    operculumBones: string[]
+    /**
+     * Every bone the breathing moves (mouth, opercula and their helpers). While a
+     * full-body action such as swim plays, breathe is layered on just these bones.
+     */
+    layerBones?: string[]
+  }
   /**
    * Water paths, as fractions of their length: where the gill sieve starts and
    * where the opercular cavity starts. In front of the gills water moves with

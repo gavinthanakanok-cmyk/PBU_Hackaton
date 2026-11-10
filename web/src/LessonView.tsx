@@ -348,6 +348,14 @@ export default function LessonView({ lesson, loaded, level }: { lesson: LessonDe
   const chosenAnim = activeAnim && availableAnimations.has(activeAnim) ? activeAnim : null
   const baseAction = mode === 'animate' ? (chosenAnim ?? simBase) : simBase
   const motionPaused = (mode === 'animate' && paused) || (simOn && player.paused)
+  // Breathing shown (water, or a step / system asks for breathe) under another full-body action:
+  // layer breathe on the jaw and opercula so the water timing matches the visible mouth (QA S-11).
+  const breatheDef = sim?.breathe
+  const breathingWanted = simOn && !!breatheDef && (hasWater || simActions.includes(breatheDef.action))
+  const layered = useMemo(
+    () => (breatheDef?.layerBones?.length ? { action: breatheDef.action, bones: breatheDef.layerBones } : null),
+    [breatheDef],
+  )
 
   useEffect(() => {
     if (!modelAnims || !simActions.length) return
@@ -499,6 +507,7 @@ export default function LessonView({ lesson, loaded, level }: { lesson: LessonDe
         content={content}
         activeAnimation={baseAction}
         extraAnimations={simOn ? simExtras : undefined}
+        layered={breathingWanted && baseAction !== breatheDef?.action ? layered : null}
         speed={speed}
         paused={motionPaused}
         cameraRequest={cameraRequest}

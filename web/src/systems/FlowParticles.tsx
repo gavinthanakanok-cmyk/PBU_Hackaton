@@ -237,6 +237,8 @@ export default function FlowParticles({
   useFrame(({ camera }, delta) => {
     const dt = paused ? 0 : Math.min(delta, 0.05) * speed
     const t = timing.current
+    // Runs after the mixer's useFrame (the model mounts first, same priority), so this frame's pose is read.
+    rig.syncMatrices()
     for (const s of layout.blood) rig.refresh(s.path)
     for (const s of layout.water) rig.refresh(s.path)
     // Keep dots a few pixels wide at any zoom.

@@ -828,6 +828,12 @@ a {
   border-radius: 1px;
 }
 
+/* A step's label placed below its dot (no room above, QA S-6). */
+.part-label__leader--down {
+  bottom: auto;
+  top: 100%;
+}
+
 .part-label__leader[hidden] {
   display: none;
 }
@@ -1676,7 +1682,7 @@ a {
   position: absolute;
   left: 0;
   right: 0;
-  top: 9px;
+  top: calc(50% - 3px);
   height: 6px;
   border-radius: 99px;
   background: var(--surface-3);
@@ -1692,7 +1698,7 @@ a {
   position: absolute;
   left: 0;
   right: 0;
-  top: 9px;
+  top: calc(50% - 3px);
   height: 6px;
   border-radius: 99px;
   background: var(--accent);
@@ -1769,7 +1775,14 @@ a {
   align-items: center;
   gap: 6px;
 }
+.o2-legend__key {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
 .o2-legend__dot {
+  flex: none;
   width: 10px;
   height: 10px;
   border-radius: 50%;
@@ -1903,12 +1916,42 @@ a {
     margin-top: 4px;
     gap: 2px;
   }
+  /* 44 px tap targets (QA S-13): the dots get their own full-width row with no gaps
+     between hit areas; the bar drawn inside stays 6 px with a small visual gap. */
+  .step-progress {
+    flex-wrap: wrap;
+    row-gap: 0;
+  }
+  .step-dots {
+    flex-basis: 100%;
+    gap: 0;
+    /* The hit areas may reach up over the (non-interactive) step label. */
+    margin-top: -10px;
+  }
+  .step-dot {
+    height: 44px;
+  }
+  .step-dot::before,
+  .step-dot__fill {
+    left: 2px;
+    right: 2px;
+  }
+  /* Compact, and on the right: the fish faces left, so the open sheet's edge meets the tail, not the head (QA S-12). */
   .o2-legend {
-    left: 8px;
+    left: auto;
+    right: 8px;
     bottom: 8px;
-    width: 148px;
-    padding: 5px 8px;
-    font-size: 0.68rem;
+    width: 150px;
+    padding: 4px 8px;
+    gap: 1px;
+    font-size: 0.66rem;
+    line-height: 1.35;
+  }
+  .o2-legend__bar {
+    height: 6px;
+  }
+  .o2-legend__water {
+    gap: 0 8px;
   }
 }
 
@@ -2038,8 +2081,11 @@ a {
 }
 
 /* Info panel while systems are shown. */
+/* Chips wrap to a new line instead of running off the edge (QA S-12). */
 .sys-picker {
   align-items: center;
+  flex-wrap: wrap;
+  overflow-x: visible;
 }
 .sys-picker__label {
   flex: none;

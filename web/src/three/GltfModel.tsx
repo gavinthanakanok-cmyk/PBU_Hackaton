@@ -1,16 +1,71 @@
 import { useAnimations } from '@react-three/drei'
-import { useEffect, useMemo, useRef } from 'react'
-import { LoopRepeat } from 'three'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { AnimationClip, LoopRepeat, type AnimationAction, type AnimationMixer, type Object3D } from 'three'
 import { useModelGLTF } from './loader'
-import type { AnimationClock, ModelComponentProps } from './types'
+import type { AnimationClock, LayeredAction, ModelComponentProps } from './types'
 
 const FADE = 0.3
 const NONE: readonly string[] = []
+/** Suffixes of the clips built at load for a layered action (see ModelComponentProps.layered). */
+const ONLY = '~only'
+const WITHOUT = '~without'
+
+const boneOf = (trackName: string) => trackName.slice(0, trackName.lastIndexOf('.'))
+
+/**
+ * Filtered copies of the clips for one layered action, built once per bone set:
+ * `<layered>~only` keeps just the tracks of the bones, `<other>~without` drops them.
+ */
+function buildLayers(clips: readonly AnimationClip[], layered: LayeredAction, mixer: AnimationMixer, root: Object3D) {
+  const bones = new Set(layered.bones)
+  const out = new Map<string, AnimationAction>()
+  const src = clips.find((c) => c.name === layered.action)
+  if (!src) return out
+  const only = src.tracks.filter((t) => bones.has(boneOf(t.name)))
+  if (!only.length) {
+    console.warn(`[model] layered action "${layered.action}" keys none of: ${layered.bones.join(', ')}`)
+    return out
+  }
+  out.set(layered.action + ONLY, mixer.clipAction(new AnimationClip(layered.action + ONLY, src.duration, only), root))
+  for (const c of clips) {
+    if (c === src || !c.tracks.some((t) => bones.has(boneOf(t.name)))) continue
+    const rest = c.tracks.filter((t) => !bones.has(boneOf(t.name)))
+    out.set(c.name + WITHOUT, mixer.clipAction(new AnimationClip(c.name + WITHOUT, c.duration, rest), root))
+  }
+  return out
+}
 
 /** Loads a .glb and plays its glTF actions by name (spec section 2), optionally several at once. */
-export default function GltfModel({ url, activeAnimation, extraAnimations = NONE, speed, paused, pose, onReady, onClock }: ModelComponentProps & { url: string }) {
+export default function GltfModel({ url, activeAnimation, extraAnimations = NONE, layered, speed, paused, pose, onReady, onClock }: ModelComponentProps & { url: string }) {
   const { scene, animations } = useModelGLTF(url)
-  const { actions, mixer } = useAnimations(animations, scene)
+  const { actions: clipActions, mixer } = useAnimations(animations, scene)
+
+  // Built the first time a layer is asked for, then kept (switching it off must not drop running actions).
+  const layerKey = layered ? `${layered.action}:${layered.bones.join(',')}` : ''
+  const [layerSpec, setLayerSpec] = useState<LayeredAction | null>(null)
+  useEffect(() => {
+    if (layered && layerKey !== (layerSpec ? `${layerSpec.action}:${layerSpec.bones.join(',')}` : '')) setLayerSpec(layered)
+  }, [layerKey]) // eslint-disable-line react-hooks/exhaustive-deps
+  const layerActions = useMemo(
+    () => (layerSpec ? buildLayers(animations, layerSpec, mixer, scene) : new Map<string, AnimationAction>()),
+    [layerSpec, animations, mixer, scene],
+  )
+  useEffect(
+    () => () => {
+      for (const a of layerActions.values()) {
+        a.stop()
+        mixer.uncacheAction(a.getClip(), scene)
+        mixer.uncacheClip(a.getClip())
+      }
+    },
+    [layerActions, mixer, scene],
+  )
+  const actions = useMemo(() => {
+    const all: Record<string, AnimationAction | null | undefined> = {}
+    for (const c of animations) all[c.name] = clipActions[c.name]
+    for (const [n, a] of layerActions) all[n] = a
+    return all
+  }, [clipActions, animations, layerActions])
   const onReadyRef = useRef(onReady)
   onReadyRef.current = onReady
 
@@ -24,8 +79,9 @@ export default function GltfModel({ url, activeAnimation, extraAnimations = NONE
   const clock: AnimationClock = useMemo(
     () => ({
       time: (name) => {
-        const a = actions[name]
-        return a && a.isScheduled() && a.getEffectiveWeight() > 0 ? a.time : null
+        // The layered copy (e.g. breathe on the jaw only) counts as the action itself.
+        for (const a of [actions[name], actions[name + ONLY]]) if (a && a.isScheduled() && a.getEffectiveWeight() > 0) return a.time
+        return null
       },
       clip: (name) => animations.find((c) => c.name === name) ?? null,
     }),
@@ -39,9 +95,16 @@ export default function GltfModel({ url, activeAnimation, extraAnimations = NONE
   const extrasKey = extraAnimations.join('|')
   const poseAction = activeAnimation ? null : (pose?.action ?? null)
   const poseTime = pose?.time ?? 0
+  const activeLayer = layered && layerSpec && layered.action === layerSpec.action ? layered.action : null
   useEffect(() => {
-    const name = activeAnimation ?? poseAction
+    let name = activeAnimation ?? poseAction
     const extras = new Set(extrasKey ? extrasKey.split('|') : [])
+    // Layer: the base without the layer's bones, plus the layer action on those bones only.
+    if (activeLayer && activeAnimation && activeAnimation !== activeLayer && actions[activeLayer + ONLY]) {
+      if (actions[activeAnimation + WITHOUT]) name = activeAnimation + WITHOUT
+      extras.delete(activeLayer)
+      extras.add(activeLayer + ONLY)
+    }
     if (name) extras.delete(name)
     const next = name ? actions[name] : null
     if (poseAction && !next) console.warn(`[model] pose action "${poseAction}" is not in the model`)
@@ -59,18 +122,24 @@ export default function GltfModel({ url, activeAnimation, extraAnimations = NONE
       const a = actions[n]
       if (!a) continue
       if (a.isScheduled() && a.getEffectiveWeight() > 0 && a.timeScale !== 0) continue
+      const full = n.endsWith(ONLY) ? actions[n.slice(0, -ONLY.length)] : actions[n + ONLY]
       a.reset().setEffectiveTimeScale(1).setLoop(LoopRepeat, Infinity).fadeIn(FADE).play()
+      if (full && full.isScheduled() && full.getEffectiveWeight() > 0) a.time = full.time
     }
     // Fading every action to weight 0 lets the mixer blend back to the rest pose.
     if (!next) return
     if (next.isScheduled() && next.getEffectiveWeight() > 0 && next.timeScale !== 0 && !poseAction && !next.paused) return
+    // Switching between a clip and its filtered copy keeps the body's phase (no jump back to frame 0).
+    const base = name!.endsWith(WITHOUT) ? name!.slice(0, -WITHOUT.length) : name!
+    const twin = [actions[base], actions[base + WITHOUT]].find((a) => a && a !== next && a.isScheduled() && a.getEffectiveWeight() > 0)
     next.reset().setEffectiveTimeScale(1).setLoop(LoopRepeat, Infinity).fadeIn(FADE).play()
+    if (twin && !poseAction) next.time = twin.time
     if (poseAction) {
       // Hold one frame (e.g. breathe with the opercula widest) while the weight still fades in.
       next.time = Math.min(poseTime, next.getClip().duration)
       next.paused = true
     }
-  }, [activeAnimation, poseAction, poseTime, actions, extrasKey])
+  }, [activeAnimation, poseAction, poseTime, actions, extrasKey, activeLayer])
 
   useEffect(() => {
     mixer.timeScale = paused ? 0 : speed

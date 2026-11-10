@@ -13,10 +13,14 @@ export default function O2Legend({ water }: { water: boolean }) {
       </span>
       {water && (
         <span className="o2-legend__water">
-          <span className="o2-legend__dot" style={{ background: WATER }} aria-hidden="true" />
-          {th.systems.legend.water}
-          <span className="o2-legend__dot" style={{ background: WATER_DEPLETED }} aria-hidden="true" />
-          {th.systems.legend.waterUsed}
+          <span className="o2-legend__key">
+            <span className="o2-legend__dot" style={{ background: WATER }} aria-hidden="true" />
+            {th.systems.legend.water}
+          </span>
+          <span className="o2-legend__key">
+            <span className="o2-legend__dot" style={{ background: WATER_DEPLETED }} aria-hidden="true" />
+            {th.systems.legend.waterUsed}
+          </span>
         </span>
       )}
     </div>

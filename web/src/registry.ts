@@ -177,7 +177,13 @@ export const LESSONS: LessonDef[] = [
           { id: 'bulbus_arteriosus', start: 0.3, peak: 0.48, end: 1.0, scale: 1.16 },
         ],
       },
-      breathe: { action: 'breathe', mouthBones: ['b_jaw'], operculumBones: ['b_operc_l', 'b_operc_r'] },
+      breathe: {
+        action: 'breathe',
+        mouthBones: ['b_jaw'],
+        operculumBones: ['b_operc_l', 'b_operc_r'],
+        // swim and hover also key these, so breathe is layered on them while the fish swims (QA S-11).
+        layerBones: ['b_jaw', 'b_operc_l', 'b_operc_r', 'b_operc_half_l', 'b_operc_half_r'],
+      },
       // water_l in reference C-3: the gill slit (NN 12) is at 0.69 of the length, the opercular cavity (NN 14) at 0.77.
       waterZones: { gills: 0.69, cavity: 0.77 },
       anchorExclude: { meshes: /^fin_/, bones: ['b_pect_l', 'b_pect_r', 'b_pelv_l', 'b_pelv_r'] },

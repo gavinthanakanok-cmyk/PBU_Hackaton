@@ -124,12 +124,14 @@ export class PathRig {
   readonly paths = new Map<string, RigPath>()
   readonly missing: string[] = []
   readonly fromFallback: string[] = []
+  private readonly root: Object3D
 
   constructor(
     root: Object3D,
     wanted: readonly string[],
     opts: { fallback?: Record<string, Vec3[]>; excludeMeshes?: RegExp; excludeBones?: readonly string[] },
   ) {
+    this.root = root
     const found = new Map<string, { nn: number; o: Object3D }[]>()
     root.traverse((o) => {
       const m = PATH_RE.exec(o.name)
@@ -166,7 +168,17 @@ export class PathRig {
 
   /** Read waypoint world positions (they follow their bones) and refit every curve. */
   update() {
+    this.syncMatrices()
     for (const p of this.paths.values()) this.refresh(p)
+  }
+
+  /**
+   * Bring the model's world matrices up to this frame's pose (the mixer has already
+   * moved the bones, but the renderer only updates matrices when it draws). Call once
+   * per frame before refresh(), else the dots trail the bones by one frame (QA S-10).
+   */
+  syncMatrices() {
+    this.root.updateMatrixWorld()
   }
 
   /** Same for one path (call once per frame for each path in use). */
