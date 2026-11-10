@@ -80,10 +80,14 @@ def unfaint():
 SPHERES = []
 
 
-def path_spheres():
+PART_COLS = {"dorsal_aorta": "#FF2A2A", "cardinal_veins": "#3D6BFF"}   # tail views: outbound vs return leg
+
+
+def path_spheres(only=None, by_part=False, radius=0.0022):
     dg = bpy.context.evaluated_depsgraph_get()
     cols = {"blood_heart": "#FFB000", "blood_to_gills": "#9A4DFF", "blood_from_gills": "#FF2A2A",
             "blood_head": "#FF7F2A", "blood_trunk": "#FFE14D", "blood_gut": "#5BD75B", "water": "#2AD4FF"}
+    cols.update({"part_" + k: v for k, v in PART_COLS.items()})
     mats = {}
     for k, h in cols.items():
         m = bpy.data.materials.new("sph_" + k)
@@ -98,11 +102,15 @@ def path_spheres():
     import bmesh
     me = bpy.data.meshes.new("sph")
     bm = bmesh.new()
-    bmesh.ops.create_uvsphere(bm, u_segments=10, v_segments=6, radius=0.0022)
+    bmesh.ops.create_uvsphere(bm, u_segments=10, v_segments=6, radius=radius)
     bm.to_mesh(me)
     bm.free()
     for e in [o for o in sc.objects if o.type == "EMPTY" and o.name.startswith("path_")]:
+        if only and not any(e.name.startswith("path_" + k) for k in only):
+            continue
         key = next(k for k in sorted(cols, key=len, reverse=True) if e.name.startswith("path_" + k))
+        if by_part and ("part_" + e.get("sits_in", "")) in cols:
+            key = "part_" + e["sits_in"]
         mm = me.copy()
         mm.materials.append(mats[key])
         so = bpy.data.objects.new("sph_" + e.name, mm)
@@ -223,6 +231,28 @@ def v_paths_open():
     v_paths()
 
 
+def v_tail_top():
+    """Top view of the trunk and tail: blood_trunk empties coloured by the vessel they sit in (red = dorsal
+    aorta / caudal artery, blue = caudal vein / posterior cardinal vein)."""
+    show(["dorsal_aorta", "cardinal_veins", "kidney", "vertebral_column", "body"])
+    faint(["body"], 0.08)
+    faint(["vertebral_column", "kidney"], 0.18)
+    faint(["dorsal_aorta", "cardinal_veins"], 0.45)
+    path_spheres(only=["blood_trunk"], by_part=True, radius=0.0016)
+    look((-0.13, 0, 3), (-0.13, 0, 0), ortho=0.50)
+    cam.rotation_euler = (0, 0, 0)
+
+
+def v_tail_side():
+    """Side close-up of the tail: the caudal artery runs above the caudal vein."""
+    show(["dorsal_aorta", "cardinal_veins", "vertebral_column", "body"])
+    faint(["body"], 0.08)
+    faint(["vertebral_column"], 0.18)
+    faint(["dorsal_aorta", "cardinal_veins"], 0.45)
+    path_spheres(only=["blood_trunk"], by_part=True, radius=0.0010)
+    look((-0.20, 3, 0.01), (-0.20, 0, 0.01), ortho=0.20)
+
+
 def v_heart():
     show(HEART + ["ventral_aorta", "afferent_branchial_l", "afferent_branchial_r", "cardinal_veins", "hepatic_vein",
                   "liver", "gill_arches_l"])
@@ -239,6 +269,8 @@ VIEWS = {
     "paths": (v_paths, None, 0), "paths_head": (v_paths_head, None, 0), "paths_below": (v_paths_below, None, 0),
     "paths_swim": (v_paths, "swim", 6), "paths_breathe_open": (v_paths_head, "breathe", 24),
     "heart_rest": (v_heart, "heartbeat", 0), "heart_systole": (v_heart, "heartbeat", 11),
+    "tail_top": (v_tail_top, None, 0), "tail_top_swim": (v_tail_top, "swim", 6),
+    "tail_side": (v_tail_side, None, 0),
 }
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 for name in (argv or list(VIEWS)):

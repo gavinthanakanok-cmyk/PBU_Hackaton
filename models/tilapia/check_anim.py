@@ -15,9 +15,23 @@ required not to cross the deformed operculum.
 During heartbeat, the heart chambers must also not cut into any neighbour (contacts the anatomy reference
 allows, e.g. the ventral aorta leaving the bulbus, are listed in int_circ.ALLOWED).
 Prints, per action, the number of vertices outside and the smallest depth inside the skin per part.
-Exits with code 1 if any vertex is outside at any frame or a heart chamber cuts a neighbour.
+Path containment (QA S-2, S-7): every flow-path empty path_<id>_<NN> must lie inside the part its
+"sits_in" property names (the "sits in" column of the anatomy reference C-3; sided parts take the path's
+side, unsided paths use the left vessels), within PATH_TOL, at rest and at sampled frames of swim and
+breathe.  "Inside" = inside the evaluated (deformed) mesh by nearest-face side or ray parity, or within the
+tolerance of its surface.  Water points marked outside_front / outside_slit must be outside the skin
+envelope and the operculum.  Connector points the reference marks with "-" (property "transit": the
+capillary turn in the tail, the vein through the skull wall) need only lie within TRANSIT_TOL of their own
+part, of the part of the empty before or after them, or of the skull (C-3: particles may cross bone there).
+An empty in a vessel (or the intestine) must also not lie inside another vessel of its own path (deeper than
+EXCL_DEPTH); junctions with a chamber or organ (bulbus -> ventral aorta, liver -> hepatic vein) and the
+contacts int_circ.ALLOWED lists (the portal vein starting inside the intestine) are allowed; the dorsal aorta
+and the cardinal veins are not.  The parts along each path must also come in the
+reference order, each once (this catches a leg that zig-zags between two vessels).  Each violation is listed.  Pass `-- --paths-only` to run only this check.
+Exits with code 1 if any vertex is outside at any frame, a heart chamber cuts a neighbour, or a path empty
+is outside its part.
 """
-import bpy, os, sys, math
+import bpy, os, re, sys, math
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
@@ -107,7 +121,152 @@ def set_action(name, with_heart=False, nf=24):
 NEIGH = [o.name for o in bpy.data.objects if o.type == "MESH" and o.name not in HEART + ["body", "_envelope", "fin_rays"]
          and not o.name.startswith("fin_")]
 
-bad_total = 0
+# ---------------------------------------------------------------------------------------------------------
+# path containment
+# ---------------------------------------------------------------------------------------------------------
+PATH_TOL = 0.0010                     # TL; vessel radii are 0.0006 .. 0.0023
+TRANSIT_TOL = 0.0060                  # "-" connector points: within this of their own part or a neighbour's
+PART_TOL = {"gill_arches": 0.0060,    # water crosses the gill slit *between* the arch bars (half the gap)
+            "mouth": 0.0030}          # water passes between the lips, in the mouth opening
+VESSEL_PARTS = {"ventral_aorta", "afferent_branchial", "efferent_branchial", "dorsal_aorta", "cardinal_veins",
+                "hepatic_portal_vein", "hepatic_vein", "intestine"}
+EXCL_DEPTH = 0.0003                   # inside another vessel of the path by more than this = wrong vessel
+SIDED_PARTS = {"afferent_branchial", "efferent_branchial", "gill", "gill_arches", "opercular_cavity"}
+PATH_RUNS = [("rest", None, [0]), ("swim", "swim", list(range(0, 24, 3))), ("breathe", "breathe", list(range(0, 48, 4)))]
+PATH_RX = re.compile(r"^path_(.+)_(\d\d)$")
+
+
+def path_target(e):
+    m = PATH_RX.match(e.name)
+    pid = m.group(1)
+    side = pid[-2:] if pid[-2:] in ("_l", "_r") else "_l"
+    part = e.get("sits_in", "")
+    if part.startswith("outside"):
+        return part
+    return part + side if part in SIDED_PARTS else part
+
+
+def inside_or_near(bvh, p, tol):
+    """(inside or within tol, signed distance): inside by the nearest face's side or by ray parity in three
+    of five oblique directions (int_circ.signed_depth, the rule the build uses to place the empties)."""
+    sd = C.signed_depth(bvh, p)
+    return (sd >= 0 or -sd <= tol), -sd
+
+
+def path_check():
+    empties = sorted((o for o in bpy.data.objects if o.type == "EMPTY" and PATH_RX.match(o.name)),
+                     key=lambda o: (PATH_RX.match(o.name).group(1), int(PATH_RX.match(o.name).group(2))))
+    by_path = {}
+    for e in empties:
+        by_path.setdefault(PATH_RX.match(e.name).group(1), []).append(e)
+    targets = {e.name: path_target(e) for e in empties}
+    need = sorted(set(t for t in targets.values() if not t.startswith("outside")) | {"operculum_l", "operculum_r", "skull"})
+    missing = [n for n in need if n not in bpy.data.objects]
+    viol = []
+    checked = 0
+    path_vessels = {pid: sorted(set(targets[e.name] for e in es if targets[e.name].rsplit("_", 1)[0] in VESSEL_PARTS
+                                    or targets[e.name] in VESSEL_PARTS)) for pid, es in by_path.items()}
+    for label, act, frames in PATH_RUNS:
+        if act is None:
+            ad = arm.animation_data
+            for tr in ad.nla_tracks:
+                tr.mute = True
+            ad.action = None
+            for pb in arm.pose.bones:
+                pb.rotation_quaternion = (1, 0, 0, 0)
+                pb.scale = (1, 1, 1)
+                pb.location = (0, 0, 0)
+        else:
+            set_action(act)
+        for f in frames:
+            sc.frame_set(f)
+            dg = bpy.context.evaluated_depsgraph_get()
+            bvh = {}
+            for n in need:
+                if n in bpy.data.objects:
+                    vs, ps = world_mesh(bpy.data.objects[n], dg)
+                    bvh[n] = BVHTree.FromPolygons(vs, ps)
+            ev_, ep = world_mesh(env, dg)
+            ebvh = BVHTree.FromPolygons(ev_, ep)
+            for pid, es in by_path.items():
+                for k, e in enumerate(es):
+                    p = e.evaluated_get(dg).matrix_world.translation.copy()
+                    t = targets[e.name]
+                    checked += 1
+                    if t.startswith("outside"):
+                        sfx = pid[-2:] if pid[-2:] in ("_l", "_r") else "_l"
+                        ins, d = inside_or_near(ebvh, p, 0.0)
+                        ino, d2 = inside_or_near(bvh["operculum" + sfx], p, 0.0)
+                        ok = not ins and not ino
+                        why = "inside the skin envelope (depth %.4f)" % -d if ins else (
+                            "inside operculum%s" % sfx if ino else "")
+                    elif t not in bvh:
+                        ok, why = False, "no object %s" % t
+                    else:
+                        tol = PART_TOL.get(t.rsplit("_", 1)[0] if t[-2:] in ("_l", "_r") else t, PATH_TOL)
+                        ok, d = inside_or_near(bvh[t], p, tol)
+                        why = "%.4f outside %s" % (d, t)
+                        if not ok and e.get("transit"):
+                            alt = [targets[x.name] for x in es[max(0, k - 1):k + 2] if x is not e]
+                            for a in [t] + alt + ["skull"]:     # C-3: "particles may cross bone here"
+                                if a in bvh and inside_or_near(bvh[a], p, TRANSIT_TOL)[0]:
+                                    ok = True
+                    if ok and t in path_vessels[pid]:
+                        # and not inside another vessel of the same path (the return leg must not run in
+                        # the aorta, an intestine point must not sit in the portal vein)
+                        for o in path_vessels[pid]:
+                            if o != t and (o, t) not in C.ALLOWED and o in bvh and C.signed_depth(bvh[o], p) > EXCL_DEPTH:
+                                ok, why = False, "inside %s too (its part is %s)" % (o, t)
+                                break
+                    if not ok:
+                        viol.append((label, f, e.name, t, why, (round(0.5 - p.x, 4), round(p.z, 4), round(p.y, 4))))
+    print("\n=== path containment: %d empties x %d poses, %d checks, tolerance %.4f TL (gill slit %.4f, mouth %.4f) ===" % (
+        len(empties), sum(len(fr) for _, _, fr in PATH_RUNS), checked, PATH_TOL, PART_TOL["gill_arches"], PART_TOL["mouth"]))
+    if missing:
+        print("  [BAD] parts named by sits_in but missing:", missing)
+    # the parts along each path must come in the reference order (C-3 "sits in" column, int_circ.PATHS),
+    # each once: a leg that zig-zags between two vessels (QA S-2) shows up here even if every empty is
+    # inside the vessel it is labelled with
+    order_bad = 0
+    for pid, es in by_path.items():
+        base = pid[:-2] if pid[-2:] in ("_l", "_r") else pid
+        sfx = pid[-2:] if pid[-2:] in ("_l", "_r") else "_l"
+        ref = []
+        for *_, part in C.PATHS[base]:
+            part = part.lstrip("-")
+            part = part if part.startswith("outside") else (part + sfx if part in SIDED_PARTS else part)
+            if not ref or ref[-1] != part:
+                ref.append(part)
+        got = []
+        for e in es:
+            if not got or got[-1] != targets[e.name]:
+                got.append(targets[e.name])
+        it = iter(ref)
+        if not all(g in it for g in got):         # each part once, in the reference order (a short part
+            order_bad += 1                         # may hold no empty: the gill slit between two arches)
+            print("  [BAD] path_%-18s part order %s, reference %s" % (pid, " > ".join(got), " > ".join(ref)))
+        elif got != ref:
+            print("  [info] path_%-17s no empty in %s" % (pid, ", ".join(r for r in ref if r not in got)))
+    print("  [%s] part order along every path matches the reference" % ("OK " if not order_bad else "BAD"))
+    per = {}
+    for v in viol:
+        per.setdefault(v[2], []).append(v)
+    for pid, es in by_path.items():
+        bad = [e for e in es if e.name in per]
+        print("  [%s] path_%-18s %3d empties, %d outside their part" % ("BAD" if bad else "OK ", pid, len(es), len(bad)))
+    for name in sorted(per):
+        vs = per[name]
+        poses = ", ".join("%s@%d" % (v[0], v[1]) for v in vs[:6]) + (" ..." if len(vs) > 6 else "")
+        v = vs[0]
+        print("    %-26s sits_in %-20s %s at x/y/lat=%s  [%s]" % (name, v[3], v[4], v[5], poses))
+    nbad = len(viol) + len(missing) + order_bad
+    print("PATH CONTAINMENT:", "PASS" if not nbad else "FAIL (%d)" % nbad)
+    return nbad
+
+
+bad_total = path_check()
+if "--paths-only" in argv:
+    sys.exit(0 if bad_total == 0 else 1)
 RUNS = [("swim", 24, False), ("breathe", 48, False), ("hover", 36, False), ("heartbeat", 24, False),
         ("swim", 24, True), ("breathe", 48, True), ("hover", 36, True)]
 for act, nf, with_heart in RUNS:

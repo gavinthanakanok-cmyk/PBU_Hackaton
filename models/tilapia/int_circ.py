@@ -899,6 +899,7 @@ HEAD_PARTS = {"gill", "gill_arches", "afferent_branchial", "efferent_branchial",
               "brain", "outside_front"}
 HEART_PART_BONE = {"sinus_venosus": "b_heart_sv", "atrium": "b_heart_atrium", "ventricle": "b_heart_ventricle",
                    "bulbus_arteriosus": "b_heart_bulbus"}
+PATH_MAX_GAP = 0.02         # spec section 2
 SPACING = 0.0175          # resampling target (spec: <= 0.02 TL between consecutive empties)
 
 
@@ -915,15 +916,353 @@ def nearest_on(lines, p):
     return best, bd
 
 
+LINE_PARTS = {"dorsal_aorta", "cardinal_veins", "ventral_aorta", "hepatic_portal_vein", "hepatic_vein",
+              "afferent_branchial", "efferent_branchial", "intestine"}
+WATER_PARTS = {"mouth", "buccal_cavity", "gill_arches", "gill", "opercular_cavity", "outside_front", "outside_slit"}
+DEBUG = bool(__import__("os").environ.get("CIRC_DEBUG"))
+STICK = 0.003             # a route point stays on the previous point's centre line if it is this close to it
+WALK = 0.004              # a route follows a centre line to its end when that end is this close to the next line
+
+
+def line_key(part, vsfx):
+    if part in ("dorsal_aorta", "cardinal_veins", "ventral_aorta", "hepatic_portal_vein", "hepatic_vein",
+                "intestine"):
+        return part
+    return part + vsfx if part in VESSELS else None
+
+
+def arc(line):
+    s = [0.0]
+    for a, b in zip(line, line[1:]):
+        s.append(s[-1] + (b - a).length)
+    return s
+
+
+def project(line, S, p):
+    """(arc length, point, distance) of the point on the polyline nearest to p."""
+    best = (0.0, line[0], 1e9)
+    for i, (a, b) in enumerate(zip(line, line[1:])):
+        ab = b - a
+        f = max(0.0, min(1.0, (p - a).dot(ab) / max(ab.length_squared, 1e-12)))
+        c = a + ab * f
+        d = (c - p).length
+        if d < best[2]:
+            best = (S[i] + f * ab.length, c, d)
+    return best
+
+
+def at(line, S, s):
+    s = max(0.0, min(S[-1], s))
+    for i in range(len(S) - 1):
+        if S[i + 1] >= s:
+            f = (s - S[i]) / max(S[i + 1] - S[i], 1e-12)
+            return line[i].lerp(line[i + 1], f)
+    return line[-1].copy()
+
+
+def along(line, S, s0, s1, step=0.001):
+    """Points of the centre line from arc s0 to s1 (either direction), ends included."""
+    n = max(2, int(abs(s1 - s0) / step) + 1)
+    return [at(line, S, s0 + (s1 - s0) * k / (n - 1)) for k in range(n)]
+
+
+def cr_segment(A, i, n=24):
+    """Catmull-Rom between anchors i and i+1 (end tangents mirrored), n points, start included."""
+    p1, p2 = A[i], A[i + 1]
+    p0 = A[i - 1] if i > 0 else 2 * p1 - p2
+    p3 = A[i + 2] if i + 2 < len(A) else 2 * p2 - p1
+    out = []
+    for k in range(n):
+        t = k / n
+        out.append(0.5 * ((2 * p1) + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t
+                          + (-p0 + 3 * p1 - 3 * p2 + p3) * t * t * t))
+    return out
+
+
+def route(ctrl, parts, transit, vsfx, gut_line, depth=None):
+    """Dense polyline of the flow path with a label per point (part, transit).  Points in a vessel (and in
+    the intestine) are moved onto the vessel's built centre line, and the route between two points on the same
+    centre line follows that line, so every resampled empty lies on its own vessel's axis.  Between different
+    lines the route follows the first line to its end and joins the next line at its end when those ends
+    are near (vessel junctions); otherwise it is a short straight connector, labelled half and half."""
+    N = len(ctrl)
+    lines = {}
+    info = []                         # per control point: (line id or None, arc, anchor)
+    prev = None
+    for i in range(N):
+        key = None if transit[i] else line_key(parts[i], vsfx)
+        if key == "intestine":            # (snap): onto the nearest intestine centre-line point
+            info.append((None, 0.0, nearest_on(gut_line, ctrl[i])[0]))
+            prev = None
+            continue
+        cand = CENTER.get(key, []) if key else []
+        if not cand:
+            info.append((None, 0.0, ctrl[i]))
+            prev = None
+            continue
+        best = None
+        for li, ln in enumerate(cand):
+            lid = (key, li)
+            if lid not in lines:
+                lines[lid] = (ln, arc(ln))
+            s, q, d = project(ln, lines[lid][1], ctrl[i])
+            if best is None or d < best[3]:
+                best = (lid, s, q, d)
+        if prev is not None and prev[0] == key:
+            ln, S = lines[prev]
+            s, q, d = project(ln, S, ctrl[i])
+            if d < STICK:
+                best = (prev, s, q, d)
+        info.append(best[:3])
+        prev = best[0]
+        if DEBUG:
+            print("    ctrl %02d %-20s line %s d %.4f" % (i, parts[i], best[0], best[3]))
+    anchors = [q for _, _, q in info]
+    dense = []
+
+    def add(pts, lab):
+        for p in pts:
+            if dense and (dense[-1][0] - p).length < 1e-7:
+                continue
+            dense.append((p.copy(), lab))
+
+    lab = [(parts[i], transit[i]) for i in range(N)]
+    for i in range(N - 1):
+        la, sa, qa = info[i]
+        lb, sb, qb = info[i + 1]
+        if la is not None and la == lb:
+            ln, S = lines[la]
+            add(along(ln, S, sa, sb), lab[i])
+            continue
+        # walk to the end of the current line if that end is closer to the next point's line
+        head, tail = [qa], [qb]
+        if la is not None:
+            ln, S = lines[la]
+            for se in (0.0, S[-1]):
+                e = at(ln, S, se)
+                tgt = lines[lb][0] if lb is not None else [qb]
+                de = min((e - t).length for t in tgt)
+                lim = WALK if lb is not None else 0.012        # a vessel ending at an organ point
+                if de < lim and de < min((qa - t).length for t in tgt) - 1e-6 and (e - qa).dot(qb - qa) > 0:
+                    head = along(ln, S, sa, se)
+                    break
+        if lb is not None:
+            ln, S = lines[lb]
+            for se in (0.0, S[-1]):
+                e = at(ln, S, se)
+                src = lines[la][0] if la is not None else [head[-1]]
+                de = min((e - t).length for t in src)
+                lim = WALK if la is not None else 0.012        # a vessel starting at an organ point
+                if de < lim and de < min((qb - t).length for t in src) - 1e-6 and (qb - e).dot(qb - qa) > 0                         and (e - qa).dot(qb - qa) > 0:
+                    tail = along(ln, S, se, sb)
+                    break
+        add(head, lab[i])
+        a, b = head[-1], tail[0]
+        if la is None and lb is None:
+            seg = cr_segment(anchors, i)
+        else:
+            n = max(2, int((b - a).length / 0.001) + 1)
+            seg = [a.lerp(b, k / (n - 1)) for k in range(n)]
+        # connector: each point takes the part it lies in (the next one if in both), else half and half
+        h = len(seg) // 2
+        for k, p in enumerate(seg):
+            pick = lab[i] if k < h else lab[i + 1]
+            if depth is not None and lab[i] != lab[i + 1]:
+                da, db = depth(lab[i][0], p), depth(lab[i + 1][0], p)
+                if db is not None and db > 0.0003:
+                    pick = lab[i + 1]           # inside the next part: it takes over (a vessel leaving an organ)
+                elif da is not None and da > 0.0003:
+                    pick = lab[i]
+                elif da is not None and db is not None and max(da, db) > -0.0005:
+                    pick = lab[i] if da >= db else lab[i + 1]
+                elif da is not None and db is not None and not {lab[i][0], lab[i + 1][0]} & WATER_PARTS:
+                    pick = (pick[0], True)      # in neither (the carotid's jump into the brain): a connector
+            add([p], pick)
+        add(tail, lab[i + 1])
+    add([anchors[-1]], lab[-1])
+    return dense
+
+
+def resample_labelled(dense, spacing):
+    S = [0.0]
+    for (a, _), (b, _) in zip(dense, dense[1:]):
+        S.append(S[-1] + (b - a).length)
+    n = max(2, int(math.ceil(S[-1] / spacing)) + 1)
+    out, j = [], 0
+    for k in range(n):
+        s = S[-1] * k / (n - 1)
+        while j < len(S) - 2 and S[j + 1] < s:
+            j += 1
+        f = (s - S[j]) / max(S[j + 1] - S[j], 1e-12)
+        p = dense[j][0].lerp(dense[j + 1][0], f)
+        out.append((p, dense[j if f < 0.5 else j + 1][1]))
+    return out
+
+
+SIDED_PART_NAMES = {"afferent_branchial", "efferent_branchial", "gill", "gill_arches", "opercular_cavity"}
+SETTLE_PARTS = {"sinus_venosus", "atrium", "ventricle", "bulbus_arteriosus", "brain", "liver", "gill",
+                "buccal_cavity"}
+SETTLE_DEPTH = 0.0015      # how far inside its chamber or organ a moved point is put
+
+
+def snap_gut_run(out, gut, avoid):
+    """Intestine points (snap, C-3) onto intestine centre-line points.  The curve through the reference points
+    cuts across the coils, so the plain nearest point jumps from coil to coil; instead, among the centre-line
+    points about as near as the nearest one, take the one that best continues the previous step, and never one
+    inside the portal vein (which starts inside the distal coil)."""
+    res = list(out)
+    prev = prevraw = None
+    for i, (p, part, tr) in enumerate(res):
+        if part != "intestine":
+            prev = prevraw = None
+            continue
+        ds = [(g - p).length for g in gut]
+        dmin = min(ds)
+        cand = [g for g, d in zip(gut, ds) if d <= dmin + 0.004
+                and all(b is None or signed_depth(b, g) < -0.0030 for b in avoid)]
+        if not cand:
+            cand = [gut[ds.index(dmin)]]
+        if prev is None:
+            c = min(cand, key=lambda g: (g - p).length)
+        else:
+            tgt = prev + (p - prevraw)
+            c = min(cand, key=lambda g: (g - tgt).length)
+        res[i] = (c, part, tr)
+        prev, prevraw = c, p
+    return res
+
+
+def settle(p, part, depth, gut_line, side=1):
+    if part == "intestine":
+        return nearest_on(gut_line, p)[0]
+    if part == "outside_slit":
+        return outside_skin(p, side)
+    if part == "opercular_cavity":
+        return mid_cavity(p, side, depth, part)
+    if part not in SETTLE_PARTS:
+        return p
+    d = depth(part, p)
+    if d is None or d >= SETTLE_DEPTH:
+        return p
+    # step towards the inside along the nearest-surface direction until deep enough
+    q = p.copy()
+    for _ in range(60):
+        d = depth(part, q)
+        if d >= SETTLE_DEPTH:
+            break
+        e = 0.0004
+        g = V((depth(part, q + V((e, 0, 0))) - depth(part, q - V((e, 0, 0))),
+               depth(part, q + V((0, e, 0))) - depth(part, q - V((0, e, 0))),
+               depth(part, q + V((0, 0, e))) - depth(part, q - V((0, 0, e)))))
+        if g.length < 1e-9:
+            break
+        q = q + g.normalized() * max(0.0003, min(0.002, SETTLE_DEPTH - d))
+    return q
+
+
+def mid_cavity(p, side, depth, part):
+    """Water point in the opercular cavity (rest pose).  The reference gives the open pose; undoing the
+    half-open helper bone puts it medial of the closed cavity, which behind x 0.25 is a sliver only
+    0.001-0.003 thick and ends at x 0.275.  So: cast lateral rays through the closed cavity near the point
+    (forward and up/down a little) and take the middle of the nearest crossing that is at least
+    MIN_SLIVER thick."""
+    d0 = depth(part, p)
+    if d0 is not None and d0 >= 0.0006:
+        return p
+    bvh = depth.bvh(part)
+    if bvh is None:
+        return p
+    d = V((0.0, float(side), 0.0))
+    best = None
+    for k in range(13):                         # forward (towards the head) only: the cavity ends behind
+        dx = 0.0015 * k
+        for j in range(-12, 13):
+            dy = 0.002 * j
+            o = V((p.x + dx, side * 0.015, p.z + dy))
+            hits = []
+            for _ in range(20):
+                h = bvh.ray_cast(o, d, 0.12)
+                if h[0] is None:
+                    break
+                hits.append(h[0])
+                o = h[0] + d * 1e-6
+            for e0, e1 in zip(hits[0::2], hits[1::2]):
+                th = (e1 - e0).length
+                if th < MIN_SLIVER:
+                    continue
+                q = (e0 + e1) * 0.5
+                cost = (q - p).length
+                if best is None or cost < best[0]:
+                    best = (cost, q)
+    return best[1] if best else p
+
+
+MIN_SLIVER = 0.0012
+RAY_DIRS = tuple(V(d).normalized() for d in ((0.31, 1.0, 0.17), (-0.23, 0.29, 1.0), (0.27, -0.37, -1.0),
+                                              (1.0, 0.21, 0.33), (-1.0, -0.33, 0.19)))
+
+
+def signed_depth(bvh, p, strict=False):
+    """Distance to the surface, positive inside: inside by the nearest face's side, or by ray parity in three
+    of five oblique directions (the same rule as the path check in check_anim.py)."""
+    loc, nrm, _, d = bvh.find_nearest(p)
+    if loc is None:
+        return -1.0
+    side = (p - loc).dot(nrm) <= 0
+    if side and not strict:
+        return d
+    votes = 0
+    for dr in RAY_DIRS:
+        n, o = 0, p.copy()
+        for _ in range(64):
+            h = bvh.ray_cast(o, dr)
+            if h[0] is None:
+                break
+            n += 1
+            o = h[0] + dr * 1e-6
+        votes += n % 2
+    if strict:              # (used to place points: both tests must agree, so the check cannot flip)
+        return d if side and votes >= 4 else -d
+    return d if votes >= 3 else -d
+
+
+SLIT_CLEAR = 0.0025        # water exit points: at least this far outside the closed-pose skin envelope
+
+
+def outside_skin(p, side):
+    """Move an exit point sideways until it is outside the rest-pose (closed cover) skin envelope, so the
+    water that leaves through the opercular slit never sits under the skin while the cover is shut."""
+    env = ENV
+    if env is None:
+        return p
+    q = p.copy()
+    for _ in range(240):
+        loc, nrm, _, d = env.find_nearest(q)
+        if loc is None:
+            break
+        out = (q - loc).dot(nrm) > 0 and not B.inside_parity(env, q)
+        if out and d >= SLIT_CLEAR:
+            break
+        q.y += side * 0.0005
+    return q
+
+
 def dominant_bone(x):
     w = T.chain_weights(x)
     return max(w.items(), key=lambda kv: kv[1])[0]
 
 
 def build_paths(arm):
-    """Empties path_<id>_<NN> (C-3): Catmull-Rom through the control points, resampled to <= 0.0175 TL,
-    points in vessels snapped onto the built vessel centre lines, intestine points onto the intestine
-    centre line; each empty parented to the bone of the part it sits in."""
+    """Empties path_<id>_<NN> (C-3), each parented to the bone of the part it sits in.
+    The route is built from the *built* vessel centre lines (route()): control points in a vessel are put on
+    that vessel's centre line and the route between two of them follows the line, so the outbound leg of
+    blood_trunk runs on the axis of dorsal_aorta / the caudal artery and the return leg on the axis of the
+    caudal vein and the left posterior cardinal vein (QA S-2).  Elsewhere: Catmull-Rom through the control
+    points; points in a chamber, the brain, the liver, the gill or the buccal cavity are moved inside it;
+    intestine points go onto intestine centre-line points, clear of the portal vein; water points in the
+    opercular cavity go to the middle of the closed cavity, exit points just outside the closed skin and
+    behind the gill-cover edge (QA S-7).  Resampled to <= 0.0175 TL, gaps <= 0.02 TL at rest.
+    Every empty gets "sits_in" (and "transit" for the "-" connector points); check_anim.py verifies them."""
     global T
     if T is None:
         import build_tilapia
@@ -951,6 +1290,27 @@ def build_paths(arm):
         pb.location = (0, 0, 0)
     bpy.context.view_layer.update()
 
+    bvh_cache = {}
+
+    def obj_name(part, vsfx):
+        return part + vsfx if part in SIDED_PART_NAMES else part
+
+    def depth_fn(vsfx):
+        def get(part):
+            n = obj_name(part, vsfx)
+            if n not in bpy.data.objects or bpy.data.objects[n].type != "MESH":
+                return None
+            if n not in bvh_cache:
+                bvh_cache[n] = B.bvh_of(bpy.data.objects[n])      # rest pose (mesh data)
+            return bvh_cache[n]
+
+        def depth(part, p):
+            bvh = get(part)
+            # (the gill is a stack of open filament sheets: there only the lenient test means anything)
+            return None if bvh is None else signed_depth(bvh, p, strict=part != "gill")
+        depth.bvh = get
+        return depth
+
     report = []
     made = []
     for pid, pts in PATHS.items():
@@ -959,51 +1319,75 @@ def build_paths(arm):
             vsfx = sfx or "_l"
             ctrl = [Q(x, y, side * Y) for x, y, Y, part in pts]
             parts = [part.lstrip("-") for x, y, Y, part in pts]
-            dense = catmull(ctrl, 0.001)
-            # control-point index for each dense point (nearest by arc order)
-            L = sum((b - a).length for a, b in zip(dense, dense[1:]))
-            n = max(2, int(math.ceil(L / SPACING)) + 1)
-            res = resample(dense, L / (n - 1))
-            out = []
-            for p in res:
-                ci = min(range(len(ctrl)), key=lambda i: (ctrl[i] - p).length)
-                part = parts[ci]
-                q = p
-                key = part if part in ("dorsal_aorta", "cardinal_veins", "ventral_aorta", "hepatic_portal_vein",
-                                       "hepatic_vein") else (part + vsfx if part in VESSELS else None)
-                if key and key in CENTER and not pts[ci][3].startswith("-"):
-                    q, d = nearest_on(CENTER[key], p)
-                elif part == "intestine":
-                    q, d = nearest_on(gut_line, p)
-                out.append((q, part))
+            transit = [part.startswith("-") for x, y, Y, part in pts]
+            depth = depth_fn(vsfx)
+            res = resample_labelled(route(ctrl, parts, transit, vsfx, gut_line, depth), SPACING)
+            # intestine points (snap, C-3): blood runs in the gut wall, so each empty goes onto the nearest
+            # intestine centre-line point rather than following the coils of the lumen; points in a heart
+            # chamber, the brain, the liver, the gill or the buccal cavity that the curve leaves just outside
+            # are moved in
+            out = [(settle(p, part, depth, gut_line, side) if part not in ("opercular_cavity", "outside_slit", "intestine")
+                    else p, part, tr) for p, (part, tr) in res]
+            out = snap_gut_run(out, gut_line[0], [depth.bvh(n) for n in ("hepatic_portal_vein",)])
             # parent bone; the opercular-cavity points are given for the open pose -> undo the half-open
             # pose of their helper bone to get the rest position
             placed = []
-            for p, part in out:
+            for p, part, tr in out:
                 if part in HEART_PART_BONE:
                     bn = HEART_PART_BONE[part]
                 elif part == "mouth":
                     bn = "b_jaw"
                 elif part in ("opercular_cavity", "outside_slit"):
                     bn = "b_operc_half" + vsfx
-                    p = D[vsfx].inverted() @ p
+                    p = settle(D[vsfx].inverted() @ p, part, depth, gut_line, side)
                 elif part in HEAD_PARTS:
                     bn = "b_head"
                 else:
                     bn = dominant_bone(0.5 - p.x)
-                placed.append((p, part, bn))
+                placed.append((p, part, bn, tr))
             # keep the spacing rule (rest pose) after snapping and un-posing: insert points where needed
-            fixed = [placed[0]]
-            for q in placed[1:]:
-                prev = fixed[-1]
-                gap = (q[0] - prev[0]).length
-                if gap > 0.0190:
-                    k = int(math.ceil(gap / 0.0170))
-                    for j in range(1, k):
-                        fixed.append((prev[0].lerp(q[0], j / k), q[1], q[2]))
-                fixed.append(q)
-            out = fixed
-            for i, (p, part, bn) in enumerate(out):
+            # the first exit point: if it is too far from the last cavity point (the closed cavity ends at
+            # x 0.275), slide it forward along the skin, but only while it stays behind the rear edge of the
+            # closed gill cover (a point lateral of the cover would be swept by the cover as it opens)
+            for i in range(1, len(placed)):
+                if placed[i][1] == "outside_slit" and placed[i - 1][1] == "opercular_cavity":
+                    a, q = placed[i - 1][0], placed[i][0]
+                    if (q - a).length > 0.0185:
+                        opb = B.bvh_of(bpy.data.objects["operculum" + vsfx])
+                        for k in range(1, 21):
+                            c = q + V((0.0008 * k, 0.0, 0.0))
+                            c = outside_skin(V((c.x, side * 0.02, c.z)), side)
+                            if opb.ray_cast(V((c.x, side * 0.15, c.z)), V((0, -side, 0)), 0.13)[0] is not None:
+                                break                       # reached the cover: keep the last good one
+                            placed[i] = (c, placed[i][1], placed[i][2], placed[i][3])
+                            if (c - a).length <= 0.0185:
+                                break
+                    break
+            # (an inserted point takes the label and bone of the nearer neighbour and is settled like it;
+            #  repeat, since settling can open a gap again)
+            for _ in range(4):
+                fixed = [placed[0]]
+                for q in placed[1:]:
+                    prev = fixed[-1]
+                    gap = (q[0] - prev[0]).length
+                    if gap > 0.0190:
+                        k = int(math.ceil(gap / 0.0170))
+                        for j in range(1, k):
+                            src = prev if j / k < 0.5 else q
+                            if {prev[1], q[1]} == {"opercular_cavity", "outside_slit"}:
+                                src = prev if prev[1] == "outside_slit" else q    # the closed slit: stay out
+                            if src[1] == "intestine":     # a point of the gut line between the two
+                                r = min(gut_line[0], key=lambda g: max((g - prev[0]).length / j,
+                                                                       (g - q[0]).length / (k - j)))
+                            else:
+                                r = settle(prev[0].lerp(q[0], j / k), src[1], depth, gut_line, side)
+                            fixed.append((r, src[1], src[2], src[3]))
+                    fixed.append(q)
+                if len(fixed) == len(placed):
+                    break
+                placed = fixed
+            out = placed
+            for i, (p, part, bn, tr) in enumerate(out):
                 ob = bpy.data.objects.new("path_%s_%02d" % (name, i), None)
                 ob.empty_display_type = "SPHERE"
                 ob.empty_display_size = 0.0015
@@ -1016,8 +1400,15 @@ def build_paths(arm):
                 ob.matrix_parent_inverse = Mr.inverted()
                 ob.matrix_basis = Matrix.Translation(p)
                 ob["sits_in"] = part
+                if tr:
+                    ob["transit"] = 1          # connector point the reference marks with "-" (C-3 notes)
                 made.append(ob)
             gaps = [(b[0] - a[0]).length for a, b in zip(out, out[1:])]
+            for i, g in enumerate(gaps):
+                if g > PATH_MAX_GAP:
+                    a, b = out[i][0], out[i + 1][0]
+                    print("  [BAD gap > 0.02] path_%s_%02d (%s) -> %02d (%s): %.4f at x %.3f y %.3f lat %.3f" % (
+                        name, i, out[i][1], i + 1, out[i + 1][1], g, 0.5 - a.x, a.z, a.y))
             report.append((name, len(out), max(gaps)))
     bpy.context.view_layer.update()
     print("\n=== flow paths (C-3) ===")
