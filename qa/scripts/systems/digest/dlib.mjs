@@ -4,8 +4,8 @@ import fs from 'node:fs'
 export * from '../final/flib.mjs'
 import { QA } from '../final/flib.mjs'
 export const DBASE = process.env.QA_BASE || 'http://localhost:5173/'
-export const DSHOTS = path.join(QA, 'screenshots', 'tilapia-systems', 'digest')
-export const DOUT = path.join(QA, 'scripts', 'systems', 'out', 'digest')
+export const DSHOTS = path.join(QA, 'screenshots', 'tilapia-systems', 'digest', ...(process.env.QA_DSUB ? [process.env.QA_DSUB] : []))
+export const DOUT = path.join(QA, 'scripts', 'systems', 'out', 'digest', ...(process.env.QA_DSUB ? [process.env.QA_DSUB] : []))
 fs.mkdirSync(DSHOTS, { recursive: true }); fs.mkdirSync(DOUT, { recursive: true })
 export async function dsnap(page, name, opts = {}) { const p = path.join(DSHOTS, name + '.png'); await page.screenshot({ path: p, ...opts }); return p }
 export function dout(name, data) { fs.writeFileSync(path.join(DOUT, name), typeof data === 'string' ? data : JSON.stringify(data, null, 2)) }

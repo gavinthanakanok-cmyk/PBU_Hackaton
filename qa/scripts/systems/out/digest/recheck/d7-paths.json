@@ -1,0 +1,148 @@
+{
+  "blood_heart": {
+    "n": 12,
+    "outsideBody": [],
+    "notInAnyMesh": 12,
+    "top": []
+  },
+  "blood_to_gills_l": {
+    "n": 9,
+    "outsideBody": [
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "notInAnyMesh": 7,
+    "top": [
+      [
+        "gill_l",
+        2
+      ]
+    ]
+  },
+  "blood_to_gills_r": {
+    "n": 9,
+    "outsideBody": [
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "notInAnyMesh": 8,
+    "top": [
+      [
+        "gill_r",
+        1
+      ]
+    ]
+  },
+  "blood_gut": {
+    "n": 35,
+    "outsideBody": [],
+    "notInAnyMesh": 35,
+    "top": []
+  },
+  "blood_head": {
+    "n": 20,
+    "outsideBody": [],
+    "notInAnyMesh": 20,
+    "top": []
+  },
+  "blood_trunk": {
+    "n": 75,
+    "outsideBody": [],
+    "notInAnyMesh": 75,
+    "top": []
+  },
+  "food_main": {
+    "n": 275,
+    "outsideBody": [],
+    "notInAnyMesh": 273,
+    "top": [
+      [
+        "mouth",
+        2
+      ]
+    ]
+  },
+  "water_l": {
+    "n": 24,
+    "outsideBody": [
+      0,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ],
+    "notInAnyMesh": 22,
+    "top": [
+      [
+        "mouth",
+        2
+      ]
+    ]
+  },
+  "water_r": {
+    "n": 24,
+    "outsideBody": [
+      0,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ],
+    "notInAnyMesh": 22,
+    "top": [
+      [
+        "mouth",
+        2
+      ]
+    ]
+  },
+  "bile": {
+    "n": 7,
+    "outsideBody": [],
+    "notInAnyMesh": 7,
+    "top": []
+  },
+  "blood_from_gills_l": {
+    "n": 11,
+    "outsideBody": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "notInAnyMesh": 10,
+    "top": [
+      [
+        "gill_l",
+        1
+      ]
+    ]
+  },
+  "blood_from_gills_r": {
+    "n": 11,
+    "outsideBody": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "notInAnyMesh": 11,
+    "top": []
+  }
+}

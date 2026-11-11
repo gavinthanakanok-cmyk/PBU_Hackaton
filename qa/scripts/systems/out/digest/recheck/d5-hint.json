@@ -1,0 +1,33 @@
+{
+  "btns": [
+    "ขั้นก่อนหน้า",
+    "เล่นต่อเนื่อง",
+    "ขั้นถัดไป",
+    "ความเร็ว 1×"
+  ],
+  "s5peek": {
+    "progress": "ขั้นที่ 5 จาก 7",
+    "hint": {
+      "t": "มีภาพประกอบPicture",
+      "x": 238,
+      "y": 678,
+      "w": 139,
+      "inView": true
+    },
+    "open": false,
+    "overflowX": false
+  },
+  "s5open": {
+    "progress": "ขั้นที่ 5 จาก 7",
+    "hint": null,
+    "open": true,
+    "overflowX": false
+  },
+  "s6peek": {
+    "progress": "ขั้นที่ 6 จาก 7",
+    "hint": null,
+    "open": false,
+    "overflowX": false
+  },
+  "logs": []
+}

@@ -1,0 +1,71 @@
+{
+  "tag": "old",
+  "tex": {
+    "meshes": 74,
+    "withMap": [
+      "body",
+      "eye_l",
+      "eye_r",
+      "fin_anal",
+      "fin_caudal",
+      "fin_dorsal",
+      "fin_pectoral_l",
+      "fin_pectoral_r",
+      "fin_pelvic_l",
+      "fin_pelvic_r",
+      "gill_l",
+      "gill_r",
+      "lateral_line_l",
+      "lateral_line_r",
+      "mouth",
+      "myomeres_l",
+      "myomeres_r",
+      "nostril_l",
+      "nostril_r",
+      "operculum_l",
+      "operculum_r",
+      "vent",
+      ""
+    ],
+    "withNormal": [
+      "body",
+      "mouth",
+      "nostril_l",
+      "nostril_r",
+      "operculum_l",
+      "operculum_r",
+      "vent"
+    ],
+    "broken": [],
+    "texSizes": {
+      "618177": "256x256",
+      "05f1c9": "1024x512",
+      "a24992": "1024x512",
+      "6b6a02": "512x256",
+      "07dcba": "512x256",
+      "5fa7e4": "1024x256",
+      "05f091": "512x256",
+      "da1fd7": "256x256",
+      "76a3fe": "64x64",
+      "f926be": "64x32",
+      "103b13": "2048x1024",
+      "5ce743": "512x512"
+    },
+    "info": {
+      "calls": 28,
+      "tris": 40406,
+      "textures": 83,
+      "geometries": 70
+    }
+  },
+  "labels": {
+    "n": 9,
+    "overlaps": [
+      "กระเพาะลม / หลอดเลือดดำคาร์ดินัล",
+      "ตับ / กระเพาะอาหาร",
+      "ไต / กระดูกซี่โครง",
+      "สมอง / กระดูกซี่โครง"
+    ]
+  },
+  "logs": []
+}

@@ -1,0 +1,22 @@
+{"net":"slow4g","glb":"new","run":0,"modelFrame":138823,"glbStart":126990,"glbEnd":138658,"glbURL":"http://localhost:5173/models/tilapia.glb","glbDl":11668,"glbBytes":0,"parseToFrame":165}
+{"net":"slow4g","glb":"old","run":0,"modelFrame":132419,"glbStart":126460,"glbEnd":132377,"glbURL":"http://localhost:5173/models/tilapia.glb","glbDl":5917,"glbBytes":0,"parseToFrame":42}
+desktop new {"allLayers":5.8,"inst":[446,98],"allLayers3Sys":1.7,"render":{"calls":80,"tris":225748,"textures":119}}
+desktop old {"allLayers":6.8,"inst":[445,102],"allLayers3Sys":4.6,"render":{"calls":80,"tris":173132,"textures":83}}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+locator.tap: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('.sys-check').filter({ hasText: 'ระบบหายใจ' })[22m
+
+    at C:\Users\DrySkies\PBU_Hackaton\qa\scripts\systems\digest\d6-perf.mjs:43:388 {
+  log: [
+    "  - waiting for locator('.sys-check').filter({ hasText: 'ระบบหายใจ' })"
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v24.19.0
+
+[exited with code 0]

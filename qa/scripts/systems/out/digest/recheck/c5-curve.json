@@ -1,0 +1,150 @@
+{
+  "blood_heart": {
+    "n": 12,
+    "tinyGaps": [
+      "3-4:0.07mm",
+      "4-5:0.17mm",
+      "5-6:0.46mm"
+    ],
+    "curveLen": 0.577,
+    "maxStrayFromWaypoints": 0.1682,
+    "strayAtRef": [
+      0.372,
+      -0.178,
+      -0.017
+    ],
+    "minY": -0.213
+  },
+  "blood_to_gills_l": {
+    "n": 9,
+    "tinyGaps": [],
+    "curveLen": 0.132,
+    "maxStrayFromWaypoints": 0.0086,
+    "strayAtRef": [
+      0.191,
+      -0.051,
+      0.034
+    ],
+    "minY": -0.087
+  },
+  "blood_to_gills_r": {
+    "n": 9,
+    "tinyGaps": [],
+    "curveLen": 0.131,
+    "maxStrayFromWaypoints": 0.0086,
+    "strayAtRef": [
+      0.201,
+      -0.019,
+      -0.041
+    ],
+    "minY": -0.087
+  },
+  "blood_gut": {
+    "n": 35,
+    "tinyGaps": [],
+    "curveLen": 0.539,
+    "maxStrayFromWaypoints": 0.0088,
+    "strayAtRef": [
+      0.346,
+      -0.044,
+      -0.028
+    ],
+    "minY": -0.099
+  },
+  "blood_head": {
+    "n": 20,
+    "tinyGaps": [],
+    "curveLen": 0.296,
+    "maxStrayFromWaypoints": 0.0088,
+    "strayAtRef": [
+      0.162,
+      0.054,
+      0.005
+    ],
+    "minY": -0.071
+  },
+  "blood_trunk": {
+    "n": 75,
+    "tinyGaps": [],
+    "curveLen": 1.278,
+    "maxStrayFromWaypoints": 0.0087,
+    "strayAtRef": [
+      0.356,
+      0.04,
+      0
+    ],
+    "minY": -0.071
+  },
+  "food_main": {
+    "n": 275,
+    "tinyGaps": [],
+    "curveLen": 4.601,
+    "maxStrayFromWaypoints": 0.0087,
+    "strayAtRef": [
+      0.489,
+      -0.121,
+      -0.01
+    ],
+    "minY": -0.139
+  },
+  "water_l": {
+    "n": 24,
+    "tinyGaps": [],
+    "curveLen": 0.353,
+    "maxStrayFromWaypoints": 0.0106,
+    "strayAtRef": [
+      -0.003,
+      -0.018,
+      0
+    ],
+    "minY": -0.024
+  },
+  "water_r": {
+    "n": 24,
+    "tinyGaps": [],
+    "curveLen": 0.356,
+    "maxStrayFromWaypoints": 0.0107,
+    "strayAtRef": [
+      -0.003,
+      -0.018,
+      0
+    ],
+    "minY": -0.024
+  },
+  "bile": {
+    "n": 7,
+    "tinyGaps": [],
+    "curveLen": 0.033,
+    "maxStrayFromWaypoints": 0.0036,
+    "strayAtRef": [
+      0.309,
+      -0.044,
+      -0.02
+    ],
+    "minY": -0.046
+  },
+  "blood_from_gills_l": {
+    "n": 11,
+    "tinyGaps": [],
+    "curveLen": 0.154,
+    "maxStrayFromWaypoints": 0.0086,
+    "strayAtRef": [
+      0.211,
+      0.014,
+      0.04
+    ],
+    "minY": -0.006
+  },
+  "blood_from_gills_r": {
+    "n": 11,
+    "tinyGaps": [],
+    "curveLen": 0.157,
+    "maxStrayFromWaypoints": 0.0086,
+    "strayAtRef": [
+      0.213,
+      -0.001,
+      -0.045
+    ],
+    "minY": -0.007
+  }
+}

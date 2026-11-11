@@ -1,0 +1,22 @@
+s1 head title true text true chips 4/4 inst [ 450, 0 ] facts 1 legend true inset undefined anim feed {"b_heart_ventricle":0,"b_jaw":0.225,"b_operc_l":0,"b_pharyn_lower":0.051,"b_pharyn_upper":0.051,"b_spine4":0}
+   labels กระดูกโค้งเหงือก | ซี่กรองเหงือก | ปาก | ช่องปาก | ตับ | ลำไส้ | กระเพาะอาหาร
+   food {"buccal_cavity":{"n":19,"mean":"#53af3c","gMin":174,"gMax":175},"other":{"n":4,"mean":"#669b3c","gMin":58,"gMax":175},"esophagus":{"n":5,"mean":"#73ad47","gMin":172,"gMax":173},"stomach":{"n":22,"mean":"#a6a85b","gMin":164,"gMax":171},"intestine":{"n":400,"mean":"#a88656","gMin":61,"gMax":164}}
+s2 gills title true text true chips 3/3 inst [ 450, 0 ] facts 0 legend true inset undefined anim feed {"b_heart_ventricle":0,"b_jaw":0.226,"b_operc_l":0,"b_pharyn_lower":0.06,"b_pharyn_upper":0.06,"b_spine4":0}
+   labels กระดูกโค้งเหงือก | ฟันในคอหอย (ขากรรไกรคอหอย) | ซี่กรองเหงือก | ตับ | ลำไส้ | กระเพาะอาหาร
+   food {"buccal_cavity":{"n":18,"mean":"#54af3c","gMin":174,"gMax":175},"other":{"n":5,"mean":"#60ae40","gMin":171,"gMax":175},"esophagus":{"n":5,"mean":"#76ad48","gMin":172,"gMax":173},"stomach":{"n":22,"mean":"#a7a85c","gMin":164,"gMax":171},"intestine":{"n":400,"mean":"#a88556","gMin":60,"gMax":164}}
+s3 gut title true text true chips 2/2 inst [ 450, 0 ] facts 2 legend true inset undefined anim  {"b_heart_ventricle":0,"b_jaw":0,"b_operc_l":0,"b_pharyn_lower":0,"b_pharyn_upper":0,"b_spine4":0}
+   labels กระเพาะอาหาร | หลอดอาหาร | ตับ | ลำไส้ | ท่อน้ำดี | ฟันในคอหอย (ขากรรไกรคอหอย) | ซี่กรองเหงือก | ช่องปาก
+   food {"buccal_cavity":{"n":18,"mean":"#54af3c","gMin":174,"gMax":175},"esophagus":{"n":6,"mean":"#75ad47","gMin":172,"gMax":173},"stomach":{"n":22,"mean":"#a5a85b","gMin":165,"gMax":172},"other":{"n":4,"mean":"#7b9945","gMin":58,"gMax":175},"intestine":{"n":400,"mean":"#a88556","gMin":59,"gMax":164}}
+s4 gut title true text true chips 5/5 inst [ 449, 0 ] facts 0 legend true inset undefined anim  {"b_heart_ventricle":0,"b_jaw":0,"b_operc_l":0,"b_pharyn_lower":0,"b_pharyn_upper":0,"b_spine4":0}
+   labels ตับ | ลำไส้ | กระเพาะอาหาร | ท่อน้ำดี | ถุงน้ำดี | หลอดอาหาร | ฟันในคอหอย (ขากรรไกรคอหอย) | ซี่กรองเหงือก | ช่องปาก
+   food {"bile_duct":{"n":4,"mean":"#e4f21e","gMin":242,"gMax":242},"intestine":{"n":395,"mean":"#a88656","gMin":62,"gMax":242},"buccal_cavity":{"n":17,"mean":"#53af3c","gMin":174,"gMax":175},"other":{"n":5,"mean":"#578f33","gMin":58,"gMax":175},"esophagus":{"n":6,"mean":"#76ad48","gMin":172,"gMax":173},"stomach":{"n":22,"mean":"#a7a85c","gMin":164,"gMax":171}}
+s5 side title true text true chips 1/1 inst [ 450, 0 ] facts 2 legend true inset true anim  {"b_heart_ventricle":0,"b_jaw":0,"b_operc_l":0,"b_pharyn_lower":0,"b_pharyn_upper":0,"b_spine4":0}
+   labels ลำไส้ | ตับ | กระเพาะอาหาร | หลอดเลือดดำพอร์ทัลตับ | ฟันในคอหอย (ขากรรไกรคอหอย) | ช่องปาก
+   food {"buccal_cavity":{"n":17,"mean":"#53af3c","gMin":174,"gMax":175},"other":{"n":4,"mean":"#53af3c","gMin":174,"gMax":175},"esophagus":{"n":6,"mean":"#75ad48","gMin":172,"gMax":174},"stomach":{"n":22,"mean":"#a5a85b","gMin":164,"gMax":171},"intestine":{"n":401,"mean":"#a88556","gMin":59,"gMax":164}}
+s6 side title true text true chips 4/4 inst [ 120, 0 ] facts 0 legend undefined inset undefined anim heartbeat {"b_heart_ventricle":0.18,"b_jaw":0,"b_operc_l":0,"b_pharyn_lower":0,"b_pharyn_upper":0,"b_spine4":0}
+   labels ตับ | ลำไส้ | หลอดเลือดดำพอร์ทัลตับ | หลอดเลือดดำตับ | กระเพาะอาหาร
+   food {"intestine":{"n":44,"mean":"#f62a34","gMin":42,"gMax":42},"other":{"n":34,"mean":"#ed2a3c","gMin":42,"gMax":42},"hepatic_portal_vein":{"n":25,"mean":"#d22a4e","gMin":42,"gMax":42},"liver":{"n":17,"mean":"#bf2a57","gMin":42,"gMax":42}}
+s7 ventral title true text true chips 2/2 inst [ 450, 0 ] facts 0 legend true inset undefined anim  {"b_heart_ventricle":0,"b_jaw":0,"b_operc_l":0,"b_pharyn_lower":0,"b_pharyn_upper":0,"b_spine4":0}
+   labels ลำไส้ | ทวารหนักและช่องเปิดเพศ | ตับ | กระเพาะอาหาร | หลอดอาหาร | หลอดเลือดดำพอร์ทัลตับ | ช่องปาก
+   food {"buccal_cavity":{"n":19,"mean":"#53af3c","gMin":174,"gMax":175},"other":{"n":4,"mean":"#87ab4e","gMin":164,"gMax":175},"esophagus":{"n":5,"mean":"#75ad48","gMin":172,"gMax":173},"stomach":{"n":21,"mean":"#a5a85b","gMin":165,"gMax":171},"intestine":{"n":401,"mean":"#a88556","gMin":59,"gMax":164}}
+logs [{"type":"requestfailed","text":"http://localhost:5173/models/tilapia.glb net::ERR_ABORTED"}]

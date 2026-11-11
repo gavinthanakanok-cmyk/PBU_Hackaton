@@ -1,0 +1,237 @@
+{
+  "bb": {
+    "hepatic_portal_vein": {
+      "x": [
+        0.327,
+        0.461
+      ],
+      "y": [
+        -0.095,
+        -0.077
+      ],
+      "z": [
+        -0.007,
+        0.002
+      ]
+    },
+    "hepatic_vein": {
+      "x": [
+        0.245,
+        0.281
+      ],
+      "y": [
+        -0.074,
+        -0.068
+      ],
+      "z": [
+        -0.002,
+        0.002
+      ]
+    },
+    "liver": {
+      "x": [
+        0.253,
+        0.399
+      ],
+      "y": [
+        -0.115,
+        -0.047
+      ],
+      "z": [
+        -0.034,
+        0.038
+      ]
+    },
+    "intestine": {
+      "x": [
+        0.272,
+        0.576
+      ],
+      "y": [
+        -0.137,
+        -0.021
+      ],
+      "z": [
+        -0.036,
+        0.032
+      ]
+    },
+    "stomach": {
+      "x": [
+        0.268,
+        0.39
+      ],
+      "y": [
+        -0.078,
+        0.004
+      ],
+      "z": [
+        -0.003,
+        0.034
+      ]
+    },
+    "sinus_venosus": {
+      "x": [
+        0.235,
+        0.247
+      ],
+      "y": [
+        -0.085,
+        -0.063
+      ],
+      "z": [
+        -0.018,
+        0.018
+      ]
+    },
+    "atrium": {
+      "x": [
+        0.206,
+        0.236
+      ],
+      "y": [
+        -0.095,
+        -0.062
+      ],
+      "z": [
+        0,
+        0.016
+      ]
+    },
+    "ventricle": {
+      "x": [
+        0.207,
+        0.235
+      ],
+      "y": [
+        -0.12,
+        -0.093
+      ],
+      "z": [
+        -0.011,
+        0.011
+      ]
+    },
+    "bulbus_arteriosus": {
+      "x": [
+        0.178,
+        0.213
+      ],
+      "y": [
+        -0.104,
+        -0.084
+      ],
+      "z": [
+        -0.006,
+        0.006
+      ]
+    },
+    "ventral_aorta": {
+      "x": [
+        0.144,
+        0.185
+      ],
+      "y": [
+        -0.09,
+        -0.072
+      ],
+      "z": [
+        -0.002,
+        0.002
+      ]
+    },
+    "dorsal_aorta": {
+      "x": [
+        0.22,
+        0.835
+      ],
+      "y": [
+        -0.029,
+        0.047
+      ],
+      "z": [
+        -0.023,
+        0.003
+      ]
+    },
+    "cardinal_veins": {
+      "x": [
+        0.124,
+        0.837
+      ],
+      "y": [
+        -0.069,
+        0.041
+      ],
+      "z": [
+        -0.032,
+        0.032
+      ]
+    },
+    "body": {
+      "x": [
+        -0.002,
+        0.892
+      ],
+      "y": [
+        -0.155,
+        0.178
+      ],
+      "z": [
+        -0.07,
+        0.07
+      ]
+    }
+  },
+  "blood_gut": [
+    "0 dorsal_aorta:0.0026 cardinal_veins:0.0137",
+    "1 dorsal_aorta:0.0014 cardinal_veins:0.0138",
+    "2 dorsal_aorta:0.0015 stomach:0.0164",
+    "3 dorsal_aorta:0.0022 stomach:0.0138",
+    "4 dorsal_aorta:0.0010 intestine:0.0132",
+    "5 dorsal_aorta:0.0022 intestine:0.0077",
+    "6 intestine:0.0047 dorsal_aorta:0.0104",
+    "7 intestine:0.0047 liver:0.0214",
+    "8 intestine:0.0047 liver:0.0224",
+    "9 intestine:0.0047 liver:0.0237",
+    "10 intestine:0.0047 stomach:0.0220",
+    "11 intestine:0.0047 stomach:0.0150",
+    "12 intestine:0.0047 stomach:0.0086",
+    "13 intestine:0.0047 stomach:0.0079",
+    "14 intestine:0.0045 stomach:0.0228",
+    "15 intestine:0.0043 hepatic_portal_vein:0.0164",
+    "16 intestine:0.0043 hepatic_portal_vein:0.0100",
+    "17 intestine:0.0043 hepatic_portal_vein:0.0067",
+    "18 intestine:0.0043 hepatic_portal_vein:0.0070",
+    "19 intestine:0.0043 hepatic_portal_vein:0.0133",
+    "20 intestine:0.0040 hepatic_portal_vein:0.0041",
+    "21 hepatic_portal_vein:0.0019 intestine:0.0033",
+    "22 hepatic_portal_vein:0.0027 intestine:0.0035",
+    "23 hepatic_portal_vein:0.0017 intestine:0.0113",
+    "24 hepatic_portal_vein:0.0028 intestine:0.0134",
+    "25 hepatic_portal_vein:0.0018 stomach:0.0091",
+    "26 hepatic_portal_vein:0.0024 stomach:0.0105",
+    "27 hepatic_portal_vein:0.0021 liver:0.0031",
+    "28 liver:0.0026 hepatic_portal_vein:0.0041",
+    "29 liver:0.0024 hepatic_portal_vein:0.0189",
+    "30 liver:0.0033 hepatic_vein:0.0210",
+    "31 liver:0.0024 hepatic_vein:0.0117",
+    "32 hepatic_vein:0.0011 liver:0.0022",
+    "33 hepatic_vein:0.0023 liver:0.0058",
+    "34 hepatic_vein:0.0035 sinus_venosus:0.0051"
+  ],
+  "blood_heart": [
+    "0 hepatic_vein:0.0035 sinus_venosus:0.0051",
+    "1 atrium:0.0059 sinus_venosus:0.0069",
+    "2 atrium:0.0066 bulbus_arteriosus:0.0167",
+    "3 ventricle:0.0019 atrium:0.0021",
+    "4 ventricle:0.0018 atrium:0.0021",
+    "5 ventricle:0.0018 atrium:0.0021",
+    "6 ventricle:0.0019 atrium:0.0021",
+    "7 ventricle:0.0018 atrium:0.0024",
+    "8 ventricle:0.0086 atrium:0.0090",
+    "9 bulbus_arteriosus:0.0020 ventricle:0.0022",
+    "10 bulbus_arteriosus:0.0049 ventral_aorta:0.0111",
+    "11 bulbus_arteriosus:0.0024 ventral_aorta:0.0029"
+  ]
+}

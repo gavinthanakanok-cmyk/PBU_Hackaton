@@ -1,0 +1,22 @@
+// Phone 390: D-5 sheet hint for the gut-length inset at s5 with the sheet collapsed; inset reachable after opening.
+import { launch, openPage, DBASE, dout, dsnap } from './dlib.mjs'
+const b = await launch()
+const { page, logs } = await openPage(b, 'm390', { url: DBASE })
+await page.locator('.tool-btn--view').tap(); await page.waitForTimeout(500)
+await page.locator('.vp__tab', { hasText: 'ระบบ' }).tap(); await page.waitForTimeout(400)
+await page.locator('.sys-check', { hasText: 'ระบบย่อยอาหาร' }).tap(); await page.waitForTimeout(2500)
+await page.locator('.vp__close').tap(); await page.waitForTimeout(900)
+const btns = await page.locator('.step-player .sp-btn').evaluateAll((es) => es.map((e) => e.getAttribute('aria-label') || e.textContent.trim()))
+const next = page.locator('.step-player .sp-btn').nth(2)
+for (let k = 0; k < 4; k++) { await next.tap(); await page.waitForTimeout(600) }
+await page.waitForTimeout(2500)
+const st = () => page.evaluate(() => { const h = document.querySelector('.sheet__hint'); const b = h?.getBoundingClientRect(); return { progress: document.querySelector('.step-progress__label')?.textContent, hint: h ? { t: h.textContent, x: Math.round(b.x), y: Math.round(b.y), w: Math.round(b.width), inView: b.bottom < innerHeight && b.top > 0 } : null, open: !!document.querySelector('.sheet.is-open'), overflowX: document.documentElement.scrollWidth > innerWidth + 0.5 } })
+const R = { btns, s5peek: await st() }; await dsnap(page, 'd5-m390-s5-peek-hint')
+await page.locator('.sheet__handle').tap(); await page.waitForTimeout(900)
+await page.evaluate(() => document.querySelector('.gut-inset')?.scrollIntoView({ block: 'center' })); await page.waitForTimeout(500)
+R.s5open = await st(); await dsnap(page, 'd5-m390-s5-open-inset')
+await page.locator('.sheet__handle').tap(); await page.waitForTimeout(900)
+await next.tap(); await page.waitForTimeout(2000); R.s6peek = await st()
+R.logs = logs.filter((l) => !/THREE.Clock|\[vite\]|React DevTools|ERR_ABORTED/.test(l.text) && !['debug', 'info', 'log'].includes(l.type))
+dout('d5-hint.json', R); console.log(JSON.stringify(R))
+await b.close()

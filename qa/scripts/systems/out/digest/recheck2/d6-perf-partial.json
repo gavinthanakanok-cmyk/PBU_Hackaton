@@ -1,0 +1,82 @@
+{
+  "load": [
+    {
+      "net": "fast4g",
+      "glb": "new",
+      "run": 0,
+      "modelFrame": 25993,
+      "glbStart": 23667,
+      "glbEnd": 25806,
+      "glbURL": "http://localhost:5173/models/tilapia.glb",
+      "glbDl": 2139,
+      "glbBytes": 0,
+      "parseToFrame": 187
+    },
+    {
+      "net": "fast4g",
+      "glb": "old",
+      "run": 0,
+      "modelFrame": 24688,
+      "glbStart": 23514,
+      "glbEnd": 24604,
+      "glbURL": "http://localhost:5173/models/tilapia.glb",
+      "glbDl": 1090,
+      "glbBytes": 0,
+      "parseToFrame": 84
+    }
+  ],
+  "fps": {
+    "desktop-new": {
+      "allLayers": 6.1,
+      "inst": [
+        446,
+        102
+      ],
+      "allLayers3Sys": 3.9,
+      "render": {
+        "calls": 80,
+        "tris": 226068,
+        "textures": 119
+      }
+    },
+    "desktop-old": {
+      "allLayers": 7.5,
+      "inst": [
+        445,
+        101
+      ],
+      "allLayers3Sys": 4.6,
+      "render": {
+        "calls": 80,
+        "tris": 173052,
+        "textures": 83
+      }
+    },
+    "m390-new": {
+      "allLayers": 7.4,
+      "inst": [
+        446,
+        102
+      ],
+      "allLayers3Sys": 5.2,
+      "render": {
+        "calls": 80,
+        "tris": 226068,
+        "textures": 118
+      }
+    },
+    "m390-old": {
+      "allLayers": 8.7,
+      "inst": [
+        445,
+        99
+      ],
+      "allLayers3Sys": 8,
+      "render": {
+        "calls": 80,
+        "tris": 172892,
+        "textures": 82
+      }
+    }
+  }
+}
