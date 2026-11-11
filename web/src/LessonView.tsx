@@ -497,6 +497,10 @@ export default function LessonView({ lesson, loaded, level }: { lesson: LessonDe
   // Frame the fish beside (desktop) or above (phone) the open view panel.
   const inset = useMemo(() => ({ right: viewOpen && !mobile ? 340 : 0, bottom: viewOpen && mobile ? panelH + 8 : 0 }), [viewOpen, mobile, panelH])
 
+  // Phones: the step's picture (inset) sits in the sheet body; say so on the closed sheet's handle (QA D-5).
+  const showsStepBody = reading && (mode === 'animate' || !selected)
+  const sheetHint = mobile && !sheetOpen && showsStepBody && !!step?.inset ? { th: th.sheet.pictureHint, en: th.sheet.pictureHintEn } : null
+
   const bodyKey = `${mode}:${selected}:${checked.join(',')}:${readSim?.system.id}:${step?.id}:${mode === 'animate' ? activeAnim : ''}`
   const layerCount = LAYER_IDS.filter((id) => visible[id]).length
 
@@ -589,7 +593,7 @@ export default function LessonView({ lesson, loaded, level }: { lesson: LessonDe
           />
         )}
       </Stage>
-      <Sheet header={panel.header} open={sheetOpen || !mobile} onOpenChange={setSheetOpen} mobile={mobile} label={th.modes[mode].th} bodyKey={bodyKey}>
+      <Sheet header={panel.header} open={sheetOpen || !mobile} onOpenChange={setSheetOpen} mobile={mobile} label={th.modes[mode].th} bodyKey={bodyKey} hint={sheetHint}>
         {panel.body}
       </Sheet>
     </main>

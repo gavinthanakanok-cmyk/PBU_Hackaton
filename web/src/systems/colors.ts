@@ -41,8 +41,8 @@ export function o2Css(o2: number): string {
 export const FOOD_FRESH = '#4caf3a'
 export const FOOD_CHYME = '#c9a36b'
 export const FOOD_WASTE = '#5a3a1e'
-/** Bile: yellowish green, set apart from the leaf green of fresh food. */
-export const BILE = '#b8c41c'
+/** Bile: bright yellowish green, set apart from the leaf green of fresh food and the darker green gallbladder (QA D-6). */
+export const BILE = '#e4f21e'
 
 const foodFresh = new Color(FOOD_FRESH)
 const foodChyme = new Color(FOOD_CHYME)

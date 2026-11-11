@@ -261,7 +261,9 @@ export function LabelProjector({
         const slide = item.boost || item.emphasis ? Math.max(0, w / 2 - 12) : 0
         const shifts = slide ? [0, -slide, slide] : [0]
         const home = (py: number) => py - 7 - h
+        let sideX = 0
         const tryAt = (px: number, py: number): number | null => {
+          sideX = 0
           dot.x = px - DOT / 2
           dot.y = py - DOT / 2
           rect.w = w
@@ -295,6 +297,17 @@ export function LabelProjector({
               if (free(home(py) - rect.y)) return home(py) - rect.y
             }
           }
+          // Last resort for a step's part (small parts squeezed next to bigger ones, e.g. the bile duct
+          // beside the gallbladder, QA D-7): text level with the dot, to its right or left.
+          rect.y = py - h / 2
+          for (const side of [1, -1]) {
+            rect.x = side > 0 ? px + DOT / 2 + 4 : px - DOT / 2 - 4 - w
+            if (rect.x < 2 || rect.x + w > size.width - 2) continue
+            if (free(0)) {
+              sideX = side
+              return home(py) - rect.y
+            }
+          }
           return null
         }
         let off = tryAt(x, y)
@@ -326,14 +339,17 @@ export function LabelProjector({
         }
         placedText.push(rect)
         placedDots.push(dot)
-        if (off) placedDots.push(lead)
+        if (off && !sideX) placedDots.push(lead)
         count++
         el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`
         el.style.visibility = 'visible'
         const shiftX = rect.x - (x - w / 2)
         if (dom.text) dom.text.style.transform = off || shiftX ? `translate(${shiftX.toFixed(1)}px, ${-off}px)` : ''
-        if (dom.off !== off) {
-          dom.off = off
+        // Text beside the dot: no leader.
+        const leadOff = sideX ? 0 : off
+        if (dom.off !== leadOff) {
+          dom.off = leadOff
+          const off = leadOff
           if (dom.leader) {
             // Up: from the dot to the text above. Down (off < 0): from the dot to the text below.
             dom.leader.style.height = off > 0 ? `${off + 3}px` : off < 0 ? `${Math.max(0, -off - h - 11)}px` : '0'

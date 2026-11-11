@@ -16,7 +16,7 @@ export default function FoodLegend({ bile }: { bile: boolean }) {
       {bile && (
         <span className="o2-legend__water">
           <span className="o2-legend__key">
-            <span className="o2-legend__dot" style={{ background: BILE, borderColor: '#7a8410' }} aria-hidden="true" />
+            <span className="o2-legend__dot" style={{ background: BILE, borderColor: '#6f7a08' }} aria-hidden="true" />
             {t.bile}
           </span>
         </span>

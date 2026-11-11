@@ -1,0 +1,772 @@
+{
+  "level": "lower",
+  "steps": [
+    {
+      "step": "s1",
+      "cam": "head",
+      "title": "กินและกรองอาหาร",
+      "titleOk": true,
+      "textOk": true,
+      "chips": [
+        "ปาก",
+        "ช่องปาก",
+        "กระดูกโค้งเหงือก",
+        "ซี่กรองเหงือก"
+      ],
+      "want": [
+        "mouth",
+        "buccal_cavity",
+        "gill_arches",
+        "gill_rakers"
+      ],
+      "flows": [
+        "อาหารเคลื่อนจากปาก ผ่านกระเพาะและลำไส้ ไปยังทวารหนัก"
+      ],
+      "inst": [
+        423,
+        0
+      ],
+      "facts": [
+        "ซี่กรองเหงือกบนกระดูกโค้งเหงือกอันแรก27–33 ซี่"
+      ],
+      "foodLegend": {
+        "x": 12,
+        "y": 818,
+        "w": 172,
+        "h": 70,
+        "shown": true
+      },
+      "foodLegendText": "สีของอาหารอาหารย่อยแล้วกากอาหาร",
+      "o2Legend": false,
+      "gutInset": null,
+      "labels": [
+        {
+          "t": "กระดูกโค้งเหงือก",
+          "act": false
+        },
+        {
+          "t": "ซี่กรองเหงือก",
+          "act": false
+        },
+        {
+          "t": "ปาก",
+          "act": false
+        },
+        {
+          "t": "ช่องปาก",
+          "act": false
+        },
+        {
+          "t": "ตับ",
+          "act": false
+        },
+        {
+          "t": "ลำไส้",
+          "act": false
+        },
+        {
+          "t": "กระเพาะอาหาร",
+          "act": false
+        }
+      ],
+      "overflowX": false,
+      "motion": {
+        "b_heart_ventricle": 0,
+        "b_jaw": 0.225,
+        "b_operc_l": 0,
+        "b_pharyn_lower": 0.052,
+        "b_pharyn_upper": 0.052,
+        "b_spine4": 0
+      },
+      "food": {
+        "stomach": {
+          "n": 37,
+          "mean": "#c2a368",
+          "gMin": 160,
+          "gMax": 167
+        },
+        "other": {
+          "n": 16,
+          "mean": "#828a45",
+          "gMin": 58,
+          "gMax": 175
+        },
+        "intestine": {
+          "n": 330,
+          "mean": "#a07e51",
+          "gMin": 62,
+          "gMax": 160
+        },
+        "buccal_cavity": {
+          "n": 31,
+          "mean": "#6dad45",
+          "gMin": 170,
+          "gMax": 175
+        },
+        "esophagus": {
+          "n": 9,
+          "mean": "#a1a859",
+          "gMin": 167,
+          "gMax": 170
+        }
+      }
+    },
+    {
+      "step": "s2",
+      "cam": "gills",
+      "title": "บดด้วยฟันในคอหอย",
+      "titleOk": true,
+      "textOk": true,
+      "chips": [
+        "ฟันในคอหอย (ขากรรไกรคอหอย)",
+        "ซี่กรองเหงือก",
+        "กระดูกโค้งเหงือก"
+      ],
+      "want": [
+        "pharyngeal_jaws",
+        "gill_rakers",
+        "gill_arches"
+      ],
+      "flows": [
+        "อาหารเคลื่อนจากปาก ผ่านกระเพาะและลำไส้ ไปยังทวารหนัก"
+      ],
+      "inst": [
+        421,
+        0
+      ],
+      "facts": [],
+      "foodLegend": {
+        "x": 12,
+        "y": 818,
+        "w": 172,
+        "h": 70,
+        "shown": true
+      },
+      "foodLegendText": "สีของอาหารอาหารย่อยแล้วกากอาหาร",
+      "o2Legend": false,
+      "gutInset": null,
+      "labels": [
+        {
+          "t": "กระดูกโค้งเหงือก",
+          "act": false
+        },
+        {
+          "t": "ฟันในคอหอย (ขากรรไกรคอหอย)",
+          "act": false
+        },
+        {
+          "t": "ซี่กรองเหงือก",
+          "act": false
+        },
+        {
+          "t": "ตับ",
+          "act": false
+        },
+        {
+          "t": "ลำไส้",
+          "act": false
+        },
+        {
+          "t": "กระเพาะอาหาร",
+          "act": false
+        },
+        {
+          "t": "ถุงน้ำดี",
+          "act": false
+        },
+        {
+          "t": "ช่องปาก",
+          "act": false
+        }
+      ],
+      "overflowX": false,
+      "motion": {
+        "b_heart_ventricle": 0,
+        "b_jaw": 0.204,
+        "b_operc_l": 0,
+        "b_pharyn_lower": 0.06,
+        "b_pharyn_upper": 0.06,
+        "b_spine4": 0
+      },
+      "food": {
+        "buccal_cavity": {
+          "n": 31,
+          "mean": "#6ead45",
+          "gMin": 170,
+          "gMax": 175
+        },
+        "other": {
+          "n": 13,
+          "mean": "#799443",
+          "gMin": 59,
+          "gMax": 175
+        },
+        "esophagus": {
+          "n": 8,
+          "mean": "#a1a859",
+          "gMin": 168,
+          "gMax": 169
+        },
+        "stomach": {
+          "n": 37,
+          "mean": "#c2a368",
+          "gMin": 160,
+          "gMax": 167
+        },
+        "intestine": {
+          "n": 332,
+          "mean": "#a07e51",
+          "gMin": 62,
+          "gMax": 160
+        }
+      }
+    },
+    {
+      "step": "s3",
+      "cam": "gut",
+      "title": "หลอดอาหารและกระเพาะที่เป็นกรด",
+      "titleOk": true,
+      "textOk": true,
+      "chips": [
+        "หลอดอาหาร",
+        "กระเพาะอาหาร"
+      ],
+      "want": [
+        "esophagus",
+        "stomach"
+      ],
+      "flows": [
+        "อาหารเคลื่อนจากปาก ผ่านกระเพาะและลำไส้ ไปยังทวารหนัก"
+      ],
+      "inst": [
+        421,
+        0
+      ],
+      "facts": [
+        "pH ในกระเพาะ 3 ชั่วโมงหลังกินอาหารประมาณ 4",
+        "pH ในกระเพาะ 6 ชั่วโมงขึ้นไปต่ำกว่า 2"
+      ],
+      "foodLegend": {
+        "x": 12,
+        "y": 818,
+        "w": 172,
+        "h": 70,
+        "shown": true
+      },
+      "foodLegendText": "สีของอาหารอาหารย่อยแล้วกากอาหาร",
+      "o2Legend": false,
+      "gutInset": null,
+      "labels": [
+        {
+          "t": "กระเพาะอาหาร",
+          "act": false
+        },
+        {
+          "t": "หลอดอาหาร",
+          "act": false
+        },
+        {
+          "t": "ตับ",
+          "act": false
+        },
+        {
+          "t": "ถุงน้ำดี",
+          "act": false
+        },
+        {
+          "t": "ฟันในคอหอย (ขากรรไกรคอหอย)",
+          "act": false
+        },
+        {
+          "t": "ซี่กรองเหงือก",
+          "act": false
+        },
+        {
+          "t": "ช่องปาก",
+          "act": false
+        }
+      ],
+      "overflowX": false,
+      "motion": {
+        "b_heart_ventricle": 0,
+        "b_jaw": 0,
+        "b_operc_l": 0,
+        "b_pharyn_lower": 0,
+        "b_pharyn_upper": 0,
+        "b_spine4": 0
+      },
+      "food": {
+        "buccal_cavity": {
+          "n": 33,
+          "mean": "#6cad44",
+          "gMin": 170,
+          "gMax": 175
+        },
+        "other": {
+          "n": 11,
+          "mean": "#808643",
+          "gMin": 58,
+          "gMax": 175
+        },
+        "esophagus": {
+          "n": 9,
+          "mean": "#a2a85a",
+          "gMin": 167,
+          "gMax": 169
+        },
+        "stomach": {
+          "n": 36,
+          "mean": "#c3a368",
+          "gMin": 160,
+          "gMax": 167
+        },
+        "intestine": {
+          "n": 332,
+          "mean": "#a07e51",
+          "gMin": 62,
+          "gMax": 160
+        }
+      }
+    },
+    {
+      "step": "s4",
+      "cam": "gut",
+      "title": "ตับ ถุงน้ำดี และตับอ่อนที่แทรกอยู่ในตับ",
+      "titleOk": true,
+      "textOk": true,
+      "chips": [
+        "ตับ",
+        "ถุงน้ำดี",
+        "ท่อน้ำดี",
+        "กระเพาะอาหาร",
+        "ลำไส้"
+      ],
+      "want": [
+        "liver",
+        "gallbladder",
+        "bile_duct",
+        "stomach",
+        "intestine"
+      ],
+      "flows": [
+        "น้ำดีจากถุงน้ำดีไหลไปต้นลำไส้",
+        "อาหารเคลื่อนจากปาก ผ่านกระเพาะและลำไส้ ไปยังทวารหนัก"
+      ],
+      "inst": [
+        429,
+        0
+      ],
+      "facts": [],
+      "foodLegend": {
+        "x": 12,
+        "y": 797,
+        "w": 172,
+        "h": 91,
+        "shown": true
+      },
+      "foodLegendText": "สีของอาหารอาหารย่อยแล้วกากอาหารน้ำดี",
+      "o2Legend": false,
+      "gutInset": null,
+      "labels": [
+        {
+          "t": "ตับ",
+          "act": false
+        },
+        {
+          "t": "ลำไส้",
+          "act": false
+        },
+        {
+          "t": "กระเพาะอาหาร",
+          "act": false
+        },
+        {
+          "t": "ถุงน้ำดี",
+          "act": false
+        },
+        {
+          "t": "หลอดอาหาร",
+          "act": false
+        },
+        {
+          "t": "ฟันในคอหอย (ขากรรไกรคอหอย)",
+          "act": false
+        },
+        {
+          "t": "ซี่กรองเหงือก",
+          "act": false
+        },
+        {
+          "t": "ช่องปาก",
+          "act": false
+        }
+      ],
+      "overflowX": false,
+      "motion": {
+        "b_heart_ventricle": 0,
+        "b_jaw": 0,
+        "b_operc_l": 0,
+        "b_pharyn_lower": 0,
+        "b_pharyn_upper": 0,
+        "b_spine4": 0
+      },
+      "food": {
+        "bile_duct": {
+          "n": 6,
+          "mean": "#b8c41c",
+          "gMin": 196,
+          "gMax": 196
+        },
+        "intestine": {
+          "n": 332,
+          "mean": "#a07f51",
+          "gMin": 62,
+          "gMax": 196
+        },
+        "gallbladder": {
+          "n": 1,
+          "mean": "#b8c41c",
+          "gMin": 196,
+          "gMax": 196
+        },
+        "buccal_cavity": {
+          "n": 31,
+          "mean": "#6dad45",
+          "gMin": 170,
+          "gMax": 175
+        },
+        "other": {
+          "n": 12,
+          "mean": "#7a8e42",
+          "gMin": 59,
+          "gMax": 175
+        },
+        "esophagus": {
+          "n": 9,
+          "mean": "#a1a859",
+          "gMin": 167,
+          "gMax": 170
+        },
+        "stomach": {
+          "n": 38,
+          "mean": "#c2a368",
+          "gMin": 160,
+          "gMax": 167
+        }
+      }
+    },
+    {
+      "step": "s5",
+      "cam": "side",
+      "title": "ลำไส้ยาว ย่อยและดูดซึม",
+      "titleOk": true,
+      "textOk": true,
+      "chips": [
+        "ลำไส้"
+      ],
+      "want": [
+        "intestine"
+      ],
+      "flows": [
+        "อาหารเคลื่อนจากปาก ผ่านกระเพาะและลำไส้ ไปยังทวารหนัก"
+      ],
+      "inst": [
+        421,
+        0
+      ],
+      "facts": [
+        "ความยาวลำไส้ปลานิล (เท่าของความยาวลำตัว)ประมาณ 3–8 เท่า",
+        "ความยาวลำไส้ปลาช่อน (เท่าของความยาวลำตัว)ประมาณ 0.7 เท่า"
+      ],
+      "foodLegend": {
+        "x": 12,
+        "y": 818,
+        "w": 172,
+        "h": 70,
+        "shown": true
+      },
+      "foodLegendText": "สีของอาหารอาหารย่อยแล้วกากอาหาร",
+      "o2Legend": false,
+      "gutInset": {
+        "x": 12,
+        "y": 398,
+        "w": 260,
+        "h": 386,
+        "shown": true
+      },
+      "gutInsetText": "ความยาวลำไส้เทียบกับลำตัว Gut length vs body lengthความยาวลำตัวความยาวลำไส้ปลานิลNile tilapiaลำไส้ยาว 4.2 เท่าของลำตัวปลาช่อนStriped snakehead (Channa striata)ลำไส้ยาว 0.7 เท่าของลำตัวความยาวลำไส้เทียบกับความยาวลำตัว ปลานิลกินพืชและสาหร่ายจึงมีลำไส้ยาวประมาณ 3–8 เท่าของลำตัว (ภาพใช้ค่าในโมเดลประมาณ 4 เท่า) ส่วนปลาช่อนกินเนื้อมีลำไส้สั้นกว่าลำตัว เพราะเนื้อสัตว์ย่อยง่ายกว่าพืช Gut length compared with body length. The plant- and algae-eating tilapia has a gut about 3–8 times its body length (the picture uses the model's value, about 4×), while the meat-eating snakehead's gut is shorter than its body, because meat is easier to digest than plants.",
+      "labels": [
+        {
+          "t": "ลำไส้",
+          "act": false
+        },
+        {
+          "t": "ตับ",
+          "act": false
+        },
+        {
+          "t": "หลอดอาหาร",
+          "act": false
+        },
+        {
+          "t": "ช่องปาก",
+          "act": false
+        }
+      ],
+      "overflowX": false,
+      "motion": {
+        "b_heart_ventricle": 0,
+        "b_jaw": 0,
+        "b_operc_l": 0,
+        "b_pharyn_lower": 0,
+        "b_pharyn_upper": 0,
+        "b_spine4": 0
+      },
+      "food": {
+        "buccal_cavity": {
+          "n": 32,
+          "mean": "#6cad44",
+          "gMin": 170,
+          "gMax": 175
+        },
+        "other": {
+          "n": 14,
+          "mean": "#8a8d49",
+          "gMin": 58,
+          "gMax": 175
+        },
+        "esophagus": {
+          "n": 9,
+          "mean": "#a1a859",
+          "gMin": 167,
+          "gMax": 170
+        },
+        "stomach": {
+          "n": 36,
+          "mean": "#c2a368",
+          "gMin": 160,
+          "gMax": 167
+        },
+        "intestine": {
+          "n": 330,
+          "mean": "#a07e51",
+          "gMin": 62,
+          "gMax": 159
+        }
+      }
+    },
+    {
+      "step": "s6",
+      "cam": "side",
+      "title": "สารอาหารเข้าเลือดไปที่ตับ",
+      "titleOk": true,
+      "textOk": true,
+      "chips": [
+        "ลำไส้",
+        "หลอดเลือดดำพอร์ทัลตับ",
+        "ตับ",
+        "หลอดเลือดดำตับ"
+      ],
+      "want": [
+        "intestine",
+        "hepatic_portal_vein",
+        "liver",
+        "hepatic_vein"
+      ],
+      "flows": [
+        "เลือดรับสารอาหารที่ลำไส้ แล้วนำไปตับทางหลอดเลือดดำพอร์ทัลตับ"
+      ],
+      "inst": [
+        141,
+        0
+      ],
+      "facts": [],
+      "foodLegend": null,
+      "o2Legend": true,
+      "gutInset": null,
+      "labels": [
+        {
+          "t": "ตับ",
+          "act": false
+        },
+        {
+          "t": "ลำไส้",
+          "act": false
+        },
+        {
+          "t": "หลอดเลือดดำพอร์ทัลตับ",
+          "act": false
+        },
+        {
+          "t": "หลอดเลือดดำตับ",
+          "act": false
+        },
+        {
+          "t": "หลอดอาหาร",
+          "act": false
+        }
+      ],
+      "overflowX": false,
+      "motion": {
+        "b_heart_ventricle": 0.179,
+        "b_jaw": 0,
+        "b_operc_l": 0,
+        "b_pharyn_lower": 0,
+        "b_pharyn_upper": 0,
+        "b_spine4": 0
+      },
+      "food": {
+        "intestine": {
+          "n": 59,
+          "mean": "#f22a38",
+          "gMin": 42,
+          "gMax": 42
+        },
+        "other": {
+          "n": 32,
+          "mean": "#f32a37",
+          "gMin": 42,
+          "gMax": 42
+        },
+        "hepatic_portal_vein": {
+          "n": 33,
+          "mean": "#d12a4e",
+          "gMin": 42,
+          "gMax": 42
+        },
+        "liver": {
+          "n": 17,
+          "mean": "#b72a59",
+          "gMin": 42,
+          "gMax": 42
+        }
+      }
+    },
+    {
+      "step": "s7",
+      "cam": "ventral",
+      "title": "ขับกากอาหารที่ทวารหนัก",
+      "titleOk": true,
+      "textOk": true,
+      "chips": [
+        "ลำไส้",
+        "ทวารหนักและช่องเปิดเพศ"
+      ],
+      "want": [
+        "intestine",
+        "vent"
+      ],
+      "flows": [
+        "อาหารเคลื่อนจากปาก ผ่านกระเพาะและลำไส้ ไปยังทวารหนัก"
+      ],
+      "inst": [
+        421,
+        0
+      ],
+      "facts": [],
+      "foodLegend": {
+        "x": 12,
+        "y": 818,
+        "w": 172,
+        "h": 70,
+        "shown": true
+      },
+      "foodLegendText": "สีของอาหารอาหารย่อยแล้วกากอาหาร",
+      "o2Legend": false,
+      "gutInset": null,
+      "labels": [
+        {
+          "t": "ลำไส้",
+          "act": false
+        },
+        {
+          "t": "ทวารหนักและช่องเปิดเพศ",
+          "act": false
+        },
+        {
+          "t": "ตับ",
+          "act": false
+        },
+        {
+          "t": "กระเพาะอาหาร",
+          "act": false
+        },
+        {
+          "t": "หลอดอาหาร",
+          "act": false
+        },
+        {
+          "t": "ซี่กรองเหงือก",
+          "act": false
+        },
+        {
+          "t": "ช่องปาก",
+          "act": false
+        }
+      ],
+      "overflowX": false,
+      "motion": {
+        "b_heart_ventricle": 0,
+        "b_jaw": 0,
+        "b_operc_l": 0,
+        "b_pharyn_lower": 0,
+        "b_pharyn_upper": 0,
+        "b_spine4": 0
+      },
+      "food": {
+        "buccal_cavity": {
+          "n": 32,
+          "mean": "#6cad44",
+          "gMin": 170,
+          "gMax": 175
+        },
+        "other": {
+          "n": 11,
+          "mean": "#798f41",
+          "gMin": 58,
+          "gMax": 175
+        },
+        "esophagus": {
+          "n": 8,
+          "mean": "#a3a85a",
+          "gMin": 167,
+          "gMax": 169
+        },
+        "stomach": {
+          "n": 37,
+          "mean": "#c3a368",
+          "gMin": 160,
+          "gMax": 167
+        },
+        "intestine": {
+          "n": 333,
+          "mean": "#a07e51",
+          "gMin": 61,
+          "gMax": 160
+        }
+      }
+    }
+  ],
+  "logs": [
+    {
+      "type": "debug",
+      "text": "[vite] connecting..."
+    },
+    {
+      "type": "debug",
+      "text": "[vite] connected."
+    },
+    {
+      "type": "info",
+      "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+    },
+    {
+      "type": "warning",
+      "text": "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
+    },
+    {
+      "type": "requestfailed",
+      "text": "http://localhost:5173/models/tilapia.glb net::ERR_ABORTED"
+    }
+  ]
+}

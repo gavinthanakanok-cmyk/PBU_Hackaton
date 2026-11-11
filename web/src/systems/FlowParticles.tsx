@@ -32,13 +32,13 @@ const BLOOD_RADIUS = 0.0016
 const BLOOD_SPREAD = 0.0008
 const WATER_RADIUS = 0.0034
 const WATER_SPREAD = 0.0026
-/** Food fills the much wider gut; bile runs in a thin duct (digestive spec). */
+/** Food fills the much wider gut; bile runs in a thin duct (digestive spec), drawn a bit fatter than blood to stand out (QA D-6). */
 const FOOD_RADIUS = 0.003
 const FOOD_SPREAD = 0.0018
 const FOOD_SPACING = 0.006
-const BILE_RADIUS = 0.0016
+const BILE_RADIUS = 0.0024
 const BILE_SPREAD = 0.0006
-const BILE_SPACING = 0.004
+const BILE_SPACING = 0.003
 /** Per stream kind: dot radius, spread (as a multiple of the stored blood offsets), spacing, follows the heartbeat. */
 const STREAM = {
   blood: { radius: BLOOD_RADIUS, spread: 1, spacing: BLOOD_SPACING, surge: true },

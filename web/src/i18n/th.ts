@@ -52,6 +52,9 @@ export const th = {
   sheet: {
     expand: 'ขยายแผงข้อมูล',
     collapse: 'ย่อแผงข้อมูล',
+    /** Badge on the closed sheet's handle when the step has a picture inside (QA D-5). */
+    pictureHint: 'มีภาพประกอบ',
+    pictureHintEn: 'Picture',
   },
 
   view: {

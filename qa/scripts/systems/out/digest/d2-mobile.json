@@ -1,0 +1,547 @@
+{
+  "peek": {
+    "sheet": {
+      "x": 0,
+      "y": 673,
+      "w": 390,
+      "h": 388,
+      "inViewport": true,
+      "inert": false,
+      "hidden": false
+    },
+    "sheetOpen": false,
+    "picker": null,
+    "pickerHit": null,
+    "inset": null,
+    "insetHit": null,
+    "legend": {
+      "x": 232,
+      "y": 619,
+      "w": 150,
+      "h": 47,
+      "inViewport": true,
+      "inert": false,
+      "hidden": false
+    },
+    "player": {
+      "x": 17,
+      "y": 731,
+      "w": 356,
+      "h": 101,
+      "inViewport": true,
+      "inert": false,
+      "hidden": false
+    },
+    "title": "กินและกรองอาหาร",
+    "overflowX": false
+  },
+  "s5peek": {
+    "sheet": {
+      "x": 0,
+      "y": 673,
+      "w": 390,
+      "h": 388,
+      "inViewport": true,
+      "inert": false,
+      "hidden": false
+    },
+    "sheetOpen": false,
+    "picker": null,
+    "pickerHit": null,
+    "inset": null,
+    "insetHit": null,
+    "legend": {
+      "x": 232,
+      "y": 619,
+      "w": 150,
+      "h": 47,
+      "inViewport": true,
+      "inert": false,
+      "hidden": false
+    },
+    "player": {
+      "x": 17,
+      "y": 731,
+      "w": 356,
+      "h": 101,
+      "inViewport": true,
+      "inert": false,
+      "hidden": false
+    },
+    "title": "กินและกรองอาหาร",
+    "overflowX": false,
+    "ui": {
+      "modeTabs": [
+        "สำรวจExplore",
+        "การทำงานIn action"
+      ],
+      "title": "กินและกรองอาหาร",
+      "sub": null,
+      "eyebrow": "ระบบย่อยอาหาร · Taking in and sieving food",
+      "progress": "ขั้นที่ 1 จาก 7",
+      "picker": [],
+      "text": "ปลานิลอ้าปากและยื่นปากออกไปดูดอาหาร เช่น สาหร่าย พืชน้ำ และสัตว์เล็ก ๆ เข้าสู่ช่องปาก น้ำไหลออกทางเหงือก แต่ซี่กรองเหงือกที่อยู่ด้านในกระดูกโค้งเหงือกช่วยกันเศษอาหารไว้ไม่ให้หลุดออกไปพร้อมน้ำ ปากของปลานิลมีเพียงฟันเล็ก ๆ ไม่มีฟันสำหรับเคี้ยว",
+      "chips": [
+        "ปาก",
+        "ช่องปาก",
+        "กระดูกโค้งเหงือก",
+        "ซี่กรองเหงือก"
+      ],
+      "flows": [
+        "อาหารเคลื่อนจากปาก ผ่านกระเพาะและลำไส้ ไปยังทวารหนัก"
+      ],
+      "legend": true,
+      "inset": false,
+      "inst": [
+        423,
+        0
+      ],
+      "layers": {},
+      "skin": null,
+      "cam": [
+        1.07,
+        0.242,
+        -1.399
+      ],
+      "clearBtn": false
+    }
+  },
+  "s5open": {
+    "sheet": {
+      "x": 0,
+      "y": 456,
+      "w": 390,
+      "h": 388,
+      "inViewport": true,
+      "inert": false,
+      "hidden": false
+    },
+    "sheetOpen": true,
+    "picker": null,
+    "pickerHit": null,
+    "inset": null,
+    "insetHit": null,
+    "legend": {
+      "x": 232,
+      "y": 401,
+      "w": 150,
+      "h": 47,
+      "inViewport": true,
+      "inert": false,
+      "hidden": false
+    },
+    "player": {
+      "x": 17,
+      "y": 513,
+      "w": 356,
+      "h": 101,
+      "inViewport": true,
+      "inert": false,
+      "hidden": false
+    },
+    "title": "กินและกรองอาหาร",
+    "overflowX": false
+  },
+  "s5openScrolled": {
+    "sheet": {
+      "x": 0,
+      "y": 456,
+      "w": 390,
+      "h": 388,
+      "inViewport": true,
+      "inert": false,
+      "hidden": false
+    },
+    "sheetOpen": true,
+    "picker": null,
+    "pickerHit": null,
+    "inset": null,
+    "insetHit": null,
+    "legend": {
+      "x": 232,
+      "y": 401,
+      "w": 150,
+      "h": 47,
+      "inViewport": true,
+      "inert": false,
+      "hidden": false
+    },
+    "player": {
+      "x": 17,
+      "y": 513,
+      "w": 356,
+      "h": 101,
+      "inViewport": true,
+      "inert": false,
+      "hidden": false
+    },
+    "title": "กินและกรองอาหาร",
+    "overflowX": false
+  },
+  "bothPeek": {
+    "sheet": {
+      "x": 0,
+      "y": 673,
+      "w": 390,
+      "h": 388,
+      "inViewport": true,
+      "inert": false,
+      "hidden": false
+    },
+    "sheetOpen": false,
+    "picker": {
+      "x": 17,
+      "y": 859,
+      "w": 356,
+      "h": 53,
+      "inViewport": false,
+      "inert": true,
+      "hidden": false
+    },
+    "pickerHit": "none",
+    "inset": null,
+    "insetHit": null,
+    "legend": {
+      "x": 232,
+      "y": 603,
+      "w": 150,
+      "h": 62,
+      "inViewport": true,
+      "inert": false,
+      "hidden": false
+    },
+    "player": {
+      "x": 17,
+      "y": 731,
+      "w": 356,
+      "h": 101,
+      "inViewport": true,
+      "inert": false,
+      "hidden": false
+    },
+    "title": "น้ำไหลผ่านเหงือกทางเดียว",
+    "overflowX": false,
+    "ui": {
+      "modeTabs": [
+        "สำรวจExplore",
+        "การทำงานIn action"
+      ],
+      "title": "น้ำไหลผ่านเหงือกทางเดียว",
+      "sub": null,
+      "eyebrow": "ระบบหายใจ · Water flows one way over the gills",
+      "progress": "ขั้นที่ 1 จาก 7",
+      "picker": [
+        {
+          "t": "ระบบหายใจ",
+          "on": "true"
+        },
+        {
+          "t": "ระบบย่อยอาหาร",
+          "on": "false"
+        }
+      ],
+      "text": "ดูจุดสีฟ้าซึ่งแทนน้ำ น้ำเข้าทางปาก ผ่านเหงือกใต้แผ่นปิดเหงือก แล้วออกทางขอบแผ่นปิดเหงือกด้านหลัง น้ำไม่ไหลย้อนกลับออกทางปาก ต่างจากอากาศที่เข้าและออกจากปอดของเราทางจมูกเดิม",
+      "chips": [
+        "ปาก",
+        "ช่องปาก",
+        "เหงือก",
+        "แผ่นปิดเหงือก",
+        "ช่องเหงือก"
+      ],
+      "flows": [
+        "น้ำเข้าปาก ผ่านเหงือก ออกทางช่องเหงือก"
+      ],
+      "legend": true,
+      "inset": false,
+      "inst": [
+        449,
+        105
+      ],
+      "layers": {},
+      "skin": null,
+      "cam": [
+        0.877,
+        0.603,
+        -2.74
+      ],
+      "clearBtn": false
+    }
+  },
+  "bothOpen": {
+    "sheet": {
+      "x": 0,
+      "y": 456,
+      "w": 390,
+      "h": 388,
+      "inViewport": true,
+      "inert": false,
+      "hidden": false
+    },
+    "sheetOpen": true,
+    "picker": {
+      "x": 17,
+      "y": 641,
+      "w": 356,
+      "h": 53,
+      "inViewport": true,
+      "inert": false,
+      "hidden": false
+    },
+    "pickerHit": "self",
+    "inset": null,
+    "insetHit": null,
+    "legend": {
+      "x": 232,
+      "y": 386,
+      "w": 150,
+      "h": 62,
+      "inViewport": true,
+      "inert": false,
+      "hidden": false
+    },
+    "player": {
+      "x": 17,
+      "y": 513,
+      "w": 356,
+      "h": 101,
+      "inViewport": true,
+      "inert": false,
+      "hidden": false
+    },
+    "title": "น้ำไหลผ่านเหงือกทางเดียว",
+    "overflowX": false,
+    "ui": {
+      "modeTabs": [
+        "สำรวจExplore",
+        "การทำงานIn action"
+      ],
+      "title": "น้ำไหลผ่านเหงือกทางเดียว",
+      "sub": null,
+      "eyebrow": "ระบบหายใจ · Water flows one way over the gills",
+      "progress": "ขั้นที่ 1 จาก 7",
+      "picker": [
+        {
+          "t": "ระบบหายใจ",
+          "on": "true"
+        },
+        {
+          "t": "ระบบย่อยอาหาร",
+          "on": "false"
+        }
+      ],
+      "text": "ดูจุดสีฟ้าซึ่งแทนน้ำ น้ำเข้าทางปาก ผ่านเหงือกใต้แผ่นปิดเหงือก แล้วออกทางขอบแผ่นปิดเหงือกด้านหลัง น้ำไม่ไหลย้อนกลับออกทางปาก ต่างจากอากาศที่เข้าและออกจากปอดของเราทางจมูกเดิม",
+      "chips": [
+        "ปาก",
+        "ช่องปาก",
+        "เหงือก",
+        "แผ่นปิดเหงือก",
+        "ช่องเหงือก"
+      ],
+      "flows": [
+        "น้ำเข้าปาก ผ่านเหงือก ออกทางช่องเหงือก"
+      ],
+      "legend": true,
+      "inset": false,
+      "inst": [
+        449,
+        105
+      ],
+      "layers": {},
+      "skin": null,
+      "cam": [
+        0.54,
+        0.371,
+        -1.686
+      ],
+      "clearBtn": false
+    }
+  },
+  "pickTap": "ok",
+  "afterPick": {
+    "sheet": {
+      "x": 0,
+      "y": 456,
+      "w": 390,
+      "h": 388,
+      "inViewport": true,
+      "inert": false,
+      "hidden": false
+    },
+    "sheetOpen": true,
+    "picker": {
+      "x": 17,
+      "y": 641,
+      "w": 356,
+      "h": 53,
+      "inViewport": true,
+      "inert": false,
+      "hidden": false
+    },
+    "pickerHit": "self",
+    "inset": null,
+    "insetHit": null,
+    "legend": {
+      "x": 232,
+      "y": 401,
+      "w": 150,
+      "h": 47,
+      "inViewport": true,
+      "inert": false,
+      "hidden": false
+    },
+    "player": {
+      "x": 17,
+      "y": 513,
+      "w": 356,
+      "h": 101,
+      "inViewport": true,
+      "inert": false,
+      "hidden": false
+    },
+    "title": "กินและกรองอาหาร",
+    "overflowX": false,
+    "ui": {
+      "modeTabs": [
+        "สำรวจExplore",
+        "การทำงานIn action"
+      ],
+      "title": "กินและกรองอาหาร",
+      "sub": null,
+      "eyebrow": "ระบบย่อยอาหาร · Taking in and sieving food",
+      "progress": "ขั้นที่ 1 จาก 7",
+      "picker": [
+        {
+          "t": "ระบบหายใจ",
+          "on": "false"
+        },
+        {
+          "t": "ระบบย่อยอาหาร",
+          "on": "true"
+        }
+      ],
+      "text": "ปลานิลอ้าปากและยื่นปากออกไปดูดอาหาร เช่น สาหร่าย พืชน้ำ และสัตว์เล็ก ๆ เข้าสู่ช่องปาก น้ำไหลออกทางเหงือก แต่ซี่กรองเหงือกที่อยู่ด้านในกระดูกโค้งเหงือกช่วยกันเศษอาหารไว้ไม่ให้หลุดออกไปพร้อมน้ำ ปากของปลานิลมีเพียงฟันเล็ก ๆ ไม่มีฟันสำหรับเคี้ยว",
+      "chips": [
+        "ปาก",
+        "ช่องปาก",
+        "กระดูกโค้งเหงือก",
+        "ซี่กรองเหงือก"
+      ],
+      "flows": [
+        "อาหารเคลื่อนจากปาก ผ่านกระเพาะและลำไส้ ไปยังทวารหนัก"
+      ],
+      "legend": true,
+      "inset": false,
+      "inst": [
+        446,
+        99
+      ],
+      "layers": {},
+      "skin": null,
+      "cam": [
+        0.774,
+        0.145,
+        -0.862
+      ],
+      "clearBtn": false
+    }
+  },
+  "bothS5": {
+    "sheet": {
+      "x": 0,
+      "y": 456,
+      "w": 390,
+      "h": 388,
+      "inViewport": true,
+      "inert": false,
+      "hidden": false
+    },
+    "sheetOpen": true,
+    "picker": {
+      "x": 17,
+      "y": -76,
+      "w": 356,
+      "h": 53,
+      "inViewport": false,
+      "inert": false,
+      "hidden": false
+    },
+    "pickerHit": "none",
+    "inset": {
+      "x": 17,
+      "y": 518,
+      "w": 356,
+      "h": 435,
+      "inViewport": true,
+      "inert": false,
+      "hidden": false
+    },
+    "insetHit": "self",
+    "legend": {
+      "x": 232,
+      "y": 401,
+      "w": 150,
+      "h": 47,
+      "inViewport": true,
+      "inert": false,
+      "hidden": false
+    },
+    "player": {
+      "x": 17,
+      "y": 513,
+      "w": 356,
+      "h": 101,
+      "inViewport": true,
+      "inert": false,
+      "hidden": false
+    },
+    "title": "ลำไส้ยาว ย่อยและดูดซึม",
+    "overflowX": false,
+    "ui": {
+      "modeTabs": [
+        "สำรวจExplore",
+        "การทำงานIn action"
+      ],
+      "title": "ลำไส้ยาว ย่อยและดูดซึม",
+      "sub": null,
+      "eyebrow": "ระบบย่อยอาหาร · The long intestine digests and absorbs",
+      "progress": "ขั้นที่ 5 จาก 7",
+      "picker": [
+        {
+          "t": "ระบบหายใจ",
+          "on": "false"
+        },
+        {
+          "t": "ระบบย่อยอาหาร",
+          "on": "true"
+        }
+      ],
+      "text": "ลำไส้ของปลานิลยาวหลายเท่าของความยาวลำตัว และขดไปมาหลายรอบในช่องท้อง อาหารพืชย่อยยากกว่าเนื้อสัตว์ ลำไส้ที่ยาวทำให้อาหารอยู่ในลำไส้นาน จึงย่อยและดูดซึมได้มากขึ้น ปลากินเนื้อ เช่น ปลาช่อน มีลำไส้สั้นกว่าความยาวลำตัว ดูภาพเปรียบเทียบที่มุมจอ",
+      "chips": [
+        "ลำไส้"
+      ],
+      "flows": [
+        "อาหารเคลื่อนจากปาก ผ่านกระเพาะและลำไส้ ไปยังทวารหนัก"
+      ],
+      "legend": true,
+      "inset": true,
+      "inst": [
+        446,
+        99
+      ],
+      "layers": {},
+      "skin": null,
+      "cam": [
+        0.54,
+        0.371,
+        -1.686
+      ],
+      "clearBtn": false
+    }
+  },
+  "logs": [
+    {
+      "type": "requestfailed",
+      "text": "http://localhost:5173/models/tilapia.glb net::ERR_ABORTED"
+    }
+  ]
+}

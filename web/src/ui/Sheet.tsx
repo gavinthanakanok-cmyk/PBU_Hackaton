@@ -14,6 +14,7 @@ export default function Sheet({
   mobile,
   label,
   bodyKey,
+  hint,
 }: {
   header: ReactNode
   children: ReactNode
@@ -23,6 +24,8 @@ export default function Sheet({
   label: string
   /** Changing this scrolls the body back to the top. */
   bodyKey?: string
+  /** Phones, sheet closed: a small badge on the handle saying what waits inside (e.g. a picture, QA D-5). */
+  hint?: { th: string; en: string } | null
 }) {
   const topRef = useRef<HTMLDivElement>(null)
   const bodyRef = useRef<HTMLDivElement>(null)
@@ -64,10 +67,21 @@ export default function Sheet({
             type="button"
             className="sheet__handle"
             aria-expanded={open}
-            aria-label={open ? th.sheet.collapse : th.sheet.expand}
+            aria-label={open ? th.sheet.collapse : hint ? `${th.sheet.expand} (${hint.th})` : th.sheet.expand}
             onClick={() => onOpenChange(!open)}
           >
-            <span aria-hidden="true" />
+            <span className="sheet__grip" aria-hidden="true" />
+            {!open && hint && (
+              <span className="sheet__hint" aria-hidden="true">
+                <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                  <rect x="2" y="3" width="12" height="10" rx="1.5" />
+                  <path d="M2.5 11.5 6 8l2.5 2.5L10.5 8.5l3 3" />
+                  <circle cx="10.5" cy="6" r="1" />
+                </svg>
+                {hint.th}
+                <span className="en">{hint.en}</span>
+              </span>
+            )}
           </button>
         )}
         <div className="sheet__header">{header}</div>

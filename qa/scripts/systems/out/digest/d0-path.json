@@ -1,0 +1,1269 @@
+{
+  "out": {
+    "food_main": {
+      "n": 157,
+      "length": 2.4879,
+      "maxGap": 0.0174,
+      "pts": [
+        {
+          "i": 0,
+          "t": 0,
+          "in": [
+            "mouth"
+          ]
+        },
+        {
+          "i": 1,
+          "t": 0.004,
+          "in": [
+            "mouth"
+          ]
+        },
+        {
+          "i": 2,
+          "t": 0.01,
+          "in": [
+            "buccal_cavity"
+          ]
+        },
+        {
+          "i": 3,
+          "t": 0.017,
+          "in": [
+            "buccal_cavity"
+          ]
+        },
+        {
+          "i": 4,
+          "t": 0.023,
+          "in": [
+            "buccal_cavity"
+          ]
+        },
+        {
+          "i": 5,
+          "t": 0.028,
+          "in": [
+            "buccal_cavity"
+          ]
+        },
+        {
+          "i": 6,
+          "t": 0.032,
+          "in": [
+            "buccal_cavity"
+          ]
+        },
+        {
+          "i": 7,
+          "t": 0.036,
+          "in": [
+            "buccal_cavity"
+          ]
+        },
+        {
+          "i": 8,
+          "t": 0.04,
+          "in": [
+            "buccal_cavity"
+          ]
+        },
+        {
+          "i": 9,
+          "t": 0.044,
+          "in": [
+            "buccal_cavity"
+          ]
+        },
+        {
+          "i": 10,
+          "t": 0.048,
+          "in": [
+            "buccal_cavity"
+          ]
+        },
+        {
+          "i": 11,
+          "t": 0.052,
+          "in": [
+            "buccal_cavity"
+          ]
+        },
+        {
+          "i": 12,
+          "t": 0.056,
+          "in": [
+            "buccal_cavity"
+          ]
+        },
+        {
+          "i": 13,
+          "t": 0.06,
+          "in": [
+            "buccal_cavity"
+          ]
+        },
+        {
+          "i": 14,
+          "t": 0.064,
+          "in": [
+            "buccal_cavity"
+          ]
+        },
+        {
+          "i": 15,
+          "t": 0.07,
+          "in": [
+            "buccal_cavity"
+          ]
+        },
+        {
+          "i": 16,
+          "t": 0.075,
+          "in": [
+            "buccal_cavity"
+          ]
+        },
+        {
+          "i": 17,
+          "t": 0.079,
+          "in": [
+            "buccal_cavity"
+          ]
+        },
+        {
+          "i": 18,
+          "t": 0.083,
+          "in": [
+            "buccal_cavity"
+          ]
+        },
+        {
+          "i": 19,
+          "t": 0.088,
+          "in": [
+            "esophagus"
+          ]
+        },
+        {
+          "i": 20,
+          "t": 0.095,
+          "in": [
+            "esophagus"
+          ]
+        },
+        {
+          "i": 21,
+          "t": 0.101,
+          "in": [
+            "esophagus"
+          ]
+        },
+        {
+          "i": 22,
+          "t": 0.107,
+          "in": [
+            "esophagus"
+          ]
+        },
+        {
+          "i": 23,
+          "t": 0.114,
+          "in": [
+            "stomach"
+          ]
+        },
+        {
+          "i": 24,
+          "t": 0.121,
+          "in": [
+            "stomach"
+          ]
+        },
+        {
+          "i": 25,
+          "t": 0.127,
+          "in": [
+            "stomach"
+          ]
+        },
+        {
+          "i": 26,
+          "t": 0.134,
+          "in": [
+            "stomach"
+          ]
+        },
+        {
+          "i": 27,
+          "t": 0.14,
+          "in": [
+            "stomach"
+          ]
+        },
+        {
+          "i": 28,
+          "t": 0.147,
+          "in": [
+            "stomach"
+          ]
+        },
+        {
+          "i": 29,
+          "t": 0.153,
+          "in": [
+            "stomach"
+          ]
+        },
+        {
+          "i": 30,
+          "t": 0.16,
+          "in": [
+            "stomach"
+          ]
+        },
+        {
+          "i": 31,
+          "t": 0.166,
+          "in": [
+            "stomach"
+          ]
+        },
+        {
+          "i": 32,
+          "t": 0.172,
+          "in": [
+            "stomach"
+          ]
+        },
+        {
+          "i": 33,
+          "t": 0.179,
+          "in": [
+            "stomach"
+          ]
+        },
+        {
+          "i": 34,
+          "t": 0.185,
+          "in": [
+            "stomach"
+          ]
+        },
+        {
+          "i": 35,
+          "t": 0.192,
+          "in": [
+            "stomach"
+          ]
+        },
+        {
+          "i": 36,
+          "t": 0.199,
+          "in": [
+            "stomach"
+          ]
+        },
+        {
+          "i": 37,
+          "t": 0.204,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 38,
+          "t": 0.21,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 39,
+          "t": 0.216,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 40,
+          "t": 0.223,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 41,
+          "t": 0.23,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 42,
+          "t": 0.237,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 43,
+          "t": 0.244,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 44,
+          "t": 0.251,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 45,
+          "t": 0.258,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 46,
+          "t": 0.265,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 47,
+          "t": 0.272,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 48,
+          "t": 0.278,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 49,
+          "t": 0.285,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 50,
+          "t": 0.292,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 51,
+          "t": 0.299,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 52,
+          "t": 0.306,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 53,
+          "t": 0.312,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 54,
+          "t": 0.319,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 55,
+          "t": 0.326,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 56,
+          "t": 0.333,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 57,
+          "t": 0.34,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 58,
+          "t": 0.347,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 59,
+          "t": 0.354,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 60,
+          "t": 0.361,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 61,
+          "t": 0.367,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 62,
+          "t": 0.374,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 63,
+          "t": 0.381,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 64,
+          "t": 0.388,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 65,
+          "t": 0.394,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 66,
+          "t": 0.401,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 67,
+          "t": 0.408,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 68,
+          "t": 0.414,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 69,
+          "t": 0.421,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 70,
+          "t": 0.427,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 71,
+          "t": 0.434,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 72,
+          "t": 0.44,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 73,
+          "t": 0.446,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 74,
+          "t": 0.453,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 75,
+          "t": 0.46,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 76,
+          "t": 0.466,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 77,
+          "t": 0.473,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 78,
+          "t": 0.48,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 79,
+          "t": 0.487,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 80,
+          "t": 0.493,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 81,
+          "t": 0.5,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 82,
+          "t": 0.507,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 83,
+          "t": 0.514,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 84,
+          "t": 0.521,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 85,
+          "t": 0.528,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 86,
+          "t": 0.534,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 87,
+          "t": 0.541,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 88,
+          "t": 0.548,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 89,
+          "t": 0.555,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 90,
+          "t": 0.562,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 91,
+          "t": 0.569,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 92,
+          "t": 0.576,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 93,
+          "t": 0.583,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 94,
+          "t": 0.589,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 95,
+          "t": 0.593,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 96,
+          "t": 0.599,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 97,
+          "t": 0.606,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 98,
+          "t": 0.613,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 99,
+          "t": 0.62,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 100,
+          "t": 0.627,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 101,
+          "t": 0.633,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 102,
+          "t": 0.639,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 103,
+          "t": 0.646,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 104,
+          "t": 0.653,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 105,
+          "t": 0.66,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 106,
+          "t": 0.667,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 107,
+          "t": 0.674,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 108,
+          "t": 0.681,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 109,
+          "t": 0.688,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 110,
+          "t": 0.694,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 111,
+          "t": 0.701,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 112,
+          "t": 0.708,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 113,
+          "t": 0.715,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 114,
+          "t": 0.722,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 115,
+          "t": 0.729,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 116,
+          "t": 0.735,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 117,
+          "t": 0.742,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 118,
+          "t": 0.749,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 119,
+          "t": 0.756,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 120,
+          "t": 0.762,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 121,
+          "t": 0.769,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 122,
+          "t": 0.775,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 123,
+          "t": 0.782,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 124,
+          "t": 0.788,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 125,
+          "t": 0.795,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 126,
+          "t": 0.801,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 127,
+          "t": 0.808,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 128,
+          "t": 0.814,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 129,
+          "t": 0.821,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 130,
+          "t": 0.828,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 131,
+          "t": 0.834,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 132,
+          "t": 0.841,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 133,
+          "t": 0.848,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 134,
+          "t": 0.855,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 135,
+          "t": 0.862,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 136,
+          "t": 0.869,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 137,
+          "t": 0.875,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 138,
+          "t": 0.882,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 139,
+          "t": 0.889,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 140,
+          "t": 0.896,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 141,
+          "t": 0.903,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 142,
+          "t": 0.91,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 143,
+          "t": 0.917,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 144,
+          "t": 0.924,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 145,
+          "t": 0.931,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 146,
+          "t": 0.938,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 147,
+          "t": 0.945,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 148,
+          "t": 0.951,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 149,
+          "t": 0.958,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 150,
+          "t": 0.965,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 151,
+          "t": 0.972,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 152,
+          "t": 0.979,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 153,
+          "t": 0.986,
+          "in": [
+            "intestine"
+          ]
+        },
+        {
+          "i": 154,
+          "t": 0.992,
+          "in": []
+        },
+        {
+          "i": 155,
+          "t": 0.996,
+          "in": []
+        },
+        {
+          "i": 156,
+          "t": 1,
+          "in": []
+        }
+      ]
+    },
+    "bile": {
+      "n": 7,
+      "length": 0.03,
+      "maxGap": 0.0073,
+      "pts": [
+        {
+          "i": 0,
+          "t": 0,
+          "in": [
+            "gallbladder"
+          ]
+        },
+        {
+          "i": 1,
+          "t": 0.244,
+          "in": [
+            "bile_duct"
+          ]
+        },
+        {
+          "i": 2,
+          "t": 0.408,
+          "in": [
+            "bile_duct"
+          ]
+        },
+        {
+          "i": 3,
+          "t": 0.572,
+          "in": [
+            "bile_duct"
+          ]
+        },
+        {
+          "i": 4,
+          "t": 0.735,
+          "in": [
+            "bile_duct"
+          ]
+        },
+        {
+          "i": 5,
+          "t": 0.899,
+          "in": [
+            "intestine",
+            "bile_duct"
+          ]
+        },
+        {
+          "i": 6,
+          "t": 1,
+          "in": [
+            "intestine",
+            "bile_duct"
+          ]
+        }
+      ]
+    }
+  },
+  "parts": {
+    "pharyngeal_jaws": {
+      "tris": 160,
+      "attrs": [
+        "normal",
+        "skinIndex",
+        "position",
+        "skinWeight",
+        "aRest"
+      ]
+    },
+    "gill_rakers_l": {
+      "tris": 1056,
+      "attrs": [
+        "normal",
+        "skinIndex",
+        "position",
+        "skinWeight",
+        "aRest"
+      ]
+    },
+    "gill_rakers_r": {
+      "tris": 1056,
+      "attrs": [
+        "skinIndex",
+        "skinWeight",
+        "normal",
+        "position",
+        "aRest"
+      ]
+    },
+    "bile_duct": {
+      "tris": 156,
+      "attrs": [
+        "normal",
+        "skinIndex",
+        "position",
+        "skinWeight",
+        "aRest"
+      ]
+    },
+    "esophagus": {
+      "tris": 312,
+      "attrs": [
+        "_gut_t",
+        "normal",
+        "skinIndex",
+        "position",
+        "skinWeight",
+        "aRest",
+        "aGutT"
+      ]
+    },
+    "stomach": {
+      "tris": 1296,
+      "attrs": [
+        "_gut_t",
+        "normal",
+        "skinIndex",
+        "position",
+        "skinWeight",
+        "aRest",
+        "aGutT"
+      ]
+    },
+    "intestine": {
+      "tris": 4396,
+      "attrs": [
+        "_gut_t",
+        "normal",
+        "skinIndex",
+        "position",
+        "skinWeight",
+        "aRest",
+        "aGutT"
+      ]
+    }
+  },
+  "anims": [],
+  "bones": [
+    "b_jaw",
+    "b_pharyn_lower",
+    "b_pharyn_upper"
+  ],
+  "tris": 121584,
+  "logs": [
+    {
+      "type": "debug",
+      "text": "[vite] connecting..."
+    },
+    {
+      "type": "debug",
+      "text": "[vite] connected."
+    },
+    {
+      "type": "info",
+      "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+    },
+    {
+      "type": "warning",
+      "text": "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
+    },
+    {
+      "type": "requestfailed",
+      "text": "http://localhost:5173/models/tilapia.glb net::ERR_ABORTED"
+    }
+  ]
+}
