@@ -27,6 +27,7 @@ import {
   type Material,
   type Object3D,
   type Side,
+  type Texture,
   type WebGLProgramParametersWithUniforms,
 } from 'three'
 import type { LayerId, PartContent } from '../content/types'
@@ -65,6 +66,62 @@ const SKIN_INSIDE_SHADE = 0.62
 /** Untextured parts: cut face = own colour times this (organs a little darker, so the cut reads as a section). */
 const OWN_CAP_SHADE: Record<LayerId, number> = { organ: 0.72, skeleton: 0.95, muscle: 0.85, skin: 0.8 }
 
+/** Side of the canvas a colour map is shrunk to before averaging. */
+const AVG_SIZE = 32
+const mapAverage = new WeakMap<Texture, Color | null>()
+let avgCanvas: HTMLCanvasElement | null = null
+const toLinear = (c: number) => (c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4))
+
+/**
+ * Average colour of a colour map (linear working space), computed once per
+ * texture at load. Textured organs keep a white material colour, so their cut
+ * face takes this instead (QA R-1). Null when the image cannot be read.
+ */
+function averageMapColor(tex: Texture): Color | null {
+  if (mapAverage.has(tex)) return mapAverage.get(tex)!
+  let out: Color | null = null
+  const img = tex.image as CanvasImageSource | undefined
+  try {
+    if (img && typeof document !== 'undefined') {
+      avgCanvas ??= document.createElement('canvas')
+      avgCanvas.width = avgCanvas.height = AVG_SIZE
+      const ctx = avgCanvas.getContext('2d', { willReadFrequently: true })
+      if (ctx) {
+        ctx.clearRect(0, 0, AVG_SIZE, AVG_SIZE)
+        ctx.drawImage(img, 0, 0, AVG_SIZE, AVG_SIZE)
+        const d = ctx.getImageData(0, 0, AVG_SIZE, AVG_SIZE).data
+        let r = 0, g = 0, b = 0, w = 0
+        for (let i = 0; i < d.length; i += 4) {
+          const a = d[i + 3] / 255
+          r += toLinear(d[i] / 255) * a
+          g += toLinear(d[i + 1] / 255) * a
+          b += toLinear(d[i + 2] / 255) * a
+          w += a
+        }
+        // Colour maps are sRGB; a non-colour (linear) map is averaged as stored.
+        if (w > 0) out = new Color().setRGB(r / w, g / w, b / w)
+      }
+    }
+  } catch {
+    out = null
+  }
+  mapAverage.set(tex, out)
+  return out
+}
+
+/** Cut-face colour of a cappable material (linear). */
+function capColorOf(m: MatRt['m'], layer: LayerId): Color {
+  const hex = m.map ? CAP_COLORS[layer] : undefined
+  if (hex) return new Color(hex)
+  if (!m.color) return new Color('#b07070')
+  const own = m.color.clone()
+  if (m.map) {
+    const avg = averageMapColor(m.map)
+    if (avg) own.multiply(avg)
+  }
+  return own.multiplyScalar(OWN_CAP_SHADE[layer])
+}
+
 export interface ViewParams {
   visible: Record<LayerId, boolean>
   /** Skin slider value, 0..1 (multiplies the material's own opacity). */
@@ -79,7 +136,7 @@ export interface ViewParams {
 }
 
 interface MatRt {
-  m: Material & { color?: Color; map?: unknown }
+  m: Material & { color?: Color; map?: Texture | null }
   opacity: number
   transparent: boolean
   depthWrite: boolean
@@ -250,9 +307,7 @@ export class LayerRuntime {
           const textured = !!m.map
           let cap: CapUniforms | null = null
           if (cappable) {
-            const hex = textured ? CAP_COLORS[p.layer] : undefined
-            const color = hex ? new Color(hex) : m.color ? m.color.clone().multiplyScalar(OWN_CAP_SHADE[p.layer]) : new Color('#b07070')
-            cap = { uCapColor: { value: color }, uCapShade: { value: textured && p.layer === 'skin' ? SKIN_INSIDE_SHADE : 0 } }
+            cap = { uCapColor: { value: capColorOf(m, p.layer) }, uCapShade: { value: textured && p.layer === 'skin' ? SKIN_INSIDE_SHADE : 0 } }
           }
           m.onBeforeCompile = (shader) => patchCutShader(shader, cut, cap)
           mats.push({ m, opacity: o.opacity, transparent: o.transparent, depthWrite: o.depthWrite, side: o.side, cappable, cutOn: false })
