@@ -1,0 +1,417 @@
+{
+  "rows": [
+    {
+      "t": 0,
+      "intestine": 77.2,
+      "liver": 91.5,
+      "hpv": 149.9,
+      "inBody": true,
+      "inLiver": false
+    },
+    {
+      "t": 0.02,
+      "intestine": 61.2,
+      "liver": 76,
+      "hpv": 133.5,
+      "inBody": true,
+      "inLiver": false
+    },
+    {
+      "t": 0.04,
+      "intestine": 40.5,
+      "liver": 58.5,
+      "hpv": 112.2,
+      "inBody": true,
+      "inLiver": false
+    },
+    {
+      "t": 0.06,
+      "intestine": 22.4,
+      "liver": 45.1,
+      "hpv": 92.8,
+      "inBody": true,
+      "inLiver": false
+    },
+    {
+      "t": 0.08,
+      "intestine": 11.1,
+      "liver": 28.9,
+      "hpv": 73.6,
+      "inBody": true,
+      "inLiver": false
+    },
+    {
+      "t": 0.1,
+      "intestine": 1.9,
+      "liver": 24.8,
+      "hpv": 66.4,
+      "inBody": true,
+      "inLiver": false
+    },
+    {
+      "t": 0.12,
+      "intestine": 2,
+      "liver": 24.2,
+      "hpv": 57.6,
+      "inBody": true,
+      "inLiver": false
+    },
+    {
+      "t": 0.14,
+      "intestine": 1.9,
+      "liver": 25.4,
+      "hpv": 49,
+      "inBody": true,
+      "inLiver": false
+    },
+    {
+      "t": 0.16,
+      "intestine": 2,
+      "liver": 29.2,
+      "hpv": 36.6,
+      "inBody": true,
+      "inLiver": false
+    },
+    {
+      "t": 0.18,
+      "intestine": 1.7,
+      "liver": 40.2,
+      "hpv": 25,
+      "inBody": true,
+      "inLiver": false
+    },
+    {
+      "t": 0.2,
+      "intestine": 2.2,
+      "liver": 51.7,
+      "hpv": 16.8,
+      "inBody": true,
+      "inLiver": false
+    },
+    {
+      "t": 0.22,
+      "intestine": 2.3,
+      "liver": 47.6,
+      "hpv": 23.7,
+      "inBody": true,
+      "inLiver": false
+    },
+    {
+      "t": 0.24,
+      "intestine": 3.6,
+      "liver": 53.8,
+      "hpv": 31.5,
+      "inBody": true,
+      "inLiver": false
+    },
+    {
+      "t": 0.26,
+      "intestine": 1.9,
+      "liver": 69.8,
+      "hpv": 38.8,
+      "inBody": true,
+      "inLiver": false
+    },
+    {
+      "t": 0.28,
+      "intestine": 1.9,
+      "liver": 85.7,
+      "hpv": 43,
+      "inBody": true,
+      "inLiver": false
+    },
+    {
+      "t": 0.3,
+      "intestine": 1.7,
+      "liver": 102.8,
+      "hpv": 51.8,
+      "inBody": true,
+      "inLiver": false
+    },
+    {
+      "t": 0.32,
+      "intestine": 2.2,
+      "liver": 120.2,
+      "hpv": 63.8,
+      "inBody": true,
+      "inLiver": false
+    },
+    {
+      "t": 0.34,
+      "intestine": 1.7,
+      "liver": 129.4,
+      "hpv": 71.5,
+      "inBody": true,
+      "inLiver": false
+    },
+    {
+      "t": 0.36,
+      "intestine": 1.9,
+      "liver": 122.4,
+      "hpv": 67.4,
+      "inBody": true,
+      "inLiver": false
+    },
+    {
+      "t": 0.38,
+      "intestine": 1.9,
+      "liver": 102.6,
+      "hpv": 52.9,
+      "inBody": true,
+      "inLiver": false
+    },
+    {
+      "t": 0.4,
+      "intestine": 1.7,
+      "liver": 80.5,
+      "hpv": 37.4,
+      "inBody": true,
+      "inLiver": false
+    },
+    {
+      "t": 0.42,
+      "intestine": 2.2,
+      "liver": 58.6,
+      "hpv": 30.6,
+      "inBody": true,
+      "inLiver": false
+    },
+    {
+      "t": 0.44,
+      "intestine": 1.8,
+      "liver": 38.5,
+      "hpv": 32,
+      "inBody": true,
+      "inLiver": false
+    },
+    {
+      "t": 0.46,
+      "intestine": 1.9,
+      "liver": 41,
+      "hpv": 27.6,
+      "inBody": true,
+      "inLiver": false
+    },
+    {
+      "t": 0.48,
+      "intestine": 3.7,
+      "liver": 60.5,
+      "hpv": 29.7,
+      "inBody": true,
+      "inLiver": false
+    },
+    {
+      "t": 0.5,
+      "intestine": 2.1,
+      "liver": 65.8,
+      "hpv": 16.5,
+      "inBody": true,
+      "inLiver": false
+    },
+    {
+      "t": 0.52,
+      "intestine": 1.2,
+      "liver": 76.9,
+      "hpv": 23.9,
+      "inBody": true,
+      "inLiver": false
+    },
+    {
+      "t": 0.54,
+      "intestine": 2.1,
+      "liver": 92,
+      "hpv": 34.5,
+      "inBody": true,
+      "inLiver": false
+    },
+    {
+      "t": 0.56,
+      "intestine": 1.6,
+      "liver": 106.9,
+      "hpv": 41.5,
+      "inBody": true,
+      "inLiver": false
+    },
+    {
+      "t": 0.58,
+      "intestine": 1.9,
+      "liver": 123.1,
+      "hpv": 53.2,
+      "inBody": true,
+      "inLiver": false
+    },
+    {
+      "t": 0.6,
+      "intestine": 1.8,
+      "liver": 137.1,
+      "hpv": 66.1,
+      "inBody": true,
+      "inLiver": false
+    },
+    {
+      "t": 0.62,
+      "intestine": 1.6,
+      "liver": 136,
+      "hpv": 66.9,
+      "inBody": true,
+      "inLiver": false
+    },
+    {
+      "t": 0.64,
+      "intestine": 2.1,
+      "liver": 120.6,
+      "hpv": 54.8,
+      "inBody": true,
+      "inLiver": false
+    },
+    {
+      "t": 0.66,
+      "intestine": 1.6,
+      "liver": 101.8,
+      "hpv": 39.1,
+      "inBody": true,
+      "inLiver": false
+    },
+    {
+      "t": 0.68,
+      "intestine": 1.8,
+      "liver": 84.5,
+      "hpv": 30.6,
+      "inBody": true,
+      "inLiver": false
+    },
+    {
+      "t": 0.7,
+      "intestine": 1.8,
+      "liver": 70.1,
+      "hpv": 33.2,
+      "inBody": true,
+      "inLiver": false
+    },
+    {
+      "t": 0.72,
+      "intestine": 1.6,
+      "liver": 63.1,
+      "hpv": 27.9,
+      "inBody": true,
+      "inLiver": false
+    },
+    {
+      "t": 0.74,
+      "intestine": 2.2,
+      "liver": 71.5,
+      "hpv": 28.4,
+      "inBody": true,
+      "inLiver": false
+    },
+    {
+      "t": 0.76,
+      "intestine": 1.2,
+      "liver": 77.4,
+      "hpv": 26.9,
+      "inBody": true,
+      "inLiver": false
+    },
+    {
+      "t": 0.78,
+      "intestine": 4.8,
+      "liver": 71.1,
+      "hpv": 10.6,
+      "inBody": true,
+      "inLiver": false
+    },
+    {
+      "t": 0.8,
+      "intestine": 2.1,
+      "liver": 67.7,
+      "hpv": 2.2,
+      "inBody": true,
+      "inLiver": false
+    },
+    {
+      "t": 0.82,
+      "intestine": 3.9,
+      "liver": 54.6,
+      "hpv": 1.9,
+      "inBody": true,
+      "inLiver": false
+    },
+    {
+      "t": 0.84,
+      "intestine": 5.8,
+      "liver": 42.6,
+      "hpv": 2.6,
+      "inBody": true,
+      "inLiver": false
+    },
+    {
+      "t": 0.86,
+      "intestine": 13.3,
+      "liver": 35.3,
+      "hpv": 1.7,
+      "inBody": true,
+      "inLiver": false
+    },
+    {
+      "t": 0.88,
+      "intestine": 21.2,
+      "liver": 23.4,
+      "hpv": 2.9,
+      "inBody": true,
+      "inLiver": false
+    },
+    {
+      "t": 0.9,
+      "intestine": 34.3,
+      "liver": 5.7,
+      "hpv": 1.8,
+      "inBody": true,
+      "inLiver": false
+    },
+    {
+      "t": 0.92,
+      "intestine": 45.2,
+      "liver": 2.9,
+      "hpv": 1.1,
+      "inBody": true,
+      "inLiver": false
+    },
+    {
+      "t": 0.94,
+      "intestine": 41.1,
+      "liver": 4.4,
+      "hpv": 22.7,
+      "inBody": true,
+      "inLiver": true
+    },
+    {
+      "t": 0.96,
+      "intestine": 34.4,
+      "liver": 0.8,
+      "hpv": 43.6,
+      "inBody": true,
+      "inLiver": false
+    },
+    {
+      "t": 0.98,
+      "intestine": 40.1,
+      "liver": 5,
+      "hpv": 64.5,
+      "inBody": true,
+      "inLiver": true
+    },
+    {
+      "t": 1,
+      "intestine": 53,
+      "liver": 11.3,
+      "hpv": 85.7,
+      "inBody": true,
+      "inLiver": false
+    }
+  ],
+  "particles": {
+    "n": 246,
+    "outsideBodySlice": 0,
+    "ex": []
+  }
+}
