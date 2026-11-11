@@ -208,6 +208,40 @@ def _bulbus():
     return revol(lambda f: p0.lerp(p1, f), prof, nr=22, nside=18)
 
 
+HEART_CONTACT = {"atrium": "ventricle", "sinus_venosus": "atrium", "bulbus_arteriosus": "ventricle"}
+HEART_GAP = 0.00025
+# (full, reach): width of the contact face and of the fillet / neck around it
+HEART_SNAP = {"atrium": (0.0040, 0.0100), "sinus_venosus": (0.0025, 0.0070), "bulbus_arteriosus": (0.0030, 0.0095)}
+_snap_rest = []
+
+
+def snap_contact(ob, bvh, gap=HEART_GAP, full=0.0016, reach=0.0050):
+    """Mould ob onto the closed mesh in bvh: vertices within `full` of ob's closest approach are pulled onto
+    the neighbour's surface (+ gap), fading out by `reach` beyond it.  The pulled patch becomes a contact
+    face; where the chambers were apart it stretches into a short neck.  Distances stay monotonic, so the
+    surface keeps its order and never passes through the neighbour.  Returns (moved count, old gap)."""
+    global _snap_rest
+    me = ob.data
+    _snap_rest = [v.co.copy() for v in me.vertices]
+    near = []
+    for v in me.vertices:
+        loc, nrm, idx, d = bvh.find_nearest(v.co)
+        near.append((loc, d))
+    dmin = min(d for loc, d in near if loc is not None)
+    n = 0
+    for v, (q, d) in zip(me.vertices, near):
+        if q is None:
+            continue
+        w = 1.0 - ss01(full, reach, d - dmin)
+        if w <= 0.0 or d <= gap:
+            continue
+        nd = gap + (d - gap) * (1.0 - w)
+        v.co = q + (v.co - q).normalized() * nd
+        n += 1
+    me.update()
+    return n, dmin
+
+
 HEART = {"sinus_venosus": _sv, "atrium": _atrium, "ventricle": _ventricle, "bulbus_arteriosus": _bulbus}
 
 

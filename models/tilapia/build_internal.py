@@ -686,7 +686,9 @@ def build(mod, objs, arm):
     new["pelvic_girdle"] = S.build_pelvic_girdle(m("pelvic_girdle"))
     new["pharyngeal_jaws"] = S.build_pharyngeal_jaws(m("pharyngeal_jaws"))
 
-    img = T.save_image("tex_myomeres", Mu.make_myo_texture(), "myomeres.jpg", "JPEG", quality=88)
+    col = Mu.make_myo_texture()
+    col = 0.25 * (col[0::2, 0::2] + col[1::2, 0::2] + col[0::2, 1::2] + col[1::2, 1::2])  # 1024 x 512
+    img = T.save_image("tex_myomeres", col, "myomeres.jpg", "JPEG", quality=88)
     import int_tex
     hg = Mu.MYO_HGT
     nm = int_tex.normal_map(hg, 3.0)
@@ -699,16 +701,31 @@ def build(mod, objs, arm):
 
     new["brain"] = O.build_brain(m("brain"))
     new["spinal_cord"] = O.build_spinal_cord(m("spinal_cord"))
-    done = []
+    # the heart is one S-shaped tube: each later chamber is moulded onto the one it receives from / sends
+    # to (atrium -> ventricle, sinus venosus -> atrium, bulbus -> ventricle), so they sit on shared contact
+    # faces joined by short necks at the openings, without intersecting (reference I-5)
+    done = {}
     for n in ("ventricle", "atrium", "sinus_venosus", "bulbus_arteriosus"):
         M = Mesh()
         pc = O.HEART[n]()
         M.add(pc, uv=O.uvn(pc))
         ob = M.obj(n, m(n))
-        k = shrink_until_clear(ob, [bvh_of(d) for d in done])
+        if n in O.HEART_CONTACT:
+            tgt = O.HEART_CONTACT[n]
+            gap = O.HEART_GAP
+            for _ in range(6):
+                mv, dmin = O.snap_contact(ob, bvh_of(done[tgt]), gap, *O.HEART_SNAP[n])
+                if not bvh_of(ob).overlap(bvh_of(done[tgt])):
+                    break
+                ob.data.vertices.foreach_set("co", [c for v in O._snap_rest for c in v])
+                ob.data.update()
+                gap *= 1.6
+            print("  heart: %s moulded onto %s (%d verts moved, gap was %.4f, contact gap %.4f)" % (
+                n, tgt, mv, dmin, gap))
+        k = shrink_until_clear(ob, [bvh_of(d) for d in done.values()])
         if k:
             print("  heart: %s shrunk %d steps to clear its neighbours" % (n, k))
-        done.append(ob)
+        done[n] = ob
         new[n] = ob
     new["esophagus"] = O.build_esophagus(m("esophagus"))
     new["stomach"] = O.build_stomach(m("stomach"))
