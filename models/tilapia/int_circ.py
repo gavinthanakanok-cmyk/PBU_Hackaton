@@ -312,6 +312,30 @@ def hpv_route():
 
 
 HV = [(0.280, -0.072, 0.0), (0.265, -0.070, 0.0), (0.2525, -0.070, 0.0), (0.2466, -0.071, 0.0)]
+GUT_ART_OFF = 0.0063        # gut artery axis beside the hepatic loop: intestine radius + gap + artery radius
+GUT_ART_STOP = 0.010        # the artery ends this far (arc length) before the coil entry, on the intestine
+
+
+def gut_art_route():
+    """Gut (coeliacomesenteric) artery, part of dorsal_aorta (QA C-2 of the digestive report): down from the
+    dorsal aorta (GUT_ART) to the hepatic loop of the intestine, then along the loop on its outer side
+    (horizontal normal of the loop, the right side where the loop runs back) to just before the entry of
+    the proximal coil, where the capillary run of path_blood_gut begins."""
+    import int_organs as O
+    gut = O.intestine_path()
+    S = arc(gut)
+    he = O.SEG["hepatic_end"]
+    i0 = next(i for i, p in enumerate(gut) if 0.5 - p.x >= 0.305 and S[i] > 0.02)
+    i1 = max(i for i in range(len(gut)) if S[i] <= he - GUT_ART_STOP)
+    pts = []
+    for i in range(i0, i1 + 1, 3):
+        a, b = gut[max(i - 1, 0)], gut[min(i + 1, len(gut) - 1)]
+        t = (b - a).normalized()
+        n = -t.cross(V((0, 0, 1)))
+        if n.length < 1e-6:
+            continue
+        pts.append(gut[i] + n.normalized() * GUT_ART_OFF)
+    return P3(GUT_ART[:-1]) + pts
 
 
 def P3(lst, side=1):
@@ -381,8 +405,8 @@ def build_vessels(objs):
             dict(ex0={"efferent_branchial_l", "efferent_branchial_r"}, L0=0.012, contain=BODY, maxmove=0.0012,
                  margin=0.0006), ds=0.0035)
     start = Q(0.2465, B.da_z(0.2465) - 0.0004)
-    A.piece([start] + P3(GUT_ART), taper(0.00125, 0.0009),
-            dict(ex1={"intestine"}, L1=0.007, contain=BODY, maxmove=0.006))
+    A.piece([start] + gut_art_route(), taper(0.00125, 0.0008),
+            dict(ex1={"intestine"}, L1=0.006, contain=BODY, maxmove=0.004))
     out[A.name] = A.done()
 
     # ---- cardinal veins: caudal vein, posterior and anterior cardinals, ducts of Cuvier
@@ -884,21 +908,20 @@ PATHS = {
         (0.2410, 0.0150, 0.023, "cardinal_veins"), (0.2430, 0.0000, 0.029, "cardinal_veins"),
         (0.2440, -0.0250, 0.029, "cardinal_veins"), (0.2430, -0.0500, 0.021, "cardinal_veins"),
         (0.2420, -0.0640, 0.012, "cardinal_veins"), (0.2420, -0.0710, 0.004, "sinus_venosus")],
+    # (QA C-2, digestive report) the dorsal_aorta and intestine rows only give the part order: the arterial
+    # run follows the built gut artery and the capillary run follows the intestine coils (gut_blood_head());
+    # the route from the portal vein on is built from these rows as before
     "blood_gut": [
         (0.2450, 0.0370, 0.000, "dorsal_aorta"), (0.2465, 0.0366, 0.000, "dorsal_aorta"),
-        (0.2490, 0.0310, 0.000, "dorsal_aorta"), (0.2560, 0.0210, -0.001, "dorsal_aorta"),
-        (0.2640, 0.0120, -0.004, "dorsal_aorta"), (0.2730, 0.0050, -0.010, "dorsal_aorta"),
-        (0.2820, -0.0080, -0.015, "dorsal_aorta"), (0.2920, -0.0200, -0.019, "dorsal_aorta"),
-        (0.3000, -0.0300, -0.024, "intestine"), (0.3300, -0.0370, -0.030, "intestine"),
-        (0.3520, -0.0470, -0.027, "intestine"), (0.3740, -0.0580, -0.020, "intestine"),
-        (0.3895, -0.0612, -0.008, "intestine"), (0.3990, -0.0605, 0.012, "intestine"),
-        (0.4150, -0.0700, 0.0073, "intestine"), (0.4350, -0.0850, 0.0073, "intestine"),
-        (0.4520, -0.0930, 0.0030, "intestine"), (0.4500, -0.0880, 0.000, "hepatic_portal_vein"),
+        (0.4300, -0.0620, 0.0255, "intestine"), (0.4598, -0.0939, 0.000, "hepatic_portal_vein"),
+        (0.4500, -0.0880, 0.000, "hepatic_portal_vein"),
         (0.4350, -0.0850, 0.000, "hepatic_portal_vein"), (0.4200, -0.0820, 0.000, "hepatic_portal_vein"),
         (0.4000, -0.0795, -0.002, "hepatic_portal_vein"), (0.3800, -0.0795, -0.004, "hepatic_portal_vein"),
         (0.3600, -0.0815, -0.0045, "hepatic_portal_vein"), (0.3450, -0.0835, -0.003, "hepatic_portal_vein"),
-        (0.3300, -0.0810, -0.001, "liver"),
-        (0.3100, -0.0770, 0.000, "liver"), (0.2900, -0.0740, 0.000, "liver"), (0.2700, -0.0710, 0.000, "liver"),
+        # (the liver is two lobes joined dorsally; the run goes through the right lobe, clear of the notch
+        #  on the midline, so the settled empties stay 1.5-5 mm apart)
+        (0.3270, -0.0795, -0.005, "liver"), (0.3220, -0.0770, -0.010, "liver"), (0.3100, -0.0720, -0.014, "liver"),
+        (0.2980, -0.0700, -0.012, "liver"), (0.2900, -0.0690, -0.008, "liver"),
         (0.2580, -0.0700, 0.000, "hepatic_vein"), (0.2500, -0.0700, 0.000, "hepatic_vein"),
         (0.2455, -0.0710, 0.000, "sinus_venosus"), (0.2420, -0.0720, 0.000, "sinus_venosus")],
     "water": [
@@ -922,7 +945,8 @@ HEART_PART_BONE = {"sinus_venosus": "b_heart_sv", "atrium": "b_heart_atrium", "v
                    "bulbus_arteriosus": "b_heart_bulbus"}
 PATH_MAX_GAP = 0.02         # spec section 2
 SPACING = 0.0175          # resampling target (spec: <= 0.02 TL between consecutive empties)
-PATH_SPACING = {"blood_heart": 0.0035}   # the heart is short: 2-5 mm between empties (QA C-1)
+PATH_SPACING = {"blood_heart": 0.0035,   # the heart is short: 2-5 mm between empties (QA C-1)
+                "blood_gut": 0.0045}     # the capillary run follows the coils (turns 0.009 apart)
 MIN_PATH_GAP = 0.0015     # empties nearer than this to the previous one are dropped (QA C-1; check >= 0.0005)
 
 
@@ -1128,6 +1152,83 @@ SETTLE_PARTS = {"sinus_venosus", "atrium", "ventricle", "bulbus_arteriosus", "br
 SETTLE_DEPTH = 0.0015      # how far inside its chamber or organ a moved point is put
 
 
+CAP_WALL = 0.6              # capillary empties: this fraction of the intestine radius out from its axis
+CAP_REVS = 1.0              # revolutions of the capillary run around the proximal and the distal coil
+
+
+def gut_blood_head(gut, vsfx, depth):
+    """(QA C-2, digestive report) Dense labelled route of path_blood_gut up to the hepatic portal vein:
+    1. arterial run: from the dorsal aorta along the axis of the built gut artery (2nd piece of dorsal_aorta)
+       down to the hepatic loop and along it to the entry of the proximal coil;
+    2. capillary run on the intestine (gut capillary bed): one revolution along the outermost layer of the
+       proximal coil (left side), across the coil stack ("transit": between the layers) to the outermost
+       layer of the distal coil (right side), one revolution along it;
+    3. gathering: from there to the start of the hepatic portal vein at the coil crossing ("transit").
+    The coil empties lie between the intestine axis and its outer wall (CAP_WALL of the radius, outward
+    from the stack), inside the intestine, so they show on the coil surface."""
+    import int_organs as O
+    S = arc(gut)
+    he, pe, de = O.SEG["hepatic_end"], O.SEG["proximal_end"], O.SEG["distal_end"]
+    c0 = Q(O.CX, O.CZ)
+
+    def ang(p):
+        return math.atan2(p.z - c0.z, p.x - c0.x)
+
+    def rev_end(i):
+        acc, a = 0.0, ang(gut[i])
+        for j in range(i + 1, len(gut)):
+            b = ang(gut[j])
+            d = (b - a + math.pi) % (2 * math.pi) - math.pi
+            acc += d
+            a = b
+            if abs(acc) >= 2 * math.pi * CAP_REVS:
+                return j
+        return None
+
+    def cap(i, j, side):
+        r = O.R_PROX if side > 0 else O.R_DIST
+        return [(gut[k] + V((0, side * CAP_WALL * r, 0)), ("intestine", False)) for k in range(i, j + 1)]
+
+    def straight(a, b, lab):
+        n = max(2, int((b - a).length / 0.001) + 1)
+        return [(a.lerp(b, k / (n - 1)), lab) for k in range(n)]
+
+    i0 = min(range(len(gut)), key=lambda k: abs(S[k] - he))
+    i1 = rev_end(i0)
+    yr = -O.LAYERS_R[2]
+    r3 = [k for k in range(len(gut)) if pe < S[k] <= de and abs(gut[k].y - yr) < 0.0012]
+    cand = []
+    for k in r3:
+        e = rev_end(k)
+        if e is not None and S[e] <= de and abs(gut[e].y - yr) < 0.0012:
+            cand.append(k)
+    j0 = min(cand, key=lambda k: (V((gut[k].x, 0, gut[k].z)) - V((gut[i1].x, 0, gut[i1].z))).length)
+    j1 = rev_end(j0)
+    # arterial run on the gut artery axis
+    art = CENTER["dorsal_aorta"][1]
+    da = CENTER["dorsal_aorta"][0]
+    p_da = nearest_on([da], Q(0.2450, 0.0370))[0]
+    dense = [(p_da, ("dorsal_aorta", False))] + [(p, ("dorsal_aorta", False)) for p in art]
+    prox = cap(i0, i1, 1)
+    h = straight(art[-1], prox[0][0], None)
+    for p, _ in h[1:-1]:            # artery end -> coil entry: in the artery, else on the gut, else a connector
+        if depth("dorsal_aorta", p) > 0.0:
+            dense.append((p, ("dorsal_aorta", False)))
+        else:
+            dense.append((p, ("intestine", depth("intestine", p) < 0.0003)))
+    dist = cap(j0, j1, -1)
+    dense += prox
+    dense += straight(prox[-1][0], dist[0][0], ("intestine", True))[1:-1]
+    dense += dist
+    cx, cz = O.SEG["cross_point"]
+    hpv0 = CENTER["hepatic_portal_vein"][0][0]
+    dense += straight(dist[-1][0], hpv0, ("intestine", True))[1:-1]
+    print("  path blood_gut: capillary run on the intestine s %.3f-%.3f (proximal coil, %d pts) and %.3f-%.3f "
+          "(distal coil, %d pts); gathers to the portal vein start (%.4f, %.4f)" % (
+              S[i0], S[i1], i1 - i0 + 1, S[j0], S[j1], j1 - j0 + 1, cx, cz))
+    return dense
+
+
 def snap_gut_run(out, gut, avoid):
     """Intestine points (snap, C-3) onto intestine centre-line points.  The curve through the reference points
     cuts across the coils, so the plain nearest point jumps from coil to coil; instead, among the centre-line
@@ -1155,7 +1256,7 @@ def snap_gut_run(out, gut, avoid):
     return res
 
 
-def settle(p, part, depth, gut_line, side=1):
+def settle(p, part, depth, gut_line, side=1, need=SETTLE_DEPTH):
     if part == "intestine":
         return nearest_on(gut_line, p)[0]
     if part == "outside_slit":
@@ -1165,13 +1266,13 @@ def settle(p, part, depth, gut_line, side=1):
     if part not in SETTLE_PARTS:
         return p
     d = depth(part, p)
-    if d is None or d >= SETTLE_DEPTH:
+    if d is None or d >= need:
         return p
     # step towards the inside along the nearest-surface direction until deep enough
     q = p.copy()
     for _ in range(60):
         d = depth(part, q)
-        if d >= SETTLE_DEPTH:
+        if d >= need:
             break
         e = 0.0004
         g = V((depth(part, q + V((e, 0, 0))) - depth(part, q - V((e, 0, 0))),
@@ -1179,7 +1280,7 @@ def settle(p, part, depth, gut_line, side=1):
                depth(part, q + V((0, 0, e))) - depth(part, q - V((0, 0, e)))))
         if g.length < 1e-9:
             break
-        q = q + g.normalized() * max(0.0003, min(0.002, SETTLE_DEPTH - d))
+        q = q + g.normalized() * max(0.0003, min(0.002, need - d))
     return q
 
 
@@ -1344,14 +1445,25 @@ def build_paths(arm):
             parts = [part.lstrip("-") for x, y, Y, part in pts]
             transit = [part.startswith("-") for x, y, Y, part in pts]
             depth = depth_fn(vsfx)
-            res = resample_labelled(route(ctrl, parts, transit, vsfx, gut_line, depth), PATH_SPACING.get(pid, SPACING))
+            if pid == "blood_gut":          # (QA C-2) arterial + capillary run built on the gut artery and coils
+                k0 = parts.index("hepatic_portal_vein")
+                dense = gut_blood_head(gut_line[0], vsfx, depth) + route(ctrl[k0:], parts[k0:], transit[k0:],
+                                                                         vsfx, gut_line, depth)
+            else:
+                dense = route(ctrl, parts, transit, vsfx, gut_line, depth)
+            res = resample_labelled(dense, PATH_SPACING.get(pid, SPACING))
             # intestine points (snap, C-3): blood runs in the gut wall, so each empty goes onto the nearest
             # intestine centre-line point rather than following the coils of the lumen; points in a heart
             # chamber, the brain, the liver, the gill or the buccal cavity that the curve leaves just outside
             # are moved in
-            out = [(settle(p, part, depth, gut_line, side) if part not in ("opercular_cavity", "outside_slit", "intestine")
-                    else p, part, tr) for p, (part, tr) in res]
-            out = snap_gut_run(out, gut_line[0], [depth.bvh(n) for n in ("hepatic_portal_vein",)])
+            # (blood_gut: the liver run passes the thin dorsal bridge between the lobes to the hepatic vein;
+            #  points already inside stay put there, or settling throws them apart)
+            need = {"liver": 0.0003} if pid == "blood_gut" else {}
+            out = [(settle(p, part, depth, gut_line, side, need.get(part, SETTLE_DEPTH))
+                    if part not in ("opercular_cavity", "outside_slit", "intestine") else p, part, tr)
+                   for p, (part, tr) in res]
+            if pid != "blood_gut":          # (the blood_gut coil run is already on the intestine)
+                out = snap_gut_run(out, gut_line[0], [depth.bvh(n) for n in ("hepatic_portal_vein",)])
             # parent bone; the opercular-cavity points are given for the open pose -> undo the half-open
             # pose of their helper bone to get the rest position
             placed = []
@@ -1409,6 +1521,22 @@ def build_paths(arm):
                 if len(fixed) == len(placed):
                     break
                 placed = fixed
+            if pid == "blood_gut":          # even out the spacing in the liver run (relax towards the
+                for _ in range(40):         # neighbours' midpoint while the point stays in its part)
+                    for i in range(1, len(placed) - 1):
+                        p, part, bn, tr = placed[i]
+                        if part != "liver":
+                            continue
+                        q = p * 0.5 + (placed[i - 1][0] + placed[i + 1][0]) * 0.25
+                        dq = depth(part, q)
+                        # (check_anim: PATH_TOL 0.001, TRANSIT_TOL 0.006; a point that leaves the liver
+                        #  over the thin bridge between the lobes becomes a connector point)
+                        if dq is None:
+                            continue
+                        if dq >= min(-0.0006, depth(part, p)):
+                            placed[i] = (q, part, bn, tr)
+                        elif dq >= -0.0040:
+                            placed[i] = (q, part, bn, True)
             # (QA C-1) drop near-coincident empties (settling can pull neighbours onto one spot); the last
             # one stays (it joins the next path)
             out = [placed[0]]
@@ -1436,6 +1564,21 @@ def build_paths(arm):
                 if tr:
                     ob["transit"] = 1          # connector point the reference marks with "-" (C-3 notes)
                 made.append(ob)
+            if pid == "blood_gut":          # arc-length t of the stages (content o2_profile / stage_profile)
+                L = [0.0]
+                for a, b in zip(out, out[1:]):
+                    L.append(L[-1] + (b[0] - a[0]).length)
+                first = lambda f: next(i for i, q in enumerate(out) if f(q))
+                last = lambda f: max(i for i, q in enumerate(out) if f(q))
+                marks = [("capillary start", first(lambda q: q[1] == "intestine")),
+                         ("capillary end (last intestine)", last(lambda q: q[1] == "intestine")),
+                         ("portal vein start", first(lambda q: q[1] == "hepatic_portal_vein")),
+                         ("liver entry", first(lambda q: q[1] == "liver")),
+                         ("liver exit", last(lambda q: q[1] == "liver")),
+                         ("hepatic vein start", first(lambda q: q[1] == "hepatic_vein")),
+                         ("sinus venosus", first(lambda q: q[1] == "sinus_venosus"))]
+                print("  path blood_gut: length %.3f TL, %d empties; t: %s" % (L[-1], len(out), ", ".join(
+                    "%s %.3f (#%d)" % (n, L[i] / L[-1], i) for n, i in marks)))
             gaps = [(b[0] - a[0]).length for a, b in zip(out, out[1:])]
             for i, g in enumerate(gaps):
                 if g > PATH_MAX_GAP:
