@@ -94,7 +94,8 @@ def kid_top(x):
 
 
 def kid_hw(x):
-    return interp(x, [0.25, 0.555], [0.012, 0.008])
+    """Trunk kidney half-width: narrow behind the head kidney, widest at x 0.30-0.38 (D-5)."""
+    return interp(x, [0.25, 0.30, 0.35, 0.45, 0.555], [0.0115, 0.0130, 0.0135, 0.0110, 0.008])
 
 
 # dorsal aorta / caudal artery and caudal vein (anatomy reference C-1): centre lines shared by the
@@ -141,9 +142,26 @@ def canal_hw(x):
     return max(da_r(x), cv_r(x)) + 0.0013
 
 
+ANAL_X = (0.548, 0.555, 0.583, 0.591)
+
+
+def anal_hw(x, z):
+    """Half-width of the anal canal through the belly wall (cavity floor -> vent), 0 elsewhere: 0.0072 at
+    the cavity floor narrowing to 0.0040 at the bottom of the muscle, flat between x 0.555 and 0.583."""
+    if x <= ANAL_X[0] or x >= ANAL_X[3]:
+        return 0.0
+    f = floor_(x)
+    zb = T.YL(x) + 0.0030
+    if z > f + 0.004 or z < zb:
+        return 0.0
+    gx = min(ss(ANAL_X[0], ANAL_X[1], x), 1 - ss(ANAL_X[2], ANAL_X[3], x))
+    t = min(max((z - zb) / max(f - zb, 1e-6), 0.0), 1.0)
+    return gx * (0.0040 + 0.0032 * t)
+
+
 def carve(x, z):
-    """Space removed from the muscle: body cavity + the retroperitoneal kidney channel."""
-    w = egg(x, z)
+    """Space removed from the muscle: body cavity + the retroperitoneal kidney channel + the anal canal."""
+    w = max(egg(x, z), anal_hw(x, z))
     if 0.250 <= x <= 0.556 and roof(x) - 0.004 < z <= kid_top(x) + 0.0015:
         g = min(max((0.556 - x) / 0.006, 0.0), 1.0)
         w = max(w, (kid_hw(x) + 0.0015) * math.sqrt(g))
@@ -218,6 +236,10 @@ class Mesh:
 
     def add(self, piece, tag=None, inward=False, uv=None):
         verts, faces = piece
+        if uv is None:
+            uv = getattr(piece, "uv", None)
+        if uv is None:
+            uv = [[(0.0, 0.0)] * len(f) for f in faces]
         o = len(self.v)
         self.v += [V(p) for p in verts]
         self.tag += [tag] * len(verts)
@@ -231,8 +253,7 @@ class Mesh:
         if flip:
             ff = [tuple(reversed(f)) for f in ff]
         self.f += ff
-        if uv is not None:
-            self.fuv += [list(reversed(u)) for u in uv] if flip else uv
+        self.fuv += [list(reversed(u)) for u in uv] if flip else [list(u) for u in uv]
         return o
 
     def obj(self, name, mat, smooth=True):
@@ -262,22 +283,42 @@ def ring_faces(nr, nc):
     return f
 
 
+class Piece(tuple):
+    """(verts, faces) with an optional per-face UV list in .uv (u = arc length along the loft in TL,
+    v = 0..1 around each ring)."""
+    uv = None
+
+
 def loft(rings, a0="c", a1="c"):
     """Closed surface through rings (closed loops of equal length), ends capped with a fan to
-    the ring centroid ('c') or to a given apex point."""
+    the ring centroid ('c') or to a given apex point.  Carries loft UVs (Piece.uv)."""
     nc = len(rings[0])
+    nr = len(rings)
     verts = [V(p) for r in rings for p in r]
-    faces = ring_faces(len(rings), nc)
-    for idx, ap in ((0, a0), (len(rings) - 1, a1)):
-        c = sum(rings[idx], V()) / nc if isinstance(ap, str) else V(ap)
+    faces = ring_faces(nr, nc)
+    cen = [sum(r, V()) / nc for r in rings]
+    su = [0.0]
+    for a, b in zip(cen, cen[1:]):
+        su.append(su[-1] + (b - a).length)
+    uvs = []
+    for i in range(nr - 1):
+        for j in range(nc):
+            uvs.append([(su[i], j / nc), (su[i], (j + 1) / nc), (su[i + 1], (j + 1) / nc), (su[i + 1], j / nc)])
+    for idx, ap in ((0, a0), (nr - 1, a1)):
+        c = cen[idx] if isinstance(ap, str) else V(ap)
         ci = len(verts)
         verts.append(c)
+        ue = su[idx] + ((c - cen[idx]).length * (-1 if idx == 0 else 1))
         for j in range(nc):
             if idx == 0:
                 faces.append((ci, (j + 1) % nc, j))
+                uvs.append([(ue, (j + 0.5) / nc), (su[idx], (j + 1) / nc), (su[idx], j / nc)])
             else:
                 faces.append((ci, idx * nc + j, idx * nc + (j + 1) % nc))
-    return verts, faces
+                uvs.append([(ue, (j + 0.5) / nc), (su[idx], j / nc), (su[idx], (j + 1) / nc)])
+    pc = Piece((verts, faces))
+    pc.uv = uvs
+    return pc
 
 
 def catmull(pts, ds=0.004):
@@ -646,8 +687,14 @@ def build(mod, objs, arm):
     new["pharyngeal_jaws"] = S.build_pharyngeal_jaws(m("pharyngeal_jaws"))
 
     img = T.save_image("tex_myomeres", Mu.make_myo_texture(), "myomeres.jpg", "JPEG", quality=88)
+    import int_tex
+    hg = Mu.MYO_HGT
+    nm = int_tex.normal_map(hg, 3.0)
+    nm = 0.25 * (nm[0::2, 0::2] + nm[1::2, 0::2] + nm[0::2, 1::2] + nm[1::2, 1::2])      # 1024 x 512
+    nimg = T.save_image("tex_myomeres_normal", nm, "myomeres_normal.png", "PNG", colorspace="Non-Color")
     for side, sfx in ((1, "_l"), (-1, "_r")):
-        new["myomeres" + sfx] = Mu.build_myomeres(side, T.mat_tex("mat_myomeres" + sfx, img, rough=0.6))
+        new["myomeres" + sfx] = Mu.build_myomeres(side, T.mat_tex("mat_myomeres" + sfx, img, rough=0.5,
+                                                                  normal_img=nimg, normal_strength=0.6))
         new["red_muscle" + sfx] = Mu.build_red_muscle(side, m("red_muscle" + sfx))
 
     new["brain"] = O.build_brain(m("brain"))
@@ -655,7 +702,8 @@ def build(mod, objs, arm):
     done = []
     for n in ("ventricle", "atrium", "sinus_venosus", "bulbus_arteriosus"):
         M = Mesh()
-        M.add(O.HEART[n]())
+        pc = O.HEART[n]()
+        M.add(pc, uv=O.uvn(pc))
         ob = M.obj(n, m(n))
         k = shrink_until_clear(ob, [bvh_of(d) for d in done])
         if k:
@@ -664,15 +712,15 @@ def build(mod, objs, arm):
         new[n] = ob
     new["esophagus"] = O.build_esophagus(m("esophagus"))
     new["stomach"] = O.build_stomach(m("stomach"))
-    new["intestine"] = O.build_intestine(m("intestine"))
     new["liver"] = O.build_liver(m("liver"))
-    new["gallbladder"] = O.build_gallbladder(m("gallbladder"))
+    new["gallbladder"] = O.build_gallbladder(m("gallbladder"), new["liver"])
     new["spleen"] = O.build_spleen(m("spleen"))
     new["swim_bladder"] = O.build_swim_bladder(m("swim_bladder"))
     new["kidney"] = O.build_kidney(m("kidney"))
     new["urinary_bladder"] = O.build_urinary_bladder(m("urinary_bladder"))
     new["gonad_l"] = O.build_gonad(1, m("gonad_l"))
     new["gonad_r"] = O.build_gonad(-1, m("gonad_r"))
+    new["intestine"] = O.build_intestine(m("intestine"))
 
     for n, ob in new.items():
         LAYER[n] = "skeleton" if n in SKELETON else "muscle" if n in MUSCLE else "organ"
@@ -686,6 +734,8 @@ def build(mod, objs, arm):
     import int_digest
     dig = int_digest.build(T, allobjs, arm)
     allobjs.update(dig)
+    import int_tex
+    int_tex.apply(T, allobjs)
     run_checks(allobjs)
     int_circ.run_checks(allobjs)
     int_digest.run_checks(allobjs)

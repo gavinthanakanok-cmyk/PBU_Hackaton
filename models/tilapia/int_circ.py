@@ -299,6 +299,18 @@ DUCT = [(0.241, 0.015, 0.023), (0.243, 0.000, 0.029), (0.244, -0.020, 0.030), (0
 HPV = [(0.4785, -0.0880, 0.0), (0.470, -0.0805, 0.0), (0.445, -0.0770, 0.0), (0.420, -0.0770, -0.002),
        (0.395, -0.0785, -0.004), (0.370, -0.0805, -0.005), (0.350, -0.0830, -0.004), (0.338, -0.0840, -0.002),
        (0.328, -0.0830, -0.001)]
+def hpv_route():
+    """Hepatic portal vein: from the gut crossing at the centre of the two intestine coils (int_organs), forward
+    along the median slot between them, then to the liver."""
+    import int_organs as O
+    O.intestine_path()
+    cx, cz = O.SEG["cross_point"]
+    print("  circ: portal vein starts at the coil crossing (%.4f, %.4f)" % (cx, cz))
+    return [(cx, cz, 0.0), (cx - 0.010, cz + 0.0065, 0.0), (0.428, -0.0830, 0.0), (0.408, -0.0805, 0.0),
+            (0.392, -0.0790, -0.003), (0.370, -0.0805, -0.005), (0.350, -0.0830, -0.004), (0.338, -0.0840, -0.002),
+            (0.328, -0.0830, -0.001)]
+
+
 HV = [(0.280, -0.072, 0.0), (0.265, -0.070, 0.0), (0.2525, -0.070, 0.0), (0.2466, -0.071, 0.0)]
 
 
@@ -388,7 +400,7 @@ def build_vessels(objs):
 
     # ---- hepatic portal vein, hepatic vein
     A = Part("hepatic_portal_vein")
-    A.piece(P3(HPV), lambda f: 0.00175, dict(ex0={"intestine"}, L0=0.010, ex1={"liver"}, L1=0.016,
+    A.piece(P3(hpv_route()), lambda f: 0.00175, dict(ex0={"intestine"}, L0=0.010, ex1={"liver"}, L1=0.016,
                                               contain=BODY, maxmove=0.008, margin=0.0006))
     out[A.name] = A.done()
     A = Part("hepatic_vein")
@@ -818,7 +830,7 @@ PATHS = {
     "blood_heart": [
         (0.2420, -0.0720, 0.000, "sinus_venosus"), (0.2370, -0.0710, 0.004, "sinus_venosus"),
         (0.2290, -0.0720, 0.008, "atrium"), (0.2190, -0.0740, 0.009, "atrium"), (0.2110, -0.0810, 0.006, "atrium"),
-        (0.2140, -0.0930, 0.002, "ventricle"), (0.2220, -0.1030, 0.000, "ventricle"),
+        (0.2125, -0.0860, 0.005, "atrium"), (0.2140, -0.0930, 0.002, "ventricle"), (0.2220, -0.1030, 0.000, "ventricle"),
         (0.2110, -0.1010, 0.000, "ventricle"), (0.2030, -0.0950, 0.000, "ventricle"),
         (0.1930, -0.0910, 0.000, "bulbus_arteriosus"), (0.1810, -0.0870, 0.000, "bulbus_arteriosus")],
     "blood_to_gills": [
@@ -871,12 +883,15 @@ PATHS = {
         (0.2490, 0.0310, 0.000, "dorsal_aorta"), (0.2560, 0.0210, -0.001, "dorsal_aorta"),
         (0.2640, 0.0120, -0.004, "dorsal_aorta"), (0.2730, 0.0050, -0.010, "dorsal_aorta"),
         (0.2820, -0.0080, -0.015, "dorsal_aorta"), (0.2920, -0.0200, -0.019, "dorsal_aorta"),
-        (0.3000, -0.0300, -0.024, "intestine"), (0.3300, -0.0580, -0.030, "intestine"),
-        (0.4000, -0.0950, -0.028, "intestine"), (0.4550, -0.1200, -0.020, "intestine"),
-        (0.4850, -0.0900, -0.012, "intestine"), (0.4700, -0.0900, 0.000, "hepatic_portal_vein"),
-        (0.4450, -0.0850, 0.000, "hepatic_portal_vein"), (0.4200, -0.0800, -0.002, "hepatic_portal_vein"),
-        (0.3950, -0.0780, -0.004, "hepatic_portal_vein"), (0.3700, -0.0800, -0.005, "hepatic_portal_vein"),
-        (0.3500, -0.0830, -0.004, "hepatic_portal_vein"), (0.3300, -0.0810, -0.001, "liver"),
+        (0.3000, -0.0300, -0.024, "intestine"), (0.3300, -0.0370, -0.030, "intestine"),
+        (0.3520, -0.0470, -0.027, "intestine"), (0.3740, -0.0580, -0.020, "intestine"),
+        (0.3895, -0.0612, -0.008, "intestine"), (0.3990, -0.0605, 0.012, "intestine"),
+        (0.4150, -0.0700, 0.0073, "intestine"), (0.4350, -0.0850, 0.0073, "intestine"),
+        (0.4520, -0.0930, 0.0030, "intestine"), (0.4500, -0.0880, 0.000, "hepatic_portal_vein"),
+        (0.4350, -0.0850, 0.000, "hepatic_portal_vein"), (0.4200, -0.0820, 0.000, "hepatic_portal_vein"),
+        (0.4000, -0.0795, -0.002, "hepatic_portal_vein"), (0.3800, -0.0795, -0.004, "hepatic_portal_vein"),
+        (0.3600, -0.0815, -0.0045, "hepatic_portal_vein"), (0.3450, -0.0835, -0.003, "hepatic_portal_vein"),
+        (0.3300, -0.0810, -0.001, "liver"),
         (0.3100, -0.0770, 0.000, "liver"), (0.2900, -0.0740, 0.000, "liver"), (0.2700, -0.0710, 0.000, "liver"),
         (0.2580, -0.0700, 0.000, "hepatic_vein"), (0.2500, -0.0700, 0.000, "hepatic_vein"),
         (0.2455, -0.0710, 0.000, "sinus_venosus"), (0.2420, -0.0720, 0.000, "sinus_venosus")],

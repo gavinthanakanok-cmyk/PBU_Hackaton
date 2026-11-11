@@ -24,6 +24,7 @@ MID = 0.0002                     # half gap between the left and right halves on
 SLOT = 0.0058                    # half width of the slot left for the neural canal / spinal cord
 CAV_GAP = 0.0025                 # muscle inner surface outside the nominal cavity outline
 UVX0, UVXS, UVZ0, UVZS = 0.15, 0.75, -0.17, 0.36
+MYO_HGT = None
 PERI_UV = ((0.158 - UVX0) / UVXS, 0.5 + 0.5 * ((-0.162 - UVZ0) / UVZS))
 
 
@@ -132,6 +133,9 @@ def outer_path(x, upper):
     else:
         out[0][1] = c
         out[-1][0] = MID
+        ah = B.anal_hw(x, out[-1][1])
+        if ah > 0:                       # the anal canal opens through the bottom of the belly muscle
+            out[-1][0] = min(ah + 0.0010, out[-2][0] - 0.0004)
     for p in out:
         p[0] = max(p[0], MID)
     return out
@@ -165,7 +169,9 @@ def slot_floor(x):
 def inner_y(x, z, upper, ylim):
     cv = B.carve(x, z)
     if cv > 0:
-        return min(cv + CAV_GAP, max(ylim, MID)), "c"
+        ah = B.anal_hw(x, z)
+        gap = 0.0010 if ah >= B.egg(x, z) and ah > 0 else CAV_GAP     # anal canal: tight slot
+        return min(cv + gap, max(ylim, MID)), "c"
     if 0.54 <= x <= 0.85 and slot_floor(x) <= z <= B.col_y(x):
         return min(SLOT, max(ylim, MID)), "m"
     if 0.215 <= x <= 0.85 and B.col_y(x) - 0.012 <= z <= B.col_y(x) + 0.0215:
@@ -270,6 +276,13 @@ def make_myo_texture(W=2048, H=1024):
     line = 1 - np.clip((d - 0.0006) / 0.0006, 0, 1)
     groove = (1 - np.clip((d - 0.0012) / 0.0018, 0, 1)) * (1 - line)
     hs = (1 - np.clip((np.abs(zg - c) - 0.0005) / 0.0007, 0, 1)) * (xg > 0.215)
+    global MYO_HGT
+    fib = np.random.default_rng(7).standard_normal(xg.shape)
+    fib = np.real(np.fft.ifft2(np.fft.fft2(fib) * np.exp(-2 * np.pi ** 2 * (
+        (np.fft.fftfreq(xg.shape[0])[:, None] * 1.5) ** 2 + (np.fft.fftfreq(xg.shape[1])[None, :] * 30) ** 2))))
+    fib /= fib.std() + 1e-9
+    hg = -1.0 * line - 0.6 * groove - 0.5 * hs + 0.04 * fib            # W-septa grooves, fibre striations
+    MYO_HGT = np.concatenate([hg, hg], 0)
     out = []
     for base in ("#EAC9BE", "#F0D6CC"):
         col = np.empty(xg.shape + (3,))

@@ -62,9 +62,9 @@ HEART_PARTS = ["sinus_venosus", "atrium", "ventricle", "bulbus_arteriosus"]
 PATH_IDS = ["blood_heart", "blood_to_gills_l", "blood_to_gills_r", "blood_from_gills_l", "blood_from_gills_r",
             "blood_head", "blood_trunk", "blood_gut", "water_l", "water_r", "food_main", "bile"]
 PATH_MAX_GAP = 0.02
-MAX_BYTES = 5 * 1024 * 1024          # spec limit
-WEB_TARGET_BYTES = int(2.0 * 1024 * 1024)   # specs/tilapia-systems-digestive.md section 6
-MAX_TRIS = 150000
+MAX_BYTES = 4 * 1024 * 1024          # specs/tilapia-internal-detail.md section 4: compressed glb incl. textures
+WEB_TARGET_BYTES = MAX_BYTES
+MAX_TRIS = 200000                    # specs/tilapia-internal-detail.md section 4
 WEB_EXTENSIONS = {"KHR_mesh_quantization", "EXT_meshopt_compression", "EXT_texture_webp"}
 NCOMP = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4}
 
@@ -189,7 +189,8 @@ def contract_checks(S, label):
               "animation '%s' exists with duration %.1f s (found %s)" % (name, dur, found))
     anim_checks(S)
     path_checks(S)
-    check(S["size"] <= MAX_BYTES, "file size %.2f MB <= 5 MB" % (S["size"] / 1048576))
+    if "ext_used" in S and "EXT_meshopt_compression" in S["ext_used"]:      # the budget is for the web file;
+        check(S["size"] <= MAX_BYTES, "file size %.2f MB <= 4 MB" % (S["size"] / 1048576))   # raw: reported
     check(S["total"] <= MAX_TRIS, "triangles %d <= %d" % (S["total"], MAX_TRIS))
     gm_ = g.get("meshes", [])
     for n in GUT_T_PARTS:
@@ -341,7 +342,7 @@ def main():
     check(set(W["ext_req"]) <= WEB_EXTENSIONS, "required extensions are ones the web loader supports %s" % W["ext_req"])
     check(compressed and "KHR_mesh_quantization" in W["ext_used"],
           "web file is quantised and meshopt-compressed (QA N-4)")
-    check(W["size"] <= WEB_TARGET_BYTES, "web file %.2f MB <= 2.00 MB budget (digestive spec section 6)" % (W["size"] / 1048576))
+    check(W["size"] <= WEB_TARGET_BYTES, "web file %.2f MB <= 4.00 MB budget (internal-detail spec section 4)" % (W["size"] / 1048576))
     if compressed:
         fb = [b for b in W["g"].get("buffers", []) if b.get("extensions", {}).get("EXT_meshopt_compression", {}).get("fallback")]
         check(all("uri" not in b for b in fb), "meshopt fallback buffer has no data (extension is required) [%d]" % len(fb))

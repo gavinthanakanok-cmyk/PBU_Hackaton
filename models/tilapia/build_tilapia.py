@@ -523,17 +523,26 @@ GILL_U = 0.45                                     # filaments use u in [0, 0.45]
 GILL_ARCH_UV = (0.75, 0.5)                        # pale arch colour swatch
 
 
-def make_gill_texture(W=64, H=64):
+def make_gill_texture(W=64, H=256):
+    """One gill filament (D-2): u across the blade, v from the arch (0) to the tip (1).  Secondary lamellae
+    are fine stripes across the filament, denser and darker toward the base; the edges and the gaps between
+    lamellae are shaded darker.  Returns (colour, normal map)."""
     u = (np.arange(W) + 0.5) / W
     v = (np.arange(H) + 0.5) / H
     U, V = np.meshgrid(u, v)
-    arch = U >= 0.5
-    U = np.clip(U / GILL_U, 0, 1)
-    col = mix(np.broadcast_to(hexc("#7E1C26"), (H, W, 3)), hexc("#C0323C"), smoothstep(0.0, 0.55, V))
     e = np.abs(2 * U - 1)
-    col = mix(col, hexc("#7E1C26"), 0.65 * smoothstep(0.45, 1.0, e))
-    col = np.where(arch[..., None], hexc("#E6CFC4"), col)
-    return col
+    ph = 2 * math.pi * (46 * V + 6 * V * V)                     # lamellae, a little denser near the base
+    lam = 0.5 + 0.5 * np.cos(ph)
+    col = mix(np.broadcast_to(hexc("#7E1C26"), (H, W, 3)), hexc("#C0323C"), smoothstep(0.0, 0.35, V))
+    col = mix(col, hexc("#D24B52"), smoothstep(0.75, 1.0, V))
+    col = mix(col, hexc("#7E1C26"), (0.45 - 0.25 * V) * (1 - lam))
+    col = mix(col, hexc("#6A1720"), 0.7 * smoothstep(0.55, 1.0, e))
+    hgt = (0.6 * lam + 0.4) * (1 - e ** 2.5) - 0.3 * smoothstep(0.7, 1.0, e)
+    gy, gx = np.gradient(hgt)
+    k = 2.2
+    n = np.stack([-k * gx * 0.5, -k * gy, np.ones_like(gx)], -1)
+    n /= np.linalg.norm(n, axis=-1, keepdims=True)
+    return np.clip(col, 0, 1), n * 0.5 + 0.5
 
 
 def make_lateral_texture(W=64, H=32):
@@ -980,41 +989,49 @@ def build_gills(side, mats):
         depth = min(depth, 0.9 * chamber) if chamber < OP_DEPTH else depth
         return surf(q.x, q.y, side) - surf_normal(q.x, q.y, side) * depth
 
-    NF = 30
-    for tipgap, dbase, dtip in ARCHES:
+    NF = 58                                             # filaments per hemibranch (D-2: 60-80 stripes)
+    WF = [(0.0, 0.62), (0.18, 0.92), (0.36, 1.0), (0.62, 0.70), (0.84, 0.36)]   # lance-shaped blade
+    for ai, (tipgap, dbase, dtip) in enumerate(ARCHES):
         ts = np.linspace(0.12, 0.93, NF)
         rows = []
         for t in ts:
             tt = (t - 0.12) / 0.81
             o2 = op_out_normal(t)
             L = 0.016 + 0.012 * math.sin(math.pi * tt)          # 0.016 at the ends, 0.028 mid-arch
+            if ai == 3:
+                L *= 0.92                                        # arch 4 a little shorter (clears the cleithrum)
             tip = OP_R.at(t) - o2 * tipgap
             b = tip - o2 * L
             st = patch_inv(b)
             ok = st is not None and op_mask(*st) >= 0.8     # keep the arch inside the chamber
             rows.append((b, tip, OP_R.tangent(t), o2, ok))
-        # (the thin arch strip that used to run along the filament bases is replaced by the separate,
-        #  closed `gill_arches` bar built in int_circ.py)
-        # two rows of filaments (double comb) pointing back toward the free edge
+        # two hemibranchs per arch (front and rear row of filaments) leave the arch in a V and point back
+        # toward the free edge; their filaments are staggered by half a spacing
         spacing = (rows[-1][0] - rows[0][0]).length / (NF - 1)
+        wmax = 0.92 * spacing
         for b, tip, tn, o2, ok in rows:
             if not ok:
                 continue
-            for sh, dd in ((0.25, 0.0), (-0.25, 0.0018)):
-                wb, wt = 0.0036, 0.0012
+            for sh, spread in ((0.25, 0.0), (-0.25, 0.0020)):
                 o = len(verts)
-                for f in (0.0, 0.5, 1.0):
+                for f, wf in WF:
                     q = b.lerp(tip, f) + tn * (sh * spacing)
-                    w_ = wb + (wt - wb) * f
-                    dep = dbase + (dtip - dbase) * f + dd
+                    w_ = wmax * wf
+                    dep = dbase + (dtip - dbase) * f + spread * math.sin(0.5 * math.pi * min(1.0, f / 0.6))
                     verts.append(P3(q - tn * (w_ / 2), dep))
-                    verts.append(P3(q + tn * (w_ / 2), dep))
+                    verts.append(P3(q + tn * (w_ / 2), dep + 0.00030 * wf))     # slight keel: not flat
                     uvs.append((0.0, f))
-                    uvs.append((GILL_U, f))
-                for r_ in range(2):
+                    uvs.append((1.0, f))
+                for r_ in range(len(WF) - 1):
                     a0 = o + 2 * r_
                     faces.append((a0, a0 + 1, a0 + 3, a0 + 2))
                     fm.append(0)
+                tipv = len(verts)
+                verts.append(P3(tip + tn * (sh * spacing), dtip + spread))
+                uvs.append((0.5, 1.0))
+                a0 = o + 2 * (len(WF) - 1)
+                faces.append((a0, a0 + 1, tipv))
+                fm.append(0)
     return make_obj("gill_l" if side > 0 else "gill_r", verts, faces, uvs, mats, fm, smooth=True,
                     swatch=[None, GILL_ARCH_UV])
 
@@ -1565,13 +1582,15 @@ def main():
         256, 256, 6, 1, "#6A716C", 0.85, "#4A504C", 0.95, spine="#949B95", base="#C9D0CC", base_v=0.06),
         "fin_pelvic.png", "PNG")
     img_eye = save_image("tex_eye", make_eye_texture(), "eye.png", "PNG")
-    img_gill = save_image("tex_gill", make_gill_texture(), "gill.png", "PNG")
+    gill_col, gill_nrm = make_gill_texture()
+    img_gill = save_image("tex_gill", gill_col, "gill.png", "PNG")
+    img_gnrm = save_image("tex_gill_normal", gill_nrm, "gill_normal.png", "PNG", colorspace="Non-Color")
     img_ll = save_image("tex_lateral_line", make_lateral_texture(), "lateral_line.png", "PNG")
 
     # materials
     m_body = mat_tex("mat_body", img_body, rough=0.38, normal_img=img_bnrm, normal_strength=0.8)
     m_eye = mat_tex("mat_eye", img_eye, rough=0.12)
-    m_gill = mat_tex("mat_gill_filament", img_gill, rough=0.35, double=True)
+    m_gill = mat_tex("mat_gill_filament", img_gill, rough=0.25, normal_img=img_gnrm, normal_strength=0.9, double=True)
     m_ll = mat_tex("mat_lateral_line", img_ll, rough=0.35)
     m_dorsal = mat_tex("mat_fin_dorsal", img_dorsal, alpha=True, rough=0.5, double=True)
     m_anal = mat_tex("mat_fin_anal", img_anal, alpha=True, rough=0.5, double=True)
@@ -1681,7 +1700,8 @@ def main():
         export_draco_mesh_compression_enable=False)
     print("EXPORTED", RAW_GLB_PATH, os.path.getsize(RAW_GLB_PATH), "bytes")
     if "--no-compress" not in sys.argv:
-        compress(RAW_GLB_PATH, GLB_PATH)
+        out = sys.argv[sys.argv.index("--out") + 1] if "--out" in sys.argv else GLB_PATH
+        compress(RAW_GLB_PATH, out)
 
     for img in bpy.data.images:
         if img.source == "FILE" and not img.packed_file:

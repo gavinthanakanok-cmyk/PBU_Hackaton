@@ -29,7 +29,7 @@ SPACING = 0.0175
 # parts along each path in order (check_anim.py order check); "pharyngeal_jaws": food passes between
 # the plates, so check_anim allows PART_TOL there
 PATH_PARTS = {
-    "food_main": ["mouth", "buccal_cavity", "pharyngeal_jaws", "esophagus", "stomach", "intestine", "body", "vent"],
+    "food_main": ["mouth", "buccal_cavity", "pharyngeal_jaws", "esophagus", "stomach", "intestine", "vent"],
     "bile": ["gallbladder", "bile_duct", "intestine"],
 }
 
@@ -236,13 +236,13 @@ def food_points():
     st = [p for p, si in zip(st, s) if 0.0010 <= si <= s[-1] - 0.0010]
     out += [(p, "stomach") for p in run(st)]
     gut = intestine_line()
-    out += [(p, "intestine") for p in run(gut[1:-1])]
-    # anal canal: the rectum ends at the cavity floor (y -0.110); the last stretch to the vent pit on the
-    # belly runs through the body wall (sits_in "body")
+    # the rectum and the anal canal run through the belly wall to the vent: every point up to the anus
+    # lies in the intestine, the last one in the vent pit
+    s = arclen(gut)
+    gut = [p for p, si in zip(gut, s) if 0.0010 <= si <= s[-1] - 0.0012]
+    out += [(p, "intestine") for p in run(gut)]
     vz = T.YL(0.575)
     end = Q(0.5730, vz + 0.0015)
-    a = gut[-2]
-    out += [(a.lerp(end, f), "body") for f in (0.40, 0.70)]
     out.append((end, "vent"))
     return densify(out)
 
