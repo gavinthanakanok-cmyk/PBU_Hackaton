@@ -2,7 +2,7 @@ import { useFrame } from '@react-three/fiber'
 import { useEffect, useRef, type RefObject } from 'react'
 import { Vector3 } from 'three'
 import type { LayerId } from '../content/types'
-import { SEE_THROUGH, type LayerRuntime } from './layers'
+import { restWorld, SEE_THROUGH, type LayerRuntime } from './layers'
 import { anchorWorld, type PartAnchor } from './partIndex'
 import type { VisibilityPass } from './visibility'
 
@@ -38,6 +38,10 @@ const overlaps = (a: Rect, list: Rect[]) => {
 }
 
 const tmp = new Vector3()
+const restTmp = new Vector3()
+/** Is this vertex of the part removed by the cut (QA C-3: no label on a cut-away half)? */
+const cutAway = (runtime: LayerRuntime | null, id: string, a: PartAnchor, vertex: number) =>
+  !!runtime && runtime.isClipped(id) && runtime.pointClipped(id, restWorld(a.mesh, vertex, restTmp))
 const placedText: Rect[] = []
 const placedDots: Rect[] = []
 const rects: Rect[] = []
@@ -220,17 +224,24 @@ export function LabelProjector({
             if (usePass && v?.visible && item.anchors[v.anchor]) {
               a = item.anchors[v.anchor]
               c = a.candidates[v.cand] ?? a.vertex
-            } else if (item.anchors.length > 1) {
-              // Hidden selected part (or no pass): the side nearest the camera.
+            } else if (item.anchors.length > 1 || (a && cutAway(runtime, item.id, a, c))) {
+              // Hidden selected part (or no pass): the side nearest the camera, among the points the
+              // cut has not removed (in half-cut mode the near half is gone, QA C-3).
               let bestD = Infinity
-              for (const b of item.anchors) {
-                const d = anchorWorld(b, tmp).distanceToSquared(camera.position)
-                if (d < bestD) {
-                  bestD = d
-                  a = b
-                  c = b.vertex
+              for (const b of item.anchors)
+                for (let ci = -1; ci < b.candidates.length; ci++) {
+                  // -1: the anchor vertex itself, which stands for its half; the spread ones only when it is cut away.
+                  const cand = ci < 0 ? b.vertex : b.candidates[ci]
+                  if (ci >= 0 && cand === b.vertex) continue
+                  if (cutAway(runtime, item.id, b, cand)) continue
+                  const d = anchorWorld(b, tmp, cand).distanceToSquared(camera.position)
+                  if (d < bestD) {
+                    bestD = d
+                    a = b
+                    c = cand
+                  }
+                  if (ci < 0) break
                 }
-              }
             }
             if (!a) show = false
             else {
@@ -315,7 +326,7 @@ export function LabelProjector({
         if (off === null && item.boost && !item.emphasis && a) {
           search: for (const b of item.anchors)
             for (const cand of b.candidates) {
-              if (b === a && cand === c) continue
+              if ((b === a && cand === c) || cutAway(runtime, item.id, b, cand)) continue
               anchorWorld(b, tmp, cand).project(camera)
               if (tmp.z > 1 || tmp.z < -1) continue
               const px = ((tmp.x + 1) / 2) * size.width
