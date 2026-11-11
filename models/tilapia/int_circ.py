@@ -827,12 +827,18 @@ def run_checks(allobjs):
 # flow paths (C-3)
 # ----------------------------------------------------------------------------------------------
 PATHS = {
+    # (QA C-1) every point well inside its chamber, through the openings (sinus venosus -> atrium at
+    # x 0.235, atrium -> ventricle at y -0.0935, ventricle -> bulbus at x 0.211), resampled at HEART_SPACING:
+    # points on a chamber's rim were all settled onto one spot after the chambers were moulded together
     "blood_heart": [
-        (0.2420, -0.0720, 0.000, "sinus_venosus"), (0.2370, -0.0710, 0.004, "sinus_venosus"),
-        (0.2290, -0.0720, 0.008, "atrium"), (0.2190, -0.0740, 0.009, "atrium"), (0.2110, -0.0810, 0.006, "atrium"),
-        (0.2125, -0.0860, 0.005, "atrium"), (0.2140, -0.0930, 0.002, "ventricle"), (0.2220, -0.1030, 0.000, "ventricle"),
-        (0.2110, -0.1010, 0.000, "ventricle"), (0.2030, -0.0950, 0.000, "ventricle"),
-        (0.1930, -0.0910, 0.000, "bulbus_arteriosus"), (0.1810, -0.0870, 0.000, "bulbus_arteriosus")],
+        (0.2420, -0.0720, 0.000, "sinus_venosus"), (0.2410, -0.0745, 0.003, "sinus_venosus"),
+        (0.2375, -0.0740, 0.005, "sinus_venosus"),
+        (0.2320, -0.0745, 0.008, "atrium"), (0.2250, -0.0730, 0.008, "atrium"), (0.2190, -0.0745, 0.008, "atrium"),
+        (0.2175, -0.0810, 0.007, "atrium"), (0.2195, -0.0870, 0.005, "atrium"),
+        (0.2215, -0.0975, 0.003, "ventricle"), (0.2235, -0.1040, 0.000, "ventricle"),
+        (0.2190, -0.1065, 0.000, "ventricle"), (0.2140, -0.1030, 0.000, "ventricle"),
+        (0.2080, -0.0965, 0.000, "bulbus_arteriosus"), (0.2000, -0.0930, 0.000, "bulbus_arteriosus"),
+        (0.1900, -0.0900, 0.000, "bulbus_arteriosus"), (0.1810, -0.0870, 0.000, "bulbus_arteriosus")],
     "blood_to_gills": [
         (0.1810, -0.0870, 0.000, "bulbus_arteriosus"), (0.1720, -0.0840, 0.000, "ventral_aorta"),
         (0.1620, -0.0800, 0.000, "ventral_aorta"), (0.1680, -0.0770, 0.012, "afferent_branchial"),
@@ -916,6 +922,8 @@ HEART_PART_BONE = {"sinus_venosus": "b_heart_sv", "atrium": "b_heart_atrium", "v
                    "bulbus_arteriosus": "b_heart_bulbus"}
 PATH_MAX_GAP = 0.02         # spec section 2
 SPACING = 0.0175          # resampling target (spec: <= 0.02 TL between consecutive empties)
+PATH_SPACING = {"blood_heart": 0.0035}   # the heart is short: 2-5 mm between empties (QA C-1)
+MIN_PATH_GAP = 0.0015     # empties nearer than this to the previous one are dropped (QA C-1; check >= 0.0005)
 
 
 def nearest_on(lines, p):
@@ -1336,7 +1344,7 @@ def build_paths(arm):
             parts = [part.lstrip("-") for x, y, Y, part in pts]
             transit = [part.startswith("-") for x, y, Y, part in pts]
             depth = depth_fn(vsfx)
-            res = resample_labelled(route(ctrl, parts, transit, vsfx, gut_line, depth), SPACING)
+            res = resample_labelled(route(ctrl, parts, transit, vsfx, gut_line, depth), PATH_SPACING.get(pid, SPACING))
             # intestine points (snap, C-3): blood runs in the gut wall, so each empty goes onto the nearest
             # intestine centre-line point rather than following the coils of the lumen; points in a heart
             # chamber, the brain, the liver, the gill or the buccal cavity that the curve leaves just outside
@@ -1401,7 +1409,17 @@ def build_paths(arm):
                 if len(fixed) == len(placed):
                     break
                 placed = fixed
-            out = placed
+            # (QA C-1) drop near-coincident empties (settling can pull neighbours onto one spot); the last
+            # one stays (it joins the next path)
+            out = [placed[0]]
+            for k, q in enumerate(placed[1:], 1):
+                if (q[0] - out[-1][0]).length < MIN_PATH_GAP:
+                    if k == len(placed) - 1:
+                        out[-1] = q
+                    continue
+                out.append(q)
+            if len(out) < len(placed):
+                print("  path %s: dropped %d near-coincident empties" % (name, len(placed) - len(out)))
             for i, (p, part, bn, tr) in enumerate(out):
                 ob = bpy.data.objects.new("path_%s_%02d" % (name, i), None)
                 ob.empty_display_type = "SPHERE"

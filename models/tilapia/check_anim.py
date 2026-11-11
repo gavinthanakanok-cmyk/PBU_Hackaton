@@ -27,7 +27,9 @@ An empty in a vessel (or the intestine) must also not lie inside another vessel 
 EXCL_DEPTH); junctions with a chamber or organ (bulbus -> ventral aorta, liver -> hepatic vein) and the
 contacts int_circ.ALLOWED lists (the portal vein starting inside the intestine) are allowed; the dorsal aorta
 and the cardinal veins are not.  The parts along each path must also come in the
-reference order, each once (this catches a leg that zig-zags between two vessels).  Each violation is listed.  Pass `-- --paths-only` to run only this check.
+reference order, each once (this catches a leg that zig-zags between two vessels).  Consecutive empties of
+any path must be at least MIN_GAP apart at every sampled pose (QA C-1: near-coincident empties make the
+web's Hermite curve loop).  Each violation is listed.  Pass `-- --paths-only` to run only this check.
 Exits with code 1 if any vertex is outside at any frame, a heart chamber cuts a neighbour, or a path empty
 is outside its part.
 """
@@ -125,6 +127,7 @@ NEIGH = [o.name for o in bpy.data.objects if o.type == "MESH" and o.name not in 
 # ---------------------------------------------------------------------------------------------------------
 # path containment
 # ---------------------------------------------------------------------------------------------------------
+MIN_GAP = 0.0005                      # TL; consecutive path empties at least this far apart (QA C-1)
 PATH_TOL = 0.0010                     # TL; vessel radii are 0.0006 .. 0.0023
 TRANSIT_TOL = 0.0060                  # "-" connector points: within this of their own part or a neighbour's
 PART_TOL = {"gill_arches": 0.0060,    # water crosses the gill slit *between* the arch bars (half the gap)
@@ -166,6 +169,7 @@ def path_check():
     missing = [n for n in need if n not in bpy.data.objects]
     viol = []
     checked = 0
+    gap_bad, gmin = [], {}
     path_vessels = {pid: sorted(set(targets[e.name] for e in es if targets[e.name].rsplit("_", 1)[0] in VESSEL_PARTS
                                     or targets[e.name] in VESSEL_PARTS)) for pid, es in by_path.items()}
     for label, act, frames in PATH_RUNS:
@@ -191,6 +195,12 @@ def path_check():
             ev_, ep = world_mesh(env, dg)
             ebvh = BVHTree.FromPolygons(ev_, ep)
             for pid, es in by_path.items():
+                ps = [e.evaluated_get(dg).matrix_world.translation.copy() for e in es]
+                for k in range(len(ps) - 1):
+                    g = (ps[k + 1] - ps[k]).length
+                    gmin[pid] = min(gmin.get(pid, 1.0), g)
+                    if g < MIN_GAP:
+                        gap_bad.append((label, f, es[k].name, es[k + 1].name, g))
                 for k, e in enumerate(es):
                     p = e.evaluated_get(dg).matrix_world.translation.copy()
                     t = targets[e.name]
@@ -251,6 +261,14 @@ def path_check():
         elif got != ref:
             print("  [info] path_%-17s no empty in %s" % (pid, ", ".join(r for r in ref if r not in got)))
     print("  [%s] part order along every path matches the reference" % ("OK " if not order_bad else "BAD"))
+    # consecutive empties too close (QA C-1)
+    seen = set()
+    for label, f, a, b, g in gap_bad:
+        if (a, b) not in seen:
+            seen.add((a, b))
+            print("  [BAD] %s -> %s only %.5f apart (%s@%d; minimum %.4f)" % (a, b, g, label, f, MIN_GAP))
+    print("  [%s] consecutive empties >= %.4f apart on every path (smallest gap %.5f, %s)" % (
+        "OK " if not gap_bad else "BAD", MIN_GAP, min(gmin.values()), min(gmin, key=gmin.get)))
     per = {}
     for v in viol:
         per.setdefault(v[2], []).append(v)
@@ -262,7 +280,7 @@ def path_check():
         poses = ", ".join("%s@%d" % (v[0], v[1]) for v in vs[:6]) + (" ..." if len(vs) > 6 else "")
         v = vs[0]
         print("    %-26s sits_in %-20s %s at x/y/lat=%s  [%s]" % (name, v[3], v[4], v[5], poses))
-    nbad = len(viol) + len(missing) + order_bad
+    nbad = len(viol) + len(missing) + order_bad + len(seen)
     print("PATH CONTAINMENT:", "PASS" if not nbad else "FAIL (%d)" % nbad)
     return nbad
 
