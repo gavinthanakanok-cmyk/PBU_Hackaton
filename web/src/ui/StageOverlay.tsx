@@ -1,7 +1,7 @@
 import { th } from '../i18n/th'
 import { IconLayers, IconPause, IconPlay, IconReset, IconTag } from './icons'
 
-const SPEEDS = [0.25, 0.5, 1, 1.5]
+const SPEEDS = [0.25, 0.5, 1, 1.5, 2]
 
 export interface PlaybackProps {
   paused: boolean
