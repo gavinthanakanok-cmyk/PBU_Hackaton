@@ -4,7 +4,7 @@
 - 3 new parts: `pharyngeal_jaws` (skeleton; digestive, skeletal; paired false; animation `feed`), `gill_rakers` (skeleton; digestive, respiratory; paired true -> `gill_rakers_l/_r`), `bile_duct` (organ; digestive).
 - Flows: `food_through_gut` (kind food, path `food_main`, stage_profile), `bile` (kind bile, path `bile`), `nutrients_to_liver` (kind blood, path `blood_gut`, o2_profile copied from `gut_liver_loop` in circulatory.json).
 - 7 steps s1–s7 in the spec order. Cameras used: head, gills, gut, side, ventral. Inset `gut_length` on s5 only. All highlight ids were checked against internal/external/circulatory/respiratory/new parts.
-- Top-level `gut_length_inset`: tilapia 4.2 (the model value), carnivore = ปลาช่อน (Channa striata) 0.66.
+- Top-level `gut_length_inset`: tilapia 4.1 (the model intestine, 4.12 TL in the rebuilt model; literature 3–8×), carnivore = ปลาช่อน (Channa striata) 0.66.
 
 ## Verified facts (with sources)
 | Fact | Source |
@@ -32,3 +32,10 @@
 - Optional: a `pancreas` highlight is not possible because the pancreas is spread through the liver. In s4 the `liver` highlight stands for it, and the text explains why.
 - Optional future part: `pyloric_sphincter` (ring at the pylorus) for s3.
 - Later polish: confirm "no pyloric caeca" against the publisher's full text of Smith et al. 2000, and replace the 1987 TAFS DOI link if it does not resolve.
+
+## Revision after the model rebuild (QA D-1, D-3, D-5)
+
+- Rebuilt `path_food_main` is 4.550 TL; intestine 4.12 TL. Measured t: stomach entrance ≈0.04 (estimate), pylorus 0.1085, intestine start 0.1112, hepatic loop end 0.1603, proximal coil end 0.5473, distal coil end / rectum start 0.9795, anal canal 0.9950, vent 1.0. The t values in note 1 above are superseded.
+- D-1: `stage_profile` is now [[0,0],[0.04,0.02],[0.1085,0.45],[0.1603,0.55],[0.5473,0.65],[0.9795,0.95],[1,1]]: raw food through mouth and oesophagus, rising in the stomach to chyme (0.45) at the pylorus, chyme/absorption through the hepatic loop and proximal coil, and turning to faeces only through the distal coil and rectum.
+- D-3: `tilapia_ratio` 4.1 and inset notes say the picture uses the model intestine length (about 4.1×), within the literature range 3–8×.
+- D-5: s5 lower text now says "ดูภาพเทียบความยาวลำไส้" instead of pointing to a screen corner.
