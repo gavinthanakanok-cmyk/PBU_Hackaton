@@ -39,6 +39,10 @@ export default defineConfig(({ mode }) => ({
       allow: [webDir, contentDir],
     },
   },
+  preview: {
+    // Public demo through a Cloudflare quick tunnel (user request 2026-11-11).
+    allowedHosts: ['.trycloudflare.com'],
+  },
   build: {
     chunkSizeWarningLimit: 1500,
     rolldownOptions: {
