@@ -4,6 +4,8 @@ An interactive 3D teaching website that shows how the body systems of animals wo
 
 The plan covers the five main vertebrate groups: fish, amphibians, reptiles, birds and mammals. The first finished animal is the **Nile tilapia** (*Oreochromis niloticus*).
 
+**Live site:** https://gavinthanakanok-cmyk.github.io/PBU_Hackaton/
+
 ## Features
 
 - **Explore the anatomy.** Rotate and zoom a 3D tilapia, then tap any part (fins, scales, lateral line, gills, organs and more) to see its name and what it does.
@@ -38,6 +40,16 @@ npm run preview    # serve the production build
 ```
 
 The built model is already committed at `web/public/models/tilapia.glb`, so you don't need Blender to run the website.
+
+## Deployment
+
+The live site is served by GitHub Pages from the `gh-pages` branch. To publish the current code, run this from the repo root:
+
+```bash
+bash tools/deploy_pages.sh
+```
+
+The script builds the web app and force-pushes the result to `gh-pages`. GitHub updates the live site a minute or two later.
 
 ## Rebuilding the 3D model (optional)
 
