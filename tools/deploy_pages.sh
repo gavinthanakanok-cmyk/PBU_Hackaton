@@ -3,9 +3,6 @@
 # Usage (from the repo root, in Git Bash or any POSIX shell):  bash tools/deploy_pages.sh
 set -euo pipefail
 
-# Git Bash on Windows rewrites arguments that look like paths (e.g. /PBU_Hackaton/); stop that.
-export MSYS_NO_PATHCONV=1
-
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 REMOTE="$(git -C "$ROOT" remote get-url origin)"
 REPO_NAME="$(basename -s .git "$REMOTE")"
@@ -16,7 +13,8 @@ trap 'rm -rf "$OUT"' EXIT
 cd "$ROOT/web"
 [ -d node_modules ] || npm ci
 npx tsc -b
-npx vite build --base="/$REPO_NAME/" --outDir "$OUT" --emptyOutDir
+# Git Bash on Windows rewrites arguments that look like paths (e.g. /PBU_Hackaton/); stop that here.
+MSYS_NO_PATHCONV=1 npx vite build --base="/$REPO_NAME/" --outDir "$OUT" --emptyOutDir
 
 touch "$OUT/.nojekyll"   # serve files as-is, no Jekyll processing
 
