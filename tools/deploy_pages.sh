@@ -13,8 +13,13 @@ trap 'rm -rf "$OUT"' EXIT
 cd "$ROOT/web"
 [ -d node_modules ] || npm ci
 npx tsc -b
-# Git Bash on Windows rewrites arguments that look like paths (e.g. /PBU_Hackaton/); stop that here.
-MSYS_NO_PATHCONV=1 npx vite build --base="/$REPO_NAME/" --outDir "$OUT" --emptyOutDir
+# Git Bash on Windows rewrites arguments that look like paths (e.g. /PBU_Hackaton/); stop that here,
+# and hand Node a Windows-style output path, since /tmp/... would otherwise resolve to C:\tmp\...
+OUT_NATIVE="$OUT"
+command -v cygpath >/dev/null && OUT_NATIVE="$(cygpath -m "$OUT")"
+MSYS_NO_PATHCONV=1 npx vite build --base="/$REPO_NAME/" --outDir "$OUT_NATIVE" --emptyOutDir
+
+[ -f "$OUT/index.html" ] || { echo "Build output missing index.html; not deploying." >&2; exit 1; }
 
 touch "$OUT/.nojekyll"   # serve files as-is, no Jekyll processing
 
